@@ -1,3 +1,6 @@
+import { createRenderer } from './rendering/webgl.js';
+import { createFallback } from './rendering/canvas.js';
+import { earthTime } from './simulation/clock.js';
 (() => {
   'use strict';
   const el = id => document.getElementById(id);
@@ -27,7 +30,7 @@
   const sunsetHour = Math.acos(-Math.tan(latitude)*Math.tan(decl));
   const epoch = midnight + (720-4*longitude/rad-eq+4*sunsetHour/rad-18)*60000;
   const start = performance.now();
-  const earthTime=window.earthTime;
+
   earthTime.start(epoch,start);
   let yaw = 2*Math.PI-Math.acos(Math.sin(decl)/Math.cos(latitude));
   let pitch = -0.06, speed = 0, lastTime = null, session = null, space = null, floorOffset = 0;

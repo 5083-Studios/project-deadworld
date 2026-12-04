@@ -1,0 +1,1 @@
+const help=document.querySelector('#help'),guide=document.querySelector('#guide');help.onclick=()=>{guide.hidden=!guide.hidden;help.setAttribute('aria-expanded',String(!guide.hidden))};document.addEventListener('keydown',e=>{if(e.key==='Escape'){guide.hidden=true;help.setAttribute('aria-expanded','false')}})
