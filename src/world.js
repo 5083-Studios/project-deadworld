@@ -3,7 +3,6 @@ import { createFallback } from './rendering/canvas.js';
 import { createEarthTime } from './simulation/clock.js';
 import { createStartupGate } from './startup.js';
 export function createWorld({validateFinalizedConfiguration} = {}) {
-  'use strict';
   const el = id => document.getElementById(id);
   const canvas = el('world'), enter = el('enter'), status = el('status');
   const gate = createStartupGate({validateFinalizedConfiguration});
