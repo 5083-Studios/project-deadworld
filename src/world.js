@@ -18,12 +18,9 @@ import { earthTime } from './simulation/clock.js';
   const rad = Math.PI / 180, radius = 6371000;
   const walk = 1.4, car = 200 / 3.6;
   let latitude = 45.5017 * rad, longitude = -73.5673 * rad, east = 0, north = 0;
-  // Start shortly before local sunset on the current Montréal calendar date.
-  const now = new Date();
-  const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Toronto',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
-  const part = type => +parts.find(p => p.type === type).value;
-  const midnight = Date.UTC(part('year'), part('month')-1, part('day'));
-  const ordinal = (midnight-Date.UTC(part('year'),0,0))/86400000;
+  // The scenario begins on 1989-01-01, shortly before local sunset.
+  const midnight = Date.UTC(1989,0,1);
+  const ordinal = 1;
   const gamma = (ordinal-1)*2*Math.PI/365;
   const eq = 229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)-0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));
   const decl = 0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)-0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
