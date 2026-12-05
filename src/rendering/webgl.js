@@ -1,6 +1,9 @@
 import { skyAt } from '../simulation/sky.js';
 import { atmosphereLighting } from '../simulation/atmosphere-options.js';
-import { soilTexture, starCatalog } from './assets.js';
+import { starCatalog } from './assets.js';
+import { materials } from '../world-data/soil-appearance.js';
+import { createSoilLookup, MAP_SIZE } from '../world-data/soil-lookup.js';
+import { buildSoilPattern, PATTERN_SIZE } from './soil-pattern.js';
 
 const landVert = `
   attribute vec2 aPos;
@@ -20,9 +23,10 @@ const landFrag = `
   uniform vec3 uMoon, uMoonLight, uMoonColor;
   uniform float uMoonRadius, uMoonScale, uMoonlight;
   uniform vec3 uTwilightStrength;
-  uniform vec2 uOffset;
   uniform float uHeight;
-  uniform sampler2D uSoil;
+  uniform vec2 uRegionOffset, uRegionSize;
+  uniform float uRegionActive;
+  uniform sampler2D uSoilMap, uSoilPalette, uSoilPattern;
   const float R = 6371000.;
   void main(){
     vec3 ray = normalize(vRay);
@@ -42,8 +46,19 @@ const landFrag = `
     float disc=b*b-h;
     if(b<0. && disc>=0.){
       float distance=h/(-b+sqrt(disc));
-      vec2 pos=vec2(ray.x,-ray.z)*distance+uOffset;
-      vec3 dirt=texture2D(uSoil,pos/4.).rgb;
+      // Select the material at the ground intersection, not at the camera.
+      vec2 pos=vec2(ray.x,-ray.z)*distance+uRegionOffset;
+      vec2 uv=pos/uRegionSize+.5;
+      if(uRegionActive<.5 || any(lessThan(uv,vec2(0.))) || any(greaterThanEqual(uv,vec2(1.)))){
+        gl_FragColor=vec4(0.,0.,0.,1.);return;
+      }
+      float id=floor(texture2D(uSoilMap,uv).r*255.+.5);
+      if(id<.5){gl_FragColor=vec4(0.,0.,0.,1.);return;}
+      vec3 base=texture2D(uSoilPalette,vec2((id+.5)/64.,.25)).rgb;
+      vec4 weights=texture2D(uSoilPalette,vec2((id+.5)/64.,.75));
+      vec4 pattern=texture2D(uSoilPattern,pos/2.);
+      float shade=clamp(1.+2.*dot(pattern-.5,weights),.35,1.65);
+      vec3 dirt=base*shade;
       float sunlit=smoothstep(-.09,.26,elevation);
       vec3 light=mix(vec3(.108,.133,.17),vec3(1.04,1.03,1.),sunlit);
       light+=vec3(.27,.085,.015)*twilight*uTwilightStrength.z;
@@ -132,19 +147,34 @@ export function createRenderer(gl,getConfiguration=()=>null){
   const triangle=gl.createBuffer(), catalog=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,triangle);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  const texture=gl.createTexture(), aniso=gl.getExtension('EXT_texture_filter_anisotropic');
-  gl.bindTexture(gl.TEXTURE_2D,texture);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([134,104,79]));
-  const img=new Image();
-  img.onload=()=>{
-    gl.bindTexture(gl.TEXTURE_2D,texture);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-    if(aniso) gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-  };
-  img.src=soilTexture;
+  const lookup=createSoilLookup();
+  const mapTexture=gl.createTexture(),paletteTexture=gl.createTexture(),patternTexture=gl.createTexture();
+  function bind(unit,tex){
+    gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);
+  }
+  function nearest(){
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  }
+  bind(0,mapTexture);nearest();
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,MAP_SIZE,MAP_SIZE,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,new Uint8Array(MAP_SIZE*MAP_SIZE));
+  const palette=new Uint8Array(64*2*4);
+  for(const m of materials.slice(1)){
+    palette.set([...m.color,255],m.index*4);
+    palette.set(m.weights.map(w=>Math.round(w*255)),(64+m.index)*4);
+  }
+  bind(1,paletteTexture);nearest();
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,64,2,0,gl.RGBA,gl.UNSIGNED_BYTE,palette);
+  bind(2,patternTexture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,PATTERN_SIZE,PATTERN_SIZE,0,gl.RGBA,gl.UNSIGNED_BYTE,buildSoilPattern());
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+  if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  let uploadedMap=null;
   let count=0;
   fetch(starCatalog).then(response=>{if(!response.ok) throw new Error('Star catalog unavailable');return response.arrayBuffer();}).then(bytes=>{
     gl.bindBuffer(gl.ARRAY_BUFFER,catalog);gl.bufferData(gl.ARRAY_BUFFER,bytes,gl.STATIC_DRAW);count=bytes.byteLength/20;
@@ -168,8 +198,19 @@ export function createRenderer(gl,getConfiguration=()=>null){
     gl.uniform1f(land.uMoonlight,sky.moon.moonlight*lighting.moon);
     gl.uniform3f(land.uTwilightStrength,lighting.horizon,lighting.zenith,lighting.illumination);
     gl.uniform1f(land.uHeight,Math.max(.01,height));
-    gl.uniform2f(land.uOffset,east%4,north%4);
-    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.uniform1i(land.uSoil,0);
+    const region=lookup(lat,lon);
+    bind(0,mapTexture);
+    if(region&&region.map!==uploadedMap){
+      gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,MAP_SIZE,MAP_SIZE,gl.LUMINANCE,gl.UNSIGNED_BYTE,region.map.pixels);
+      uploadedMap=region.map;
+    }
+    gl.uniform1f(land.uRegionActive,region?1:0);
+    gl.uniform2f(land.uRegionOffset,region?.dx??0,region?.dy??0);
+    gl.uniform2f(land.uRegionSize,region?.map.sizeX??1,region?.map.sizeY??1);
+    gl.uniform1i(land.uSoilMap,0);
+    bind(1,paletteTexture);gl.uniform1i(land.uSoilPalette,1);
+    bind(2,patternTexture);gl.uniform1i(land.uSoilPattern,2);
+    gl.activeTexture(gl.TEXTURE0);
     gl.bindBuffer(gl.ARRAY_BUFFER,triangle);
     gl.enableVertexAttribArray(land.aPos);gl.vertexAttribPointer(land.aPos,2,gl.FLOAT,false,0,0);
     gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(land.aPos);
