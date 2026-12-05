@@ -29,3 +29,8 @@ These instructions apply throughout the repository.
 - Follow the accepted [architecture baseline](docs/architecture/README.md), including [requirements](docs/architecture/requirements.md), [foundations](docs/architecture/foundations.md) and [development standard](docs/architecture/development.md). Use the index to retrieve applicable system contracts and ADRs; do not load unrelated systems.
 - Scope tasks to one independently verifiable outcome. Initial context target is at most 60,000 tokens; 100,000 tokens is the hard total per-task limit. Measure or conservatively estimate context, including tool outputs; split tasks or narrow retrieval before exceeding the limit.
 - Significant architectural refactoring and shared-contract changes require explicit owner approval. Existing prototype deviations are tracked in the [rollout](docs/architecture/rollout.md); do not refactor unrelated code merely to align it with the baseline. Internal contract-preserving refactoring within the authorized task is permitted.
+
+## Developer coordination
+
+- Check relevant open [GitHub Issues](https://github.com/5083-Studios/project-deadworld/issues) at the start of each work session. Use issues for cross-domain requests and architecture reviews; identify affected owners and contracts. Do not modify another developer's domain.
+- Record decisions and resolutions in the issue; update authoritative repository documentation for approved decisions.
