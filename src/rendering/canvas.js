@@ -1,7 +1,7 @@
 import { skyAt } from '../simulation/sky.js';
 import { atmosphereLighting } from '../simulation/atmosphere-options.js';
 import { starCatalog } from './assets.js';
-import { materials } from '../world-data/soil-appearance.js';
+import { buildSoilBlend, sampleSoilBlend } from './soil-blend.js';
 import { createSoilLookup, materialAt } from '../world-data/soil-lookup.js';
 import { buildPatternMips, soilShade, PATTERN_SIZE, PATTERN_METRES } from './soil-pattern.js';
 
@@ -15,6 +15,8 @@ export function createFallback(canvas,getConfiguration=()=>null){
   const buffer=document.createElement('canvas'), raster=buffer.getContext('2d');
   let pixels, lastFrame=-Infinity, stars;
   const lookup=createSoilLookup(),mips=buildPatternMips();
+  let blendedMap=null,blendField=null;
+  const appearance=new Float32Array(7),recipe=appearance.subarray(3);
   fetch(starCatalog).then(r=>r.arrayBuffer()).then(b=>stars=new Float32Array(b)).catch(console.error);
   return function render({projection,transform:m,lat,lon,date,east,north,height}){
     const now=performance.now();
@@ -29,6 +31,7 @@ export function createFallback(canvas,getConfiguration=()=>null){
     }
     const sky=skyAt(lat,lon,date), sun=sky.sun;
     const region=lookup(lat,lon);
+    if(region&&region.map!==blendedMap){blendField=buildSoilBlend(region.map);blendedMap=region.map;}
     const lighting=atmosphereLighting(getConfiguration(),sun);
     const e=sun[1],day=smooth(-.13,.16,e),twilight=(.03*smooth(-.309,-.105,e)+.97*smooth(-.105,-.012,e))*(1-smooth(.01,.30,e));
     const zen=mixColor([2,4,9],[27,88,153],day).map((v,i)=>v+twilight*[22,10,19][i]*lighting.zenith);
@@ -51,14 +54,15 @@ export function createFallback(canvas,getConfiguration=()=>null){
         if(dy<0&&discriminant>=0){
           const t=dh/(-b+Math.sqrt(discriminant));
           const dxGround=t*dx,dyGround=-t*dz;
-          const material=materials[materialAt(region,dxGround,dyGround)];
-          if(!material){
+          if(!materialAt(region,dxGround,dyGround)){
             dst[idx]=dst[idx+1]=dst[idx+2]=0;dst[idx+3]=255;continue;
           }
           const footprint=PATTERN_SIZE/PATTERN_METRES*t*2/(w*fx)*Math.sqrt(1+t/(Math.max(.01,height)*4));
-          const shade=soilShade(mips,region.dx+dxGround,region.dy+dyGround,footprint,material.weights);
+          const x=region.dx+dxGround,y=region.dy+dyGround;
+          sampleSoilBlend(blendField,x,y,appearance);
+          const shade=soilShade(mips,x,y,footprint,recipe);
           const haze=.81*(1-Math.exp(-t*Math.sqrt(length2)*.00017));
-          for(let i=0;i<3;i++)dst[idx+i]=mix(material.color[i]*shade*light[i],horizon[i],haze);
+          for(let i=0;i<3;i++)dst[idx+i]=mix(appearance[i]*shade*light[i],horizon[i],haze);
         }else{
           const invLength=1/Math.sqrt(length2),air=Math.exp(-Math.max(0,dy*invLength)*3.5);
           const cosine=(sun[0]*dx+sun[1]*dy+sun[2]*dz)*invLength;
