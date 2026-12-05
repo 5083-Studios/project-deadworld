@@ -1,6 +1,8 @@
 # Project Deadworld
 
-Project Deadworld is an Earth-scale browser simulation with desktop and WebXR controls. The application uses native JavaScript modules and runs directly from static files.
+Project Deadworld is a simulation-first VR zombie apocalypse survival game inspired by Project Zomboid. The vision is to survive on a persistent, real-scale Earth, explore real-world locations with procedurally generated interiors and contents, and interact physically with the environment using VR motion controls. The game is designed for single-player and offline play first, with small-group cooperative multiplayer and independent persistent servers envisioned later.
+
+The current prototype is a browser-based Earth-scale simulation with desktop and WebXR controls, built with native JavaScript modules and served from static files. The [game vision and product requirements](docs/architecture/requirements.md#game-vision) describe the intended game, not features already implemented.
 
 ## Run locally
 

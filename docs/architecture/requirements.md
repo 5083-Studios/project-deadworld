@@ -2,6 +2,16 @@
 
 Status: owner-confirmed direction, accepted 2026-12-04. The identifiers below are traceability labels, not new product decisions.
 
+## Game vision
+
+Project Deadworld is a simulation-first VR zombie apocalypse survival game inspired by Project Zomboid. The intended player experience is to survive in a persistent world built at the scale of the real Earth, exploring recognizable geography, entering buildings, manipulating objects with motion controls, and managing a physical inventory rather than relying on conventional on-screen gameplay menus.
+
+Real-world geographic data establishes locations, streets and building placement; region-appropriate procedural content fills in details such as interiors and objects. The world retains the consequences of player actions, while natural decay and limited zombie activity can change previously visited locations. Prioritize coherent simulation and immersion over arcade abstractions, with simplifications evaluated feature by feature. Detailed simulation is limited to active areas; deferred simulation preserves continuity elsewhere without continuously simulating the planet.
+
+Standalone VR is a primary target. Develop the game incrementally, neighborhood by neighborhood, with offline-capable single-player gameplay and player-owned portable saves first. Small-group cooperative play and independent persistent servers are future goals, not current implementation requirements.
+
+This vision summarizes the approved direction; the requirements below and applicable architecture contracts govern specific behavior and constraints.
+
 | ID | Requirement |
 |---|---|
 | R-01 | Browser-playable VR survival game, simulation-first, inspired by Project Zomboid; technology choices can evolve. |
