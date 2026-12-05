@@ -6,12 +6,23 @@ export function initializeStartupMenu({schema,runtime}) {
   const menu=el('startup-menu'), home=el('startup-home'), options=el('startup-options');
   const fields=el('sandbox-fields'), feedback=el('startup-feedback');
   const start=el('start-game'), name=el('preset-name'), saved=el('preset-list'), file=el('preset-file');
-  const inputs=new Map();
+  const inputs=new Map(), groups=[];
+  const navigation=document.createElement('nav');navigation.className='sandbox-navigation';
+  navigation.setAttribute('aria-label','Sandbox categories');
+  const panels=document.createElement('div');panels.className='sandbox-panels';
+  fields.append(navigation,panels);
+  function selectGroup(selected) {
+    for(const group of groups) {
+      const active=group===selected;
+      group.panel.hidden=!active;
+      group.button.setAttribute('aria-pressed',String(active));
+    }
+  }
   let importing=false;
   const report=message=>{feedback.textContent=message;};
   function resetButton(label,accessibleLabel,onReset) {
     const button=document.createElement('button');
-    button.type='button';button.textContent=label;
+    button.type='button';button.textContent=label;button.className='sandbox-reset';button.title=accessibleLabel;
     button.setAttribute('aria-label',accessibleLabel);
     button.onclick=onReset;
     return button;
@@ -19,6 +30,11 @@ export function initializeStartupMenu({schema,runtime}) {
   for(const group of schema.definitions) {
     const fieldset=document.createElement('fieldset'), legend=document.createElement('legend');
     legend.textContent=group.label;fieldset.append(legend);
+    fieldset.id='sandbox-group-'+group.id;
+    const tab=document.createElement('button');tab.type='button';tab.textContent=group.label;
+    tab.setAttribute('aria-controls',fieldset.id);
+    const entry={button:tab,panel:fieldset};groups.push(entry);
+    tab.onclick=()=>selectGroup(entry);navigation.append(tab);
     for(const field of group.options) {
       const row=document.createElement('div'), label=document.createElement('label');
       row.className='sandbox-field';
@@ -26,13 +42,16 @@ export function initializeStartupMenu({schema,runtime}) {
       input.id='sandbox-'+field.id;label.htmlFor=input.id;
       label.textContent=field.label+(field.units?' ('+field.units+')':'');
       const description=document.createElement('small');description.id=input.id+'-description';description.textContent=field.description;
+      description.className='sandbox-description';
+      label.title=field.description;input.title=field.description;
+      const control=document.createElement('div');control.className='sandbox-control';
       input.setAttribute('aria-describedby',description.id);
       if(field.type==='boolean') {
         input.type='checkbox';
         const state=document.createElement('span');
         const update=()=>{state.textContent=input.checked?'On':'Off';};
         input.addEventListener('change',update);
-        row.append(label,input,state,description);
+        control.append(input,state);
         inputs.set(field.id,{field,input,update});
       } else {
         if(field.type==='select') for(const choice of field.choices) {
@@ -46,20 +65,22 @@ export function initializeStartupMenu({schema,runtime}) {
           if(field.minLength!==undefined)input.minLength=field.minLength;
           if(field.maxLength!==undefined)input.maxLength=field.maxLength;
         }
-        row.append(label,input,description);inputs.set(field.id,{field,input});
+        control.append(input);inputs.set(field.id,{field,input});
       }
-      row.append(resetButton('Reset to default','Reset to default: '+group.label+' / '+field.label,()=>{
+      row.append(label,control,description);
+      row.append(resetButton('↺','Reset to default: '+group.label+' / '+field.label,()=>{
         applyField(field.id,field.default);
         report('Reset '+group.label+' / '+field.label+' to default.');
       }));
       fieldset.append(row);
     }
-    fieldset.append(resetButton('Reset group to defaults','Reset group to defaults: '+group.label,()=>{
+    fieldset.append(resetButton('↺ Reset group','Reset group to defaults: '+group.label,()=>{
       for(const field of group.options) applyField(field.id,field.default);
       report('Reset '+group.label+' to defaults.');
     }));
-    fields.append(fieldset);
+    panels.append(fieldset);
   }
+  selectGroup(groups[0]);
   function applyField(id,value) {
     const {field,input,update}=inputs.get(id);
     if(field.type==='boolean')input.checked=value;else input.value=String(value);
@@ -92,7 +113,8 @@ export function initializeStartupMenu({schema,runtime}) {
   const action=fn=>()=>{try{fn();}catch(error){report(error.message||'Preset operation failed.');}};
   apply(schema.defaults());
   el('open-options').onclick=()=>{
-    home.hidden=true;options.hidden=false;report('');refreshPresets();el('back-options').focus();
+    home.hidden=true;options.hidden=false;report('');refreshPresets();
+    (groups.find(group=>!group.panel.hidden)?.button??el('back-options')).focus();
   };
   el('back-options').onclick=()=>{
     if(importing)return;

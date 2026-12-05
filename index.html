@@ -9,18 +9,19 @@
       <button id="open-options" type="button">Options</button>
     </div>
     <div id="startup-options" hidden>
-      <h2>Options</h2>
+      <h2>Sandbox Options</h2>
       <div id="sandbox-fields"></div>
-      <fieldset><legend>Presets</legend>
+      <fieldset class="sandbox-presets"><legend>Presets</legend>
+        <div class="preset-row">
         <label for="preset-name">Preset name</label>
         <input id="preset-name" maxlength="80" placeholder="My preset">
         <button id="save-preset" type="button">Save / replace preset</button>
-        <label for="preset-list">Saved presets</label>
+        </div><div class="preset-row"><label for="preset-list">Saved presets</label>
         <select id="preset-list"></select>
         <button id="load-preset" type="button">Load preset</button>
-        <button id="download-preset" type="button">Download preset</button>
+        </div><div class="preset-actions"><button id="download-preset" type="button">Download preset</button>
         <button id="import-preset" type="button">Import preset</button>
-        <input id="preset-file" type="file" accept=".json,application/json" hidden>
+        </div><input id="preset-file" type="file" accept=".json,application/json" hidden>
       </fieldset>
       <button id="back-options" type="button">Back</button>
     </div>

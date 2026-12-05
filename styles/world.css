@@ -17,14 +17,41 @@ body:not(.debug-enabled) #status{position:absolute;width:1px;height:1px;padding:
 #startup-home{text-align:center;display:grid;gap:12px}
 #startup-home p{margin:0 0 10px;color:#d9dedb}
 #start-game{background:#fff5df;color:#20211c}
-#startup-options fieldset{border:1px solid #ffffff45;border-radius:10px;margin:0 0 16px;padding:16px;display:grid;gap:10px;min-width:0}
-#startup-options legend{font-weight:600;padding:0 6px}
-.sandbox-field{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px}
-.sandbox-field small{grid-column:1/-1;color:#dfdaca}
-.sandbox-field input:not([type=checkbox]),.sandbox-field select{grid-column:2/-1}
 #startup-options input:not([type=checkbox]),#startup-options select{max-width:100%;min-width:0;background:#19292e;color:#fff;border:1px solid #ffffff70;border-radius:6px;padding:9px;font:inherit;color-scheme:dark}
 #startup-options input[type=checkbox]{width:22px;height:22px;accent-color:#ffcf82}
 #startup-options button{border-radius:8px}
 #startup-feedback{overflow-wrap:anywhere;margin:12px 0 0;color:#ffcf82}
 #startup-feedback:empty{display:none}
 .startup-panel :focus-visible{outline:2px solid #ffcf82;outline-offset:3px}
+
+/* Sandbox browser: keep the home menu compact and show one category at a time. */
+.startup-panel:has(#startup-options:not([hidden])){width:min(100%,920px);padding:clamp(14px,3vw,28px)}
+.startup-panel:has(#startup-options:not([hidden]))>h1{font-size:28px;margin-bottom:12px}
+#startup-options h2{margin-bottom:14px}
+#sandbox-fields{display:grid;grid-template-columns:minmax(130px,25%) minmax(0,1fr);gap:14px;min-height:220px;margin-bottom:16px}
+.sandbox-navigation{display:flex;flex-direction:column;gap:4px;align-self:start;background:#10191d;padding:6px;border-radius:8px}
+.sandbox-navigation button{text-align:left;padding:10px 12px;border-color:transparent;overflow-wrap:anywhere}
+.sandbox-navigation button[aria-pressed=true]{background:#35474e;border-color:#ffcf82;color:#fff}
+.sandbox-panels{min-width:0}
+#startup-options fieldset{border:1px solid #ffffff30;border-radius:8px;margin:0;padding:12px;min-width:0}
+#startup-options legend{font-weight:600;padding:0 6px}
+.sandbox-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,45%) auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff18}
+.sandbox-field label{overflow-wrap:anywhere}
+.sandbox-control{display:flex;align-items:center;gap:8px;min-width:0}
+.sandbox-control input:not([type=checkbox]),.sandbox-control select{width:100%}
+.sandbox-control input[type=checkbox]{flex:none;margin:0}
+.sandbox-description{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#startup-options .sandbox-reset{padding:6px 10px;min-height:40px;min-width:40px;font-size:20px;line-height:1}
+.sandbox-panels fieldset>.sandbox-reset{display:block;margin:12px 0 0 auto;font-size:14px!important}
+#startup-options .sandbox-presets{display:grid;gap:8px;margin-bottom:12px;background:#10191d55}
+.preset-row{display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) auto;gap:8px;align-items:center}
+.preset-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#startup-options .sandbox-presets button{padding:8px 12px}
+@media(max-width:540px){
+  #sandbox-fields{grid-template-columns:minmax(0,1fr);gap:8px}
+  .sandbox-navigation{flex-direction:row;flex-wrap:wrap}
+  .sandbox-field{grid-template-columns:minmax(0,1fr) auto}
+  .sandbox-field label{grid-column:1/-1}
+  .preset-row{grid-template-columns:minmax(0,1fr) auto}
+  .preset-row label{grid-column:1/-1}
+}
