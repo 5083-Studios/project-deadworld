@@ -1,6 +1,6 @@
 # Soil visual pilot (agent:surface)
 
-Status: owner-approved pilot; implemented on draft PR #5, verification limited. R-04, R-08, R-11, R-12; ADR-002; [world data](../architecture/world-data.md). Issue #4.
+Status: original owner-approved city pilot; implemented on draft PR #5, verification limited. The [global atlas pilot](soil-global-pilot.md) supersedes the city-only coverage when its data package is installed. The unmapped/black behavior described below is only the original fallback pilot. R-04, R-08, R-11, R-12; ADR-002; [world data](../architecture/world-data.md). Issue #4.
 
 ## Purpose and scope
 Replace the legacy single dirt image in WebGL and Canvas with a versioned 32-WRB-soil and five-shore appearance catalog. Each ID has a representative dry albedo (sRGB byte values), fine grain, clod, coarse-fragment and crack weights. These are authored visual approximations informed by WRB characteristics, not scientific measured color or unique compositions. No vegetation, dynamics, mineral simulation, physics, persistence or global 5,000-zone conversion.

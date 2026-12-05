@@ -42,4 +42,4 @@ The accepted [architecture baseline](docs/architecture/README.md) defines produc
 
 ## Soil visual pilot
 
-See [soil visual pilot](docs/systems/soil-visual-pilot.md) for ten test coordinates, the material catalog, test instructions and coverage limitations. This pilot replaces the old single ground image; unmapped soil is not rendered.
+See [global soil atlas pilot](docs/systems/soil-global-pilot.md) for the offline full-world atlas, build instructions and verification limitations. [Soil visual pilot](docs/systems/soil-visual-pilot.md) documents the original ten city test coordinates and the material catalog. The global atlas replaces the city-only coverage when installed; both files are included on the review branch.
