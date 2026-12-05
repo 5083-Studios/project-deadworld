@@ -39,7 +39,7 @@ Installed total area ~2,512 km²; raw binary payload 10×49×4 = 1,960 bytes, ex
 
 From repository root, install developer-side NumPy and Rasterio, then use the original archive and the installed manifest as the region definition (v1 or v2):
 
-    python tools/terrain/build_pilot_v2.py ETOPO_2022_v1_15s.zip --regions assets/terrain/manifest.json --out assets/terrain
+    python tools/terrain/build_pilot_v2.py ETOPO_2022_v1_15s.zip --regions assets/terrain/manifest-v2.json --out assets/terrain
 
 The v1 CSV ingestion script is retained for historical reproduction only; do not use it to overwrite v2 assets. Keep raw source snapshots outside Git history.
 
@@ -60,3 +60,7 @@ Open localhost:8000, start in debug mode, teleport to each coordinate above, and
 - Invariants: immutable source packs, explicit unavailable geography, bounded decoder and preview, degrees/metres, fixed generation, no runtime third-party downloads. No new shared contract.
 - Context manifest: AGENTS.md, developers.md, agents/surface.md, world-data.md, ADR-002, foundations.md, lifecycle.md, development.md; src/main.js, src/world.js, src/rendering/webgl.js and canvas.js; relevant issues #4 and #6 and soil review comments. Conservatively estimated initial project retrieval ~18k tokens from character count/4, overall task <60k including code and tool outputs; no unrelated domain specs loaded.
 - Verification: V2 core/test bodies executed in JS isolate: 19 synthetic assertions passed (including signed heights, wrapped longitude, circular direction, quantization, repeatability, invalid version/bytes, ray and field precision). Both renderer JS bodies and loader parsed in isolate; this is not browser or GLSL verification. Geometry independently calculated for all ten installed regions. Python converter tests committed but not executed from a repository checkout; full HTTP browser and Quest tests not performed. Real-source conversion completed locally; all ten remote Git blob IDs match locally computed Git blob hashes, and the committed JS decoder/field builder succeeded on all ten corresponding original payloads in isolation. Connector base64 readback re-encodes binary content, so direct raw HTTP byte readback remains unverified. Land coverage is based on selected window geometry, not a separate shoreline mask. Keep issue open.
+
+## V2 loading regression follow-up
+
+V2 initially reused V1 asset URLs. Mixed cached manifests/pack bytes can cause the version, length or SHA checks to reject terrain; an individual bad pack previously rejected the whole batch. Use `manifest-v2.json` and `*-v2.bin` exclusively in the V2 loader, with no-store requests and isolated pack failures. The previous asset paths are retained on the pilot for compatibility/review only. Console reports the loaded region count and the individual failed region/reason. This is a targeted mitigation for a suspected cache/delivery regression, not a confirmed browser root cause. Full deployed preview and Quest checks remain pending.
