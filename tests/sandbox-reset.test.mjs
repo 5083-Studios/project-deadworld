@@ -6,6 +6,7 @@ import { initializeStartupMenu } from '../src/ui/startup-menu.js';
 class Element {
   constructor(tag) { this.tag=tag;this.children=[];this.listeners={};this.value='';this.checked=false; }
   append(...children) { this.children.push(...children); }
+  replaceChildren(...children) { this.children=children; }
   setAttribute(name,value) { this[name]=value; }
   addEventListener(name,fn) { this.listeners[name]=fn; }
   focus() {}
@@ -17,6 +18,8 @@ globalThis.document={
   createElement(tag) { return new Element(tag); },
   body:{classList:{remove(){},toggle(){}}}
 };
+globalThis.Option=class { constructor(text,value){this.text=text;this.value=value;} };
+globalThis.window={localStorage:{length:0}};
 const schema=createSchema([
   {id:'sample',label:'Sample',options:[
     {id:'sample.enabled',label:'Enabled',description:'',type:'boolean',default:false},
@@ -38,15 +41,24 @@ const otherPanel=nodes.find(node=>node.id==='sandbox-group-other');
 const tab=id=>nodes.find(node=>node['aria-controls']==='sandbox-group-'+id);
 assert.equal(samplePanel.hidden,false);assert.equal(otherPanel.hidden,true);
 assert.equal(tab('sample')['aria-pressed'],'true');
+const panels=nodes.find(node=>node.className==='sandbox-panels');
+panels.scrollTop=120;
 tab('other').onclick();assert.equal(samplePanel.hidden,true);assert.equal(otherPanel.hidden,false);
+assert.equal(panels.scrollTop,0);
 tab('sample').onclick();assert.equal(samplePanel.hidden,false);assert.equal(otherPanel.hidden,true);
 const input=id=>nodes.find(node=>node.id==='sandbox-'+id);
 const button=name=>nodes.find(node=>node['aria-label']===name);
+assert.equal(samplePanel.children[1],button('Reset group to defaults: Sample'));
 const checkbox=input('sample.enabled'), number=input('sample.number'), text=input('sample.text'), select=input('sample.select'), other=input('other.enabled');
 const state=nodes.find(node=>node.tag==='span');
 const edit=()=>{checkbox.checked=true;checkbox.listeners.change();number.value='7';text.value='changed';select.value='b';other.checked=false;};
 edit();tab('other').onclick();tab('sample').onclick();
 assert.equal(number.value,'7');assert.equal(other.checked,false);
+elements.get('open-options').onclick();
+assert.equal(elements.get('startup-home').hidden,true);assert.equal(elements.get('startup-options').hidden,false);
+elements.get('back-options').onclick();
+assert.equal(elements.get('startup-home').hidden,false);assert.equal(elements.get('startup-options').hidden,true);
+assert.equal(number.value,'7');assert.equal(snapshot,undefined);
 assert.equal(button('Reset to default: Sample / Enabled').textContent,'↺');
 button('Reset to default: Sample / Enabled').onclick();
 assert.equal(checkbox.checked,false);assert.equal(state.textContent,'Off');
