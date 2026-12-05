@@ -39,6 +39,11 @@ export function createFallback(canvas){
     const zen=mixColor([2,4,9],[27,88,153],day).map((v,i)=>v+twilight*[22,10,19][i]);
     const horizon=mixColor(mixColor([11,15,22],[188,209,216],day),[237,146,91],twilight*.57);
     const sunlight=smooth(-.09,.26,e), light=[.108,.133,.17].map((v,i)=>mix(v,[1.04,1.03,1][i],sunlight)+twilight*[.27,.085,.015][i]);
+    const moon=sky.moon, md=moon.apparent, ml=moon.light;
+    const up=[-md[0]*md[1],1-md[1]*md[1],-md[2]*md[1]];
+    const up2=Math.max(1e-8,up.reduce((s,x)=>s+x*x,0));
+    const moonCos=Math.cos(moon.angularRadius);
+    for(let i=0;i<3;i++) light[i]+=[.025,.029,.036][i]*moon.moonlight*(1-day);
     const dst=pixels.data, fx=projection[0],fy=projection[5],dh=height*(12742000+height);
     let idx=0;
     for(let y=0;y<h;y++){
@@ -67,7 +72,25 @@ export function createFallback(canvas){
             const sy=(dy*invLength-sky.apparentSun[1])*sky.verticalScale;
             disk=1-smooth(.00415,.00515,Math.sqrt(sx*sx+sy*sy+sz*sz));
           }
-          for(let i=0;i<3;i++) dst[idx+i]=mix(mix(zen[i],horizon[i],air)+halo*[77,51,25][i], [255,238,191][i],disk);
+          let edge=0,lit=0;
+          const mc=(md[0]*dx+md[1]*dy+md[2]*dz)*invLength;
+          if(mc>.9998 && disk<.01){
+            const tx=dx*invLength-md[0]*mc,ty=dy*invLength-md[1]*mc,tz=dz*invLength-md[2]*mc;
+            const k=(moon.verticalScale-1)*(tx*up[0]+ty*up[1]+tz*up[2])/up2;
+            const ox=(tx+k*up[0])/moon.angularRadius,oy=(ty+k*up[1])/moon.angularRadius,oz=(tz+k*up[2])/moon.angularRadius;
+            const r=Math.hypot(ox,oy,oz);
+            if(r<1.15){
+              const mu=Math.sqrt(Math.max(0,1-r*r));
+              const nx=ox-md[0]*mu,ny=oy-md[1]*mu,nz=oz-md[2]*mu;
+              const incidence=Math.max(0,(nx*ml[0]+ny*ml[1]+nz*ml[2])/Math.max(.001,Math.hypot(nx,ny,nz)));
+              lit=clamp(2*incidence/Math.max(.001,incidence+mu));
+              edge=1-smooth(.86,1.12,r);
+            }
+          }
+          for(let i=0;i<3;i++){
+            const base=mix(mix(zen[i],horizon[i],air)+halo*[77,51,25][i], [255,238,191][i],disk);
+            dst[idx+i]=base*(1-edge*(1-day))+255*moon.color[i]*edge*lit;
+          }
         }
         dst[idx+3]=255;
       }
@@ -80,7 +103,7 @@ export function createFallback(canvas){
       for(let i=0;i<stars.length;i+=5){
         const a=stars[i],b=stars[i+1],c=stars[i+2];
         const x=t[0]*a+t[3]*b+t[6]*c,y=t[1]*a+t[4]*b+t[7]*c,z=t[2]*a+t[5]*b+t[8]*c;
-        if(y<0)continue;
+        if(y<0||x*md[0]+y*md[1]+z*md[2]>moonCos)continue;
         const depth=-(m[8]*x+m[9]*y+m[10]*z);
         if(depth<=0)continue;
         const px=((m[0]*x+m[1]*y+m[2]*z)*fx/depth-projection[8]+1)*width/2;
