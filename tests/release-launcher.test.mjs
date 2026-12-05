@@ -101,10 +101,12 @@ for(const invalid of [{...manifest,files:[{...files[0],path:'../index.html'}]},
 {
   const sw=new EventTarget();
   let registration;
-  sw.register=async(url,opts)=>{registration={url,opts};return {update:async()=>{
+  sw.register=async(url,opts)=>{registration={url,opts};return {active:{},update:async()=>{
     sw.controller={scriptURL:url};sw.dispatchEvent(new Event('controllerchange'));
   }};};
   await ensureReleaseController(base,new AbortController().signal,{serviceWorker:sw,timeoutMs:1000});
   assert.deepEqual(registration,{url:base+'release-storage-worker.js',opts:{type:'module',scope:base,updateViaCache:'none'}});
+  sw.register=async()=>{throw new Error('offline registration must not run');};
+  await ensureReleaseController(base,new AbortController().signal,{serviceWorker:sw,requireFresh:false});
 }
 console.log('Release launcher fixtures passed');
