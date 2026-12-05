@@ -23,6 +23,29 @@ export function geographicNoise(latDeg,lonDeg){
   const x=EARTH_RADIUS_M*c*Math.cos(b),y=EARTH_RADIUS_M*c*Math.sin(b),z=EARTH_RADIUS_M*Math.sin(a);
   return [[2700,.55],[900,.30],[300,.15]].reduce((sum,[scale,weight],i)=>sum+weight*noise(x/scale,y/scale,z/scale,i),0);
 }
+// Shared deterministic reconstruction for regional nodes and global cells.
+export function reconstructTerrain(lat,lon,base,rms,slope,east,north,ax,ay){
+    const angle=Math.atan2(east,north);
+    // Axial orientation is useful even when opposing canyon walls have opposite bearings.
+    const axis=.5*Math.atan2(ay,ax);
+    const coherence=Math.min(1,Math.hypot(ax,ay)/Math.max(.0001,slope*63/90));
+    const cliff=smooth(Math.max(0,Math.min(1,(slope-6)/38)));
+    const generic=geographicNoise(lat,lon);
+    // Sample a symmetric contour-aligned kernel in Earth-fixed coordinates.
+    // Symmetry avoids a discontinuity when the axial bearing reverses sign.
+    const a=lat*rad,b=wrapLongitude(lon)*rad;
+    const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+    const px=EARTH_RADIUS_M*ca*cb,py=EARTH_RADIUS_M*ca*sb,pz=EARTH_RADIUS_M*sa;
+    const e=Math.cos(axis),n=-Math.sin(axis);
+    const tx=-e*sb-n*sa*cb,ty=e*cb-n*sa*sb,tz=n*ca;
+    const at=d=>noise((px+tx*d)/460,(py+ty*d)/460,(pz+tz*d)/460,3);
+    const ridge=.5*at(0)+.25*(at(-240)+at(240));
+    const gain=2+4*cliff;
+    const shaped=Math.tanh(gain*ridge)/Math.tanh(gain);
+    const detail=rms*(2.2+1.6*cliff)*mix(generic,shaped,.75*cliff*coherence);
+    return {baseMetres:base,roughnessMetres:rms,steepnessDeg:slope,
+      directionDeg:(angle/rad+360)%360,heightMetres:base+detail};
+}
 export function decodeTerrainPack(meta,bytes){
   const {rows,cols,southDeg,westDeg,stepLatDeg,stepLonDeg}=meta;
   if(meta.formatVersion!==FORMAT_VERSION||meta.generatorVersion!==GENERATOR_VERSION||
@@ -59,28 +82,9 @@ export function decodeTerrainPack(meta,bytes){
     // Interpolate bearings as vectors (not numeric angles); 359° and 1° meet at north.
     const east=interp(n=>Math.sin(directionDegrees(direction[n])*rad)*steepness[n]);
     const north=interp(n=>Math.cos(directionDegrees(direction[n])*rad)*steepness[n]);
-    const angle=Math.atan2(east,north);
-    // Axial orientation is useful even when opposing canyon walls have opposite bearings.
     const ax=interp(n=>Math.cos(2*directionDegrees(direction[n])*rad)*steepness[n]);
     const ay=interp(n=>Math.sin(2*directionDegrees(direction[n])*rad)*steepness[n]);
-    const axis=.5*Math.atan2(ay,ax);
-    const coherence=Math.min(1,Math.hypot(ax,ay)/Math.max(.0001,interp(n=>steepness[n])));
-    const cliff=smooth(Math.max(0,Math.min(1,(slope-6)/38)));
-    const generic=geographicNoise(lat,lon);
-    // Sample a symmetric contour-aligned kernel in Earth-fixed coordinates.
-    // Symmetry avoids a discontinuity when the axial bearing reverses sign.
-    const a=lat*rad,b=wrapLongitude(lon)*rad;
-    const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
-    const px=EARTH_RADIUS_M*ca*cb,py=EARTH_RADIUS_M*ca*sb,pz=EARTH_RADIUS_M*sa;
-    const e=Math.cos(axis),n=-Math.sin(axis);
-    const tx=-e*sb-n*sa*cb,ty=e*cb-n*sa*sb,tz=n*ca;
-    const at=d=>noise((px+tx*d)/460,(py+ty*d)/460,(pz+tz*d)/460,3);
-    const ridge=.5*at(0)+.25*(at(-240)+at(240));
-    const gain=2+4*cliff;
-    const shaped=Math.tanh(gain*ridge)/Math.tanh(gain);
-    const detail=rms*(2.2+1.6*cliff)*mix(generic,shaped,.75*cliff*coherence);
-    return {baseMetres:base,roughnessMetres:rms,steepnessDeg:slope,
-      directionDeg:(angle/rad+360)%360,heightMetres:base+detail};
+    return reconstructTerrain(lat,lon,base,rms,slope,east,north,ax,ay);
   }
   return Object.freeze({id:meta.id,meta:Object.freeze({...meta}),width,height,metreLat,metreLon,position,sample});
 }
@@ -115,9 +119,10 @@ export function terrainView(field,lat,lon){
 export function intersectTerrain(view,dx,dy,dz,eyeHeight){
   if(!view)return null;
   const {field,x,y,ground}=view;
+  const a=view.axes??[1,0,0,1],tx=a[0]*dx-a[2]*dz,ty=a[1]*dx-a[3]*dz;
   let previous=0,t=0;
   const difference=d=>{
-    const h=field.sample(x+dx*d,y-dz*d);
+    const h=field.sample(x+tx*d,y+ty*d);
     return h===null?null:eyeHeight+dy*d+(dx*dx+dz*dz)*d*d/(2*EARTH_RADIUS_M)-(h-ground);
   };
   for(let i=0;i<128;i++){
