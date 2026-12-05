@@ -145,7 +145,7 @@ def convert(meta, raw):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-dir",type=Path,default=Path("terrain-source"))
-    parser.add_argument("--out",type=Path,default=Path("assets/terrain"))
+    parser.add_argument("--out",type=Path,default=Path("terrain-v1-output"))
     parser.add_argument("--download",action="store_true",help="Explicitly fetch authorized regional CSV subsets")
     parser.add_argument("--plan",action="store_true",help="Print exact source URLs and planned areas; no downloads")
     args=parser.parse_args()

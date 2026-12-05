@@ -35,9 +35,16 @@ const landFrag = `
   uniform vec2 uTerrainOffset,uTerrainSize;
   uniform float uTerrainActive,uTerrainGround,uTerrainMaximum,uTerrainGrid;
   bool terrainContains(vec2 p){return all(greaterThanEqual(p,vec2(0.)))&&all(lessThanEqual(p,uTerrainSize));}
+  float terrainTexel(vec2 p){
+    vec3 b=floor(texture2D(uTerrain,(p+.5)/uTerrainGrid).rgb*255.+.5);
+    return (dot(b,vec3(65536.,256.,1.))-8388608.)*.01;
+  }
   float terrainHeight(vec2 p){
-    vec2 uv=(clamp(p/uTerrainSize,0.,1.)*(uTerrainGrid-1.)+.5)/uTerrainGrid;
-    return dot(texture2D(uTerrain,uv).rg,vec2(65280.,255.))-32768.;
+    vec2 f=clamp(p/uTerrainSize,0.,1.)*(uTerrainGrid-1.);
+    vec2 i=min(floor(f),vec2(uTerrainGrid-2.));
+    vec2 t=f-i;
+    return mix(mix(terrainTexel(i),terrainTexel(i+vec2(1.,0.)),t.x),
+      mix(terrainTexel(i+vec2(0.,1.)),terrainTexel(i+vec2(1.,1.)),t.x),t.y);
   }
   float terrainDifference(vec3 ray,float t){
     return uHeight+ray.y*t+dot(ray.xz,ray.xz)*t*t/(2.*R)
@@ -45,13 +52,13 @@ const landFrag = `
   }
   float terrainDistance(vec3 ray){
     float t=0.,previous=0.;
-    for(int i=0;i<80;i++){
-      t+=max(.2,t*.17);
+    for(int i=0;i<128;i++){
+      t+=min(180.,max(.12,t*.10));
       if(t>24000.||!terrainContains(uTerrainOffset+vec2(ray.x,-ray.z)*t))return -1.;
       if(ray.y>=0.&&uHeight+ray.y*t>uTerrainMaximum-uTerrainGround)return -1.;
       if(terrainDifference(ray,t)<=0.){
         float lo=previous,hi=t;
-        for(int j=0;j<10;j++){float mid=(lo+hi)*.5;if(terrainDifference(ray,mid)<=0.)hi=mid;else lo=mid;}
+        for(int j=0;j<18;j++){float mid=(lo+hi)*.5;if(terrainDifference(ray,mid)<=0.)hi=mid;else lo=mid;}
         return hi;
       }
       previous=t;
@@ -210,8 +217,6 @@ export function createRenderer(gl,getConfiguration=()=>null){
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   }
   bind(4,terrainTexture);nearest();
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,0,0,255]));
   bind(0,mapTexture);nearest();
   gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,MAP_SIZE,MAP_SIZE,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,new Uint8Array(MAP_SIZE*MAP_SIZE));

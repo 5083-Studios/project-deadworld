@@ -1,6 +1,6 @@
-import {decodeTerrainPack,createTerrainField,terrainView,wrapLongitude} from './terrain.js';
+import {decodeTerrainPack,createTerrainField,terrainView,FORMAT_VERSION,GENERATOR_VERSION} from './terrain.js';
 const manifestUrl=new URL('../../assets/terrain/manifest.json',import.meta.url);
-const MAX_PACKS=32, MAX_MANIFEST_BYTES=128*1024, MAX_PACK_BYTES=65536*3;
+const MAX_PACKS=32, MAX_MANIFEST_BYTES=128*1024, MAX_PACK_BYTES=65536*4;
 async function checkedBytes(url,limit){
   const response=await fetch(url);
   if(!response.ok)throw Error('Terrain data unavailable: '+response.status);
@@ -19,7 +19,7 @@ async function checkedBytes(url,limit){
 }
 async function loadPacks(){
   const manifest=JSON.parse(new TextDecoder().decode(await checkedBytes(manifestUrl,MAX_MANIFEST_BYTES)));
-  if(manifest.formatVersion!==1||manifest.generatorVersion!==1||!Array.isArray(manifest.packs)||manifest.packs.length>MAX_PACKS)
+  if(manifest.formatVersion!==FORMAT_VERSION||manifest.generatorVersion!==GENERATOR_VERSION||!Array.isArray(manifest.packs)||manifest.packs.length>MAX_PACKS)
     throw Error('Unsupported terrain manifest');
   if(manifest.status==='unavailable'&&manifest.packs.length===0){
     console.warn('Terrain pilot: no real source packs installed');return [];
