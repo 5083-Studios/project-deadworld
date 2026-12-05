@@ -1,6 +1,6 @@
 # Global terrain ingestion — batch 01
 
-Status: converted and locally verified; binary package not installed in repository/runtime.
+Status: converted, locally verified and uploaded to the terrain-pilot branch. All ten binary packs and the manifest have matching Git SHA-256 blob IDs and lengths. Not yet integrated into the runtime.
 
 Source: NOAA ETOPO 2022 v1 15s ice surface, DOI 10.25921/fd45-gt74, CC0-1.0. Owner-provided archive SHA-256: d9b7d6ba05f5c46da1f79a0eb14c0f8f794244efbc7c05268f5734fcf03ec067. Actual GeoTIFF bounds: 15° S–0°, 0°–150° E. N00 is the northern edge.
 
