@@ -6,7 +6,7 @@ Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a docume
 
 | Task | Minimum starting documents (plus relevant code and direct contracts) |
 |---|---|
-| Any feature | Repository `AGENTS.md`, requirements, foundations, development standard, affected system specification |
+| Any feature | Repository `AGENTS.md`, developer registry and own role specification, requirements, foundations, development standard, affected system specification |
 | Input, VR, rendering | Foundations, development standard, applicable input/rendering contracts |
 | World content, generation, streaming | World data, lifecycle, affected content specifications |
 | Time, decay, save, activation | Lifecycle, applicable state-owner specification |
@@ -15,7 +15,7 @@ Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a docume
 
 ## Documents
 
-- [Developer registry](developers.md): ownership, role tags and issue routing.
+- [Developer registry](developers.md): ownership, role tags, individual role specifications and issue routing; [common agent bootstrap](agents/README.md).
 - [Requirements](requirements.md): approved product direction, boundaries and open questions.
 - [Foundations](foundations.md): dependency rules, responsibility boundaries and runtime organization.
 - [World data](world-data.md): geography, procedural generation, packaging, weather and offline operation.
