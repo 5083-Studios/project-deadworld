@@ -74,6 +74,10 @@ async function verifyResponse(response,file,signal) {
         if(bytes>file.bytes) {await reader.cancel();return false;}
         hash.update(value);
       }
+    } catch(error) {
+      checkAbort(signal);
+      // A broken cached body is not verified; a later install can repair it.
+      return false;
     } finally {
       signal?.removeEventListener('abort',abort);
       reader.releaseLock();
@@ -287,8 +291,11 @@ export function createReleaseStorage({
     if(serviceWorker.controller!==controller) throw failure('routing','Release worker changed during probe');
   }
   async function pin(handle) {
-    await ensureRouting();
-    const token=randomId();
+    try {await ensureRouting();}
+    catch(error) {throw error instanceof ReleaseStorageError?error:failure('routing','Release worker unavailable',error);}
+    let token;
+    try {token=randomId();}
+    catch(error) {throw typed(error);}
     const id=handle?.releaseId;
     const result=await locked(async cache=>{
       const item=await record(cache,id);
@@ -360,6 +367,13 @@ export function createReleaseStorage({
       // Retain the most recent and its predecessor, plus all live/pending pins.
       const installed=await records(cache);
       for(const item of installed.slice(0,2)) keep.add(item.manifest.releaseId);
+      if(installed.some(item=>!keep.has(item.manifest.releaseId))) {
+        // External eviction can make the two newest records incomplete. Retain
+        // the newest actually complete fallback before discarding older records.
+        for(const item of installed) {
+          if(await complete(cache,item.manifest)) {keep.add(item.manifest.releaseId);break;}
+        }
+      }
       for(const item of installed) {
         if(!keep.has(item.manifest.releaseId)) await cache.delete(commitKey(item.manifest.releaseId));
       }
