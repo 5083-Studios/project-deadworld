@@ -1,0 +1,239 @@
+// Delivery gate; the game composition root is not imported here.
+const HEX=/^[a-f0-9]{64}$/;
+const MAX_MANIFEST_BYTES=32*1024*1024;
+const MAX_FILES=100000;
+
+export class ReleaseLauncherError extends Error {
+  constructor(code,message) {super(message);this.code=code;}
+}
+const fail=(code,message)=>new ReleaseLauncherError(code,message);
+function abortCheck(signal) {
+  if(signal.aborted) throw fail('cancelled','Release check cancelled');
+}
+function baseOf(value) {
+  const base=new URL(value);
+  const local=['localhost','127.0.0.1','[::1]'].includes(base.hostname);
+  if(!(base.protocol==='https:' || (base.protocol==='http:' && local)) ||
+    base.username || base.password || base.search || base.hash || !base.pathname.endsWith('/'))
+    throw fail('routing','Expected secure deployment base ending in /');
+  return base;
+}
+
+export async function validateReleaseManifest(input,cryptoImpl=globalThis.crypto) {
+  const bad=()=>{throw fail('invalid-manifest','Invalid release inventory');};
+  if(!input || input.schemaVersion!==1 || typeof input.releaseId!=='string' ||
+    !HEX.test(input.releaseId) || typeof input.sourceCommit!=='string' ||
+    !/^[a-f0-9]{40}$/.test(input.sourceCommit) || input.entryPath!=='index.html' ||
+    !Array.isArray(input.files) || input.files.length>MAX_FILES) bad();
+  let previous='',total=0;
+  const seen=new Set();
+  const files=input.files.map(file=>{
+    if(!file || typeof file.path!=='string' || file.path<=previous ||
+      !file.path.split('/').every(s=>/^[A-Za-z0-9_-][A-Za-z0-9._-]*$/.test(s)&&!s.endsWith('.')) ||
+      seen.has(file.path.toLowerCase()) || !Number.isSafeInteger(file.bytes) ||
+      file.bytes<0 || typeof file.sha256!=='string' || !HEX.test(file.sha256)) bad();
+    previous=file.path;seen.add(file.path.toLowerCase());
+    total+=file.bytes;
+    if(!Number.isSafeInteger(total)) bad();
+    return Object.freeze({path:file.path,bytes:file.bytes,sha256:file.sha256});
+  });
+  if(!files.some(f=>f.path==='index.html')) bad();
+  if(!cryptoImpl?.subtle) throw fail('unavailable','Web Crypto unavailable');
+  const encoded=new TextEncoder().encode(JSON.stringify(files));
+  if(encoded.byteLength>MAX_MANIFEST_BYTES) bad();
+  const digest=await cryptoImpl.subtle.digest('SHA-256',encoded);
+  const id=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+  if(id!==input.releaseId) bad();
+  return Object.freeze({schemaVersion:1,releaseId:id,sourceCommit:input.sourceCommit,
+    entryPath:'index.html',files:Object.freeze(files)});
+}
+
+async function readManifest(response,signal) {
+  if(!response.body) throw fail('invalid-manifest','Missing manifest body');
+  const reader=response.body.getReader();
+  const decoder=new TextDecoder('utf-8',{fatal:true});
+  let bytes=0,json='';
+  const abort=()=>{reader.cancel().catch(()=>{});};
+  signal.addEventListener('abort',abort,{once:true});
+  try {
+    while(true) {
+      abortCheck(signal);
+      const {done,value}=await reader.read();
+      abortCheck(signal);
+      if(done) break;
+      bytes+=value.byteLength;
+      if(bytes>MAX_MANIFEST_BYTES) {
+        await reader.cancel();
+        throw fail('invalid-manifest','Manifest exceeds size limit');
+      }
+      json+=decoder.decode(value,{stream:true});
+    }
+    return JSON.parse(json+decoder.decode());
+  } catch(error) {
+    if(signal.aborted) throw fail('cancelled','Release check cancelled');
+    if(error instanceof ReleaseLauncherError) throw error;
+    if(error instanceof SyntaxError || error instanceof TypeError)
+      throw fail('invalid-manifest','Unreadable manifest');
+    throw fail('network','Manifest read failed');
+  } finally {
+    signal.removeEventListener('abort',abort);
+    reader.releaseLock();
+  }
+}
+
+async function networkResponse(fetchImpl,url,options) {
+  let response;
+  try {response=await fetchImpl(url,options);}
+  catch(error) {
+    if(options.signal?.aborted) throw fail('cancelled','Release check cancelled');
+    throw fail('network','Release request failed');
+  }
+  if(response.status!==200 || response.redirected || response.url!==url)
+    throw fail('network','Unexpected release response');
+  return response;
+}
+
+export function createReleaseLauncher({baseUrl,storage,ensureController,navigate,
+  onSnapshot=()=>{},fetchImpl=globalThis.fetch,cryptoImpl=globalThis.crypto,
+  manifestTimeoutMs=30000}) {
+  const base=baseOf(baseUrl);
+  let current=null,offline=null,activated=false;
+  let snapshot=Object.freeze({phase:'checking'});
+  const publish=value=>{
+    snapshot=Object.freeze(value);
+    onSnapshot(snapshot);
+  };
+  const codeOf=error=>error?.code || 'unavailable';
+  function validHandle(handle,id,total) {
+    return handle && HEX.test(handle.releaseId) && typeof handle.releaseId==='string' &&
+      handle.entryPath==='index.html' && Number.isSafeInteger(handle.bytesTotal) &&
+      handle.bytesTotal>=0 && (id===undefined || handle.releaseId===id) &&
+      (total===undefined || handle.bytesTotal===total);
+  }
+  async function activate(handle,signal,latestConfirmed) {
+    abortCheck(signal);
+    await ensureController(signal);
+    abortCheck(signal);
+    const reservation=await storage.pin(handle);
+    try {
+      abortCheck(signal);
+      const entry=new URL(reservation.entryUrl);
+      const expected=new URL('releases/'+handle.releaseId+'/'+handle.entryPath,base);
+      if(entry.origin!==expected.origin || entry.pathname!==expected.pathname ||
+        entry.hash || !entry.searchParams.get('dw-pin'))
+        throw fail('routing','Unexpected pinned entry URL');
+      publish({phase:'ready',releaseId:handle.releaseId,bytesDone:handle.bytesTotal,
+        bytesTotal:handle.bytesTotal,latestConfirmed});
+      abortCheck(signal);
+      await navigate(reservation.entryUrl);
+      activated=true;
+      return true;
+    } catch(error) {
+      await reservation.release();
+      throw error;
+    }
+  }
+  async function discover(signal) {
+    const controller=new AbortController();
+    const cancel=()=>controller.abort();
+    signal.addEventListener('abort',cancel,{once:true});
+    const timer=setTimeout(cancel,manifestTimeoutMs);
+    try {
+      abortCheck(signal);
+      const url=new URL('release-manifest.json',base).href;
+      const response=await networkResponse(fetchImpl,url,{signal:controller.signal,
+        redirect:'error',cache:'no-store'});
+      const manifest=await readManifest(response,controller.signal);
+      return await validateReleaseManifest(manifest,cryptoImpl);
+    } catch(error) {
+      if(controller.signal.aborted && !signal.aborted) throw fail('network','Manifest check timed out');
+      throw error;
+    } finally {
+      clearTimeout(timer);signal.removeEventListener('abort',cancel);
+    }
+  }
+  async function run(useOffline) {
+    if(current || activated || (useOffline && !offline)) return false;
+    const controller=new AbortController();
+    current=controller;
+    const signal=controller.signal;
+    const chosen=offline;
+    offline=null;
+    try {
+      publish({phase:'checking'});
+      if(useOffline) {
+        const handle=await storage.getInstalled(chosen.releaseId);
+        if(!validHandle(handle,chosen.releaseId,chosen.bytesTotal))
+          throw fail('unavailable','Offline release no longer complete');
+        return await activate(handle,signal,false);
+      }
+      const manifest=await discover(signal);
+      abortCheck(signal);
+      const total=manifest.files.reduce((sum,file)=>sum+file.bytes,0);
+      const progress=(phase,bytesDone)=>publish({phase,releaseId:manifest.releaseId,
+        bytesDone,bytesTotal:total});
+      progress('verifying',0);
+      let handle=await storage.getInstalled(manifest.releaseId);
+      abortCheck(signal);
+      if(!handle) {
+        progress('downloading',0);
+        handle=await storage.install(manifest,{
+          signal,
+          fetchFile:(file,{url,signal:downloadSignal,headers})=>{
+            const expected=new URL('releases/'+manifest.releaseId+'/'+file.path,base).href;
+            if(url!==expected) throw fail('routing','Unexpected download URL');
+            return networkResponse(fetchImpl,url,{signal:downloadSignal,headers,
+              redirect:'error',cache:'no-store'});
+          },
+          onProgress:({bytesDone})=>progress(bytesDone===total?'verifying':'downloading',bytesDone)
+        });
+      }
+      if(!validHandle(handle,manifest.releaseId,total)) throw fail('integrity','Unexpected installed release');
+      return await activate(handle,signal,true);
+    } catch(error) {
+      const reason=signal.aborted?'cancelled':codeOf(error);
+      if(!signal.aborted && !useOffline) {
+        try {
+          const fallback=await storage.getLastVerified();
+          if(!signal.aborted && validHandle(fallback)) offline=fallback;
+        } catch {}
+      }
+      publish(offline?{phase:'offline-available',releaseId:offline.releaseId,
+        bytesTotal:offline.bytesTotal,reason,latestConfirmed:false}:{phase:'error',reason});
+      return false;
+    } finally {current=null;}
+  }
+  return Object.freeze({
+    check:()=>run(false),retry:()=>run(false),launchOffline:()=>run(true),
+    cancel:()=>current?.abort(),getSnapshot:()=>snapshot
+  });
+}
+
+// Browser-only registration helper. Persistence pin() checks protocol compatibility.
+export async function ensureReleaseController(baseUrl,signal,{serviceWorker=globalThis.navigator?.serviceWorker,
+  timeoutMs=30000}={}) {
+  const base=baseOf(baseUrl);
+  if(!serviceWorker) throw fail('unavailable','Service worker unavailable');
+  abortCheck(signal);
+  const script=new URL('release-storage-worker.js',base).href;
+  let timer;
+  let change,abort;
+  try {
+    await Promise.race([
+      new Promise((resolve,reject)=>{
+        timer=setTimeout(()=>reject(fail('routing','Worker control timed out')),timeoutMs);
+        abort=()=>reject(fail('cancelled','Release check cancelled'));
+        signal.addEventListener('abort',abort,{once:true});
+        change=()=>{if(serviceWorker.controller?.scriptURL===script) resolve();};
+        serviceWorker.addEventListener('controllerchange',change);
+        serviceWorker.register(script,{type:'module',scope:base.href,updateViaCache:'none'})
+          .then(registration=>registration.update()).then(change,reject);
+      })
+    ]);
+    abortCheck(signal);
+  } finally {
+    clearTimeout(timer);
+    if(change) serviceWorker.removeEventListener('controllerchange',change);
+    if(abort) signal.removeEventListener('abort',abort);
+  }
+}
