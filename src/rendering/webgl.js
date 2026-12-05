@@ -4,6 +4,8 @@ import { starCatalog } from './assets.js';
 import { buildSoilBlend } from './soil-blend.js';
 import { createSoilLookup, MAP_SIZE } from '../world-data/soil-lookup.js';
 import { buildSoilPattern, PATTERN_SIZE } from './soil-pattern.js';
+import { createTerrainLookup } from '../world-data/terrain-lookup.js';
+import { FIELD_SIZE } from '../world-data/terrain.js';
 
 const landVert = `
   attribute vec2 aPos;
@@ -29,6 +31,33 @@ const landFrag = `
   uniform sampler2D uSoilMap, uBlendColor, uBlendRecipe, uSoilPattern;
   uniform vec3 uBlendWaveA, uBlendWaveB;
   const float R = 6371000.;
+  uniform sampler2D uTerrain;
+  uniform vec2 uTerrainOffset,uTerrainSize;
+  uniform float uTerrainActive,uTerrainGround,uTerrainMaximum,uTerrainGrid;
+  bool terrainContains(vec2 p){return all(greaterThanEqual(p,vec2(0.)))&&all(lessThanEqual(p,uTerrainSize));}
+  float terrainHeight(vec2 p){
+    vec2 uv=(clamp(p/uTerrainSize,0.,1.)*(uTerrainGrid-1.)+.5)/uTerrainGrid;
+    return dot(texture2D(uTerrain,uv).rg,vec2(65280.,255.))-32768.;
+  }
+  float terrainDifference(vec3 ray,float t){
+    return uHeight+ray.y*t+dot(ray.xz,ray.xz)*t*t/(2.*R)
+      -(terrainHeight(uTerrainOffset+vec2(ray.x,-ray.z)*t)-uTerrainGround);
+  }
+  float terrainDistance(vec3 ray){
+    float t=0.,previous=0.;
+    for(int i=0;i<80;i++){
+      t+=max(.2,t*.17);
+      if(t>24000.||!terrainContains(uTerrainOffset+vec2(ray.x,-ray.z)*t))return -1.;
+      if(ray.y>=0.&&uHeight+ray.y*t>uTerrainMaximum-uTerrainGround)return -1.;
+      if(terrainDifference(ray,t)<=0.){
+        float lo=previous,hi=t;
+        for(int j=0;j<10;j++){float mid=(lo+hi)*.5;if(terrainDifference(ray,mid)<=0.)hi=mid;else lo=mid;}
+        return hi;
+      }
+      previous=t;
+    }
+    return -1.;
+  }
   void main(){
     vec3 ray = normalize(vRay);
     float elevation=uSun.y;
@@ -45,8 +74,15 @@ const landFrag = `
     float b=(R+uHeight)*ray.y;
     float h=uHeight*(2.*R+uHeight);
     float disc=b*b-h;
-    if(b<0. && disc>=0.){
-      float distance=h/(-b+sqrt(disc));
+    float distance=-1.;
+    if(b<0.&&disc>=0.)distance=h/(-b+sqrt(disc));
+    bool terrainHit=false;
+    if(uTerrainActive>.5){
+      float td=terrainDistance(ray);
+      if(td>=0.){distance=td;terrainHit=true;}
+      else if(distance>=0.&&terrainContains(uTerrainOffset+vec2(ray.x,-ray.z)*distance))distance=-1.;
+    }
+    if(distance>=0.){
       // Select the material at the ground intersection, not at the camera.
       vec2 pos=vec2(ray.x,-ray.z)*distance+uRegionOffset;
       vec2 uv=pos/uRegionSize+.5;
@@ -69,6 +105,14 @@ const landFrag = `
       vec3 light=mix(vec3(.108,.133,.17),vec3(1.04,1.03,1.),sunlit);
       light+=vec3(.27,.085,.015)*twilight*uTwilightStrength.z;
       light+=vec3(.025,.029,.036)*uMoonlight*(1.-day);
+      if(terrainHit){
+        vec2 p=uTerrainOffset+vec2(ray.x,-ray.z)*distance;
+        vec2 d=uTerrainSize/(uTerrainGrid-1.);
+        float gx=(terrainHeight(p+vec2(d.x,0.))-terrainHeight(p-vec2(d.x,0.)))/(2.*d.x);
+        float gy=(terrainHeight(p+vec2(0.,d.y))-terrainHeight(p-vec2(0.,d.y)))/(2.*d.y);
+        vec3 normal=normalize(vec3(-gx,1.,gy));
+        dirt*=clamp(1.+.55*sunlit*(max(0.,dot(normal,uSun))-max(0.,uSun.y)),.45,1.55);
+      }
       vec3 soil=dirt*light;
       float haze=(1.-exp(-distance*.00017))*.81;
       gl_FragColor=vec4(mix(soil,horizon,haze),1.);
@@ -153,7 +197,8 @@ export function createRenderer(gl,getConfiguration=()=>null){
   const triangle=gl.createBuffer(), catalog=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,triangle);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-  const lookup=createSoilLookup();
+  const lookup=createSoilLookup(),terrainLookup=createTerrainLookup();
+  const terrainTexture=gl.createTexture();let uploadedTerrain=null;
   const mapTexture=gl.createTexture(),colorTexture=gl.createTexture(),recipeTexture=gl.createTexture(),patternTexture=gl.createTexture();
   function bind(unit,tex){
     gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);
@@ -164,6 +209,10 @@ export function createRenderer(gl,getConfiguration=()=>null){
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   }
+  bind(4,terrainTexture);nearest();
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,0,0,255]));
   bind(0,mapTexture);nearest();
   gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,MAP_SIZE,MAP_SIZE,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,new Uint8Array(MAP_SIZE*MAP_SIZE));
   for(const [unit,texture] of [[1,colorTexture],[2,recipeTexture]]){
@@ -203,6 +252,19 @@ export function createRenderer(gl,getConfiguration=()=>null){
     gl.uniform1f(land.uMoonlight,sky.moon.moonlight*lighting.moon);
     gl.uniform3f(land.uTwilightStrength,lighting.horizon,lighting.zenith,lighting.illumination);
     gl.uniform1f(land.uHeight,Math.max(.01,height));
+    const terrain=terrainLookup(lat,lon);
+    bind(4,terrainTexture);gl.uniform1i(land.uTerrain,4);
+    if(terrain&&terrain.field!==uploadedTerrain){
+      const f=terrain.field;
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,f.size,f.size,0,gl.RGBA,gl.UNSIGNED_BYTE,f.pixels);
+      uploadedTerrain=f;
+    }
+    gl.uniform1f(land.uTerrainActive,terrain?1:0);
+    gl.uniform2f(land.uTerrainOffset,terrain?.x??0,terrain?.y??0);
+    gl.uniform2f(land.uTerrainSize,terrain?.field.pack.width??1,terrain?.field.pack.height??1);
+    gl.uniform1f(land.uTerrainGround,terrain?.ground??0);
+    gl.uniform1f(land.uTerrainMaximum,terrain?.field.maxHeight??0);
+    gl.uniform1f(land.uTerrainGrid,terrain?.field.size??FIELD_SIZE);
     const region=lookup(lat,lon);
     bind(0,mapTexture);
     if(region&&region.map!==uploadedMap){
