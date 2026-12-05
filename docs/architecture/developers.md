@@ -8,6 +8,8 @@ Project owner authorizes scope and significant decisions. Roles below are stable
 | `agent:ui` | UI Developer | Menus, interface presentation, sandbox configuration interface and presets (ADR-004); not gameplay option semantics |
 | `agent:planetary` | Planetary Systems Developer | Sun, moon, sky, astronomical calculations and environmental illumination; consumes simulation time |
 | `agent:runtime` | Game Runtime Developer | Bootstrap, shutdown, simulation clock, global pause/resume, game loop, scheduling, dependency wiring, lifecycle coordination and runtime debug enforcement |
+| `agent:surface` | World Surface Developer | Terrain, surface rendering, geographic data ingestion, spatial queries, streets, water bodies, geographic metadata, building footprints and placement, surface streaming |
+| `agent:structures` | Buildings & Structures Developer | Building generation, exteriors and interiors, structural rendering and collision geometry, materialization, damage, reconstruction and persistent structural state; not general physics, furniture, loot or persistence infrastructure |
 
 Runtime coordination does not grant ownership of domain rules, rendering internals, UI presentation or save formats. Existing mixed-responsibility files require coordination before editing another role's code. Persistence and other unassigned domains remain unassigned until the project owner designates a developer.
 
