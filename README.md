@@ -21,3 +21,7 @@ From the repository root, run `python -m http.server 8000` and open http://local
 ## Contributing
 
 Use relative ES module imports with explicit file extensions. Keep sky calculations shared between renderers. Group new assets by type and keep attribution with the files. When changing movement or time controls, check desktop and immersive input paths. For rendering changes, exercise both WebGL and the Canvas fallback.
+
+## Architecture
+
+The accepted [architecture baseline](docs/architecture/README.md) defines product requirements, evolutionary module organization, offline-first world data, simulation lifecycle, persistence, and bounded development tasks. See the [architectural decision records](docs/architecture/adr/README.md) and [incremental rollout](docs/architecture/rollout.md). The baseline describes the intended evolution of the prototype, not capabilities already implemented.

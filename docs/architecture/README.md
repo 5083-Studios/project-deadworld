@@ -1,0 +1,25 @@
+# Deadworld architecture index
+
+Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a documentation-only baseline for incremental adoption. The requirements in [requirements.md](requirements.md) capture owner-approved direction; the architectural mechanisms and normative rules in the other documents define the accepted baseline. Existing prototype deviations are documented in [rollout.md](rollout.md). No code migration is authorized by this package.
+
+## Read by task
+
+| Task | Minimum starting documents (plus relevant code and direct contracts) |
+|---|---|
+| Any feature | Repository `AGENTS.md`, requirements, foundations, development standard, affected system specification |
+| Input, VR, rendering | Foundations, development standard, applicable input/rendering contracts |
+| World content, generation, streaming | World data, lifecycle, affected content specifications |
+| Time, decay, save, activation | Lifecycle, applicable state-owner specification |
+| Architecture decision | Foundations, relevant requirements and ADRs |
+
+## Documents
+
+- [Requirements](requirements.md): approved product direction, boundaries and open questions.
+- [Foundations](foundations.md): dependency rules, responsibility boundaries and runtime organization.
+- [World data](world-data.md): geography, procedural generation, packaging, weather and offline operation.
+- [Lifecycle and persistence](lifecycle.md): activity states, time, save identity, authority and failure semantics.
+- [Development standard](development.md): task scope, context budget, tests, performance and system specification template.
+- [Repository assessment and rollout](rollout.md): observed implementation and bounded migration candidates.
+- [Decision records](adr/README.md): accepted ADRs, not implementation authorizations.
+
+System specifications and contract indexes are added only when a system is introduced. The index MUST be updated with their locations; avoid creating empty placeholder modules or specs. The baseline is linked from the repository contributor guide and README.

@@ -1,0 +1,7 @@
+# Architectural decision records
+
+The three baseline records below were accepted by the project owner on 2026-12-04. Acceptance of an ADR does not authorize implementation or significant refactoring. Record acceptance date and decision-maker for future records; preserve supersession history.
+
+- [ADR-001: Evolutionary modular runtime](001-evolutionary-modules.md) — Accepted
+- [ADR-002: Offline-first world data packages](002-offline-data.md) — Accepted
+- [ADR-003: Local, deferred simulation and portable saves](003-local-deferred-state.md) — Accepted

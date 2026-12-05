@@ -23,3 +23,9 @@ These instructions apply throughout the repository.
 - Keep each change focused. Preserve existing controls and behavior outside its scope. Explain unusual constraints, units, and ordering assumptions near the code that relies on them.
 - Run affected checks and serve the repository root over HTTP for a browser smoke test. Exercise the user action and its downstream effects. For shared rendering changes, check WebGL and Canvas. For XR changes, record whether a headset was tested.
 - Add a focused regression test when existing checks would miss a fixed bug or a cross-system contract. State what was verified and what still requires manual testing.
+
+## Architecture and task context
+
+- Follow the accepted [architecture baseline](docs/architecture/README.md), including [requirements](docs/architecture/requirements.md), [foundations](docs/architecture/foundations.md) and [development standard](docs/architecture/development.md). Use the index to retrieve applicable system contracts and ADRs; do not load unrelated systems.
+- Scope tasks to one independently verifiable outcome. Initial context target is at most 60,000 tokens; 100,000 tokens is the hard total per-task limit. Measure or conservatively estimate context, including tool outputs; split tasks or narrow retrieval before exceeding the limit.
+- Significant architectural refactoring and shared-contract changes require explicit owner approval. Existing prototype deviations are tracked in the [rollout](docs/architecture/rollout.md); do not refactor unrelated code merely to align it with the baseline. Internal contract-preserving refactoring within the authorized task is permitted.
