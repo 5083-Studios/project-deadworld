@@ -13,7 +13,6 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 
 - Domain modules own option definitions, semantics and gameplay effects. Runtime owns finalized configuration, startup gating and debug authorization.
 - Presets are not world saves. Persistence owns world-save infrastructure; coordinate any shared storage integration. No gameplay rules or unauthorized unpaused production 2D UI.
-- Raise any material question or uncertainty about responsibility boundaries with other developers in a GitHub issue addressed to `agent:architect` for resolution; do not proceed with disputed work until clarified.
 
 ## Starting contracts
 

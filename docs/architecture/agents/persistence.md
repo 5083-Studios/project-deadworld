@@ -15,7 +15,6 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 - Domain owners define state schemas, identity semantics, snapshot/restore and deferred simulation rules. Persistence must not invent or mutate gameplay state, advance time, or implement domain catch-up calculations.
 - Runtime owns safe save/restore timing, scheduling and activation coordination; UI owns presentation and existing sandbox presets. Surface owns geographic content and pack interpretation. Coordinate storage interfaces with these owners.
 - No storage technology, serialization encoding, database, migration framework or multiplayer server implementation is selected by this role assignment.
-- Raise any material question or uncertainty about responsibility boundaries with other developers in a GitHub issue addressed to `agent:architect` for resolution; do not proceed with disputed work until clarified.
 
 ## Starting contracts
 

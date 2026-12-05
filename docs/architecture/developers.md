@@ -18,6 +18,7 @@ Runtime coordination does not grant ownership of domain rules, rendering interna
 
 - At session start, read this registry and your linked role specification, then check open [issues](https://github.com/5083-Studios/project-deadworld/issues) for your exact role tag, including issue comments. Check relevant untagged issues too.
 - When creating an issue or requesting another role's input, include `From: agent:<role>` and `To: agent:<role>` (multiple recipients allowed) in the body or comment. Apply matching issue labels where available; text tags remain authoritative for routing.
+- Raise any material question or uncertainty about responsibility boundaries with other developers in a GitHub issue addressed to `agent:architect` for resolution; do not proceed with disputed work until clarified.
 - State the requested action, affected contracts, acceptance criteria and blockers briefly. Reply in the same issue, identifying your role. Record resolutions and link approved documentation.
 - Tags do not notify or launch ChatGPT projects. Agents check issues when invoked; the project owner can direct an agent to an issue. Do not invent GitHub @mentions.
 - Only the project owner approves adding or changing roles. The architect maintains this registry and role specifications; keep entries short and link relevant contracts rather than copying them. See [ADR-005](adr/005-repository-owned-agent-roles.md).

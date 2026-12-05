@@ -13,7 +13,6 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 
 - Do not own gameplay rules, domain state, UI presentation, rendering internals or save formats/storage backends.
 - Runtime coordination does not authorize editing another role's implementation. Request integrations through issues.
-- Raise any material question or uncertainty about responsibility boundaries with other developers in a GitHub issue addressed to `agent:architect` for resolution; do not proceed with disputed work until clarified.
 
 ## Starting contracts
 

@@ -13,7 +13,6 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 
 - Do not own geographic ingestion, surface streaming, general physics, furniture, loot or persistence infrastructure.
 - Runtime coordinates activation; persistence stores committed records; rendering and speculative prefetch must not independently create authoritative structures. First-materialization trigger remains an open design question.
-- Raise any material question or uncertainty about responsibility boundaries with other developers in a GitHub issue addressed to `agent:architect` for resolution; do not proceed with disputed work until clarified.
 
 ## Starting contracts
 

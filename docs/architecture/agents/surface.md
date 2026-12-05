@@ -13,7 +13,6 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 
 - Structures owns building generation, geometry, interiors and persistent structural state; do not generate buildings merely because surface data is prefetched.
 - Runtime owns global lifecycle coordination; persistence owns mutable world-save infrastructure. Coordinate local content access without assuming ownership of save formats, weather simulation or general physics.
-- Raise any material question or uncertainty about responsibility boundaries with other developers in a GitHub issue addressed to `agent:architect` for resolution; do not proceed with disputed work until clarified.
 
 ## Starting contracts
 
