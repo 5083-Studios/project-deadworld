@@ -1,0 +1,370 @@
+import { Sha256 } from './sha256.js';
+
+const HEX = /^[a-f0-9]{64}$/;
+const PATH = /^[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
+const MAX_FILES = 100000;
+const PIN_GRACE_MS = 15 * 60 * 1000;
+
+export class ReleaseStorageError extends Error {
+  constructor(code, message, cause) {
+    super(message, {cause});
+    this.name = 'ReleaseStorageError';
+    this.code = code;
+  }
+}
+const failure = (code,message,cause) => new ReleaseStorageError(code,message,cause);
+function typed(error) {
+  if(error instanceof ReleaseStorageError) return error;
+  if(error?.name === 'QuotaExceededError') return failure('quota','Release storage quota exceeded',error);
+  if(error?.name === 'AbortError') return failure('cancelled','Release operation cancelled',error);
+  return failure('unavailable','Release storage unavailable',error);
+}
+function checkAbort(signal) {
+  if(signal?.aborted) throw failure('cancelled','Release operation cancelled',signal.reason);
+}
+function validPath(path) {
+  return typeof path === 'string' && path.split('/').every(s=>PATH.test(s) && !s.endsWith('.'));
+}
+function totalBytes(files) {
+  let total=0;
+  for(const file of files) {
+    total+=file.bytes;
+    if(!Number.isSafeInteger(total)) throw failure('invalid-manifest','Release size is not a safe integer');
+  }
+  return total;
+}
+export function validateManifest(manifest) {
+  const bad=()=>{throw failure('invalid-manifest','Invalid release manifest or inventory identity');};
+  if(!manifest || manifest.schemaVersion!==1 || !HEX.test(manifest.releaseId) ||
+    typeof manifest.releaseId!=='string' || typeof manifest.sourceCommit!=='string' ||
+    !/^[a-f0-9]{40}$/.test(manifest.sourceCommit) || manifest.entryPath!=='index.html' ||
+    !Array.isArray(manifest.files) || manifest.files.length>MAX_FILES) bad();
+  const seen=new Set();
+  let prior='';
+  const files=manifest.files.map(file=>{
+    if(!file || !validPath(file.path) || file.path<=prior || seen.has(file.path.toLowerCase()) ||
+      !Number.isSafeInteger(file.bytes) || file.bytes<0 || typeof file.sha256!=='string' || !HEX.test(file.sha256)) bad();
+    prior=file.path;
+    seen.add(file.path.toLowerCase());
+    return Object.freeze({path:file.path,bytes:file.bytes,sha256:file.sha256});
+  });
+  if(!files.some(f=>f.path==='index.html')) bad();
+  totalBytes(files);
+  const id=new Sha256().update(new TextEncoder().encode(JSON.stringify(files))).hex();
+  if(id!==manifest.releaseId) bad();
+  return Object.freeze({schemaVersion:1,releaseId:id,sourceCommit:manifest.sourceCommit,entryPath:'index.html',files:Object.freeze(files)});
+}
+
+async function verifyResponse(response,file,signal) {
+  checkAbort(signal);
+  if(!response || response.status!==200) return false;
+  const hash=new Sha256();
+  let bytes=0;
+  if(response.body) {
+    const reader=response.body.getReader();
+    const abort=()=>{reader.cancel().catch(()=>{});};
+    signal?.addEventListener('abort',abort,{once:true});
+    try {
+      while(true) {
+        checkAbort(signal);
+        const {done,value}=await reader.read();
+        checkAbort(signal);
+        if(done) break;
+        bytes+=value.byteLength;
+        if(bytes>file.bytes) {await reader.cancel();return false;}
+        hash.update(value);
+      }
+    } finally {
+      signal?.removeEventListener('abort',abort);
+      reader.releaseLock();
+    }
+  }
+  return bytes===file.bytes && hash.hex()===file.sha256;
+}
+function handleOf(manifest) {
+  return Object.freeze({releaseId:manifest.releaseId,entryPath:manifest.entryPath,bytesTotal:totalBytes(manifest.files)});
+}
+function baseOf(baseUrl) {
+  const base=new URL(baseUrl);
+  if(!['http:','https:'].includes(base.protocol) || base.search || base.hash ||
+    base.username || base.password || !base.pathname.endsWith('/')) throw failure('routing','Expected deployment base URL ending in /');
+  return base;
+}
+const types={
+  html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',mjs:'text/javascript; charset=utf-8',
+  css:'text/css; charset=utf-8',json:'application/json',svg:'image/svg+xml',png:'image/png',
+  jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',avif:'image/avif',ico:'image/x-icon',
+  wasm:'application/wasm',txt:'text/plain; charset=utf-8',woff:'font/woff',woff2:'font/woff2',
+  gltf:'model/gltf+json',glb:'model/gltf-binary',mp3:'audio/mpeg',ogg:'audio/ogg',wav:'audio/wav',
+  mp4:'video/mp4',webm:'video/webm',xml:'application/xml'
+};
+function mime(path) {return types[path.split('.').at(-1).toLowerCase()] || 'application/octet-stream';}
+
+// Cache Storage has no multi-entry transaction. All writers and readers share one
+// origin-scoped Web Lock; a single committed record is the publication boundary.
+export function createReleaseStorage({
+  baseUrl, cacheStorage=globalThis.caches, locks=globalThis.navigator?.locks,
+  serviceWorker=globalThis.navigator?.serviceWorker, now=()=>Date.now(),
+  randomId=()=>globalThis.crypto.randomUUID()
+}={}) {
+  const base=baseOf(baseUrl);
+  const namespace='deadworld-release-v1:'+base.href;
+  const internal=new URL('__deadworld_release_storage_v1__/',base).href;
+  const releasePrefix=new URL('releases/',base).href;
+  const blobKey=digest=>internal+'blob/'+digest;
+  const commitKey=id=>internal+'commit/'+id;
+  const pinKey=id=>internal+'pin/'+id;
+  const workerUrl=new URL('release-storage-worker.js',base).href;
+  const fileUrl=(id,path)=>releasePrefix+id+'/'+path;
+
+  async function locked(operation,signal,mode='exclusive') {
+    try {
+      checkAbort(signal);
+      if(!cacheStorage || !locks?.request) throw failure('unavailable','Cache Storage and Web Locks are required');
+      return await locks.request(namespace,{mode,...(signal?{signal}:{})},async()=>{
+        checkAbort(signal);
+        return operation(await cacheStorage.open(namespace));
+      });
+    } catch(error) {throw typed(error);}
+  }
+  async function readJson(cache,key) {
+    const response=await cache.match(key);
+    if(!response) return null;
+    try {return await response.json();} catch {return null;}
+  }
+  async function putJson(cache,key,value) {
+    await cache.put(key,new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json'}}));
+  }
+  async function record(cache,id) {
+    if(typeof id!=='string' || !HEX.test(id)) return null;
+    const stored=await readJson(cache,commitKey(id));
+    if(!stored || !Number.isSafeInteger(stored.sequence) || stored.sequence<1) return null;
+    try {
+      const manifest=validateManifest(stored.manifest);
+      return manifest.releaseId===id?{manifest,sequence:stored.sequence}:null;
+    } catch {return null;}
+  }
+  async function records(cache) {
+    const list=[];
+    for(const key of await cache.keys()) {
+      if(!key.url.startsWith(internal+'commit/')) continue;
+      const item=await record(cache,key.url.slice((internal+'commit/').length));
+      if(item) list.push(item);
+    }
+    return list.sort((a,b)=>b.sequence-a.sequence || a.manifest.releaseId.localeCompare(b.manifest.releaseId));
+  }
+  async function complete(cache,manifest,signal) {
+    for(const file of manifest.files) {
+      if(!await verifyResponse(await cache.match(blobKey(file.sha256)),file,signal)) return false;
+    }
+    return true;
+  }
+  async function removeOrphans(cache) {
+    const referenced=new Set((await records(cache)).flatMap(r=>r.manifest.files.map(f=>f.sha256)));
+    for(const key of await cache.keys()) {
+      if(key.url.startsWith(internal+'blob/') && !referenced.has(key.url.slice((internal+'blob/').length))) await cache.delete(key);
+    }
+  }
+  async function getInstalled(releaseId) {
+    return locked(async cache=>{
+      const item=await record(cache,releaseId);
+      return item && await complete(cache,item.manifest)?handleOf(item.manifest):null;
+    },undefined,'shared');
+  }
+  async function getLastVerified() {
+    return locked(async cache=>{
+      for(const item of await records(cache)) {
+        if(await complete(cache,item.manifest)) return handleOf(item.manifest);
+      }
+      return null;
+    },undefined,'shared');
+  }
+  async function stage(cache,manifest,file,fetchFile,signal) {
+    const url=fileUrl(manifest.releaseId,file.path);
+    let response;
+    try {response=await fetchFile(file,{url,signal});}
+    catch(error) {checkAbort(signal);throw failure('network','Release download failed: '+file.path,error);}
+    checkAbort(signal);
+    if(!response || response.status!==200 || response.url!==url || response.redirected ||
+      response.type==='opaque' || response.type==='opaqueredirect') {
+      await response?.body?.cancel().catch(()=>{});
+      throw failure('network','Unexpected release response: '+file.path);
+    }
+    const hash=new Sha256();
+    let bytes=0, streamError;
+    const stream=(response.body || new Blob([]).stream()).pipeThrough(new TransformStream({
+      transform(chunk,controller) {
+        try {
+          checkAbort(signal);
+          bytes+=chunk.byteLength;
+          if(bytes>file.bytes) throw failure('integrity','Wrong file size: '+file.path);
+          hash.update(chunk);
+          controller.enqueue(chunk);
+        } catch(error) {streamError=error;throw error;}
+      },
+      flush() {
+        try {
+          checkAbort(signal);
+          if(bytes!==file.bytes || hash.hex()!==file.sha256) throw failure('integrity','Wrong size or SHA-256: '+file.path);
+        } catch(error) {streamError=error;throw error;}
+      }
+    }),signal?{signal}:{});
+    // Only a verified, completed stream may be referenced by a commit record.
+    // Remove a damaged entry first; it cannot be used by any verified release.
+    const key=blobKey(file.sha256);
+    await cache.delete(key);
+    try {await cache.put(key,new Response(stream));}
+    catch(error) {
+      checkAbort(signal);
+      if(streamError) throw streamError;
+      if(error?.name==='QuotaExceededError') throw error;
+      throw failure('network','Could not store complete download: '+file.path,error);
+    }
+    checkAbort(signal);
+    if(!await verifyResponse(await cache.match(key),file,signal)) {
+      await cache.delete(key);
+      throw failure('integrity','Stored bytes failed verification: '+file.path);
+    }
+  }
+  function requestPrune() {
+    // Best-effort maintenance, never part of the atomic commit result.
+    try {serviceWorker?.controller?.postMessage({type:'deadworld-release-prune-v1'});} catch {}
+  }
+  async function install(input,{fetchFile,onProgress=()=>{},signal}={}) {
+    const manifest=validateManifest(input);
+    if(typeof fetchFile!=='function') throw failure('invalid-manifest','fetchFile callback required');
+    const result=await locked(async cache=>{
+      const bytesTotal=totalBytes(manifest.files);
+      let bytesDone=0;
+      const report=()=>{try {onProgress(Object.freeze({bytesDone,bytesTotal}));} catch {}};
+      report();
+      // Interrupted stages are unreachable; remove only unreferenced blobs.
+      await removeOrphans(cache);
+      try {
+        for(const file of manifest.files) {
+          checkAbort(signal);
+          if(!await verifyResponse(await cache.match(blobKey(file.sha256)),file,signal)) {
+            await stage(cache,manifest,file,fetchFile,signal);
+          }
+          bytesDone+=file.bytes;
+          report();
+        }
+        // Recheck the entire closure immediately before the one-entry commit.
+        if(!await complete(cache,manifest,signal)) throw failure('integrity','Release incomplete before commit');
+        const previous=await records(cache);
+        const sequence=(previous[0]?.sequence||0)+1;
+        if(!Number.isSafeInteger(sequence)) throw failure('unavailable','Release sequence exhausted');
+        checkAbort(signal);
+        await putJson(cache,commitKey(manifest.releaseId),{manifest,sequence});
+        // Cancellation after publication cannot undo a complete commit.
+        return handleOf(manifest);
+      } catch(error) {
+        try {await removeOrphans(cache);} catch {}
+        throw error;
+      }
+    },signal);
+    requestPrune();
+    return result;
+  }
+  async function ensureRouting() {
+    const controller=serviceWorker?.controller;
+    if(!controller || controller.scriptURL!==workerUrl) throw failure('routing','Release worker does not control launcher');
+    const registration=await serviceWorker.getRegistration(base.href);
+    if(registration?.scope!==base.href || registration.active?.scriptURL!==workerUrl) throw failure('routing','Incorrect release worker scope');
+    const channel=new MessageChannel();
+    try {
+      await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(failure('routing','Release worker did not respond')),5000);
+        channel.port1.onmessage=event=>{
+          clearTimeout(timer);
+          if(event.data?.type==='deadworld-release-ready-v1' && event.data.baseUrl===base.href) resolve();
+          else reject(failure('routing','Incompatible release worker'));
+        };
+        try {controller.postMessage({type:'deadworld-release-probe-v1'},[channel.port2]);}
+        catch(error) {clearTimeout(timer);reject(failure('routing','Release worker probe failed',error));}
+      });
+    } finally {channel.port1.close();}
+    if(serviceWorker.controller!==controller) throw failure('routing','Release worker changed during probe');
+  }
+  async function pin(handle) {
+    await ensureRouting();
+    const token=randomId();
+    const id=handle?.releaseId;
+    const result=await locked(async cache=>{
+      const item=await record(cache,id);
+      if(!item || !await complete(cache,item.manifest)) throw failure('integrity','Cannot pin incomplete release');
+      await putJson(cache,pinKey(token),{releaseId:id,createdAt:now(),clientId:null});
+      const entry=new URL(fileUrl(id,item.manifest.entryPath));
+      entry.searchParams.set('dw-pin',token);
+      return {entryUrl:entry.href,release:async()=>{
+        await locked(async c=>{await c.delete(pinKey(token));});
+        requestPrune();
+      }};
+    });
+    requestPrune();
+    return Object.freeze(result);
+  }
+
+  // Worker-only operations. Never route a missing release file to the network.
+  function parseReleaseUrl(url) {
+    const u=new URL(url);
+    if(!u.href.startsWith(releasePrefix)) return null;
+    const relative=u.pathname.slice(new URL(releasePrefix).pathname.length);
+    const slash=relative.indexOf('/');
+    const id=relative.slice(0,slash), path=relative.slice(slash+1);
+    if(slash<0 || !HEX.test(id) || !validPath(path)) return null;
+    return {id,path,token:u.searchParams.get('dw-pin')};
+  }
+  async function serve(request,{resultingClientId='',clientReleaseId=null}={}) {
+    const route=parseReleaseUrl(request.url);
+    const unavailable=()=>new Response('Verified release file unavailable',{status:503});
+    if(!route || !['GET','HEAD'].includes(request.method)) return unavailable();
+    if(request.mode!=='navigate' && clientReleaseId && clientReleaseId!==route.id) return unavailable();
+    try {
+      return await locked(async cache=>{
+        const item=await record(cache,route.id);
+        const file=item?.manifest.files.find(f=>f.path===route.path);
+        if(!file || !await verifyResponse(await cache.match(blobKey(file.sha256)),file)) return unavailable();
+        if(request.mode==='navigate') {
+          if(route.path!==item.manifest.entryPath || !route.token ||
+            !/^[a-f0-9-]{36}$/.test(route.token) || !resultingClientId) return unavailable();
+          const reservation=await readJson(cache,pinKey(route.token));
+          if(reservation?.releaseId!==route.id) return unavailable();
+          if(!reservation.clientId && now()-reservation.createdAt>PIN_GRACE_MS) return unavailable();
+          // Full release must still be complete at navigation, not merely index.html.
+          if(!await complete(cache,item.manifest)) return unavailable();
+          await putJson(cache,pinKey(route.token),{releaseId:route.id,createdAt:now(),clientId:resultingClientId});
+        }
+        const headers={'Content-Type':mime(file.path),'Content-Length':String(file.bytes),
+          'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+        if(request.method==='HEAD') return new Response(null,{headers});
+        const response=await cache.match(blobKey(file.sha256));
+        if(!response) return unavailable();
+        // Full response (200) is valid even when Range was requested; no unchecked partial bytes.
+        return new Response(response.body,{headers});
+      },undefined,request.mode==='navigate'?'exclusive':'shared');
+    } catch {return unavailable();}
+  }
+  async function prune(listClients) {
+    return locked(async cache=>{
+      const clients=await listClients();
+      const live=new Set(clients.map(c=>c.id));
+      const keep=new Set(clients.map(c=>parseReleaseUrl(c.url)?.id).filter(Boolean));
+      for(const key of await cache.keys()) {
+        if(!key.url.startsWith(internal+'pin/')) continue;
+        const reservation=await readJson(cache,key.url);
+        if(reservation && HEX.test(reservation.releaseId) &&
+          (live.has(reservation.clientId) || now()-reservation.createdAt<=PIN_GRACE_MS)) keep.add(reservation.releaseId);
+        else await cache.delete(key);
+      }
+      // Retain the most recent and its predecessor, plus all live/pending pins.
+      const installed=await records(cache);
+      for(const item of installed.slice(0,2)) keep.add(item.manifest.releaseId);
+      for(const item of installed) {
+        if(!keep.has(item.manifest.releaseId)) await cache.delete(commitKey(item.manifest.releaseId));
+      }
+      await removeOrphans(cache);
+    });
+  }
+  return Object.freeze({getInstalled,getLastVerified,install,pin,serve,prune,parseReleaseUrl,releasePrefix});
+}
