@@ -34,5 +34,6 @@ These instructions apply throughout the repository.
 
 ## Developer coordination
 
+- Read the [developer registry](docs/architecture/developers.md) at session start; use its role tags to route cross-domain requests and identify your replies.
 - Check relevant open [GitHub Issues](https://github.com/5083-Studios/project-deadworld/issues) at the start of each work session. Use issues for cross-domain requests and architecture reviews; identify affected owners and contracts. Do not modify another developer's domain.
 - Record decisions and resolutions in the issue; update authoritative repository documentation for approved decisions.

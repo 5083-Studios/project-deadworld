@@ -15,6 +15,7 @@ Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a docume
 
 ## Documents
 
+- [Developer registry](developers.md): ownership, role tags and issue routing.
 - [Requirements](requirements.md): approved product direction, boundaries and open questions.
 - [Foundations](foundations.md): dependency rules, responsibility boundaries and runtime organization.
 - [World data](world-data.md): geography, procedural generation, packaging, weather and offline operation.
