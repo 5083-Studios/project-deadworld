@@ -4,6 +4,8 @@ import { starCatalog } from './assets.js';
 import { buildSoilBlend, sampleSoilBlend } from './soil-blend.js';
 import { createSoilLookup, materialAt } from '../world-data/soil-lookup.js';
 import { buildPatternMips, soilShade, PATTERN_SIZE, PATTERN_METRES } from './soil-pattern.js';
+import { createTerrainLookup } from '../world-data/terrain-lookup.js';
+import { intersectTerrain } from '../world-data/terrain.js';
 
 const clamp = value => Math.min(1,Math.max(0,value));
 const mix = (a,b,t) => a+(b-a)*t;
@@ -14,7 +16,7 @@ export function createFallback(canvas,getConfiguration=()=>null){
   const ctx = canvas.getContext('2d',{alpha:false});
   const buffer=document.createElement('canvas'), raster=buffer.getContext('2d');
   let pixels, lastFrame=-Infinity, stars;
-  const lookup=createSoilLookup(),mips=buildPatternMips();
+  const lookup=createSoilLookup(),terrainLookup=createTerrainLookup(),mips=buildPatternMips();
   let blendedMap=null,blendField=null;
   const appearance=new Float32Array(7),recipe=appearance.subarray(3);
   fetch(starCatalog).then(r=>r.arrayBuffer()).then(b=>stars=new Float32Array(b)).catch(console.error);
@@ -24,7 +26,9 @@ export function createFallback(canvas,getConfiguration=()=>null){
     lastFrame=now;
     const width=canvas.width,heightPx=canvas.height;
     if(!width||!heightPx) return;
-    const scale=Math.min(1,850/width,540/heightPx);
+    const terrain=terrainLookup(lat,lon);
+    // The ray-heightfield preview is more expensive than the legacy sphere.
+    const scale=terrain?Math.min(1,320/width,220/heightPx):Math.min(1,850/width,540/heightPx);
     const w=Math.max(1,Math.round(width*scale)), h=Math.max(1,Math.round(heightPx*scale));
     if(buffer.width!==w||buffer.height!==h||!pixels){
       buffer.width=w; buffer.height=h; pixels=raster.createImageData(w,h);
@@ -51,8 +55,13 @@ export function createFallback(canvas,getConfiguration=()=>null){
         const dx=m[0]*rx+m[4]*ry-m[8],dy=m[1]*rx+m[5]*ry-m[9],dz=m[2]*rx+m[6]*ry-m[10];
         const length2=rx*rx+ry*ry+1;
         const b=(6371000+height)*dy, discriminant=b*b-length2*dh;
-        if(dy<0&&discriminant>=0){
-          const t=dh/(-b+Math.sqrt(discriminant));
+        let t=dy<0&&discriminant>=0?dh/(-b+Math.sqrt(discriminant)):-1,terrainHit=false;
+        if(terrain){
+          const length=Math.sqrt(length2),hit=intersectTerrain(terrain,dx/length,dy/length,dz/length,Math.max(.01,height));
+          if(hit!==null){t=hit/length;terrainHit=true;}
+          else if(t>=0&&terrain.field.sample(terrain.x+dx*t,terrain.y-dz*t)!==null)t=-1;
+        }
+        if(t>=0){
           const dxGround=t*dx,dyGround=-t*dz;
           if(!materialAt(region,dxGround,dyGround)){
             dst[idx]=dst[idx+1]=dst[idx+2]=0;dst[idx+3]=255;continue;
@@ -60,7 +69,15 @@ export function createFallback(canvas,getConfiguration=()=>null){
           const footprint=PATTERN_SIZE/PATTERN_METRES*t*2/(w*fx)*Math.sqrt(1+t/(Math.max(.01,height)*4));
           const x=region.dx+dxGround,y=region.dy+dyGround;
           sampleSoilBlend(blendField,x,y,appearance);
-          const shade=soilShade(mips,x,y,footprint,recipe);
+          let shade=soilShade(mips,x,y,footprint,recipe);
+          if(terrainHit){
+            const f=terrain.field,px=terrain.x+dxGround,py=terrain.y+dyGround;
+            const sx=f.pack.width/(f.size-1),sy=f.pack.height/(f.size-1);
+            const at=(a,b)=>f.sample(Math.max(0,Math.min(f.pack.width,a)),Math.max(0,Math.min(f.pack.height,b)));
+            const gx=(at(px+sx,py)-at(px-sx,py))/(2*sx),gy=(at(px,py+sy)-at(px,py-sy))/(2*sy);
+            const incidence=(-gx*sun[0]+sun[1]+gy*sun[2])/Math.hypot(gx,1,gy);
+            shade*=Math.max(.45,Math.min(1.55,1+.55*sunlight*(Math.max(0,incidence)-Math.max(0,sun[1]))));
+          }
           const haze=.81*(1-Math.exp(-t*Math.sqrt(length2)*.00017));
           for(let i=0;i<3;i++)dst[idx+i]=mix(appearance[i]*shade*light[i],horizon[i],haze);
         }else{
