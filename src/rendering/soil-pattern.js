@@ -50,12 +50,18 @@ export function buildPatternMips(){
   }
   return mips;
 }
-export function soilShade(mips,x,y,footprint,weights){
+function patternDetail(mips,x,y,footprint,weights){
   const level=Math.min(mips.length-1,Math.max(0,Math.floor(Math.log2(Math.max(1,footprint)))));
   const n=PATTERN_SIZE>>level,data=mips[level];
   const ix=mod(Math.floor(x*n/PATTERN_METRES),n),iy=mod(Math.floor(y*n/PATTERN_METRES),n);
   const k=(iy*n+ix)*4;
-  let value=1;
+  let value=0;
   for(let i=0;i<4;i++)value+=2*(data[k+i]/255-.5)*weights[i];
-  return Math.max(.35,Math.min(1.65,value));
+  return value;
+}
+export function soilShade(mips,x,y,footprint,weights){
+  const fine=patternDetail(mips,x,y,footprint,weights);
+  const medium=patternDetail(mips,(.8*x+.6*y)/12+.37*2,(-.6*x+.8*y)/12+.19*2,footprint/12,weights);
+  const broad=patternDetail(mips,x/96+.13*2,y/96+.71*2,footprint/96,weights);
+  return Math.max(.35,Math.min(1.65,1+fine+.75*medium+.55*broad));
 }
