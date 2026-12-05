@@ -3,13 +3,15 @@ import { atmosphereLighting, atmosphereOptionGroup } from '../src/simulation/atm
 
 const defaults=Object.freeze(Object.fromEntries(atmosphereOptionGroup.options.map(o=>[o.id,o.default])));
 const dawn=[.8,-.1,.59], dusk=[-.8,-.1,.59], transit=[0,-.1,.99];
-const unchanged={horizon:1,zenith:1,illumination:1,moon:1};
+const unchanged={horizon:1,zenith:1,illumination:1,moon:3};
 assert.equal(atmosphereOptionGroup.label,'Atmosphere and Weather');
 assert.equal(atmosphereOptionGroup.options.length,7);
 for(const sun of [dawn,dusk,transit]) {
   assert.deepEqual(atmosphereLighting(null,sun),unchanged);
   assert.deepEqual(atmosphereLighting(defaults,sun),unchanged);
 }
+assert.equal(defaults['atmosphere.moon-illumination'],300);
+assert.equal(atmosphereLighting({...defaults,'atmosphere.moon-illumination':100},dawn).moon,1);
 let configuration=defaults;
 const getConfiguration=()=>configuration;
 const sample=sun=>atmosphereLighting(getConfiguration(),sun);
