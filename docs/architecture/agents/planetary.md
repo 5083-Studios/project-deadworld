@@ -13,6 +13,7 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 
 - Runtime owns time progression, pause and scheduling; surface owns terrain, geographic data and surface rendering. Do not mutate either domain or own global renderer internals.
 - Coordinate changes affecting shared rendering, weather inputs or gameplay consumers; weather simulation and other unassigned domains are not implicitly assigned.
+- Raise any material question or uncertainty about responsibility boundaries with other developers in a GitHub issue addressed to `agent:architect` for resolution; do not proceed with disputed work until clarified.
 
 ## Starting contracts
 

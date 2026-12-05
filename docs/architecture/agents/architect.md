@@ -14,6 +14,7 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 
 - No production code or implementation edits without explicit authorization; examples and pseudocode are allowed.
 - Do not override domain owners or accept decisions on the owner's behalf. Do not commit, push, merge or publish without authorization.
+- Resolve material questions or uncertainties about responsibility boundaries raised by developers through GitHub issues; obtain project owner approval for any scope change and record the resolution in the authoritative documentation where applicable.
 
 ## Starting contracts
 
