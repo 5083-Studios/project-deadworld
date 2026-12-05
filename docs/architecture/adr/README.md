@@ -5,3 +5,4 @@ The three baseline records below were accepted by the project owner on 2026-12-0
 - [ADR-001: Evolutionary modular runtime](001-evolutionary-modules.md) — Accepted
 - [ADR-002: Offline-first world data packages](002-offline-data.md) — Accepted
 - [ADR-003: Local, deferred simulation and portable saves](003-local-deferred-state.md) — Accepted
+- [ADR-004: Modular sandbox configuration](004-modular-sandbox-configuration.md) — Accepted
