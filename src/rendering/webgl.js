@@ -16,6 +16,8 @@ const landFrag = `
   uniform vec3 uSun;
   uniform vec3 uApparentSun;
   uniform float uVerticalScale;
+  uniform vec3 uMoon, uMoonLight, uMoonColor;
+  uniform float uMoonRadius, uMoonScale, uMoonlight;
   uniform vec2 uOffset;
   uniform float uHeight;
   uniform sampler2D uSoil;
@@ -43,6 +45,7 @@ const landFrag = `
       float sunlit=smoothstep(-.09,.26,elevation);
       vec3 light=mix(vec3(.108,.133,.17),vec3(1.04,1.03,1.),sunlit);
       light+=vec3(.27,.085,.015)*twilight;
+      light+=vec3(.025,.029,.036)*uMoonlight*(1.-day);
       vec3 soil=dirt*light;
       float haze=(1.-exp(-distance*.00017))*.81;
       gl_FragColor=vec4(mix(soil,horizon,haze),1.);
@@ -54,6 +57,22 @@ const landFrag = `
       float sep=length(delta);
       float solar=1.-smoothstep(.00415,.00515,sep);
       sky=mix(sky,mix(vec3(1.,.63,.23),vec3(1.,.98,.86),smoothstep(-.006,.17,elevation)),solar);
+      // Angular disk at infinity; tangent normal gives the Sun-facing terminator.
+      if(dot(ray,uMoon)>.9998 && solar<.01){
+        vec3 tangent=ray-uMoon*dot(ray,uMoon);
+        vec3 up=vec3(0.,1.,0.)-uMoon*uMoon.y;
+        tangent+=(uMoonScale-1.)*up*dot(tangent,up)/max(1e-8,dot(up,up));
+        vec3 offset=tangent/uMoonRadius;
+        float r=length(offset);
+        if(r<1.15){
+          float mu=sqrt(max(0.,1.-min(1.,r*r)));
+          vec3 normal=normalize(offset-uMoon*mu);
+          float incidence=max(0.,dot(normal,uMoonLight));
+          float lit=clamp(2.*incidence/max(.001,incidence+mu),0.,1.);
+          float edge=1.-smoothstep(.86,1.12,r);
+          sky=sky*(1.-edge*(1.-day))+edge*uMoonColor*lit;
+        }
+      }
       gl_FragColor=vec4(sky,1.);
     }
   }`;
@@ -65,13 +84,15 @@ const starVert=`
   uniform mat4 uProjection;
   uniform float uIntensity;
   uniform float uPixelScale;
+  uniform vec3 uMoon;
+  uniform float uMoonCosRadius;
   varying lowp vec4 vColor;
   void main(){
     vec3 direction=uCatalog*aDirection;
     vec3 eye=uView*direction;
     gl_Position=uProjection*vec4(eye,0.);
     gl_Position.z=0.;
-    if(direction.y<0. || eye.z>=0.) gl_Position=vec4(2.,2.,0.,1.);
+    if(direction.y<0. || eye.z>=0. || dot(direction,uMoon)>uMoonCosRadius) gl_Position=vec4(2.,2.,0.,1.);
     float magnitude=aPhotometry.x;
     float nominal=clamp((2.7-.30*magnitude)*uPixelScale,1.2,7.);
     // A wider footprint keeps faint stars visible between pixel centres during head motion.
@@ -136,6 +157,12 @@ export function createRenderer(gl){
     gl.uniform3fv(land.uSun,sky.sun);
     gl.uniform3fv(land.uApparentSun,sky.apparentSun);
     gl.uniform1f(land.uVerticalScale,sky.verticalScale);
+    gl.uniform3fv(land.uMoon,sky.moon.apparent);
+    gl.uniform3fv(land.uMoonLight,sky.moon.light);
+    gl.uniform3fv(land.uMoonColor,sky.moon.color);
+    gl.uniform1f(land.uMoonRadius,sky.moon.angularRadius);
+    gl.uniform1f(land.uMoonScale,sky.moon.verticalScale);
+    gl.uniform1f(land.uMoonlight,sky.moon.moonlight);
     gl.uniform1f(land.uHeight,Math.max(.01,height));
     gl.uniform2f(land.uOffset,east%4,north%4);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.uniform1i(land.uSoil,0);
@@ -147,6 +174,8 @@ export function createRenderer(gl){
     gl.uniformMatrix3fv(stars.uCatalog,false,sky.stars);
     gl.uniformMatrix3fv(stars.uView,false,[m[0],m[4],m[8],m[1],m[5],m[9],m[2],m[6],m[10]]);
     gl.uniformMatrix4fv(stars.uProjection,false,projection);
+    gl.uniform3fv(stars.uMoon,sky.moon.apparent);
+    gl.uniform1f(stars.uMoonCosRadius,Math.cos(sky.moon.angularRadius));
     gl.uniform1f(stars.uIntensity,Math.min(1,Math.max(0,-sky.sun[1]/.23)));
     gl.uniform1f(stars.uPixelScale,Math.max(.9,Math.min(1.8,gl.drawingBufferHeight/850)));
     gl.bindBuffer(gl.ARRAY_BUFFER,catalog);
