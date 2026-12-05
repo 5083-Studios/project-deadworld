@@ -62,12 +62,12 @@ export const FIELD_SIZE=193;
 export function createTerrainField(pack,size=FIELD_SIZE){
   if(!Number.isInteger(size)||size<2||size>257)throw Error('Invalid terrain field size');
   const {southDeg,westDeg,stepLatDeg,stepLonDeg,rows,cols}=pack.meta;
-  const pixels=new Uint8Array(size*size*4);
+  const pixels=new Uint8Array(size*size*4);let maxHeight=-Infinity;
   for(let j=0;j<size;j++)for(let i=0;i<size;i++){
     const lat=southDeg+j/(size-1)*(rows-1)*stepLatDeg,lon=westDeg+i/(size-1)*(cols-1)*stepLonDeg;
     const height=pack.sample(lat,lon).heightMetres;
     const h=Math.max(0,Math.min(65535,Math.round(height)+32768)),k=4*(j*size+i);
-    pixels[k]=h>>8;pixels[k+1]=h&255;pixels[k+3]=255;
+    pixels[k]=h>>8;pixels[k+1]=h&255;pixels[k+3]=255;maxHeight=Math.max(maxHeight,h-32768);
   }
   function sample(x,y){
     if(x<0||y<0||x>pack.width||y>pack.height)return null;
@@ -75,7 +75,7 @@ export function createTerrainField(pack,size=FIELD_SIZE){
     const read=(a,b)=>{const k=4*(b*size+a);return pixels[k]*256+pixels[k+1]-32768;};
     return mix(mix(read(i,j),read(i+1,j),u-i),mix(read(i,j+1),read(i+1,j+1),u-i),v-j);
   }
-  return Object.freeze({pack,size,pixels,sample});
+  return Object.freeze({pack,size,pixels,sample,maxHeight});
 }
 export function terrainView(field,lat,lon){
   const p=field.pack.position(lat,lon);if(!p)return null;
@@ -94,6 +94,7 @@ export function intersectTerrain(view,dx,dy,dz,eyeHeight){
   for(let i=0;i<80;i++){
     t+=Math.max(.2,t*.17);
     if(t>24000)return null;
+    if(dy>=0&&eyeHeight+dy*t>field.maxHeight-ground)return null;
     const d=difference(t);
     if(d===null)return null;
     if(d<=0){
