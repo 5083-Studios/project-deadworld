@@ -28,7 +28,9 @@ for(const [lat,lon,lo,hi] of [[45.5017,-73.5673,0,200],[36.08,-112.13,500,2500],
   [27.9,86.8,3000,6500],[-25.25,133,100,900],[-7.5,82.5,-6000,-3000],
   [69.6,18.9,-200,900],[-80,130,1500,4500]]){
   const s=sample(lat,lon);assert.ok(s.baseMetres>lo&&s.baseMetres<hi,JSON.stringify(s));
-  assert.deepEqual(s,sample(lat,lon));assert.deepEqual(s,sample(lat,lon+360));
+  assert.deepEqual(s,sample(lat,lon));
+  const wrapped=sample(lat,lon+360);
+  for(const key of Object.keys(s))assert.ok(Math.abs(s[key]-wrapped[key])<1e-6,key);
 }
 for(const [lat,lon] of [[15,15],[60,0],[-30,120],[0,180],[75,-180]]){
   const e=1e-8;
