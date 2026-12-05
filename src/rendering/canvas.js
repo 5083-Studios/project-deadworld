@@ -26,7 +26,7 @@ export function createFallback(canvas,getConfiguration=()=>null){
     lastFrame=now;
     const width=canvas.width,heightPx=canvas.height;
     if(!width||!heightPx) return;
-    const terrain=terrainLookup(lat,lon);
+    const terrain=terrainLookup(lat,lon),axes=terrain?.axes??[1,0,0,1];
     // The ray-heightfield preview is more expensive than the legacy sphere.
     const scale=terrain?Math.min(1,320/width,220/heightPx):Math.min(1,850/width,540/heightPx);
     const w=Math.max(1,Math.round(width*scale)), h=Math.max(1,Math.round(heightPx*scale));
@@ -59,7 +59,7 @@ export function createFallback(canvas,getConfiguration=()=>null){
         if(terrain){
           const length=Math.sqrt(length2),hit=intersectTerrain(terrain,dx/length,dy/length,dz/length,Math.max(.01,height));
           if(hit!==null){t=hit/length;terrainHit=true;}
-          else if(t>=0&&terrain.field.sample(terrain.x+dx*t,terrain.y-dz*t)!==null)t=-1;
+          else if(t>=0&&terrain.field.sample(terrain.x+(axes[0]*dx-axes[2]*dz)*t,terrain.y+(axes[1]*dx-axes[3]*dz)*t)!==null)t=-1;
         }
         if(t>=0){
           const dxGround=t*dx,dyGround=-t*dz;
@@ -71,11 +71,12 @@ export function createFallback(canvas,getConfiguration=()=>null){
           sampleSoilBlend(blendField,x,y,appearance);
           let shade=soilShade(mips,x,y,footprint,recipe);
           if(terrainHit){
-            const f=terrain.field,px=terrain.x+dxGround,py=terrain.y+dyGround;
+            const f=terrain.field,px=terrain.x+axes[0]*dxGround+axes[2]*dyGround,py=terrain.y+axes[1]*dxGround+axes[3]*dyGround;
             const sx=f.pack.width/(f.size-1),sy=f.pack.height/(f.size-1);
             const at=(a,b)=>f.sample(Math.max(0,Math.min(f.pack.width,a)),Math.max(0,Math.min(f.pack.height,b)));
             const gx=(at(px+sx,py)-at(px-sx,py))/(2*sx),gy=(at(px,py+sy)-at(px,py-sy))/(2*sy);
-            const incidence=(-gx*sun[0]+sun[1]+gy*sun[2])/Math.hypot(gx,1,gy);
+            const ge=axes[0]*gx+axes[1]*gy,gn=axes[2]*gx+axes[3]*gy;
+            const incidence=(-ge*sun[0]+sun[1]+gn*sun[2])/Math.hypot(ge,1,gn);
             shade*=Math.max(.45,Math.min(1.55,1+.55*sunlight*(Math.max(0,incidence)-Math.max(0,sun[1]))));
           }
           const haze=.81*(1-Math.exp(-t*Math.sqrt(length2)*.00017));

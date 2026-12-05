@@ -1,4 +1,5 @@
-import {decodeTerrainPack,createTerrainField,terrainView,FORMAT_VERSION,GENERATOR_VERSION} from './terrain.js';
+import {createGlobalTerrainLookup} from './global-terrain-lookup.js';
+import {decodeTerrainPack,FORMAT_VERSION,GENERATOR_VERSION} from './terrain.js';
 const manifestUrl=new URL('../../assets/terrain/manifest-v2.json',import.meta.url);
 const MAX_PACKS=32, MAX_MANIFEST_BYTES=128*1024, MAX_PACK_BYTES=65536*4;
 async function checkedBytes(url,limit){
@@ -47,14 +48,5 @@ export async function loadTerrainPacks(){
   console.info('Terrain v2: '+packs.length+'/'+manifest.packs.length+' regions loaded');
   return packs;
 }
-// Pilot: at most 32 tiny regional packs loaded, one derived field retained.
-export function createTerrainLookup(){
-  let packs=[],field=null;
-  loadTerrainPacks().then(p=>packs=p).catch(e=>console.error('Terrain pilot disabled:',e));
-  return (lat,lon)=>{
-    const pack=packs.find(p=>p.position(lat,lon));
-    if(!pack){field=null;return null;}
-    if(field?.pack!==pack)field=createTerrainField(pack);
-    return terrainView(field,lat,lon);
-  };
-}
+// Global runtime lookup; regional loader retained for pilot regression tests.
+export function createTerrainLookup(){return createGlobalTerrainLookup(checkedBytes);}

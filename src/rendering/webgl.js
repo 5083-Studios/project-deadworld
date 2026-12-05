@@ -33,6 +33,8 @@ const landFrag = `
   const float R = 6371000.;
   uniform sampler2D uTerrain;
   uniform vec2 uTerrainOffset,uTerrainSize;
+  uniform mat2 uTerrainAxes;
+  vec2 terrainDelta(vec3 ray){return uTerrainAxes*vec2(ray.x,-ray.z);}
   uniform float uTerrainActive,uTerrainGround,uTerrainMaximum,uTerrainGrid;
   bool terrainContains(vec2 p){return all(greaterThanEqual(p,vec2(0.)))&&all(lessThanEqual(p,uTerrainSize));}
   float terrainTexel(vec2 p){
@@ -48,13 +50,13 @@ const landFrag = `
   }
   float terrainDifference(vec3 ray,float t){
     return uHeight+ray.y*t+dot(ray.xz,ray.xz)*t*t/(2.*R)
-      -(terrainHeight(uTerrainOffset+vec2(ray.x,-ray.z)*t)-uTerrainGround);
+      -(terrainHeight(uTerrainOffset+terrainDelta(ray)*t)-uTerrainGround);
   }
   float terrainDistance(vec3 ray){
     float t=0.,previous=0.;
     for(int i=0;i<128;i++){
       t+=min(180.,max(.12,t*.10));
-      if(t>24000.||!terrainContains(uTerrainOffset+vec2(ray.x,-ray.z)*t))return -1.;
+      if(t>24000.||!terrainContains(uTerrainOffset+terrainDelta(ray)*t))return -1.;
       if(ray.y>=0.&&uHeight+ray.y*t>uTerrainMaximum-uTerrainGround)return -1.;
       if(terrainDifference(ray,t)<=0.){
         float lo=previous,hi=t;
@@ -87,7 +89,7 @@ const landFrag = `
     if(uTerrainActive>.5){
       float td=terrainDistance(ray);
       if(td>=0.){distance=td;terrainHit=true;}
-      else if(distance>=0.&&terrainContains(uTerrainOffset+vec2(ray.x,-ray.z)*distance))distance=-1.;
+      else if(distance>=0.&&terrainContains(uTerrainOffset+terrainDelta(ray)*distance))distance=-1.;
     }
     if(distance>=0.){
       // Select the material at the ground intersection, not at the camera.
@@ -118,11 +120,12 @@ const landFrag = `
       light+=vec3(.27,.085,.015)*twilight*uTwilightStrength.z;
       light+=vec3(.025,.029,.036)*uMoonlight*(1.-day);
       if(terrainHit){
-        vec2 p=uTerrainOffset+vec2(ray.x,-ray.z)*distance;
+        vec2 p=uTerrainOffset+terrainDelta(ray)*distance;
         vec2 d=uTerrainSize/(uTerrainGrid-1.);
         float gx=(terrainHeight(p+vec2(d.x,0.))-terrainHeight(p-vec2(d.x,0.)))/(2.*d.x);
         float gy=(terrainHeight(p+vec2(0.,d.y))-terrainHeight(p-vec2(0.,d.y)))/(2.*d.y);
-        vec3 normal=normalize(vec3(-gx,1.,gy));
+        vec2 localGradient=vec2(dot(uTerrainAxes[0],vec2(gx,gy)),dot(uTerrainAxes[1],vec2(gx,gy)));
+        vec3 normal=normalize(vec3(-localGradient.x,1.,localGradient.y));
         dirt*=clamp(1.+.55*sunlit*(max(0.,dot(normal,uSun))-max(0.,uSun.y)),.45,1.55);
       }
       vec3 soil=dirt*light;
@@ -270,6 +273,7 @@ export function createRenderer(gl,getConfiguration=()=>null){
       uploadedTerrain=f;
     }
     gl.uniform1f(land.uTerrainActive,terrain?1:0);
+    gl.uniformMatrix2fv(land.uTerrainAxes,false,terrain?.axes??[1,0,0,1]);
     gl.uniform2f(land.uTerrainOffset,terrain?.x??0,terrain?.y??0);
     gl.uniform2f(land.uTerrainSize,terrain?.field.pack.width??1,terrain?.field.pack.height??1);
     gl.uniform1f(land.uTerrainGround,terrain?.ground??0);
