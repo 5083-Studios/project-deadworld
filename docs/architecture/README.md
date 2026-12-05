@@ -32,3 +32,5 @@ Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a docume
 System specifications and contract indexes are added only when a system is introduced. The index MUST be updated with their locations; avoid creating empty placeholder modules or specs. The baseline is linked from the repository contributor guide and README.
 
 - [Soil visual pilot](../systems/soil-visual-pilot.md): versioned appearance recipes and local geographic lookup.
+- [Global soil atlas and surface appearance](../systems/soil-global-pilot.md): active global preview, source/inference provenance, shared visual blending and validation limits.
+- [Global terrain runtime preview](../systems/terrain-global-runtime.md): active elevation package, bounded streaming, renderer field and verification limits; [record encoding and regional pilot](../systems/terrain-pilot.md).

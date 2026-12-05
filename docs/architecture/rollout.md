@@ -17,6 +17,24 @@ Status: Initial baseline accepted 2026-12-04; implementation backlog remains pro
 
 No code defects were reproduced in execution. Existing debug HUD is not intrinsically a defect; the risk is conflating it with production gameplay. The existing clock's pause is a calendar feature, not proof of compliant future world-pause behavior.
 
+## Surface integration follow-up — 2026-12-05
+
+Source: [surface handoff #8](https://github.com/5083-Studios/project-deadworld/issues/8), system notes and source inspection at main `33e56fb`. This supplements the historical baseline above; owner-authorized preview merges are not production or headset acceptance.
+
+- Global soil and terrain previews are integrated. See [soil](../systems/soil-global-pilot.md) and [terrain](../systems/terrain-global-runtime.md) for formats, provenance, interfaces and test evidence. Reported terrain payload plus index is 68,398,822 bytes (within the approved 80 MB terrain target); compressed soil atlas is 416,024 bytes. Neither establishes complete game size. Inferred soil is not measured soil; verified shore polygons are absent.
+- Same-origin HTTP fetching is not proof of installed offline operation. Geographic payloads, staging manifests and old pilot assets in Git are prototype delivery debt; ADR-002's production retention policy is unchanged. Preserve exact compatible pack bytes and provenance. Exclude non-runtime staging/obsolete pilot files from releases only after checking actual dependencies.
+- Renderer fields are not authoritative physical terrain or building placement contracts. Analytic sphere and city-pilot fallbacks do not establish global data availability. Physical elevation, collision, coastline/water semantics and shared spatial contracts remain unresolved.
+- Source inspection confirms bounded terrain response reads and tile hash checks. Soil decompression and decoded hash verification are bounded/required, but the manifest and compressed response are read in full without an enforced actual-byte limit (`src/world-data/soil-global.js`). This is a surface-owned hardening candidate under F-10 and world-data reader bounds.
+- Full native module-graph tests, WebGL/Canvas browser checks, Quest 2/3 frame time and peak memory, recenter/LOD stability and installed/offline operation remain outstanding. Reported isolated tests are useful but not end-to-end acceptance. The terrain raw-tile bound excludes temporary allocations and other resources. Context estimates are not independently measured.
+
+### Follow-up routing (proposed; not implementation authorization)
+
+- Surface: bounded soil response handling and browser/Quest validation; retain explicit missing-data and provenance semantics.
+- Runtime and persistence, with surface input in [issue #7](https://github.com/5083-Studios/project-deadworld/issues/7): identify launch-critical vs optional/streamed packs, define release inventory and exact pack identity/retention, and verify compatible local delivery. Mechanism remains subject to approval under [ADR-006](adr/006-release-delivery-ownership.md).
+- Future cross-domain consumers: propose a physical/geographic query contract only when needed; do not elevate visual fields into authoritative simulation state.
+
+No change to accepted ADRs, ownership, coordinate standard or shared contracts is required by this handoff.
+
 ## Candidate tasks (not authorized implementation)
 
 The following is an ordered starting backlog, not a fixed release roadmap. Every implementation task still requires its own scoped brief, acceptance checks and explicit authorization. Dependencies listed are only for this sequence. D-01 was completed by owner approval on 2026-12-04; D-02 is the documentation integration in this baseline.
