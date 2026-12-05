@@ -14,6 +14,7 @@ function coordinate(raw, hemisphere, limit) {
   return hemisphere && /^[SW]$/i.test(hemisphere) ? -Math.abs(value) : value;
 }
 
+export function initializeTeleport(debugTeleport) {
 form.addEventListener('submit', event => {
   event.preventDefault();
   const match = pair.exec(input.value.trim().replace(/−/g, '-'));
@@ -25,8 +26,13 @@ form.addEventListener('submit', event => {
     input.focus();
     return;
   }
-  window.dispatchEvent(new CustomEvent('earthwalk-teleport', {detail: {lat, lon}}));
+  if (!debugTeleport(lat, lon)) {
+    tip.textContent = 'Teleport rejected by the runtime.';
+    return;
+  }
   input.removeAttribute('aria-invalid');
   tip.textContent = 'Arrived at ' + lat + '°, ' + lon + '°.';
   input.blur();
 });
+
+}

@@ -1,0 +1,124 @@
+import { encodePreset, decodePreset } from './sandbox-presets.js';
+
+const prefix='deadworld.sandbox.preset.v1:';
+const el=id=>document.getElementById(id);
+export function initializeStartupMenu({schema,runtime}) {
+  const menu=el('startup-menu'), home=el('startup-home'), options=el('startup-options');
+  const fields=el('sandbox-fields'), feedback=el('startup-feedback');
+  const start=el('start-game'), name=el('preset-name'), saved=el('preset-list'), file=el('preset-file');
+  const inputs=new Map();
+  let importing=false;
+  const report=message=>{feedback.textContent=message;};
+  for(const group of schema.definitions) {
+    const fieldset=document.createElement('fieldset'), legend=document.createElement('legend');
+    legend.textContent=group.label;fieldset.append(legend);
+    for(const field of group.options) {
+      const row=document.createElement('div'), label=document.createElement('label');
+      row.className='sandbox-field';
+      const input=document.createElement(field.type==='select'?'select':'input');
+      input.id='sandbox-'+field.id;label.htmlFor=input.id;
+      label.textContent=field.label+(field.units?' ('+field.units+')':'');
+      const description=document.createElement('small');description.id=input.id+'-description';description.textContent=field.description;
+      input.setAttribute('aria-describedby',description.id);
+      if(field.type==='boolean') {
+        input.type='checkbox';
+        const state=document.createElement('span');
+        const update=()=>{state.textContent=input.checked?'On':'Off';};
+        input.addEventListener('change',update);
+        row.append(label,input,state,description);
+        inputs.set(field.id,{field,input,update});
+      } else {
+        if(field.type==='select') for(const choice of field.choices) {
+          const option=document.createElement('option');option.value=choice.value;option.textContent=choice.label;input.append(option);
+        } else if(field.type==='number') {
+          input.type='number';input.required=true;input.step=String(field.step??'any');
+          if(field.min!==undefined)input.min=String(field.min);
+          if(field.max!==undefined)input.max=String(field.max);
+        } else {
+          input.type='text';
+          if(field.minLength!==undefined)input.minLength=field.minLength;
+          if(field.maxLength!==undefined)input.maxLength=field.maxLength;
+        }
+        row.append(label,input,description);inputs.set(field.id,{field,input});
+      }
+      fieldset.append(row);
+    }
+    fields.append(fieldset);
+  }
+  function apply(values) {
+    for(const [id,{field,input,update}] of inputs) {
+      if(field.type==='boolean')input.checked=values[id];else input.value=String(values[id]);
+      update?.();
+    }
+  }
+  function draft() {
+    return Object.fromEntries([...inputs].map(([id,{field,input}])=>[id,
+      field.type==='boolean'?input.checked:field.type==='number'?input.valueAsNumber:input.value]));
+  }
+  function refreshPresets(selection='') {
+    saved.replaceChildren(new Option('Select a saved preset',''));
+    try {
+      const storage=window.localStorage;
+      const names=[];
+      for(let i=0;i<storage.length;i++) {
+        const key=storage.key(i);if(key?.startsWith(prefix))names.push(key.slice(prefix.length));
+      }
+      names.sort().forEach(value=>saved.add(new Option(value,value)));
+      saved.value=selection;
+    } catch {report('Browser storage is unavailable. Download and import still work.');}
+  }
+  function presetName() {
+    const value=name.value.trim();
+    if(!value || value.length>80)throw Error('Enter a preset name (1–80 characters).');
+    return value;
+  }
+  const action=fn=>()=>{try{fn();}catch(error){report(error.message||'Preset operation failed.');}};
+  apply(schema.defaults());
+  el('open-options').onclick=()=>{
+    home.hidden=true;options.hidden=false;report('');refreshPresets();el('back-options').focus();
+  };
+  el('back-options').onclick=()=>{
+    if(importing)return;
+    options.hidden=true;home.hidden=false;report('');el('open-options').focus();
+  };
+  el('save-preset').onclick=action(()=>{
+    const key=presetName(), data=encodePreset(schema,draft());
+    window.localStorage.setItem(prefix+key,data);refreshPresets(key);report('Saved preset: '+key);
+  });
+  el('load-preset').onclick=action(()=>{
+    if(!saved.value)throw Error('Select a saved preset.');
+    const data=window.localStorage.getItem(prefix+saved.value);
+    if(data===null)throw Error('Preset no longer exists.');
+    const values=decodePreset(schema,data);apply(values);name.value=saved.value;report('Loaded preset: '+saved.value);
+  });
+  el('download-preset').onclick=action(()=>{
+    const data=encodePreset(schema,draft()), url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;
+    a.download=(name.value.trim().replace(/[^a-z0-9_-]/gi,'_').slice(0,80)||'deadworld-preset')+'.json';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    report('Preset exported.');
+  });
+  el('import-preset').onclick=()=>file.click();
+  file.onchange=async()=>{
+    const selected=file.files[0];file.value='';
+    if(!selected || importing)return;
+    importing=true;
+    const buttons=[...options.querySelectorAll('button')];buttons.forEach(button=>button.disabled=true);
+    try {
+      if(selected.size>262144)throw Error('Preset exceeds 256 KiB.');
+      const values=decodePreset(schema,await selected.text());
+      apply(values);report('Imported preset: '+selected.name);
+    } catch(error){report(error.message||'Import failed.');}
+    finally{importing=false;buttons.forEach(button=>button.disabled=false);}
+  };
+  start.onclick=()=>{
+    try {
+      const snapshot=schema.finalize(draft()), result=runtime.startGame(snapshot);
+      if(!result.ok || !runtime.isStarted())throw Error('Start rejected: '+result.reason);
+      document.body.classList.remove('startup-pending');
+      document.body.classList.toggle('debug-enabled',runtime.isDebugEnabled());
+      menu.hidden=true;el('enter').focus();
+    } catch(error){report(error.message||'Unable to start.');}
+  };
+  start.focus();
+}

@@ -1,10 +1,11 @@
 import './ui/controls.js';
 import { createWorld } from './world.js';
-import './ui/teleport.js';
+import { initializeTeleport } from './ui/teleport.js';
+import { sandboxSchema } from './ui/sandbox-options.js';
+import { initializeStartupMenu } from './ui/startup-menu.js';
 
 export { debugOptionDefinition } from './startup.js';
-
-// UI integration will inject the full finalized-snapshot validator here and
-// receive startGame and read-only runtime queries as explicit dependencies.
-export const runtime = createWorld();
+export const runtime = createWorld({validateFinalizedConfiguration:sandboxSchema.validateFinalizedConfiguration});
 export const startGame = runtime.startGame;
+initializeTeleport(runtime.debugTeleport);
+initializeStartupMenu({schema:sandboxSchema,runtime});

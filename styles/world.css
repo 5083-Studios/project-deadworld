@@ -3,3 +3,28 @@
 #teleport{pointer-events:auto;margin-top:15px}#teleport label{display:block;margin-bottom:5px;font-size:14px}#teleport div{display:flex;gap:6px}#target{min-width:0;width:clamp(150px,18vw,245px);border:1px solid #ffffff70;border-radius:7px;background:#142128ec;color:#fff;padding:8px 12px;font:16px ui-monospace,monospace}#target::placeholder{color:#cccecd;font:14px system-ui}#teleport button{padding:8px 14px;background:#182529e8}#target-tip{display:block;margin-top:4px;font-size:12px}#target[aria-invalid=true]{border-color:#ffab92}
 #day-form{pointer-events:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:14px}#day-form button{padding:6px 12px;background:#182529e8}#day-number{width:5em;border:1px solid #ffffff70;border-radius:6px;background:#142128ec;color:white;padding:6px;font:16px ui-monospace,monospace}#day-feedback{font-size:13px}#solar-date{font-size:14px;margin-top:4px}
 #calendar-controls{pointer-events:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}#calendar-controls button{padding:6px 12px;background:#182529e8}#solar-form:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px}#solar-input{font:15px ui-monospace,monospace;color-scheme:dark;padding:5px;border-radius:6px;border:1px solid #ffffff70;background:#142128ec}
+
+/* Startup UI is the only interactive layer until the runtime accepts Start. */
+[hidden]{display:none!important}
+.startup-pending header,.startup-pending footer,.startup-pending .compass,.startup-pending #guide{display:none}
+body:not(.debug-enabled) .identity,body:not(.debug-enabled) .instrument,body:not(.debug-enabled) .compass,body:not(.debug-enabled) .debug-only,body:not(.debug-enabled) .hint{display:none}
+body:not(.debug-enabled) header,body:not(.debug-enabled) footer{background:none;justify-content:flex-end}
+body:not(.debug-enabled) #world{cursor:default}
+body:not(.debug-enabled) #status{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#startup-menu{position:fixed;inset:0;z-index:10;background:#10191db8;display:grid;place-items:center;overflow:auto;padding:16px}
+.startup-panel{background:#142328f5;border:1px solid #ffffff45;border-radius:16px;padding:clamp(20px,4vw,40px);width:min(100%,520px);max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 12px 48px #0008}
+.startup-panel h1{font:40px Georgia;margin:0 0 18px}
+#startup-home{text-align:center;display:grid;gap:12px}
+#startup-home p{margin:0 0 10px;color:#d9dedb}
+#start-game{background:#fff5df;color:#20211c}
+#startup-options fieldset{border:1px solid #ffffff45;border-radius:10px;margin:0 0 16px;padding:16px;display:grid;gap:10px;min-width:0}
+#startup-options legend{font-weight:600;padding:0 6px}
+.sandbox-field{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px}
+.sandbox-field small{grid-column:1/-1;color:#dfdaca}
+.sandbox-field input:not([type=checkbox]),.sandbox-field select{grid-column:2/-1}
+#startup-options input:not([type=checkbox]),#startup-options select{max-width:100%;min-width:0;background:#19292e;color:#fff;border:1px solid #ffffff70;border-radius:6px;padding:9px;font:inherit;color-scheme:dark}
+#startup-options input[type=checkbox]{width:22px;height:22px;accent-color:#ffcf82}
+#startup-options button{border-radius:8px}
+#startup-feedback{overflow-wrap:anywhere;margin:12px 0 0;color:#ffcf82}
+#startup-feedback:empty{display:none}
+.startup-panel :focus-visible{outline:2px solid #ffcf82;outline-offset:3px}
