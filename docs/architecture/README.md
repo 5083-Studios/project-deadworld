@@ -29,3 +29,5 @@ Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a docume
 - [Atmospheric lighting sandbox controls](../systems/atmosphere-lighting.md): environment option definitions and live read-only rendering.
 
 System specifications and contract indexes are added only when a system is introduced. The index MUST be updated with their locations; avoid creating empty placeholder modules or specs. The baseline is linked from the repository contributor guide and README.
+
+- [Soil visual pilot](../systems/soil-visual-pilot.md): versioned appearance recipes and local geographic lookup.
