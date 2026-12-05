@@ -1,5 +1,6 @@
 import { debugOptionDefinition } from '../startup.js';
 import { createSchema } from './sandbox-schema.js';
+import { atmosphereOptionGroup } from '../simulation/atmosphere-options.js';
 
 // Register module-owned definitions inside a group. IDs are group.option.
 // Modules should export their own definitions; import them here for registration.
@@ -22,5 +23,6 @@ import { createSchema } from './sandbox-schema.js';
 }
 */
 export const sandboxSchema = createSchema([
-  {id:'debug',label:'Debug',options:[{...debugOptionDefinition,label:'Debug mode'}]}
+  {id:'debug',label:'Debug',options:[{...debugOptionDefinition,label:'Debug mode'}]},
+  atmosphereOptionGroup
 ]);

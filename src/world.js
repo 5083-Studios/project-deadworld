@@ -14,7 +14,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     enter.disabled = true;
   }
   let render;
-  try { render = gl ? createRenderer(gl) : createFallback(canvas); }
+  try { render = gl ? createRenderer(gl,gate.getConfiguration) : createFallback(canvas,gate.getConfiguration); }
   catch (error) {
     show(status, 'World renderer failed: ' + error.message);
     return Object.freeze({startGame:()=>({ok:false,reason:'renderer-unavailable'}),

@@ -1,4 +1,5 @@
 import { skyAt } from '../simulation/sky.js';
+import { atmosphereLighting } from '../simulation/atmosphere-options.js';
 import { soilTexture, starCatalog } from './assets.js';
 
 const clamp = value => Math.min(1,Math.max(0,value));
@@ -6,7 +7,7 @@ const mix = (a,b,t) => a+(b-a)*t;
 const smooth = (a,b,x) => { const t=clamp((x-a)/(b-a)); return t*t*(3-2*t); };
 const mixColor = (a,b,t) => a.map((v,i)=>mix(v,b[i],t));
 const rgb = c => 'rgb('+c.map(Math.round).join(',')+')';
-export function createFallback(canvas){
+export function createFallback(canvas,getConfiguration=()=>null){
   const ctx = canvas.getContext('2d',{alpha:false});
   const buffer=document.createElement('canvas'), raster=buffer.getContext('2d');
   let pixels, lastFrame=-Infinity, stars;
@@ -35,15 +36,16 @@ export function createFallback(canvas){
       buffer.width=w; buffer.height=h; pixels=raster.createImageData(w,h);
     }
     const sky=skyAt(lat,lon,date), sun=sky.sun;
+    const lighting=atmosphereLighting(getConfiguration(),sun);
     const e=sun[1],day=smooth(-.13,.16,e),twilight=(.03*smooth(-.309,-.105,e)+.97*smooth(-.105,-.012,e))*(1-smooth(.01,.30,e));
-    const zen=mixColor([2,4,9],[27,88,153],day).map((v,i)=>v+twilight*[22,10,19][i]);
-    const horizon=mixColor(mixColor([11,15,22],[188,209,216],day),[237,146,91],twilight*.57);
-    const sunlight=smooth(-.09,.26,e), light=[.108,.133,.17].map((v,i)=>mix(v,[1.04,1.03,1][i],sunlight)+twilight*[.27,.085,.015][i]);
+    const zen=mixColor([2,4,9],[27,88,153],day).map((v,i)=>v+twilight*[22,10,19][i]*lighting.zenith);
+    const horizon=mixColor(mixColor([11,15,22],[188,209,216],day),[237,146,91],clamp(twilight*.57*lighting.horizon));
+    const sunlight=smooth(-.09,.26,e), light=[.108,.133,.17].map((v,i)=>mix(v,[1.04,1.03,1][i],sunlight)+twilight*[.27,.085,.015][i]*lighting.illumination);
     const moon=sky.moon, md=moon.apparent, ml=moon.light;
     const up=[-md[0]*md[1],1-md[1]*md[1],-md[2]*md[1]];
     const up2=Math.max(1e-8,up.reduce((s,x)=>s+x*x,0));
     const moonCos=Math.cos(moon.angularRadius);
-    for(let i=0;i<3;i++) light[i]+=[.025,.029,.036][i]*moon.moonlight*(1-day);
+    for(let i=0;i<3;i++) light[i]+=[.025,.029,.036][i]*moon.moonlight*lighting.moon*(1-day);
     const dst=pixels.data, fx=projection[0],fy=projection[5],dh=height*(12742000+height);
     let idx=0;
     for(let y=0;y<h;y++){

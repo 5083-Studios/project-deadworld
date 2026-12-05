@@ -1,4 +1,5 @@
 import { skyAt } from '../simulation/sky.js';
+import { atmosphereLighting } from '../simulation/atmosphere-options.js';
 import { soilTexture, starCatalog } from './assets.js';
 
 const landVert = `
@@ -18,6 +19,7 @@ const landFrag = `
   uniform float uVerticalScale;
   uniform vec3 uMoon, uMoonLight, uMoonColor;
   uniform float uMoonRadius, uMoonScale, uMoonlight;
+  uniform vec3 uTwilightStrength;
   uniform vec2 uOffset;
   uniform float uHeight;
   uniform sampler2D uSoil;
@@ -30,9 +32,9 @@ const landFrag = `
     float glow=max(0.,dot(ray,uSun));
     float facing=pow(glow,4.);
     vec3 zenith=mix(vec3(.008,.014,.036),vec3(.105,.346,.60),day);
-    zenith+=vec3(.085,.039,.075)*twilight;
+    zenith+=vec3(.085,.039,.075)*twilight*uTwilightStrength.y;
     vec3 horizon=mix(vec3(.042,.057,.086),vec3(.736,.821,.849),day);
-    horizon=mix(horizon,vec3(.93,.571,.355),twilight*(.38+.56*facing));
+    horizon=mix(horizon,vec3(.93,.571,.355),clamp(twilight*(.38+.56*facing)*uTwilightStrength.x,0.,1.));
     float air=exp(-max(0.,ray.y)*3.5);
     vec3 sky=mix(zenith,horizon,air);
     float b=(R+uHeight)*ray.y;
@@ -44,7 +46,7 @@ const landFrag = `
       vec3 dirt=texture2D(uSoil,pos/4.).rgb;
       float sunlit=smoothstep(-.09,.26,elevation);
       vec3 light=mix(vec3(.108,.133,.17),vec3(1.04,1.03,1.),sunlit);
-      light+=vec3(.27,.085,.015)*twilight;
+      light+=vec3(.27,.085,.015)*twilight*uTwilightStrength.z;
       light+=vec3(.025,.029,.036)*uMoonlight*(1.-day);
       vec3 soil=dirt*light;
       float haze=(1.-exp(-distance*.00017))*.81;
@@ -125,7 +127,7 @@ function program(gl, vs, fs) {
   return result;
 }
 
-export function createRenderer(gl){
+export function createRenderer(gl,getConfiguration=()=>null){
   const land=program(gl,landVert,landFrag),stars=program(gl,starVert,starFrag);
   const triangle=gl.createBuffer(), catalog=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,triangle);
@@ -149,6 +151,7 @@ export function createRenderer(gl){
   }).catch(console.error);
   return function render({projection,transform,lat,lon,date,east,north,height}){
     const sky=skyAt(lat,lon,date);
+    const lighting=atmosphereLighting(getConfiguration(),sky.sun);
     const m=transform;
     gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
     gl.useProgram(land.p);
@@ -162,7 +165,8 @@ export function createRenderer(gl){
     gl.uniform3fv(land.uMoonColor,sky.moon.color);
     gl.uniform1f(land.uMoonRadius,sky.moon.angularRadius);
     gl.uniform1f(land.uMoonScale,sky.moon.verticalScale);
-    gl.uniform1f(land.uMoonlight,sky.moon.moonlight);
+    gl.uniform1f(land.uMoonlight,sky.moon.moonlight*lighting.moon);
+    gl.uniform3f(land.uTwilightStrength,lighting.horizon,lighting.zenith,lighting.illumination);
     gl.uniform1f(land.uHeight,Math.max(.01,height));
     gl.uniform2f(land.uOffset,east%4,north%4);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.uniform1i(land.uSoil,0);
