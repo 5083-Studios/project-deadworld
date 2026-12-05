@@ -1,6 +1,6 @@
 # Terrain elevation pilot
 
-Status: In progress / source acquisition blocked. Owner-approved branch task: issue #6.
+Status: Ten real source packs installed; visual and hardware acceptance pending. Owner-approved branch task: issue #6.
 References: [world data](../architecture/world-data.md), [ADR-002](../architecture/adr/002-offline-data.md), [surface role](../architecture/agents/surface.md).
 
 ## Scope and contracts
@@ -18,7 +18,7 @@ The existing renderers intersect a sphere analytically, and the runtime creates 
 - Local pack manifests specify source URLs, source bytes and SHA-256, pack geometry, byte count, hash, min/max elevation and residual statistics. The reader validates lengths, versions and bounds, then verifies SHA-256 in HTTPS/localhost. It loads up to 32 small pilot packs and retains one 193×193 RGBA preview field; eventual regional streaming is not implemented.
 - The shared field encodes heights at one-metre quantization, linearly interpolated by CPU and GPU. Approximate ray traversal is bounded to 80 increasing steps, 24 km and 10 bisections. Terrain geometry and slope lighting are drawn using the existing soil material. Stars may overlay raised terrain at night because existing star occlusion assumes a spherical horizon. Ray stepping may miss narrow distant ridges; preview resampling, pack-edge discontinuity and lack of physical collision remain limitations. Canvas reduces preview resolution when a pack is active; Quest cost not measured.
 
-## Ten planned source windows (not installed yet)
+## Ten installed source windows
 
 | ID | Latitude | Longitude | Planned area km² |
 |---|---:|---:|---:|
@@ -33,7 +33,7 @@ The existing renderers intersect a sphere analytically, and the runtime creates 
 | australian-outback | -25.2500 | 133.0000 | 255.1 |
 | drakensberg | -29.4000 | 29.3000 | 245.7 |
 
-Planned total area ~2,512 km²; raw binary payload 10×49×3 = 1,470 bytes, excluding manifests and temporary source files. These are geometry and payload calculations, not proof of real source extraction or measured compression. Full planet under 80 MB is a target, not a verified result. 100–200 km deep-ocean cells, a land/coastal mask, variable-band stitching, safe coastal geometry, and a global budget measurement are deferred.
+Installed total area ~2,512 km²; raw binary payload 10×49×3 = 1,470 bytes, excluding manifests and temporary source files. Concatenated payload gzip measures 1,430 bytes. Full planet under 80 MB is a target, not a verified result. 100–200 km deep-ocean cells, a land/coastal mask, variable-band stitching, safe coastal geometry, and a global budget measurement are deferred.
 
 ## Build and test
 
@@ -44,7 +44,7 @@ From repository root, Python 3 standard library only:
 
 The latter obtains and retains ten exact rectangular CSV source subsets in terrain-source/, validates their coordinates and completeness, derives packs, and only publishes the ready manifest after all ten have converted. If provided source CSVs already exist in terrain-source/, omit --download. Keep raw source snapshots outside ordinary Git history; retain their hashes and files for reproducibility. Commit only generated assets/terrain/*.bin and manifest.json after review.
 
-The manifest currently declares status unavailable, with zero packs. Direct download from AWS/NOAA failed with DNS errors, and web subset retrieval/GeoTIFF download was inaccessible. No real elevations or roughness were substituted.
+The owner supplied ten official 15-arc-second ice-surface GeoTIFF tiles in ETOPO_2022_v1_15s.zip. Regional pixel-center windows were extracted locally using Rasterio, with NumPy least-squares plane fitting and the documented roughness encoding. All ten packs are now installed with a ready manifest, source archive and per-tile SHA-256 hashes, CC0-1.0 license metadata, and measured payload size. The GeoTIFF conversion was performed locally; the committed Python converter still expects ERDDAP CSV subsets and does not yet directly ingest GeoTIFFs. Source archive is not committed.
 
 Run:
     python -m unittest discover -s tools/terrain -p 'test_*.py'
@@ -55,9 +55,9 @@ Open localhost:8000, start in debug mode, teleport to each coordinate above, and
 
 ## Task record
 
-- Status: owner-approved scoped scaffolding implemented; real-source acceptance blocked.
+- Status: owner-approved scoped scaffolding and ten real-source packs installed; visual/hardware acceptance pending.
 - In scope: src/world-data/terrain.js and terrain-lookup.js, tools/terrain/build_pilot.py and tests, assets/terrain/manifest.json, terrain-specific additions to src/rendering/webgl.js and canvas.js.
 - Out of scope: runtime depth context, player physics, structures, save format, global ocean/coastline data and full planet conversion. No main changes.
 - Invariants: immutable source packs, explicit unavailable geography, bounded decoder and preview, degrees/metres, fixed generation, no runtime third-party downloads. No new shared contract.
 - Context manifest: AGENTS.md, developers.md, agents/surface.md, world-data.md, ADR-002, foundations.md, lifecycle.md, development.md; src/main.js, src/world.js, src/rendering/webgl.js and canvas.js; relevant issues #4 and #6 and soil review comments. Conservatively estimated initial project retrieval ~18k tokens from character count/4, overall task <60k including code and tool outputs; no unrelated domain specs loaded.
-- Verification: exact committed JS core/test body executed in JS isolate: 13 synthetic assertions passed (including signed heights, wrapped longitude, shared edge, repeatability, invalid bytes, ray and field tests). Both renderer JS bodies and loader parsed in isolate; this is not browser or GLSL verification. Planned geometry independently calculated for all ten regions. Python converter tests committed but not executed from a repository checkout; full HTTP browser and Quest tests not performed. No real-source conversion, compression or actual covered-land measurement completed. Keep issue open.
+- Verification: exact committed JS core/test body executed in JS isolate: 13 synthetic assertions passed (including signed heights, wrapped longitude, shared edge, repeatability, invalid bytes, ray and field tests). Both renderer JS bodies and loader parsed in isolate; this is not browser or GLSL verification. Geometry independently calculated for all ten installed regions. Python converter tests committed but not executed from a repository checkout; full HTTP browser and Quest tests not performed. Real-source conversion completed locally; all ten remote Git blob IDs match locally computed Git blob hashes, and the committed JS decoder/field builder succeeded on all ten corresponding original payloads in isolation. Connector base64 readback re-encodes binary content, so direct raw HTTP byte readback remains unverified. Land coverage is based on selected window geometry, not a separate shoreline mask. Keep issue open.
