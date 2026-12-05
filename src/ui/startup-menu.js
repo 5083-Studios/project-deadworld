@@ -12,6 +12,7 @@ export function initializeStartupMenu({schema,runtime}) {
   const panels=document.createElement('div');panels.className='sandbox-panels';
   fields.append(navigation,panels);
   function selectGroup(selected) {
+    panels.scrollTop=0;
     for(const group of groups) {
       const active=group===selected;
       group.panel.hidden=!active;
@@ -35,6 +36,10 @@ export function initializeStartupMenu({schema,runtime}) {
     tab.setAttribute('aria-controls',fieldset.id);
     const entry={button:tab,panel:fieldset};groups.push(entry);
     tab.onclick=()=>selectGroup(entry);navigation.append(tab);
+    fieldset.append(resetButton('↺ Reset group','Reset group to defaults: '+group.label,()=>{
+      for(const field of group.options) applyField(field.id,field.default);
+      report('Reset '+group.label+' to defaults.');
+    }));
     for(const field of group.options) {
       const row=document.createElement('div'), label=document.createElement('label');
       row.className='sandbox-field';
@@ -74,10 +79,6 @@ export function initializeStartupMenu({schema,runtime}) {
       }));
       fieldset.append(row);
     }
-    fieldset.append(resetButton('↺ Reset group','Reset group to defaults: '+group.label,()=>{
-      for(const field of group.options) applyField(field.id,field.default);
-      report('Reset '+group.label+' to defaults.');
-    }));
     panels.append(fieldset);
   }
   selectGroup(groups[0]);
