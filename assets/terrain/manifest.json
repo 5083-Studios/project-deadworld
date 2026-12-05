@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "generatorVersion": 1,
+  "status": "unavailable",
+  "source": "NOAA NCEI ETOPO 2022 15 arc-second ice surface (planned source; no samples retrieved)",
+  "sourceDataset": "ETOPO_2022_v1_15s",
+  "packs": [],
+  "payloadBytes": 0
+}
