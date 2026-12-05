@@ -9,6 +9,13 @@ export function initializeStartupMenu({schema,runtime}) {
   const inputs=new Map();
   let importing=false;
   const report=message=>{feedback.textContent=message;};
+  function resetButton(label,accessibleLabel,onReset) {
+    const button=document.createElement('button');
+    button.type='button';button.textContent=label;
+    button.setAttribute('aria-label',accessibleLabel);
+    button.onclick=onReset;
+    return button;
+  }
   for(const group of schema.definitions) {
     const fieldset=document.createElement('fieldset'), legend=document.createElement('legend');
     legend.textContent=group.label;fieldset.append(legend);
@@ -41,15 +48,25 @@ export function initializeStartupMenu({schema,runtime}) {
         }
         row.append(label,input,description);inputs.set(field.id,{field,input});
       }
+      row.append(resetButton('Reset to default','Reset to default: '+group.label+' / '+field.label,()=>{
+        applyField(field.id,field.default);
+        report('Reset '+group.label+' / '+field.label+' to default.');
+      }));
       fieldset.append(row);
     }
+    fieldset.append(resetButton('Reset group to defaults','Reset group to defaults: '+group.label,()=>{
+      for(const field of group.options) applyField(field.id,field.default);
+      report('Reset '+group.label+' to defaults.');
+    }));
     fields.append(fieldset);
   }
+  function applyField(id,value) {
+    const {field,input,update}=inputs.get(id);
+    if(field.type==='boolean')input.checked=value;else input.value=String(value);
+    update?.();
+  }
   function apply(values) {
-    for(const [id,{field,input,update}] of inputs) {
-      if(field.type==='boolean')input.checked=values[id];else input.value=String(values[id]);
-      update?.();
-    }
+    for(const id of inputs.keys()) applyField(id,values[id]);
   }
   function draft() {
     return Object.fromEntries([...inputs].map(([id,{field,input}])=>[id,
