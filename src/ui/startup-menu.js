@@ -35,11 +35,13 @@ export function initializeStartupMenu({schema,runtime}) {
     const tab=document.createElement('button');tab.type='button';tab.textContent=group.label;
     tab.setAttribute('aria-controls',fieldset.id);
     const entry={button:tab,panel:fieldset};groups.push(entry);
-    tab.onclick=()=>selectGroup(entry);navigation.append(tab);
-    fieldset.append(resetButton('↺ Reset group','Reset group to defaults: '+group.label,()=>{
+    tab.onclick=()=>selectGroup(entry);
+    const groupRow=document.createElement('div');groupRow.className='sandbox-group-row';
+    groupRow.append(tab,resetButton('↺','Reset group to defaults: '+group.label,()=>{
       for(const field of group.options) applyField(field.id,field.default);
       report('Reset '+group.label+' to defaults.');
     }));
+    navigation.append(groupRow);
     for(const field of group.options) {
       const row=document.createElement('div'), label=document.createElement('label');
       row.className='sandbox-field';
