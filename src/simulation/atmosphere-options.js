@@ -1,8 +1,9 @@
 // Relative presentation strengths, not physical irradiance or atmospheric coefficients.
 const defaultStrength = 100;
-const strength = (id, label, description, max = 300) => Object.freeze({
+const defaultMoonStrength = 300;
+const strength = (id, label, description, max = 300, defaultValue = defaultStrength) => Object.freeze({
   id:`atmosphere.${id}`, label, description, type:'number',
-  default:defaultStrength, min:0, max, step:1, units:'%'
+  default:defaultValue, min:0, max, step:1, units:'%'
 });
 const twilightOptions = period => {
   const name = period === 'dawn' ? 'Dawn' : 'Dusk';
@@ -17,14 +18,14 @@ export const atmosphereOptionGroup = Object.freeze({
   options:Object.freeze([
     ...twilightOptions('dawn'), ...twilightOptions('dusk'),
     strength('moon-illumination','Global moon illumination',
-      'Scale environmental moonlight, without changing the Moon disk, phase or position.',1000)
+      'Scale environmental moonlight, without changing the Moon disk, phase or position.',1000,defaultMoonStrength)
   ])
 });
 
 // Read the caller's latest configuration, never mutate or retain it. Null is the
 // pre-start preview; 100% preserves every existing lighting coefficient.
 export function atmosphereLighting(configuration, sun) {
-  const value = id => (configuration?.[`atmosphere.${id}`] ?? defaultStrength)/100;
+  const value = id => (configuration?.[`atmosphere.${id}`] ?? (id === 'moon-illumination' ? defaultMoonStrength : defaultStrength))/100;
   // East-positive solar direction distinguishes the rising and setting halves.
   // Blend close to a meridian transit so unequal settings cannot cause a hard
   // lighting jump at polar latitudes where twilight can persist through transit.
