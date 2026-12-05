@@ -112,7 +112,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
   }
   async function activate(handle,signal,latestConfirmed) {
     abortCheck(signal);
-    await ensureController(signal);
+    await ensureController(signal,{latestConfirmed});
     abortCheck(signal);
     const reservation=await storage.pin(handle);
     try {
@@ -144,7 +144,9 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       const response=await networkResponse(fetchImpl,url,{signal:controller.signal,
         redirect:'error',cache:'no-store'});
       const manifest=await readManifest(response,controller.signal);
-      return await validateReleaseManifest(manifest,cryptoImpl);
+      const validated=await validateReleaseManifest(manifest,cryptoImpl);
+      abortCheck(controller.signal);
+      return validated;
     } catch(error) {
       if(controller.signal.aborted && !signal.aborted) throw fail('network','Manifest check timed out');
       throw error;
@@ -211,25 +213,28 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
 
 // Browser-only registration helper. Persistence pin() checks protocol compatibility.
 export async function ensureReleaseController(baseUrl,signal,{serviceWorker=globalThis.navigator?.serviceWorker,
-  timeoutMs=30000}={}) {
+  timeoutMs=30000,requireFresh=true}={}) {
   const base=baseOf(baseUrl);
   if(!serviceWorker) throw fail('unavailable','Service worker unavailable');
   abortCheck(signal);
   const script=new URL('release-storage-worker.js',base).href;
+  if(!requireFresh && serviceWorker.controller?.scriptURL===script) return;
   let timer;
   let change,abort;
+  let registrationReady=false;
   try {
-    await Promise.race([
-      new Promise((resolve,reject)=>{
+    await new Promise((resolve,reject)=>{
         timer=setTimeout(()=>reject(fail('routing','Worker control timed out')),timeoutMs);
         abort=()=>reject(fail('cancelled','Release check cancelled'));
         signal.addEventListener('abort',abort,{once:true});
-        change=()=>{if(serviceWorker.controller?.scriptURL===script) resolve();};
+        change=()=>{if(registrationReady && serviceWorker.controller?.scriptURL===script) resolve();};
         serviceWorker.addEventListener('controllerchange',change);
         serviceWorker.register(script,{type:'module',scope:base.href,updateViaCache:'none'})
-          .then(registration=>registration.update()).then(change,reject);
-      })
-    ]);
+          .then(async registration=>{
+            if(requireFresh && registration.active) await registration.update();
+            registrationReady=true;change();
+          }).catch(reject);
+    });
     abortCheck(signal);
   } finally {
     clearTimeout(timer);
