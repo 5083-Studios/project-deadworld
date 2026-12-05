@@ -11,7 +11,7 @@ for(const m of materials.slice(1)){
  assert(m.color.length===3&&m.color.every(x=>Number.isInteger(x)&&x>=0&&x<=255),'color '+m.id);
  assert(m.weights.length===4&&m.weights.every(x=>x>=0&&x<=1),'recipe '+m.id);
 }
-const lookup=createSoilLookup();
+const lookup=createSoilLookup(pilotZones,shoreZones,null);
 for(const [i,z] of pilotZones.entries()){
  const region=lookup(z.lat,z.lon);
  assert(materialAt(region,0,0)===materialIndex[expected[i]],z.city);
@@ -24,8 +24,8 @@ assert(materialAt(null,0,0)===0,'no map');
 const cairo=pilotZones[4],cr=lookup(cairo.lat,cairo.lon);
 assert(materialAt(cr,-.49*cr.map.sizeX,-.25*cr.map.sizeY)===0,'Cairo clipped edge');
 const z=pilotZones[0],shore={soilId:'shore-sand',ring:z.ring};
-assert(materialAt(createSoilLookup([z],[shore])(z.lat,z.lon),0,0)===materialIndex['shore-sand'],'shore priority');
-assert(materialAt(createSoilLookup([z],[shore,{...shore,soilId:'shore-rocky'}])(z.lat,z.lon),0,0)===0,'ambiguous shore');
+assert(materialAt(createSoilLookup([z],[shore],null)(z.lat,z.lon),0,0)===materialIndex['shore-sand'],'shore priority');
+assert(materialAt(createSoilLookup([z],[shore,{...shore,soilId:'shore-rocky'}],null)(z.lat,z.lon),0,0)===0,'ambiguous shore');
 assert(shoreZones.length===0,'no fabricated shores');
 const mips=buildPatternMips(),b=buildSoilPattern();
 assert(mips.length===9&&mips.at(-1).length===4,'mip chain');
