@@ -1,3 +1,5 @@
+import { moonAt } from './moon.js';
+
 const rad = Math.PI / 180;
 
 const daysFromJ2000 = date => date.getTime() / 86400000 - 10957.5;
@@ -46,5 +48,6 @@ export function skyAt(lat, lon, date) {
   const apparentSun = [sun[0]*scale, Math.sin(apparent), sun[2]*scale];
   // Scaling the vertical chord near the horizon reproduces differential refraction across the disk.
   const verticalScale = 1 + (2*radius/(top-bottom)-1)*Math.pow(Math.cos(altitude),2);
-  return {sun, apparentSun, verticalScale, stars:[...precess([1,0,0]),...precess([0,1,0]),...precess([0,0,1])]};
+  const moon=moonAt(d,v=>localVector(v,eqToLocal),sun,ecliptic,obliquity,apparentAltitude);
+  return {sun, apparentSun, verticalScale, moon, stars:[...precess([1,0,0]),...precess([0,1,0]),...precess([0,0,1])]};
 }
