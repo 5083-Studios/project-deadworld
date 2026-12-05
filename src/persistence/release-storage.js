@@ -111,7 +111,7 @@ export function createReleaseStorage({
   const namespace='deadworld-release-v1:'+base.href;
   const internal=new URL('__deadworld_release_storage_v1__/',base).href;
   const releasePrefix=new URL('releases/',base).href;
-  const blobKey=digest=>internal+'blob/'+digest;
+  const blobKey=file=>internal+'blob/'+file.sha256+'/'+file.bytes;
   const commitKey=id=>internal+'commit/'+id;
   const pinKey=id=>internal+'pin/'+id;
   const workerUrl=new URL('release-storage-worker.js',base).href;
@@ -155,14 +155,14 @@ export function createReleaseStorage({
   }
   async function complete(cache,manifest,signal) {
     for(const file of manifest.files) {
-      if(!await verifyResponse(await cache.match(blobKey(file.sha256)),file,signal)) return false;
+      if(!await verifyResponse(await cache.match(blobKey(file)),file,signal)) return false;
     }
     return true;
   }
   async function removeOrphans(cache) {
-    const referenced=new Set((await records(cache)).flatMap(r=>r.manifest.files.map(f=>f.sha256)));
+    const referenced=new Set((await records(cache)).flatMap(r=>r.manifest.files.map(blobKey)));
     for(const key of await cache.keys()) {
-      if(key.url.startsWith(internal+'blob/') && !referenced.has(key.url.slice((internal+'blob/').length))) await cache.delete(key);
+      if(key.url.startsWith(internal+'blob/') && !referenced.has(key.url)) await cache.delete(key);
     }
   }
   async function getInstalled(releaseId) {
@@ -182,7 +182,7 @@ export function createReleaseStorage({
   async function stage(cache,manifest,file,fetchFile,signal) {
     const url=fileUrl(manifest.releaseId,file.path);
     let response;
-    try {response=await fetchFile(file,{url,signal});}
+    try {response=await fetchFile(file,{url,signal,headers:{'X-Deadworld-Release-Download':'1'}});}
     catch(error) {checkAbort(signal);throw failure('network','Release download failed: '+file.path,error);}
     checkAbort(signal);
     if(!response || response.status!==200 || response.url!==url || response.redirected ||
@@ -211,7 +211,7 @@ export function createReleaseStorage({
     }),signal?{signal}:{});
     // Only a verified, completed stream may be referenced by a commit record.
     // Remove a damaged entry first; it cannot be used by any verified release.
-    const key=blobKey(file.sha256);
+    const key=blobKey(file);
     await cache.delete(key);
     try {await cache.put(key,new Response(stream));}
     catch(error) {
@@ -243,7 +243,7 @@ export function createReleaseStorage({
       try {
         for(const file of manifest.files) {
           checkAbort(signal);
-          if(!await verifyResponse(await cache.match(blobKey(file.sha256)),file,signal)) {
+          if(!await verifyResponse(await cache.match(blobKey(file)),file,signal)) {
             await stage(cache,manifest,file,fetchFile,signal);
           }
           bytesDone+=file.bytes;
@@ -324,7 +324,7 @@ export function createReleaseStorage({
       return await locked(async cache=>{
         const item=await record(cache,route.id);
         const file=item?.manifest.files.find(f=>f.path===route.path);
-        if(!file || !await verifyResponse(await cache.match(blobKey(file.sha256)),file)) return unavailable();
+        if(!file || !await verifyResponse(await cache.match(blobKey(file)),file)) return unavailable();
         if(request.mode==='navigate') {
           if(route.path!==item.manifest.entryPath || !route.token ||
             !/^[a-f0-9-]{36}$/.test(route.token) || !resultingClientId) return unavailable();
@@ -338,7 +338,7 @@ export function createReleaseStorage({
         const headers={'Content-Type':mime(file.path),'Content-Length':String(file.bytes),
           'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
         if(request.method==='HEAD') return new Response(null,{headers});
-        const response=await cache.match(blobKey(file.sha256));
+        const response=await cache.match(blobKey(file));
         if(!response) return unavailable();
         // Full response (200) is valid even when Range was requested; no unchecked partial bytes.
         return new Response(response.body,{headers});
