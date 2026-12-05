@@ -1,10 +1,13 @@
 import { createRenderer } from './rendering/webgl.js';
 import { createFallback } from './rendering/canvas.js';
-import { earthTime } from './simulation/clock.js';
-(() => {
+import { createEarthTime } from './simulation/clock.js';
+import { createStartupGate } from './startup.js';
+export function createWorld({validateFinalizedConfiguration} = {}) {
   'use strict';
   const el = id => document.getElementById(id);
   const canvas = el('world'), enter = el('enter'), status = el('status');
+  const gate = createStartupGate({validateFinalizedConfiguration});
+  enter.disabled = true;
   const gl = canvas.getContext('webgl', {alpha:false, antialias:false, depth:false, stencil:false});
   const show = (node, text) => { if (node && node.textContent !== text) node.textContent = text; };
   if (!gl) {
@@ -13,7 +16,12 @@ import { earthTime } from './simulation/clock.js';
   }
   let render;
   try { render = gl ? createRenderer(gl) : createFallback(canvas); }
-  catch (error) { show(status, 'World renderer failed: ' + error.message); enter.disabled = true; return; }
+  catch (error) {
+    show(status, 'World renderer failed: ' + error.message);
+    return Object.freeze({startGame:()=>({ok:false,reason:'renderer-unavailable'}),
+      isStarted:gate.isStarted,isDebugEnabled:gate.isDebugEnabled,getConfiguration:gate.getConfiguration,
+      debugTeleport:()=>false});
+  }
 
   const rad = Math.PI / 180, radius = 6371000;
   const walk = 1.4, car = 200 / 3.6;
@@ -26,9 +34,7 @@ import { earthTime } from './simulation/clock.js';
   const decl = 0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)-0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
   const sunsetHour = Math.acos(-Math.tan(latitude)*Math.tan(decl));
   const epoch = midnight + (720-4*longitude/rad-eq+4*sunsetHour/rad-18)*60000;
-  const start = performance.now();
-
-  earthTime.start(epoch,start);
+  const earthTime = createEarthTime(epoch,gate.isDebugEnabled);
   let yaw = 2*Math.PI-Math.acos(Math.sin(decl)/Math.cos(latitude));
   let pitch = -0.06, speed = 0, lastTime = null, session = null, space = null, floorOffset = 0;
   let xrYaw = yaw, signedHeading = yaw, displayTick = -Infinity;
@@ -45,14 +51,14 @@ import { earthTime } from './simulation/clock.js';
     return Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
   }
   function teleport(lat,lon) {
-    if(!validLocation(lat,lon)) return false;
+    if(!gate.isDebugEnabled() || !validLocation(lat,lon)) return false;
     latitude=lat*rad; longitude=lon*rad;
     east=0; north=0; speed=0; pressed.clear(); displayTick=-Infinity;
     roomAnchor=trackedHead && {...trackedHead};
     return true;
   }
   window.addEventListener('earthwalk-teleport',event=>{
-    if(event.detail) teleport(event.detail.lat,event.detail.lon);
+    if(gate.isDebugEnabled() && event.detail) teleport(event.detail.lat,event.detail.lon);
   });
   function pressPadKey(lon,solar){
     if(keypad.mode!=='teleport'){
@@ -164,6 +170,7 @@ import { earthTime } from './simulation/clock.js';
     return [nextLat, Math.atan2(Math.sin(nextLon),Math.cos(nextLon)), finalBearing-bearing];
   }
   function move(right, forward, heading, dt) {
+    if(!gate.isStarted()) return;
     const magnitude = Math.hypot(right,forward), scale = magnitude>car ? car/magnitude : 1;
     speed = magnitude*scale;
     const dx = (right*Math.cos(heading)+forward*Math.sin(heading))*dt*scale;
@@ -173,6 +180,7 @@ import { earthTime } from './simulation/clock.js';
     if (session) xrYaw+=turn; else yaw+=turn;
   }
   function elapsed(time) {
+    if(!gate.isStarted()) return 0;
     const dt = lastTime===null ? 0 : Math.max(0,time-lastTime)/1000;
     lastTime=time;
     return dt;
@@ -212,7 +220,7 @@ import { earthTime } from './simulation/clock.js';
     };
   }
   function info(time,date,lat,lon) {
-    if(time-displayTick<180) return;
+    if(!gate.isDebugEnabled() || time-displayTick<180) return;
     displayTick=time;
     const la=fmt(lat,'N','S'), lo=fmt(lon,'E','W');
     const coord=la+'   '+lo, instruments=readInstruments(date,signedHeading);
@@ -237,8 +245,10 @@ import { earthTime } from './simulation/clock.js';
     const x=Number(pressed.has('KeyD')||pressed.has('ArrowRight'))-Number(pressed.has('KeyA')||pressed.has('ArrowLeft'));
     const y=Number(pressed.has('KeyW')||pressed.has('ArrowUp'))-Number(pressed.has('KeyS')||pressed.has('ArrowDown'));
     const factor=(pressed.has('ShiftLeft')||pressed.has('ShiftRight')?car:walk)/Math.max(1,Math.hypot(x,y));
-    move(x*factor,y*factor,yaw,dt);
-    signedHeading=yaw;
+    if(gate.isDebugEnabled()) {
+      move(x*factor,y*factor,yaw,dt);
+      signedHeading=yaw;
+    }
     const cp=Math.cos(pitch),sp=Math.sin(pitch),f=1/Math.tan(32*rad);
     const transform=rotate([1,0,0,0,0,cp,sp,0,0,-sp,cp,0,0,1.65,0,1],yaw);
     const projection=new Float32Array([f*h/w,0,0,0,0,f,0,0,0,0,-1.0001,-1,0,0,-.10001,0]);
@@ -251,9 +261,9 @@ import { earthTime } from './simulation/clock.js';
     info(time,date,latitude,longitude);
   }
   let drag=null;
-  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};});
+  canvas.addEventListener('pointerdown',e=>{if(!gate.isDebugEnabled())return;canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};});
   canvas.addEventListener('pointermove',e=>{
-    if(!drag||e.pointerId!==drag.id)return;
+    if(!gate.isDebugEnabled()||!drag||e.pointerId!==drag.id)return;
     yaw+=(e.clientX-drag.x)*0.004; pitch=Math.max(-1.53,Math.min(1.53,pitch-(e.clientY-drag.y)*0.004));
     drag.x=e.clientX;drag.y=e.clientY;
   });
@@ -261,7 +271,7 @@ import { earthTime } from './simulation/clock.js';
   const keys=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'];
   const isField=target=>target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target?.tagName);
   document.addEventListener('focusin',e=>{if(isField(e.target))pressed.clear();});
-  window.addEventListener('keydown',e=>{if(!isField(e.target)&&keys.includes(e.code)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();pressed.add(e.code);}});
+  window.addEventListener('keydown',e=>{if(gate.isDebugEnabled()&&!isField(e.target)&&keys.includes(e.code)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();pressed.add(e.code);}});
   window.addEventListener('keyup',e=>pressed.delete(e.code));
   window.addEventListener('blur',()=>{pressed.clear();lastTime=null;});
   document.addEventListener('visibilitychange',()=>{pressed.clear();lastTime=null;});
@@ -352,7 +362,7 @@ import { earthTime } from './simulation/clock.js';
   }
   function xrFrame(time,frame) {
     const active=frame.session;
-    if(active!==session) return;
+    if(active!==session || !gate.isStarted()) return;
     active.requestAnimationFrame(xrFrame);
     const pose=frame.getViewerPose(space),dt=elapsed(time);
     if(!pose||active.visibilityState!=='visible')return;
@@ -365,7 +375,7 @@ import { earthTime } from './simulation/clock.js';
     }
     let center=anchored(raw);
     const current=destination(latitude,longitude,center[12],-center[14]);
-    const editing=menuInput(active.inputSources,current[0],current[1],earthTime.now(time));
+    const editing=gate.isDebugEnabled() && menuInput(active.inputSources,current[0],current[1],earthTime.now(time));
     center=anchored(raw);
     const heading=Math.hypot(center[8],center[10])>.001 ? Math.atan2(-center[8],center[10]) : signedHeading;
     let right=0,forward=0;
@@ -386,10 +396,11 @@ import { earthTime } from './simulation/clock.js';
       const transform=anchored(view.transform.matrix);
       render({projection:view.projectionMatrix,transform,lat:lat/rad,lon:lon/rad,date,
         east:east+transform[12],north:north-transform[14],height:Math.max(.02,floorOffset+transform[13])});
-      hud.draw(view,pose);
+      if(gate.isDebugEnabled() && hud) hud.draw(view,pose);
     }
   }
   async function begin() {
+    if(!gate.isStarted() || !gl || enter.disabled) return;
     if(session){await session.end();return;}
     if(!navigator.xr){show(status,'Open this world in Meta Quest Browser to enter VR.');return;}
     enter.disabled=true;
@@ -407,7 +418,8 @@ import { earthTime } from './simulation/clock.js';
       catch {space=await active.requestReferenceSpace('local');floorOffset=1.65;}
       const layer=new XRWebGLLayer(active,gl,{alpha:false,antialias:false,depth:false,stencil:false});
       active.updateRenderState({baseLayer:layer});
-      hud ||= makeHud();displayTick=-Infinity;
+      if(gate.isDebugEnabled()) hud ||= makeHud();
+      displayTick=-Infinity;
       show(enter,'Exit VR');show(status,'Immersive VR');enter.disabled=false;
       active.requestAnimationFrame(xrFrame);
     }catch(error){
@@ -415,6 +427,17 @@ import { earthTime } from './simulation/clock.js';
       show(status,'VR session could not start. '+error.message);enter.disabled=false;
     }
   }
+  function startGame(finalizedConfiguration) {
+    const result = gate.startGame(finalizedConfiguration);
+    if(!result.ok) return result;
+    // The clock starts at the scenario epoch, not the time spent in the menu.
+    earthTime.begin(performance.now());
+    pressed.clear(); drag=null; lastTime=null; displayTick=-Infinity;
+    enter.disabled = !gl;
+    return result;
+  }
   enter.addEventListener('click',begin);
   desktopRequest=requestAnimationFrame(desktop);
-})();
+  return Object.freeze({startGame,isStarted:gate.isStarted,isDebugEnabled:gate.isDebugEnabled,
+    getConfiguration:gate.getConfiguration,debugTeleport:teleport});
+}
