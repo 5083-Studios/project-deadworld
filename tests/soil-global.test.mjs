@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {decodeAtlas,atlasCell,WIDTH,HEIGHT} from '../src/world-data/soil-global.js';
-import {createSoilLookup,globalMaterialAt,materialAt} from '../src/world-data/soil-lookup.js';
+import {createSoilLookup,globalMaterialAt,materialAt,soilDestination} from '../src/world-data/soil-lookup.js';
 import {pilotZones} from '../src/world-data/soil-pilot-data.js';
 import {materialIndex} from '../src/world-data/soil-appearance.js';
 const root=new URL('../assets/soil/',import.meta.url);
@@ -12,6 +12,12 @@ for(const b of atlas){assert.ok((b&63)>=1&&(b&63)<=32);if(b&128)inferred++;}
 assert.equal(inferred,manifest.inferredCells);
 assert.equal(atlas.length,WIDTH*HEIGHT);
 assert.equal(manifest.unassignedCells,0);
+const [eastLat,eastLon]=soilDestination(60,0,1000,0);
+assert.ok(Math.abs(eastLat-60)<.00001);
+assert.ok(Math.abs(eastLon-.0179864)<.00001);
+const [polarLat,polarLon]=soilDestination(90,0,1000,0);
+assert.ok(Math.abs(polarLat-89.9910068)<.00001);
+assert.ok(Math.abs(polarLon-90)<.00001);
 const lookup=createSoilLookup(undefined,undefined,atlas);
 for(const [lat,lon] of [[0,0],[0,180],[0,-180],[90,0],[-90,0],[89.999,179.999],[-89.999,-179.999],...pilotZones.map(z=>[z.lat,z.lon])]){
   assert.equal(atlasCell(atlas,lat,lon),atlasCell(atlas,lat,lon+360));

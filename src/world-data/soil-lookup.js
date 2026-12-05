@@ -59,11 +59,11 @@ export function materialAt(region,eastMetres,northMetres){
 // A 32 km tangent window covers the visible ground horizon at current player heights.
 // Great-circle destinations avoid antimeridian/polar singularities.
 const R=6371000,RAD=Math.PI/180,SIZE=32000,RECENTER=1000;
-function destination(lat,lon,east,north){
+export function soilDestination(lat,lon,east,north){
   const distance=Math.hypot(east,north);
   if(distance===0)return [lat,wrap(lon)];
   const a=lat*RAD,b=lon*RAD,arc=distance/R,br=Math.atan2(east,north);
-  const y=Math.cos(a)*Math.sin(arc)*Math.sin(br);
+  const y=Math.sin(arc)*Math.sin(br);
   const x=Math.cos(a)*Math.cos(arc)-Math.sin(a)*Math.sin(arc)*Math.cos(br);
   const z=Math.sin(a)*Math.cos(arc)+Math.cos(a)*Math.sin(arc)*Math.cos(br);
   return [Math.atan2(z,Math.hypot(x,y))/RAD,wrap((b+Math.atan2(y,x))/RAD)];
@@ -97,10 +97,10 @@ export function createSoilLookup(zones=pilotZones,shores=shoreZones,atlas=global
     if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90)return null;
     lon=wrap(lon);
     let delta=cached?offset(cached.lat,cached.lon,lat,lon):null;
-    if(!delta||delta.distance>RECENTER){
+    if(!delta||delta.distance>RECENTER||Math.abs(wrap(lon-cached.lon))>.1){
       const pixels=new Uint8Array(MAP_SIZE*MAP_SIZE);
       for(let y=0;y<MAP_SIZE;y++)for(let x=0;x<MAP_SIZE;x++){
-        const [a,b]=destination(lat,lon,((x+.5)/MAP_SIZE-.5)*SIZE,((y+.5)/MAP_SIZE-.5)*SIZE);
+        const [a,b]=soilDestination(lat,lon,((x+.5)/MAP_SIZE-.5)*SIZE,((y+.5)/MAP_SIZE-.5)*SIZE);
         pixels[y*MAP_SIZE+x]=globalMaterialAt(atlas,a,b,zones,shores);
       }
       cached={lat,lon,pixels,sizeX:SIZE,sizeY:SIZE};

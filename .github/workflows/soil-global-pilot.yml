@@ -4,6 +4,9 @@ on:
     branches: [surface/soil-pilot]
     paths: [tools/soil/build_global_soil.py, .github/workflows/soil-global-pilot.yml]
   workflow_dispatch:
+concurrency:
+  group: soil-global-pilot
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
