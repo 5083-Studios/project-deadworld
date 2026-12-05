@@ -5,12 +5,12 @@ Project owner authorizes scope and significant decisions. Roles below are stable
 | Role tag | Developer / role specification | Responsibility |
 |---|---|---|
 | `agent:architect` | [Software Architect](agents/architect.md) | Architecture, technical contracts, ADRs, ownership and cross-domain reviews; no production implementation |
-| `agent:ui` | [UI Developer](agents/ui.md) | Menus, interface presentation, sandbox configuration interface and presets (ADR-004); not gameplay option semantics |
+| `agent:ui` | [UI Developer](agents/ui.md) | Menus, interface presentation, sandbox configuration interface and presets (ADR-004); launcher/update presentation; not gameplay option semantics |
 | `agent:planetary` | [Planetary Systems Developer](agents/planetary.md) | Sun, moon, sky, astronomical calculations and environmental illumination; consumes simulation time |
-| `agent:runtime` | [Game Runtime Developer](agents/runtime.md) | Bootstrap, shutdown, simulation clock, global pause/resume, game loop, scheduling, dependency wiring, lifecycle coordination and runtime debug enforcement |
+| `agent:runtime` | [Game Runtime Developer](agents/runtime.md) | Bootstrap, shutdown, simulation clock, global pause/resume, game loop, scheduling, dependency wiring, lifecycle coordination, runtime debug enforcement, game launcher, release packaging, hosting and deployment |
 | `agent:surface` | [World Surface Developer](agents/surface.md) | Terrain, surface rendering, geographic data ingestion, spatial queries, streets, water bodies, geographic metadata, building footprints and placement, surface streaming |
 | `agent:structures` | [Buildings & Structures Developer](agents/structures.md) | Building generation, exteriors and interiors, structural rendering and collision geometry, materialization, damage, reconstruction and persistent structural state; not general physics, furniture, loot or persistence infrastructure |
-| `agent:persistence` | [Persistence & Storage Developer](agents/persistence.md) | Shared world-save coordination, serialization, portable save formats, durable storage adapters, inactive-state storage/retrieval, integrity and recovery; not domain state or simulation rules |
+| `agent:persistence` | [Persistence & Storage Developer](agents/persistence.md) | Shared world-save coordination, serialization, portable save formats, durable storage adapters, inactive-state storage/retrieval, local release-package storage, integrity and recovery; not domain state or simulation rules |
 
 Runtime coordination does not grant ownership of domain rules, rendering internals, UI presentation or save formats. Existing mixed-responsibility files require coordination before editing another role's code. Other unassigned domains remain unassigned until the project owner designates a developer. The linked role specifications define approved scope; they do not authorize implementation. Use the [common project bootstrap](agents/README.md) with the exact role tag.
 

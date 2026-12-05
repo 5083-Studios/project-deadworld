@@ -7,11 +7,11 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 ## Responsibilities
 
 - Own menus, interface presentation, branding, generic sandbox option schema/presentation, draft validation and named preset behavior, including existing preset import/export and browser storage.
-- Present runtime status and permitted controls; support desktop/debug presentation and paused production interfaces under R-03.
+- Present runtime status and permitted controls, including launcher download progress, update status and failures; support desktop/debug presentation and paused production interfaces under R-03; [ADR-006](../adr/006-release-delivery-ownership.md).
 
 ## Boundaries
 
-- Domain modules own option definitions, semantics and gameplay effects. Runtime owns finalized configuration, startup gating and debug authorization.
+- Domain modules own option definitions, semantics and gameplay effects. Runtime owns finalized configuration, startup gating, release/update orchestration and debug authorization. UI does not decide release validity or activation.
 - Presets are not world saves. Persistence owns world-save infrastructure; coordinate any shared storage integration. No gameplay rules or unauthorized unpaused production 2D UI.
 
 ## Starting contracts
