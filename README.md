@@ -1,6 +1,6 @@
 # Project Deadworld
 
-Earthwalk is an Earth-scale browser simulation with desktop and WebXR controls. The application uses native JavaScript modules and runs directly from static files.
+Project Deadworld is an Earth-scale browser simulation with desktop and WebXR controls. The application uses native JavaScript modules and runs directly from static files.
 
 ## Run locally
 
@@ -17,6 +17,8 @@ From the repository root, run `python -m http.server 8000` and open http://local
 | `src/rendering/` | WebGL renderer, Canvas fallback and shared asset URLs |
 | `src/ui/` | Startup menu, sandbox schema and presets, desktop controls and coordinate entry |
 | `assets/` | Ground textures and astronomical catalogs with their license |
+
+The player-facing project name is defined once as `PROJECT_NAME` in `src/ui/branding.js`. The browser tab and both interface headings use this value.
 
 ## Startup integration (issue #1)
 
