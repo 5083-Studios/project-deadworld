@@ -39,3 +39,7 @@ Use relative ES module imports with explicit file extensions. Keep sky calculati
 ## Architecture
 
 The accepted [architecture baseline](docs/architecture/README.md) defines product requirements, evolutionary module organization, offline-first world data, simulation lifecycle, persistence, and bounded development tasks. See the [architectural decision records](docs/architecture/adr/README.md) and [incremental rollout](docs/architecture/rollout.md). The baseline describes the intended evolution of the prototype, not capabilities already implemented.
+
+## Soil visual pilot
+
+See [global soil atlas pilot](docs/systems/soil-global-pilot.md) for the offline full-world atlas, build instructions and verification limitations. [Soil visual pilot](docs/systems/soil-visual-pilot.md) documents the original ten city test coordinates and the material catalog. The global atlas replaces the city-only coverage when installed; both files are included on the review branch.
