@@ -106,7 +106,12 @@ const landFrag = `
       vec3 base=texture2D(uBlendColor,blendUV).rgb;
       vec4 weights=texture2D(uBlendRecipe,blendUV);
       vec4 pattern=texture2D(uSoilPattern,pos/2.);
-      float shade=clamp(1.+2.*dot(pattern-.5,weights),.35,1.65);
+      // Broader, rotated ground-space patterns survive grazing-angle mip filtering.
+      vec2 rotated=vec2(.8*pos.x+.6*pos.y,-.6*pos.x+.8*pos.y);
+      vec4 medium=texture2D(uSoilPattern,rotated/24.+vec2(.37,.19));
+      vec4 broad=texture2D(uSoilPattern,pos/192.+vec2(.13,.71));
+      float shade=clamp(1.+2.*dot(pattern-.5,weights)
+        +1.5*dot(medium-.5,weights)+1.1*dot(broad-.5,weights),.35,1.65);
       vec3 dirt=base*shade;
       float sunlit=smoothstep(-.09,.26,elevation);
       vec3 light=mix(vec3(.108,.133,.17),vec3(1.04,1.03,1.),sunlit);
