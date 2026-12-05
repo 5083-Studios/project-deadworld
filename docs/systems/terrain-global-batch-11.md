@@ -1,6 +1,6 @@
 # Global terrain ingestion — batch 11
 
-Status: converted and locally verified; batches 08 and 09 upload hashes checked; batches 10 and 11 awaiting owner upload. Global runtime integration pending.
+Status: converted, locally verified and uploaded. All 41 Git SHA-256 blob IDs and sizes match original files. Global runtime integration pending.
 
 Source: NOAA ETOPO 2022 v1 15s ice surface, DOI 10.25921/fd45-gt74, CC0-1.0. Archive SHA-256: af1d2c982b10f33392708161ab994c63158029e4dff3e5adafd1fd17d68d9cfc.
 
