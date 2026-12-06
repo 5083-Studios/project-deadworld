@@ -8,6 +8,19 @@ The current prototype is a browser-based Earth-scale simulation with desktop and
 
 From the repository root, run `python -m http.server 8000` and open http://localhost:8000/. For headset testing, serve the repository root over HTTPS and open it in the Quest browser.
 
+## Test the verified release launcher (issue #7)
+
+Use Node 22, Git and Python 3 from a clean committed checkout:
+
+```sh
+node tools/build-release.mjs ../deadworld-release
+python tools/serve-release.py ../deadworld-release --port 8000
+```
+
+Open http://127.0.0.1:8000/ in a normal desktop browser. The generated site's main URL checks the manifest, installs/verifies the current full-world prototype, displays download progress and opens the original Start/Options screen only after verified worker routing. Reload the **main URL**, not the pinned game URL, to check again. The original repository-root HTTP workflow above is deliberately unchanged for development. Use a fresh output directory for every build. The test origin binds to localhost; a headset needs a separately configured HTTPS origin serving the generated site. No production host or deployment is configured by this change.
+
+See [release build and acceptance](tools/README-release.md#integrated-release-test) for second-release, failure and cache tests and production publication requirements.
+
 ## Project layout
 
 | Location | Responsibility |

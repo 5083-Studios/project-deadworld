@@ -1,0 +1,102 @@
+import { execFileSync } from 'node:child_process';
+import { mkdir, mkdtemp, rename, rm, writeFile, lstat, readFile } from 'node:fs/promises';
+import { dirname, join, resolve, sep } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { generateManifest } from './release-manifest.mjs';
+
+export const launcherFiles=[
+  'launcher.html','release-storage-worker.js','styles/release-loading.css',
+  'src/runtime/release-entry.js','src/runtime/release-launcher.js',
+  'src/persistence/release-storage.js','src/persistence/sha256.js',
+  'src/ui/branding.js','src/ui/release-loading.js'
+];
+const requiredAssets=[
+  'assets/catalogs/stars.bin','assets/catalogs/catalog-license.txt',
+  'assets/soil/soil-global.bin.gz','assets/soil/soil-global.json','assets/soil/LICENSE.md',
+  'assets/textures/soil.jpg','assets/terrain/global-v2/index-v1.json',
+  'src/world-data/soil-pilot-LICENSE.md'
+];
+const tilePrefix='assets/terrain/global-v2/';
+
+// Current full-world prototype closure: game modules, game stylesheet, active
+// catalog/soil/terrain and attribution. No tests, old pilots, source archives,
+// terrain staging manifests or mutable launcher/worker implementation in the release.
+export function releaseInventory(tracked) {
+  const names=new Set(tracked);
+  const shellOnly=new Set(launcherFiles.filter(p=>p!=='src/ui/branding.js'));
+  const modules=tracked.filter(p=>p.startsWith('src/')&&p.endsWith('.js')&&!shellOnly.has(p));
+  const tiles=[];
+  for(let id=0;id<288;id++){
+    const north=Math.floor(id/24)*15-75,west=id%24*15-180;
+    tiles.push(tilePrefix+'etopo_2022_v1_15s_'+(north<0?'s':'n')+
+      String(Math.abs(north)).padStart(2,'0')+(west<0?'w':'e')+
+      String(Math.abs(west)).padStart(3,'0')+'_surface.bin');
+  }
+  const game=['index.html','styles/world.css',...modules,...requiredAssets,...tiles];
+  for(const path of [...game,...launcherFiles,'src/main.js','src/ui/branding.js'])
+    if(!names.has(path)) throw Error('Missing tracked release dependency: '+path);
+  return [...new Set(game)].sort();
+}
+
+function git(root,args,options={}) {
+  return execFileSync('git',args,{cwd:root,...options});
+}
+function clean(root) {
+  if(git(root,['status','--porcelain','--untracked-files=no'],{encoding:'utf8'}).trim())
+    throw Error('Build from a clean committed checkout');
+}
+function checkout(root,target,paths) {
+  // Only selected tracked bytes, with NUL-delimited paths (also works on Windows).
+  git(root,['checkout-index','--prefix='+target.split(sep).join('/')+'/',
+    '--stdin','-z'],{input:paths.join('\0')+'\0'});
+}
+
+export async function buildRelease(root,output) {
+  root=resolve(root);output=resolve(output);
+  clean(root);
+  const commit=git(root,['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+  const tracked=git(root,['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
+  const inventory=releaseInventory(tracked);
+  try {await lstat(output);throw Error('Output already exists; use a new staging directory');}
+  catch(error){if(error.code!=='ENOENT')throw error;}
+  await mkdir(dirname(output),{recursive:true});
+  const work=await mkdtemp(join(dirname(output),'.deadworld-build-'));
+  try {
+    const game=join(work,'game'),site=join(work,'site');
+    await mkdir(game);await mkdir(site);
+    checkout(root,game,inventory);
+    checkout(root,site,launcherFiles);
+    clean(root);
+    if(git(root,['rev-parse','HEAD'],{encoding:'utf8'}).trim()!==commit)
+      throw Error('Source commit changed during build');
+    const manifest=await generateManifest(game,inventory,commit);
+    // Guard against accidentally staging terrain pointer files or an incomplete pack.
+    const index=JSON.parse(await readFile(join(game,tilePrefix,'index-v1.json'),'utf8'));
+    const tileFiles=manifest.files.filter(f=>f.path.startsWith(tilePrefix)&&f.path.endsWith('.bin'));
+    if(index.layout!=='global-block-index-v1'||index.tiles?.length!==288||
+      tileFiles.reduce((sum,f)=>sum+f.bytes,0)!==index.payloadBytes)
+      throw Error('Global terrain package does not match its index');
+    const hashes=new Map(tileFiles.map(f=>[f.path,f.sha256]));
+    for(let id=0;id<288;id++){
+      const north=Math.floor(id/24)*15-75,west=id%24*15-180;
+      const path=tilePrefix+'etopo_2022_v1_15s_'+(north<0?'s':'n')+
+        String(Math.abs(north)).padStart(2,'0')+(west<0?'w':'e')+
+        String(Math.abs(west)).padStart(3,'0')+'_surface.bin';
+      if(hashes.get(path)!==index.tiles[id][0]) throw Error('Terrain hash mismatch: '+path);
+    }
+    await rename(join(site,'launcher.html'),join(site,'index.html'));
+    await mkdir(join(site,'releases'));
+    await rename(game,join(site,'releases',manifest.releaseId));
+    // The pointer is written only after the entire runnable release is staged.
+    await writeFile(join(site,'release-manifest.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
+    await rename(site,output);
+    return manifest;
+  } finally {await rm(work,{recursive:true,force:true});}
+}
+
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
+  if(process.argv.length!==3) throw Error('Usage: node tools/build-release.mjs NEW_OUTPUT_DIRECTORY');
+  const root=fileURLToPath(new URL('../',import.meta.url));
+  const manifest=await buildRelease(root,process.argv[2]);
+  console.log('Staged release '+manifest.releaseId+' ('+manifest.files.length+' verified inventory files)');
+}
