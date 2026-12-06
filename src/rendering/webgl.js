@@ -6,7 +6,7 @@ import { createSoilLookup, MAP_SIZE } from '../world-data/soil-lookup.js';
 import { buildSoilPattern, PATTERN_SIZE } from './soil-pattern.js';
 import { createTerrainLookup } from '../world-data/terrain-lookup.js';
 import { FIELD_SIZE } from '../world-data/terrain.js';
-import { useConstantSurfaceShader, constantSurfaceVertex, constantSurfaceFragment } from './surface-diagnostic.js';
+import { readSurfaceDiagnostic, terrainRenderActive, constantSurfaceVertex, constantSurfaceFragment } from './surface-diagnostic.js';
 
 const landVert = `
   attribute vec2 aPos;
@@ -210,8 +210,10 @@ function program(gl, vs, fs) {
 
 export function createRenderer(gl,getConfiguration=()=>null){
   const land=program(gl,landVert,landFrag),stars=program(gl,starVert,starFrag);
-  const constant=useConstantSurfaceShader(globalThis.location?.search)
+  const diagnostic=readSurfaceDiagnostic(globalThis.location?.search);
+  const constant=diagnostic==='constant'
     ? program(gl,constantSurfaceVertex,constantSurfaceFragment) : null;
+  if(diagnostic==='terrain-off') console.info('[Deadworld Surface diagnostic] terrain-off: spherical ground, soil and sky unchanged; terrain streaming/uploads retained');
   if(constant) console.info('[Deadworld Surface diagnostic] constant fullscreen shader active; stars and HUD unchanged');
   const triangle=gl.createBuffer(), catalog=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,triangle);
@@ -276,7 +278,8 @@ export function createRenderer(gl,getConfiguration=()=>null){
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,f.size,f.size,0,gl.RGBA,gl.UNSIGNED_BYTE,f.pixels);
       uploadedTerrain=f;
     }
-    gl.uniform1f(land.uTerrainActive,terrain?1:0);
+    // Isolate terrain intersection and gradient shading, not field loading or uploads.
+    gl.uniform1f(land.uTerrainActive,terrainRenderActive(terrain,diagnostic));
     gl.uniformMatrix2fv(land.uTerrainAxes,false,terrain?.axes??[1,0,0,1]);
     gl.uniform2f(land.uTerrainOffset,terrain?.x??0,terrain?.y??0);
     gl.uniform2f(land.uTerrainSize,terrain?.field.pack.width??1,terrain?.field.pack.height??1);
