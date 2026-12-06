@@ -20,6 +20,7 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 
 ## Starting contracts
 
+- [Character height contract](../../systems/character.md) for the initial model and eye-level integration (#13).
 - [Requirements](../requirements.md) R-03, R-06–R-07, R-11–R-13; [foundations](../foundations.md) F-01–F-10; [lifecycle](../lifecycle.md); [ADR-004](../adr/004-modular-sandbox-configuration.md) for options.
 - Use focused simulation modules under the existing conventions; introduce system specifications and public contracts as approved features are implemented. No specific physiological model, cadence, fidelity, data schema or gameplay feature is selected by this role.
 - Validate deterministic or explicitly controlled-randomness rules with plain inputs, invariants, rejected mutations, coupled effects, pause and snapshot/restore; test deferred intervals and VR frame-time impact when applicable.

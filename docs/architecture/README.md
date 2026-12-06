@@ -7,8 +7,8 @@ Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a docume
 | Task | Minimum starting documents (plus relevant code and direct contracts) |
 |---|---|
 | Any feature | Repository `AGENTS.md`, developer registry and own role specification, requirements, foundations, development standard, affected system specification |
-| Input, VR, rendering | [Input role](agents/input.md) for player controls, foundations, development standard, applicable input/rendering contracts |
-| Character attributes, physiology, health | [Character role](agents/character.md), foundations, lifecycle, applicable system specifications and direct consumer contracts |
+| Input, VR, rendering | [Input role](agents/input.md) for player controls, foundations, development standard, [character height](../systems/character.md) for eye-level calibration, applicable input/rendering contracts |
+| Character attributes, physiology, health | [Character role](agents/character.md), foundations, lifecycle, [character height](../systems/character.md) and applicable direct consumer contracts |
 | World content, generation, streaming | World data, lifecycle, affected content specifications |
 | Time, decay, save, activation | Lifecycle, applicable state-owner specification |
 | Sandbox options, initialization | [ADR-004](adr/004-modular-sandbox-configuration.md), foundations, lifecycle for persistence, affected system specifications |
@@ -26,6 +26,7 @@ Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a docume
 - [Repository assessment and rollout](rollout.md): observed implementation and bounded migration candidates.
 - [Decision records](adr/README.md): accepted ADRs, not implementation authorizations.
 
+- [Character height](../systems/character.md): height-only draft model and pending runtime/input integration (#13).
 - [Sandbox initialization UI](../systems/sandbox-ui.md): schema, initialization menu and presets.
 - [Release launcher](../systems/release-launcher.md): discovery, activation, UI snapshot and telemetry contracts.
 - [Local release storage](../systems/release-storage.md): install, integrity, pinning and recovery.

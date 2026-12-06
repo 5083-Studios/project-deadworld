@@ -19,6 +19,7 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 
 ## Starting contracts
 
+- [Character height contract](../../systems/character.md) for explicit character dependency wiring (#13).
 - [Foundations](../foundations.md), [lifecycle](../lifecycle.md), [ADR-004](../adr/004-modular-sandbox-configuration.md), [sandbox UI contract](../../systems/sandbox-ui.md), [ADR-006](../adr/006-release-delivery-ownership.md).
 - Current integration entry points: `src/main.js`, `src/startup.js`, `src/world.js` and `src/simulation/clock.js`; mixed files require coordination.
 

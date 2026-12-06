@@ -22,6 +22,7 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 
 ## Starting contracts
 
+- [Character height contract](../../systems/character.md) for anatomical height and eye-level calibration (#13).
 - [Requirements](../requirements.md) R-02, R-03, R-12, R-13; [foundations](../foundations.md) F-01–F-10; [lifecycle](../lifecycle.md); [ADR-004](../adr/004-modular-sandbox-configuration.md) for options.
 - Existing input, movement and camera logic is mixed into `src/world.js`; trace the relevant paths from `src/main.js`. Coordinate with Runtime, UI and affected rendering/surface owners before editing shared files. Extract device adapters into `src/input/` and gameplay rules into simulation modules only when warranted and authorized.
 - Validate device-independent movement rules, pause/debug gates, tracking cancellation, XR session re-entry and desktop behavior as applicable; check Quest comfort/frame time and report headset testing status.
