@@ -35,6 +35,13 @@ Source: [surface handoff #8](https://github.com/5083-Studios/project-deadworld/i
 
 No change to accepted ADRs, ownership, coordinate standard or shared contracts is required by this handoff.
 
+## Verified release delivery follow-up — 2026-12-05
+
+[ADR-007](adr/007-verified-release-delivery.md) records the mechanism approved after the surface handoff; ADR-006 ownership is unchanged. The generated test release now composes runtime launcher, persistence adapter and UI; raw-source development entry remains separate. The audited current prototype inventory is reported as 325 files / 69,506,285 bytes at the integration commit, not a long-term pack size or independently measured build. Runtime reports the owner's local flow working after the Git provenance fix. The storage adapter, launcher and UI code and contracts were inspected; tests were not independently rerun in this architecture review.
+
+- [Launcher](../systems/release-launcher.md), [storage](../systems/release-storage.md), and [release build/acceptance](../../tools/README-release.md) define the current interfaces and evidence. All three manifest validators accept both Git object ID lengths; content hashes remain SHA-256. Transfer telemetry is distinct from verified progress.
+- Real production hosting, cache/header behavior, complete native browser regressions, Quest 2/3 compatibility and memory, two-tab/worker-upgrade behavior, cold offline bootstrap and save/preset survival remain open acceptance gates in [issue #7](https://github.com/5083-Studios/project-deadworld/issues/7). Do not treat local integration or mocked regressions as production acceptance. No new role or global architectural invariant is required.
+
 ## Candidate tasks (not authorized implementation)
 
 The following is an ordered starting backlog, not a fixed release roadmap. Every implementation task still requires its own scoped brief, acceptance checks and explicit authorization. Dependencies listed are only for this sequence. D-01 was completed by owner approval on 2026-12-04; D-02 is the documentation integration in this baseline.

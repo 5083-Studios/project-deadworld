@@ -1,7 +1,7 @@
 # Local release storage (v1)
 
-Status: implemented, browser integration not yet verified. Ownership: `agent:persistence`.
-Decision: [issue #7 architecture approval and handoff](https://github.com/5083-Studios/project-deadworld/issues/7); ADR-006 ownership; R-01, R-02, R-08, R-09; F-03, F-05, F-08, F-10. Runtime owns manifest discovery, hosting, orchestration, compatibility, activation and offline user choice. This module is separate from world saves and UI presets.
+Status: implemented and wired for local test releases; complete native browser/Quest acceptance remains open. Ownership: `agent:persistence`.
+Decision: [issue #7 architecture approval and handoff](https://github.com/5083-Studios/project-deadworld/issues/7); ADR-006 ownership; [ADR-007 delivery mechanism](../architecture/adr/007-verified-release-delivery.md); R-01, R-02, R-08, R-09; F-03, F-05, F-08, F-10. Runtime owns manifest discovery, hosting, orchestration, compatibility, activation and offline user choice. This module is separate from world saves and UI presets.
 
 ## Integration contract
 

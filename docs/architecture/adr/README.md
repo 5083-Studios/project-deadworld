@@ -8,3 +8,4 @@ The three baseline records below were accepted by the project owner on 2026-12-0
 - [ADR-004: Modular sandbox configuration](004-modular-sandbox-configuration.md) — Accepted
 - [ADR-005: Repository-owned agent roles](005-repository-owned-agent-roles.md) — Accepted
 - [ADR-006: Release delivery ownership](006-release-delivery-ownership.md) — Accepted
+- [ADR-007: Verified release delivery and startup](007-verified-release-delivery.md) — Accepted
