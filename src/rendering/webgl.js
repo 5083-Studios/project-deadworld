@@ -6,6 +6,7 @@ import { createSoilLookup, MAP_SIZE } from '../world-data/soil-lookup.js';
 import { buildSoilPattern, PATTERN_SIZE } from './soil-pattern.js';
 import { createTerrainLookup } from '../world-data/terrain-lookup.js';
 import { FIELD_SIZE } from '../world-data/terrain.js';
+import { useConstantSurfaceShader, constantSurfaceVertex, constantSurfaceFragment } from './surface-diagnostic.js';
 
 const landVert = `
   attribute vec2 aPos;
@@ -209,6 +210,9 @@ function program(gl, vs, fs) {
 
 export function createRenderer(gl,getConfiguration=()=>null){
   const land=program(gl,landVert,landFrag),stars=program(gl,starVert,starFrag);
+  const constant=useConstantSurfaceShader(globalThis.location?.search)
+    ? program(gl,constantSurfaceVertex,constantSurfaceFragment) : null;
+  if(constant) console.info('[Deadworld Surface diagnostic] constant fullscreen shader active; stars and HUD unchanged');
   const triangle=gl.createBuffer(), catalog=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,triangle);
   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
@@ -303,8 +307,11 @@ export function createRenderer(gl,getConfiguration=()=>null){
     }
     gl.activeTexture(gl.TEXTURE0);
     gl.bindBuffer(gl.ARRAY_BUFFER,triangle);
-    gl.enableVertexAttribArray(land.aPos);gl.vertexAttribPointer(land.aPos,2,gl.FLOAT,false,0,0);
-    gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(land.aPos);
+    // Preserve normal scene preparation/uploads; substitute only the fullscreen draw.
+    const fullscreen=constant??land;
+    if(constant)gl.useProgram(constant.p);
+    gl.enableVertexAttribArray(fullscreen.aPos);gl.vertexAttribPointer(fullscreen.aPos,2,gl.FLOAT,false,0,0);
+    gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(fullscreen.aPos);
     if(!count || sky.sun[1]>.005) return;
     gl.useProgram(stars.p);
     gl.uniformMatrix3fv(stars.uCatalog,false,sky.stars);
