@@ -17,7 +17,7 @@ async function put(path,data) {
 }
 function git(...args){return execFileSync('git',args,{cwd:root,stdio:'pipe'});}
 try {
-  await mkdir(root);git('init','-q');git('config','user.email','test@example.invalid');git('config','user.name','Fixture');
+  await mkdir(root);git('init','-q','--object-format=sha256');git('config','user.email','test@example.invalid');git('config','user.name','Fixture');
   for(const path of [...launcherFiles,'index.html','styles/world.css','src/main.js',
     'assets/catalogs/stars.bin','assets/catalogs/catalog-license.txt','assets/soil/soil-global.bin.gz',
     'assets/soil/soil-global.json','assets/soil/LICENSE.md','assets/textures/soil.jpg',
@@ -30,6 +30,8 @@ try {
   await put(tileRoot+'batch-manifest.json','staging only');
   await put('tests/ignore.js','not game');git('add','.');git('commit','-qm','fixture');
   const manifest=await buildRelease(root,out);
+  assert.match(manifest.sourceCommit,/^[a-f0-9]{64}$/);
+  assert.equal(manifest.sourceCommit,git('rev-parse','HEAD').toString().trim());
   const stored=JSON.parse(await readFile(join(out,'release-manifest.json'),'utf8'));
   assert.deepEqual(stored,manifest);
   assert.equal(await readFile(join(out,'index.html'),'utf8'),'launcher.html');

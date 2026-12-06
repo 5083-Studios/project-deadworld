@@ -18,6 +18,13 @@ try {
   assert.deepEqual(first.files, expected);
   assert.equal(first.releaseId, createHash('sha256').update(JSON.stringify(expected)).digest('hex'));
   assert.equal((await generateManifest(root, paths, 'b'.repeat(40))).releaseId, first.releaseId);
+  const sha256Commit = 'c'.repeat(64);
+  const alternate = await generateManifest(root, paths, sha256Commit);
+  assert.equal(alternate.sourceCommit, sha256Commit);
+  assert.equal(alternate.releaseId, first.releaseId);
+  for (const invalidCommit of ['a'.repeat(39), 'a'.repeat(41), 'a'.repeat(63), 'a'.repeat(65), 'G'.repeat(64), 123]) {
+    await assert.rejects(generateManifest(root, paths, invalidCommit), /Expected full Git commit SHA/);
+  }
   await writeFile(join(root, 'src/main.js'), 'changed');
   assert.notEqual((await generateManifest(root, paths, commit)).releaseId, first.releaseId);
   for (const invalid of ['../bad','src/../bad','/bad','src//bad','a%2fb','a\\b','INDEX.HTML','src/a.','index.html']) {

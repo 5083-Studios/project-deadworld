@@ -23,7 +23,7 @@ export async function validateReleaseManifest(input,cryptoImpl=globalThis.crypto
   const bad=()=>{throw fail('invalid-manifest','Invalid release inventory');};
   if(!input || input.schemaVersion!==1 || typeof input.releaseId!=='string' ||
     !HEX.test(input.releaseId) || typeof input.sourceCommit!=='string' ||
-    !/^[a-f0-9]{40}$/.test(input.sourceCommit) || input.entryPath!=='index.html' ||
+    !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(input.sourceCommit) || input.entryPath!=='index.html' ||
     !Array.isArray(input.files) || input.files.length>MAX_FILES) bad();
   let previous='',total=0;
   const seen=new Set();

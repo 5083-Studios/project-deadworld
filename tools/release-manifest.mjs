@@ -17,7 +17,7 @@ export function normalizeInventory(paths) {
 }
 
 export async function generateManifest(root, paths, sourceCommit) {
-  if (!/^[a-f0-9]{40}$/.test(sourceCommit)) throw new Error('Expected full Git commit SHA');
+  if (typeof sourceCommit !== 'string' || !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(sourceCommit)) throw new Error('Expected full Git commit SHA (40 or 64 lowercase hex characters)');
   const base = await realpath(root);
   const files = [];
   for (const path of normalizeInventory(paths)) {

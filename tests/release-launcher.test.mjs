@@ -6,6 +6,10 @@ const base='https://example.test/project/';
 const files=[{path:'index.html',bytes:4,sha256:createHash('sha256').update('game').digest('hex')}];
 const manifest={schemaVersion:1,releaseId:createHash('sha256').update(JSON.stringify(files)).digest('hex'),
   sourceCommit:'a'.repeat(40),entryPath:'index.html',files};
+const longCommit='b'.repeat(64);
+assert.equal((await validateReleaseManifest({...manifest,sourceCommit:longCommit},webcrypto)).sourceCommit,longCommit);
+for(const sourceCommit of ['a'.repeat(39),'a'.repeat(41),'a'.repeat(63),'a'.repeat(65),'G'.repeat(64),123])
+  await assert.rejects(validateReleaseManifest({...manifest,sourceCommit},webcrypto),e=>e.code==='invalid-manifest');
 const handle={releaseId:manifest.releaseId,entryPath:'index.html',bytesTotal:4};
 const old={...handle,releaseId:'b'.repeat(64)};
 const entry=h=>base+'releases/'+h.releaseId+'/index.html?dw-pin=fixture';
