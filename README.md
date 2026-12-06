@@ -39,13 +39,13 @@ The player-facing project name is defined once as `PROJECT_NAME` in `src/ui/bran
 
 ## Startup integration (issue #1)
 
-The runtime initializes a frozen scenario preview, with movement, debug mutations and VR entry unavailable until a successful `startGame(snapshot)`. The UI owns the Start Game / Options menu, validation, presets, and diagnostic visibility. The runtime owns the `debug.enabled` option (boolean, default false), one-shot start, clock and command permissions. The initial menu exposes Start and Options; Start validates the selected configuration and opens the runtime gate.
+The runtime initializes a frozen scenario preview, with movement, debug mutations and VR entry unavailable until a successful `startGame(snapshot)`. The UI owns the Start Game / Options menu, validation, presets, and diagnostic visibility. The runtime owns the `debug.enabled` option (boolean, default false unless the page URL contains exactly one `debug=1` parameter), one-shot start, clock and command permissions. Open `http://localhost:8000/?debug=1` in development or append `?debug=1` to the generated release launcher’s main URL to initialize Sandbox Debug mode On. Missing, other or repeated debug values leave it Off. The option remains editable; resetting it restores the URL-dependent default, and loading a preset replaces the draft as usual. The initial menu exposes Start and Options; Start validates the selected configuration and opens the runtime gate.
 
 The composition root passes the UI a direct `startGame` callback, read-only `runtime.isStarted()` / `runtime.isDebugEnabled()` / `runtime.getConfiguration()` queries, and `runtime.debugTeleport(lat, lon)` (boolean result; degrees). The finalized snapshot is a frozen plain object of namespaced scalar fields, e.g. `Object.freeze({'debug.enabled':false})`. The runtime validates its own option, rejects malformed snapshots, and calls the injected `validateFinalizedConfiguration(snapshot)` (strict boolean true on success) for the complete schema. The composition root injects the complete registered schema validator. Start returns `{ok:true}` or `{ok:false,reason}`; failure keeps the startup gate closed, and a second successful start is rejected. Existing clock-only debug pause remains distinct from startup pause. Desktop development input is debug-only; normal XR locomotion and VR entry remain available after start even with debug disabled. No live option editing or save restore is added.
 
 Register new grouped options in `src/ui/sandbox-options.js` (commented examples included). Named presets use browser localStorage and portable JSON; they are not world saves. See [sandbox UI specification](docs/systems/sandbox-ui.md).
 
-Regression: `node tests/runtime-startup.test.mjs` and `node tests/sandbox-ui.test.mjs`. Browser and Quest acceptance remain pending.
+Regression: `node tests/runtime-startup.test.mjs`, `node tests/runtime-debug-url.test.mjs` and `node tests/sandbox-ui.test.mjs`. Browser and Quest acceptance remain pending.
 
 ## Contributing
 
