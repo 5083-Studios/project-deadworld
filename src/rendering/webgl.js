@@ -6,7 +6,7 @@ import { createSoilLookup, MAP_SIZE } from '../world-data/soil-lookup.js';
 import { buildSoilPattern, PATTERN_SIZE } from './soil-pattern.js';
 import { createTerrainLookup } from '../world-data/terrain-lookup.js';
 import { FIELD_SIZE } from '../world-data/terrain.js';
-import { readSurfaceDiagnostic, terrainRenderActive, terrainFreeFragment, constantSurfaceVertex, constantSurfaceFragment } from './surface-diagnostic.js';
+import { readSurfaceDiagnostic, terrainRenderActive, surfaceDiagnosticFragment, constantSurfaceVertex, constantSurfaceFragment } from './surface-diagnostic.js';
 
 const landVert = `
   attribute vec2 aPos;
@@ -217,8 +217,10 @@ function program(gl, vs, fs) {
 export function createRenderer(gl,getConfiguration=()=>null){
   const diagnostic=readSurfaceDiagnostic(globalThis.location?.search);
   const terrainFree=diagnostic==='terrain-free';
-  const land=program(gl,landVert,terrainFree?terrainFreeFragment(landFrag):landFrag),stars=program(gl,starVert,starFrag);
+  const land=program(gl,landVert,surfaceDiagnosticFragment(landFrag,diagnostic)),stars=program(gl,starVert,starFrag);
   if(terrainFree) console.info('[Deadworld Surface diagnostic] terrain-free: elevation code removed before compilation; soil, sky and terrain streaming/uploads retained');
+  if(['march64','nearest-height','gradient-off','refine6'].includes(diagnostic))
+    console.info('[Deadworld Surface diagnostic] '+diagnostic+' active; terrain streaming/uploads retained');
   const constant=diagnostic==='constant'
     ? program(gl,constantSurfaceVertex,constantSurfaceFragment) : null;
   if(diagnostic==='terrain-off') console.info('[Deadworld Surface diagnostic] terrain-off: spherical ground, soil and sky unchanged; terrain streaming/uploads retained');
