@@ -428,8 +428,8 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       show(status,'VR session could not start. '+error.message);enter.disabled=false;
     }
   }
-  function startGame(finalizedConfiguration) {
-    const result = gate.startGame(finalizedConfiguration);
+  function startGame(finalizedConfiguration, characterProperties) {
+    const result = gate.startGame(finalizedConfiguration, characterProperties);
     if(!result.ok) return result;
     // The clock starts at the scenario epoch, not the time spent in the menu.
     earthTime.begin(performance.now());
