@@ -6,7 +6,7 @@ import { createSoilLookup, MAP_SIZE } from '../world-data/soil-lookup.js';
 import { buildSoilPattern, PATTERN_SIZE } from './soil-pattern.js';
 import { createTerrainLookup } from '../world-data/terrain-lookup.js';
 import { FIELD_SIZE } from '../world-data/terrain.js';
-import { readSurfaceDiagnostic, terrainRenderActive, constantSurfaceVertex, constantSurfaceFragment } from './surface-diagnostic.js';
+import { readSurfaceDiagnostic, terrainRenderActive, terrainFreeFragment, constantSurfaceVertex, constantSurfaceFragment } from './surface-diagnostic.js';
 
 const landVert = `
   attribute vec2 aPos;
@@ -32,6 +32,7 @@ const landFrag = `
   uniform sampler2D uSoilMap, uBlendColor, uBlendRecipe, uSoilPattern;
   uniform vec3 uBlendWaveA, uBlendWaveB;
   const float R = 6371000.;
+  /* SURFACE_TERRAIN_BEGIN */
   uniform sampler2D uTerrain;
   uniform vec2 uTerrainOffset,uTerrainSize;
   uniform mat2 uTerrainAxes;
@@ -68,6 +69,7 @@ const landFrag = `
     }
     return -1.;
   }
+  /* SURFACE_TERRAIN_END */
   void main(){
     vec3 ray = normalize(vRay);
     float elevation=uSun.y;
@@ -86,12 +88,14 @@ const landFrag = `
     float disc=b*b-h;
     float distance=-1.;
     if(b<0.&&disc>=0.)distance=h/(-b+sqrt(disc));
+    /* SURFACE_TERRAIN_BEGIN */
     bool terrainHit=false;
     if(uTerrainActive>.5){
       float td=terrainDistance(ray);
       if(td>=0.){distance=td;terrainHit=true;}
       else if(distance>=0.&&terrainContains(uTerrainOffset+terrainDelta(ray)*distance))distance=-1.;
     }
+    /* SURFACE_TERRAIN_END */
     if(distance>=0.){
       // Select the material at the ground intersection, not at the camera.
       vec2 pos=vec2(ray.x,-ray.z)*distance+uRegionOffset;
@@ -120,6 +124,7 @@ const landFrag = `
       vec3 light=mix(vec3(.108,.133,.17),vec3(1.04,1.03,1.),sunlit);
       light+=vec3(.27,.085,.015)*twilight*uTwilightStrength.z;
       light+=vec3(.025,.029,.036)*uMoonlight*(1.-day);
+      /* SURFACE_TERRAIN_BEGIN */
       if(terrainHit){
         vec2 p=uTerrainOffset+terrainDelta(ray)*distance;
         vec2 d=uTerrainSize/(uTerrainGrid-1.);
@@ -129,6 +134,7 @@ const landFrag = `
         vec3 normal=normalize(vec3(-localGradient.x,1.,localGradient.y));
         dirt*=clamp(1.+.55*sunlit*(max(0.,dot(normal,uSun))-max(0.,uSun.y)),.45,1.55);
       }
+      /* SURFACE_TERRAIN_END */
       vec3 soil=dirt*light;
       float haze=(1.-exp(-distance*.00017))*.81;
       gl_FragColor=vec4(mix(soil,horizon,haze),1.);
@@ -209,8 +215,10 @@ function program(gl, vs, fs) {
 }
 
 export function createRenderer(gl,getConfiguration=()=>null){
-  const land=program(gl,landVert,landFrag),stars=program(gl,starVert,starFrag);
   const diagnostic=readSurfaceDiagnostic(globalThis.location?.search);
+  const terrainFree=diagnostic==='terrain-free';
+  const land=program(gl,landVert,terrainFree?terrainFreeFragment(landFrag):landFrag),stars=program(gl,starVert,starFrag);
+  if(terrainFree) console.info('[Deadworld Surface diagnostic] terrain-free: elevation code removed before compilation; soil, sky and terrain streaming/uploads retained');
   const constant=diagnostic==='constant'
     ? program(gl,constantSurfaceVertex,constantSurfaceFragment) : null;
   if(diagnostic==='terrain-off') console.info('[Deadworld Surface diagnostic] terrain-off: spherical ground, soil and sky unchanged; terrain streaming/uploads retained');
@@ -272,20 +280,23 @@ export function createRenderer(gl,getConfiguration=()=>null){
     gl.uniform3f(land.uTwilightStrength,lighting.horizon,lighting.zenith,lighting.illumination);
     gl.uniform1f(land.uHeight,Math.max(.01,height));
     const terrain=terrainLookup(lat,lon);
-    bind(4,terrainTexture);gl.uniform1i(land.uTerrain,4);
+    bind(4,terrainTexture);
+    if(!terrainFree)gl.uniform1i(land.uTerrain,4);
     if(terrain&&terrain.field!==uploadedTerrain){
       const f=terrain.field;
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,f.size,f.size,0,gl.RGBA,gl.UNSIGNED_BYTE,f.pixels);
       uploadedTerrain=f;
     }
-    // Isolate terrain intersection and gradient shading, not field loading or uploads.
-    gl.uniform1f(land.uTerrainActive,terrainRenderActive(terrain,diagnostic));
-    gl.uniformMatrix2fv(land.uTerrainAxes,false,terrain?.axes??[1,0,0,1]);
-    gl.uniform2f(land.uTerrainOffset,terrain?.x??0,terrain?.y??0);
-    gl.uniform2f(land.uTerrainSize,terrain?.field.pack.width??1,terrain?.field.pack.height??1);
-    gl.uniform1f(land.uTerrainGround,terrain?.ground??0);
-    gl.uniform1f(land.uTerrainMaximum,terrain?.field.maxHeight??0);
-    gl.uniform1f(land.uTerrainGrid,terrain?.field.size??FIELD_SIZE);
+    if(!terrainFree){
+      // Isolate terrain intersection and gradient shading, not field loading or uploads.
+      gl.uniform1f(land.uTerrainActive,terrainRenderActive(terrain,diagnostic));
+      gl.uniformMatrix2fv(land.uTerrainAxes,false,terrain?.axes??[1,0,0,1]);
+      gl.uniform2f(land.uTerrainOffset,terrain?.x??0,terrain?.y??0);
+      gl.uniform2f(land.uTerrainSize,terrain?.field.pack.width??1,terrain?.field.pack.height??1);
+      gl.uniform1f(land.uTerrainGround,terrain?.ground??0);
+      gl.uniform1f(land.uTerrainMaximum,terrain?.field.maxHeight??0);
+      gl.uniform1f(land.uTerrainGrid,terrain?.field.size??FIELD_SIZE);
+    }
     const region=lookup(lat,lon);
     bind(0,mapTexture);
     if(region&&region.map!==uploadedMap){
