@@ -10,4 +10,4 @@ The three baseline records below were accepted by the project owner on 2026-12-0
 - [ADR-006: Release delivery ownership](006-release-delivery-ownership.md) — Accepted
 - [ADR-007: Verified release delivery and startup](007-verified-release-delivery.md) — Accepted
 
-- [ADR-008: Geometry-based world rendering](008-geometry-rendering.md) — Proposed
+- [ADR-008: Geometry-based world rendering](008-geometry-rendering.md) — Accepted

@@ -1,6 +1,6 @@
 # ADR-008 — Geometry-based world rendering
 
-Status: Proposed — 2026-12-06. Owner requested architectural update and performance budgets, and declined a new rendering developer. Detailed migration/shared-contract clearance remains subject to explicit scoped approval under F-08/R-12. Issue: [#15](https://github.com/5083-Studios/project-deadworld/issues/15).
+Status: Accepted — 2026-12-06, explicitly approved by the project owner. Owner requested architectural update and performance budgets, and declined a new rendering developer. Detailed migration/shared-contract clearance remains subject to explicit scoped approval under F-08/R-12. Issue: [#15](https://github.com/5083-Studios/project-deadworld/issues/15).
 
 ## Context and evidence
 
@@ -9,10 +9,10 @@ The current WebGL preview draws a fullscreen triangle with per-fragment terrain 
 ## Alternatives
 
 - Optimize existing ray marcher: low migration cost, useful diagnostic or interim fallback, but retains per-pixel intersection work and lacks a general depth-tested geometry pipeline.
-- Evolve to rasterized terrain and world geometry: preferred; exploits standard depth/culling/instancing, allows local scaling and separate passes; requires projection, resource, LOD and appearance validation.
+- Evolve to rasterized terrain and world geometry: selected; exploits standard depth/culling/instancing, allows local scaling and separate passes; requires projection, resource, LOD and appearance validation.
 - Adopt a third-party engine or rewrite the game: disproportionate migration/dependency/context cost at present; not selected.
 
-## Recommended direction
+## Decision
 
 Use one shared depth-tested geometry path for desktop and stereo XR, preserving the existing renderer until a branch candidate passes. Terrain uses bounded camera-relative chunks derived from the existing geographic heightfield, with distance/error-based LOD and crack-free transitions; preserve planetary curvature, seams, pole/dateline behavior, eye alignment and soil appearance. Define distant horizon/fallback explicitly; visual terrain remains non-authoritative. Separate sky/celestial background from opaque geometry and subsequent transparency/debug passes; preserve planetary lighting contract and per-eye coherent snapshot. Use culling, batching and instancing where justified; choose animated geometry and distance-dependent visual detail for future entities. No new gameplay materialization, collision authority, data formats or simulation changes implied. Keep Canvas preview functioning; full future 3D parity is not assumed. Evaluate WebGL 2 against actual target browsers/headsets before selecting it; no backend or external engine mandate. Follow [performance budget](../performance.md).
 
