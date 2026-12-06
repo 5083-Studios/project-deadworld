@@ -21,7 +21,8 @@ function fixture({installed=null,networkError=false,badManifest=false,redirected
       calls.push(['install',m.releaseId]);
       await fetchFile(m.files[0],{url:base+'releases/'+m.releaseId+'/index.html',signal,
         headers:{'X-Deadworld-Release-Download':'1'}});
-      onProgress({bytesDone:4,bytesTotal:4});
+      onProgress({bytesDone:1,bytesTotal:4,networkBytesDone:1,networkBytesTotal:4,downloadBytesPerSecond:2});
+      onProgress({bytesDone:4,bytesTotal:4,networkBytesDone:4,networkBytesTotal:4});
       if(installError) throw Object.assign(new Error('quota'),{code:'quota'});
       return wrongHandle?old:handle;
     },
@@ -48,18 +49,24 @@ const kinds=f=>f.calls.map(c=>c[0]);
 {
   const f=fixture();
   assert.equal(await f.launcher.check(),true);
-  assert.deepEqual(kinds(f),['fetch','get','install','fetch','control','pin','navigate']);
+  assert.deepEqual(kinds(f),['fetch','get','fallback','install','fetch','control','pin','navigate']);
   assert.equal(f.calls[0][1],base+'release-manifest.json');
-  assert.deepEqual(f.calls[3].slice(2),['no-store','error',{'X-Deadworld-Release-Download':'1'}]);
+  assert.deepEqual(f.calls[4].slice(2),['no-store','error',{'X-Deadworld-Release-Download':'1'}]);
   assert.equal(f.calls.at(-1)[1],entry(handle));
-  assert.deepEqual(f.snapshots.map(s=>s.phase),['checking','verifying','downloading','verifying','ready']);
+  assert.deepEqual(f.snapshots.map(s=>s.phase),['checking','verifying','downloading','downloading','verifying','ready']);
   assert.equal(f.launcher.getSnapshot().latestConfirmed,true);
+  assert.equal(f.snapshots[3].downloadBytesPerSecond,2);
+  assert.equal(f.snapshots[3].networkBytesTotal,4);
+  assert.equal(f.snapshots[4].downloadBytesPerSecond,undefined);
+  assert.equal(f.launcher.getSnapshot().networkBytesDone,undefined);
+  assert.equal(f.launcher.getSnapshot().versionStatus,'new-version');
   assert.equal(await f.launcher.retry(),false);
 }
 {
   const f=fixture({installed:handle});
   assert.equal(await f.launcher.check(),true);
   assert.deepEqual(kinds(f),['fetch','get','control','pin','navigate']);
+  assert.equal(f.launcher.getSnapshot().versionStatus,'current');
 }
 for(const options of [{networkError:true},{badManifest:true},{redirected:true},{installError:true},
   {pinError:true},{wrongHandle:true},{wrongEntry:true}]){
