@@ -180,6 +180,10 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       }
       const manifest=await discover(signal);
       abortCheck(signal);
+      // Startup diagnostics: report the verified online manifest, never the pin token.
+      const debugValues=new URLSearchParams(globalThis.location?.search).getAll('debug');
+      if(debugValues.length===1 && debugValues[0]==='1')
+        console.info('[Deadworld release]',{releaseId:manifest.releaseId,sourceCommit:manifest.sourceCommit});
       const total=manifest.files.reduce((sum,file)=>sum+file.bytes,0);
       let versionStatus;
       const progress=(phase,bytesDone,telemetry={})=>publish({phase,releaseId:manifest.releaseId,
