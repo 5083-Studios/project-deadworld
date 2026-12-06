@@ -1,9 +1,17 @@
 // Branch-only diagnostic. Require an unambiguous opt-in to Runtime profiling.
-export function useConstantSurfaceShader(search) {
+export function readSurfaceDiagnostic(search) {
   const params = new URLSearchParams(search);
   const perf = params.getAll('xrPerf'), variant = params.getAll('surfaceTest');
-  return perf.length === 1 && perf[0] === '1' &&
-    variant.length === 1 && variant[0] === 'constant';
+  if (perf.length !== 1 || perf[0] !== '1' || variant.length !== 1) return 'normal';
+  return ['constant', 'terrain-off'].includes(variant[0]) ? variant[0] : 'normal';
+}
+
+// Preserve the existing test helper and keep terrain availability separate from rendering.
+export function useConstantSurfaceShader(search) {
+  return readSurfaceDiagnostic(search) === 'constant';
+}
+export function terrainRenderActive(terrain, diagnostic) {
+  return terrain && diagnostic !== 'terrain-off' ? 1 : 0;
 }
 
 // A separate program guarantees that the expensive scene fragment shader is not
