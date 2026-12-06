@@ -38,7 +38,7 @@ export function summarizeMilliseconds(values) {
 // Optional WebGL1 timer: one outstanding query; never block for results.
 function createGpuTimer(gl) {
   let ext=null,pending=null,active=false;
-  try{ext=gl.getExtension('EXT_disjoint_timer_query');}catch{}
+  try{ext=gl?.getExtension('EXT_disjoint_timer_query')??null;}catch{}
   function discard(){
     if(active){try{ext.endQueryEXT(ext.TIME_ELAPSED_EXT);}catch{}active=false;}
     if(pending){try{ext.deleteQueryEXT(pending);}catch{}pending=null;}
@@ -68,10 +68,29 @@ function createGpuTimer(gl) {
 }
 
 // Callback cadence is not compositor FPS; CPU time is synchronous submission work.
+// This monitor is used by the mutually exclusive desktop and XR runtime loops.
 export function createXrPerformanceMonitor({gl,report,now=()=>performance.now(),refreshRate=()=>null}) {
   const timer=createGpuTimer(gl);
   let last=null,windowStart=null,intervals=[],cpu=[],gpu=[];
-  function reset(){timer.dispose();last=null;windowStart=null;intervals=[];cpu=[];gpu=[];}
+  const stages={prepareMs:[],sceneMs:[],debugMs:[]};
+  function clearWindow(){
+    intervals=[];cpu=[];gpu=[];
+    for(const samples of Object.values(stages))samples.length=0;
+  }
+  function reset(){timer.dispose();last=null;windowStart=null;clearWindow();}
+  function flush(){
+    if(!cpu.length)return false;
+    const rate=refreshRate(),budget=Number.isFinite(rate)&&rate>0?1000/rate:null;
+    const cadence=summarizeMilliseconds(intervals);
+    report({event:'window',startTimeMs:windowStart,endTimeMs:last,frameCount:cpu.length,
+      refreshRateHz:budget===null?null:rate,
+      callbackFps:cadence?Math.round(10000*intervals.length/intervals.reduce((a,b)=>a+b,0))/10:null,
+      intervalMs:cadence,cpuMs:summarizeMilliseconds(cpu),gpuMs:summarizeMilliseconds(gpu),
+      stages:Object.fromEntries(Object.entries(stages).map(([key,values])=>[key,summarizeMilliseconds(values)])),
+      intervalSamplesMs:intervals.map(ms=>Math.round(ms*1000)/1000),
+      longIntervals:budget===null?null:intervals.filter(ms=>ms>budget*1.5).length});
+    windowStart=last;clearWindow();return true;
+  }
   return {
     gpuTimerSupported:timer.supported,
     begin(){
@@ -79,23 +98,49 @@ export function createXrPerformanceMonitor({gl,report,now=()=>performance.now(),
       if(sample!==null)gpu.push(sample);
       timer.begin();return start;
     },
-    end(time,start,rendered){
+    end(time,start,rendered,stageTimes){
       timer.end(rendered);
       const duration=now()-start;
-      if(!rendered||!Number.isFinite(time)){reset();return;}
-      if(last!==null&&time<=last)reset();
+      if(!rendered||!Number.isFinite(time)){flush();reset();return;}
+      if(last!==null&&time<=last){flush();reset();}
       if(windowStart===null)windowStart=time;
       if(last!==null)intervals.push(time-last);
       last=time;cpu.push(duration);
-      if(time-windowStart<2000&&cpu.length<240)return;
-      const rate=refreshRate(),budget=Number.isFinite(rate)&&rate>0?1000/rate:null;
-      const cadence=summarizeMilliseconds(intervals);
-      report({refreshRateHz:budget===null?null:rate,
-        callbackFps:cadence?Math.round(10000*intervals.length/intervals.reduce((a,b)=>a+b,0))/10:null,
-        intervalMs:cadence,cpuMs:summarizeMilliseconds(cpu),gpuMs:summarizeMilliseconds(gpu),
-        longIntervals:budget===null?null:intervals.filter(ms=>ms>budget*1.5).length});
-      windowStart=time;intervals=[];cpu=[];gpu=[];
+      if(stageTimes)for(const key of Object.keys(stages)){
+        const value=stageTimes[key];
+        if(Number.isFinite(value)&&value>=0)stages[key].push(value);
+      }
+      if(time-windowStart>=2000||cpu.length>=240)flush();
     },
-    reset,dispose:reset
+    flush,reset,dispose:reset
   };
+}
+
+// Runtime-local report history; retain only the latest bounded window/event records.
+// Metadata must be limited to explicit diagnostic fields, not URLs, poses or save data.
+export function createPerformanceReport(metadata,{limit=300}={}) {
+  if(!Number.isInteger(limit)||limit<1||limit>300)throw new RangeError('Invalid report limit');
+  const records=[];let omittedRecords=0;
+  return {
+    record(entry){
+      if(records.length===limit){records.shift();omittedRecords++;}
+      records.push(entry);
+    },
+    snapshot(){
+      return {schemaVersion:1,exportedAt:new Date().toISOString(),...metadata,
+        omittedRecords,records:records.slice()};
+    }
+  };
+}
+
+// Explicit diagnostic download, outside the frame callback; no network or storage backend.
+export function downloadPerformanceReport(snapshot) {
+  const blob=new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  try{
+    link.href=url;link.download='deadworld-performance-'+snapshot.exportedAt.replace(/[:.]/g,'-')+'.json';
+    document.body.appendChild(link);link.click();
+  }finally{
+    link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
 }
