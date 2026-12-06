@@ -3,7 +3,7 @@ export function readSurfaceDiagnostic(search) {
   const params = new URLSearchParams(search);
   const perf = params.getAll('xrPerf'), variant = params.getAll('surfaceTest');
   if (perf.length !== 1 || perf[0] !== '1' || variant.length !== 1) return 'normal';
-  return ['constant', 'terrain-off', 'terrain-free'].includes(variant[0]) ? variant[0] : 'normal';
+  return ['constant', 'terrain-off', 'terrain-free', 'march64', 'nearest-height', 'gradient-off', 'refine6'].includes(variant[0]) ? variant[0] : 'normal';
 }
 
 // Preserve the existing test helper and keep terrain availability separate from rendering.
@@ -35,4 +35,35 @@ export function terrainFreeFragment(source) {
   if(count!==3 || /SURFACE_TERRAIN_|\buTerrain\w*|\bterrain(?:Hit|Delta|Contains|Texel|Height|Difference|Distance)\b/.test(result))
     throw new Error('Terrain-free diagnostic shader markers are invalid');
   return result;
+}
+
+// Each experimental variant changes exactly one terrain operation at compile time.
+// Fail explicitly if a future shader edit invalidates the expected source.
+function replaceOne(source, before, after) {
+  if(source.split(before).length!==2)throw new Error('Surface diagnostic shader anchor is invalid');
+  return source.replace(before,after);
+}
+
+export function surfaceDiagnosticFragment(source, diagnostic) {
+  switch(diagnostic) {
+    case 'terrain-free': return terrainFreeFragment(source);
+    case 'march64':
+      return replaceOne(source,'for(int i=0;i<128;i++)','for(int i=0;i<64;i++)');
+    case 'refine6':
+      return replaceOne(source,'for(int j=0;j<18;j++)','for(int j=0;j<6;j++)');
+    case 'nearest-height':
+      return replaceOne(source,
+        '    vec2 i=min(floor(f),vec2(uTerrainGrid-2.));\n'+
+        '    vec2 t=f-i;\n'+
+        '    return mix(mix(terrainTexel(i),terrainTexel(i+vec2(1.,0.)),t.x),\n'+
+        '      mix(terrainTexel(i+vec2(0.,1.)),terrainTexel(i+vec2(1.,1.)),t.x),t.y);',
+        '    return terrainTexel(floor(f+.5));');
+    case 'gradient-off': {
+      const pattern=/\/\* SURFACE_TERRAIN_BEGIN \*\/\s*if\(terrainHit\)\{[\s\S]*?\/\* SURFACE_TERRAIN_END \*\//g;
+      const matches=source.match(pattern);
+      if(matches?.length!==1)throw new Error('Surface gradient diagnostic marker is invalid');
+      return source.replace(pattern,'');
+    }
+    default: return source;
+  }
 }
