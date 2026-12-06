@@ -2,7 +2,8 @@ import { createRenderer } from './rendering/webgl.js';
 import { createFallback } from './rendering/canvas.js';
 import { createEarthTime } from './simulation/clock.js';
 import { createStartupGate } from './startup.js';
-import { standingEyeHeightMeters } from './input/eye-height.js';
+import { standingEyeHeightMeters, createEyeHeightCalibration } from './input/eye-height.js';
+import { createForwardSwing } from './input/forward-swing.js';
 export function createWorld({validateFinalizedConfiguration} = {}) {
   const el = id => document.getElementById(id);
   const canvas = el('world'), enter = el('enter'), status = el('status');
@@ -36,10 +37,12 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   const epoch = midnight + (720-4*longitude/rad-eq+4*sunsetHour/rad-18)*60000;
   const earthTime = createEarthTime(epoch,gate.isDebugEnabled);
   let yaw = 2*Math.PI-Math.acos(Math.sin(decl)/Math.cos(latitude));
-  let pitch = -0.06, speed = 0, lastTime = null, session = null, space = null, floorOffset = 0;
+  let pitch = -0.06, speed = 0, lastTime = null, session = null, space = null;
   let xrYaw = yaw, signedHeading = yaw, displayTick = -Infinity;
   let desktopRequest = 0, hud;
   const pressed = new Set();
+  const forwardSwing = createForwardSwing();
+  const eyeCalibration = createEyeHeightCalibration();
 
   let roomAnchor = null, trackedHead = null, keypad = null;
   let aHeld=false, bHeld=false, xHeld=false, yHeld=false, triggerHeld=false, stickHeld=false, movementLocked=false;
@@ -55,6 +58,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     latitude=lat*rad; longitude=lon*rad;
     east=0; north=0; speed=0; pressed.clear(); displayTick=-Infinity;
     roomAnchor=trackedHead && {...trackedHead};
+    forwardSwing.reset();
     return true;
   }
   window.addEventListener('earthwalk-teleport',event=>{
@@ -275,7 +279,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   window.addEventListener('keydown',e=>{if(gate.isDebugEnabled()&&!isField(e.target)&&keys.includes(e.code)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();pressed.add(e.code);}});
   window.addEventListener('keyup',e=>pressed.delete(e.code));
   window.addEventListener('blur',()=>{pressed.clear();lastTime=null;});
-  document.addEventListener('visibilitychange',()=>{pressed.clear();lastTime=null;});
+  document.addEventListener('visibilitychange',()=>{pressed.clear();lastTime=null;forwardSwing.reset();});
 
   // A small stereoscopic panel 1.35 m from the viewer, using each eye's own frustum.
   function makeHud() {
@@ -363,15 +367,24 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   }
   function xrFrame(time,frame) {
     const active=frame.session;
-    if(active!==session || !gate.isStarted()) return;
+    if(active!==session) return;
+    if(!gate.isStarted()){forwardSwing.reset();return;}
     active.requestAnimationFrame(xrFrame);
     const pose=frame.getViewerPose(space),dt=elapsed(time);
-    if(!pose||active.visibilityState!=='visible')return;
+    if(!pose||active.visibilityState!=='visible'){
+      forwardSwing.reset();lastTime=null;speed=0;return;
+    }
     const raw=pose.transform.matrix;
+    const calibratedOffset=eyeCalibration.sample(gate.getCharacter(),raw[13],pose.emulatedPosition);
+    if(calibratedOffset===null){forwardSwing.reset();lastTime=null;speed=0;return;}
+    // Apply a common vertical translation to both eyes, even near the ground.
+    const lowestEye=Math.min(raw[13],...pose.views.map(view=>view.transform.matrix[13]));
+    const eyeOffset=Math.max(calibratedOffset,.02-lowestEye);
     trackedHead={x:raw[12],z:raw[14]};
     function anchored(m){
       const adjusted=new Float32Array(m);
       adjusted[12]-=roomAnchor?.x||0;adjusted[14]-=roomAnchor?.z||0;
+      adjusted[13]+=eyeOffset;
       return rotate(adjusted,xrYaw);
     }
     let center=anchored(raw);
@@ -380,7 +393,11 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     center=anchored(raw);
     const heading=Math.hypot(center[8],center[10])>.001 ? Math.atan2(-center[8],center[10]) : signedHeading;
     let right=0,forward=0;
-    if(!editing)for(const input of active.inputSources) {
+    // Sample once per frame in tracking space; convert metres to the existing m/s command.
+    const swing=forwardSwing.sample(frame,space,pose,time,!editing);
+    if(swing.active){
+      forward=dt>0 ? swing.distance/dt : 0;
+    }else if(!editing)for(const input of active.inputSources) {
       if(input.handedness!=='left'&&input.handedness!=='right')continue;
       const [x,y]=stick(input),gain=input.handedness==='left'?walk:car;
       right+=gain*x;forward+=gain*y;
@@ -396,7 +413,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       const v=layer.getViewport(view);gl.viewport(v.x,v.y,v.width,v.height);
       const transform=anchored(view.transform.matrix);
       render({projection:view.projectionMatrix,transform,lat:lat/rad,lon:lon/rad,date,
-        east:east+transform[12],north:north-transform[14],height:Math.max(.02,floorOffset+transform[13])});
+        east:east+transform[12],north:north-transform[14],height:transform[13]});
       if(gate.isDebugEnabled() && hud) hud.draw(view,pose);
     }
   }
@@ -408,15 +425,23 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     try{
       const active=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});
       session=active; cancelAnimationFrame(desktopRequest); pressed.clear(); lastTime=null; xrYaw=yaw;
+      const resetSwing=()=>{forwardSwing.reset();lastTime=null;};
+      const resetReference=()=>{resetSwing();eyeCalibration.reset();};
+      resetReference();
+      active.addEventListener('visibilitychange',resetSwing);
       active.addEventListener('end',()=>{
+        active.removeEventListener('visibilitychange',resetSwing);
+        space?.removeEventListener('reset',resetReference);
+        resetReference();
         keypad=null;roomAnchor=null;trackedHead=null;aHeld=false;bHeld=false;xHeld=false;yHeld=false;triggerHeld=false;stickHeld=false;movementLocked=false;
         session=null;space=null;lastTime=null;displayTick=-Infinity;yaw=signedHeading;
         show(enter,'Enter VR');enter.disabled=false;show(status,'Desktop preview');
         desktopRequest=requestAnimationFrame(desktop);
       },{once:true});
       if(gl.makeXRCompatible)await gl.makeXRCompatible();
-      try {space=await active.requestReferenceSpace('local-floor');floorOffset=0;}
-      catch {space=await active.requestReferenceSpace('local');floorOffset=standingEyeHeightMeters(gate.getCharacter());}
+      try {space=await active.requestReferenceSpace('local-floor');}
+      catch {space=await active.requestReferenceSpace('local');}
+      space.addEventListener('reset',resetReference);
       const layer=new XRWebGLLayer(active,gl,{alpha:false,antialias:false,depth:false,stencil:false});
       active.updateRenderState({baseLayer:layer});
       if(gate.isDebugEnabled()) hud ||= makeHud();
@@ -433,6 +458,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     if(!result.ok) return result;
     // The clock starts at the scenario epoch, not the time spent in the menu.
     earthTime.begin(performance.now());
+    forwardSwing.reset();
     pressed.clear(); drag=null; lastTime=null; displayTick=-Infinity;
     enter.disabled = !gl;
     return result;

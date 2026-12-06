@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createCharacter } from '../src/simulation/character.js';
-import { standingEyeHeightMeters } from '../src/input/eye-height.js';
+import { standingEyeHeightMeters, createEyeHeightCalibration } from '../src/input/eye-height.js';
 
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9);
 close(standingEyeHeightMeters(null), 1.65);
@@ -12,4 +12,15 @@ const originalHeight = character.heightMeters;
 assert.ok(standingEyeHeightMeters(character) < originalHeight);
 assert.equal(character.heightMeters, originalHeight);
 assert.ok(Object.isFrozen(character));
+const calibration = createEyeHeightCalibration();
+assert.equal(calibration.sample(character,NaN),null);
+assert.equal(calibration.sample(character,1.8,true),null);
+const target=standingEyeHeightMeters(character);
+const offset=calibration.sample(character,1.8);
+close(1.8+offset,target);
+close(1.3+calibration.sample(character,1.3),target-.5);
+close(1.8+calibration.sample(character,1.8),target);
+calibration.reset();
+close(0.2+calibration.sample(character,.2),target);
+close(-.1+calibration.sample(character,-.1),target-.3);
 console.log('Eye height checks passed');
