@@ -12,6 +12,8 @@ From the repository root, run `python -m http.server 8000` and open http://local
 
 On Windows, double-click `init_server.bat` from a clean committed checkout with Node.js, Git and Python installed. It builds a fresh sibling release directory (keeping previous builds), starts the local server on port 8000, and opens your default browser after the server binds successfully. Close the server window or press Ctrl+C to stop it. Old generated sibling directories may be deleted manually when no longer needed.
 
+For Sandbox Debug mode On by default, double-click `init_server_debug.bat` instead. It uses the same build and server workflow and opens `http://127.0.0.1:8000/?debug=1`; Start remains explicit.
+
 Alternatively, use Node 22, Git and Python 3 from a clean committed checkout:
 
 ```sh
