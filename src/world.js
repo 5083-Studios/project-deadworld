@@ -4,6 +4,7 @@ import { createEarthTime } from './simulation/clock.js';
 import { createStartupGate } from './startup.js';
 import { standingEyeHeightMeters, createEyeHeightCalibration } from './input/eye-height.js';
 import { createForwardSwing } from './input/forward-swing.js';
+import { createRecenterGesture, confirmRecenter } from './input/recenter-gesture.js';
 export function createWorld({validateFinalizedConfiguration} = {}) {
   const el = id => document.getElementById(id);
   const canvas = el('world'), enter = el('enter'), status = el('status');
@@ -43,6 +44,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   const pressed = new Set();
   const forwardSwing = createForwardSwing();
   const eyeCalibration = createEyeHeightCalibration();
+  const recenterGesture = createRecenterGesture();
   let referenceSpaceType=null, xrSessionNumber=0, calibrationNumber=0;
   let calibrationStartedAt=null, firstAcceptedAt=null, settledLogged=false;
   const releaseId=globalThis.location?.pathname.match(/\/releases\/([a-f0-9]{64})\/index\.html$/)?.[1] ?? null;
@@ -52,6 +54,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   }
   function resetReferenceCalibration(reason) {
     eyeCalibration.reset();forwardSwing.reset();lastTime=null;speed=0;
+    if(reason!=='player-request')recenterGesture.reset();
     calibrationNumber++;calibrationStartedAt=performance.now();firstAcceptedAt=null;settledLogged=false;
     xrDiagnostic('calibration-reset',{reason});
   }
@@ -387,15 +390,21 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   function xrFrame(time,frame) {
     const active=frame.session;
     if(active!==session) return;
-    if(!gate.isStarted()){forwardSwing.reset();return;}
+    if(!gate.isStarted()){forwardSwing.reset();recenterGesture.reset();return;}
     active.requestAnimationFrame(xrFrame);
     const pose=frame.getViewerPose(space),dt=elapsed(time);
     if(!pose||active.visibilityState!=='visible'){
-      forwardSwing.reset();lastTime=null;speed=0;return;
+      forwardSwing.reset();recenterGesture.reset();lastTime=null;speed=0;return;
     }
     const raw=pose.transform.matrix;
+    // Gesture is sampled once, before calibration and per-eye rendering.
+    const debugMenuCommand=gate.isDebugEnabled() && Array.from(active.inputSources).some(source=>
+      source.gamepad?.buttons?.[4]?.pressed || source.gamepad?.buttons?.[5]?.pressed);
+    const recenter=recenterGesture.sample(frame,space,pose,time,!keypad && !movementLocked && !debugMenuCommand);
+    const requested=recenter.request && resetCameraCalibration();
     const calibratedOffset=eyeCalibration.sample(gate.getCharacter(),raw[13],pose.emulatedPosition);
-    if(calibratedOffset===null){forwardSwing.reset();lastTime=null;speed=0;return;}
+    if(calibratedOffset===null){forwardSwing.reset();recenterGesture.reset();lastTime=null;speed=0;return;}
+    if(requested)confirmRecenter(recenter.request);
     // Apply a common vertical translation to both eyes, even near the ground.
     const lowestEye=Math.min(raw[13],...pose.views.map(view=>view.transform.matrix[13]));
     const eyeOffset=Math.max(calibratedOffset,.02-lowestEye);
@@ -423,10 +432,10 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     const heading=Math.hypot(center[8],center[10])>.001 ? Math.atan2(-center[8],center[10]) : signedHeading;
     let right=0,forward=0;
     // Sample once per frame in tracking space; convert metres to the existing m/s command.
-    const swing=forwardSwing.sample(frame,space,pose,time,!editing);
+    const swing=forwardSwing.sample(frame,space,pose,time,!editing && !recenter.active);
     if(swing.active){
       forward=dt>0 ? swing.distance/dt : 0;
-    }else if(!editing)for(const input of active.inputSources) {
+    }else if(!editing && !recenter.active)for(const input of active.inputSources) {
       if(input.handedness!=='left'&&input.handedness!=='right')continue;
       const [x,y]=stick(input),gain=input.handedness==='left'?walk:car;
       right+=gain*x;forward+=gain*y;
@@ -454,7 +463,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     try{
       const active=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});
       session=active; cancelAnimationFrame(desktopRequest); pressed.clear(); lastTime=null; xrYaw=yaw;
-      const resetSwing=()=>{forwardSwing.reset();lastTime=null;};
+      const resetSwing=()=>{forwardSwing.reset();recenterGesture.reset();lastTime=null;};
       xrSessionNumber++;calibrationNumber=0;referenceSpaceType=null;
       const resetReference=()=>resetReferenceCalibration('reference-space-reset');
       resetReferenceCalibration('session-entry');
