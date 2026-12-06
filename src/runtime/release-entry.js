@@ -1,7 +1,7 @@
 import '../ui/branding.js';
 import { initializeReleaseLoading } from '../ui/release-loading.js';
 import { createReleaseStorage } from '../persistence/release-storage.js';
-import { createReleaseLauncher, ensureReleaseController } from './release-launcher.js';
+import { createReleaseLauncher, ensureReleaseController, forwardDebugStartupQuery } from './release-launcher.js';
 
 // The generated launcher lives at the deployment root (including project subpaths).
 const baseUrl=new URL('./',window.location.href).href;
@@ -14,7 +14,7 @@ initializeReleaseLoading({
         ensureController:(signal,{latestConfirmed})=>
           ensureReleaseController(baseUrl,signal,{requireFresh:latestConfirmed}),
         // Preserve the storage reservation token; the worker transfers the pin.
-        navigate:entryUrl=>window.location.replace(entryUrl)
+        navigate:entryUrl=>window.location.replace(forwardDebugStartupQuery(entryUrl,window.location.search))
       });
     } catch(error) {
       const check=()=>onSnapshot({phase:'error',reason:error.code||'unavailable'});
