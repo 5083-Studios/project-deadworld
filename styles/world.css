@@ -73,3 +73,21 @@ body:not(.debug-enabled) #status{position:absolute;width:1px;height:1px;padding:
   .startup-panel:has(#startup-options:not([hidden])){display:block}
   #startup-options:not([hidden]){grid-template-rows:auto minmax(12rem,50dvh) auto;grid-auto-rows:auto}
 }
+
+/* Pre-game navigation and character creation. */
+.startup-actions{grid-column:2;grid-row:1;display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+#next-options,#play-game{background:#fff5df;color:#20211c;border-color:#fff5df}
+#startup-menu:has(#startup-character:not([hidden])){padding:0;place-items:stretch;background:#142328}
+.startup-panel:has(#startup-character:not([hidden])){width:100%;min-height:100%;max-height:none;border:0;border-radius:0;box-shadow:none;padding:clamp(12px,2vw,28px)}
+.startup-panel:has(#startup-character:not([hidden]))>h1{font-size:28px;margin-bottom:12px}
+.character-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin-bottom:16px}
+.character-heading h2{margin:0}
+.character-properties{display:grid;gap:12px;max-width:520px;min-width:0;border:1px solid #ffffff30;border-radius:8px;margin:0;padding:16px}
+.character-properties legend{font-weight:600;padding:0 6px}
+.character-properties input,.character-properties select{width:100%;min-width:0;background:#19292e;color:#fff;border:1px solid #ffffff70;border-radius:6px;padding:9px;font:inherit;color-scheme:dark}
+.character-properties button,.character-heading button{border-radius:8px}
+.height-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px}
+@media(max-width:540px){
+  .startup-actions button{padding:8px 12px}
+  #startup-options h2,.character-heading h2{font-size:22px}
+}
