@@ -3,12 +3,13 @@ const HEX=/^[a-f0-9]{64}$/;
 const MAX_MANIFEST_BYTES=32*1024*1024;
 const MAX_FILES=100000;
 
-// Forward only the startup option; keep the verified entry and reservation token.
+// Forward only allowlisted startup/diagnostic options, preserving the release pin.
 export function forwardDebugStartupQuery(entryUrl,search) {
-  const values=new URLSearchParams(search).getAll('debug');
+  const query=new URLSearchParams(search);
+  const values=['debug','xrPerf','xrScale','xrFoveation'].flatMap(key=>query.getAll(key).map(value=>[key,value]));
   if(!values.length) return entryUrl;
   const entry=new URL(entryUrl);
-  for(const value of values) entry.searchParams.append('debug',value);
+  for(const [key,value] of values)entry.searchParams.append(key,value);
   return entry.href;
 }
 

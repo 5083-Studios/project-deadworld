@@ -2,6 +2,7 @@ import { createRenderer } from './rendering/webgl.js';
 import { createFallback } from './rendering/canvas.js';
 import { createEarthTime } from './simulation/clock.js';
 import { createStartupGate } from './startup.js';
+import { readXrPerformanceOptions, createXrLayer, createXrPerformanceMonitor } from './runtime/xr-performance.js';
 import { standingEyeHeightMeters, createEyeHeightCalibration } from './input/eye-height.js';
 import { createForwardSwing } from './input/forward-swing.js';
 import { createRecenterGesture, confirmRecenter } from './input/recenter-gesture.js';
@@ -41,6 +42,8 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   let pitch = -0.06, speed = 0, lastTime = null, session = null, space = null;
   let xrYaw = yaw, signedHeading = yaw, displayTick = -Infinity;
   let desktopRequest = 0, hud;
+  const xrOptions=readXrPerformanceOptions(globalThis.location?.search);
+  let xrPerformance=null;
   const pressed = new Set();
   const forwardSwing = createForwardSwing();
   const eyeCalibration = createEyeHeightCalibration();
@@ -388,6 +391,13 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     };
   }
   function xrFrame(time,frame) {
+    const monitor=frame.session===session?xrPerformance:null;
+    if(!monitor){runXrFrame(time,frame);return;}
+    const start=monitor.begin();let rendered=false;
+    try{rendered=runXrFrame(time,frame)===true;}
+    finally{monitor.end(time,start,rendered);}
+  }
+  function runXrFrame(time,frame) {
     const active=frame.session;
     if(active!==session) return;
     if(!gate.isStarted()){forwardSwing.reset();recenterGesture.reset();return;}
@@ -454,6 +464,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
         east:east+transform[12],north:north-transform[14],height:transform[13]});
       if(gate.isDebugEnabled() && hud) hud.draw(view,pose);
     }
+    return true;
   }
   async function begin() {
     if(!gate.isStarted() || !gl || enter.disabled) return;
@@ -463,13 +474,14 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     try{
       const active=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});
       session=active; cancelAnimationFrame(desktopRequest); pressed.clear(); lastTime=null; xrYaw=yaw;
-      const resetSwing=()=>{forwardSwing.reset();recenterGesture.reset();lastTime=null;};
+      const resetSwing=()=>{forwardSwing.reset();recenterGesture.reset();lastTime=null;xrPerformance?.reset();};
       xrSessionNumber++;calibrationNumber=0;referenceSpaceType=null;
       const resetReference=()=>resetReferenceCalibration('reference-space-reset');
       resetReferenceCalibration('session-entry');
       active.addEventListener('visibilitychange',resetSwing);
       active.addEventListener('end',()=>{
         active.removeEventListener('visibilitychange',resetSwing);
+        xrPerformance?.dispose();xrPerformance=null;
         space?.removeEventListener('reset',resetReference);
         resetReferenceCalibration('session-end');referenceSpaceType=null;
         keypad=null;roomAnchor=null;trackedHead=null;aHeld=false;bHeld=false;xHeld=false;yHeld=false;triggerHeld=false;stickHeld=false;movementLocked=false;
@@ -482,8 +494,15 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       catch {space=await active.requestReferenceSpace('local');referenceSpaceType='local';}
       xrDiagnostic('reference-space-selected');
       space.addEventListener('reset',resetReference);
-      const layer=new XRWebGLLayer(active,gl,{alpha:false,antialias:false,depth:false,stencil:false});
+      const {layer,details}=createXrLayer(active,gl,xrOptions);
       active.updateRenderState({baseLayer:layer});
+      if(xrOptions.enabled){
+        const report=metrics=>console.info('[Deadworld XR performance]',{releaseId,session:xrSessionNumber,
+          debug:gate.isDebugEnabled(),...details,...metrics});
+        xrPerformance=createXrPerformanceMonitor({gl,report,refreshRate:()=>active.frameRate});
+        report({event:'session-start',refreshRateHz:active.frameRate??null,
+          gpuTimerSupported:xrPerformance.gpuTimerSupported});
+      }
       if(gate.isDebugEnabled()) hud ||= makeHud();
       displayTick=-Infinity;
       show(enter,'Exit VR');show(status,'Immersive VR');enter.disabled=false;

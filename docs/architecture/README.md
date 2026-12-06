@@ -38,3 +38,5 @@ System specifications and contract indexes are added only when a system is intro
 - [Soil visual pilot](../systems/soil-visual-pilot.md): versioned appearance recipes and local geographic lookup.
 - [Global soil atlas and surface appearance](../systems/soil-global-pilot.md): active global preview, source/inference provenance, shared visual blending and validation limits.
 - [Global terrain runtime preview](../systems/terrain-global-runtime.md): active elevation package, bounded streaming, renderer field and verification limits; [record encoding and regional pilot](../systems/terrain-pilot.md).
+
+- [XR performance experiments](../systems/xr-performance.md): runtime diagnostics and opt-in layer settings (#15).
