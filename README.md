@@ -10,7 +10,9 @@ From the repository root, run `python -m http.server 8000` and open http://local
 
 ## Test the verified release launcher (issue #7)
 
-Use Node 22, Git and Python 3 from a clean committed checkout:
+On Windows, double-click `init_server.bat` from a clean committed checkout with Node.js, Git and Python installed. It builds a fresh sibling release directory (keeping previous builds), starts the local server on port 8000, and opens your default browser after the server binds successfully. Close the server window or press Ctrl+C to stop it. Old generated sibling directories may be deleted manually when no longer needed.
+
+Alternatively, use Node 22, Git and Python 3 from a clean committed checkout:
 
 ```sh
 node tools/build-release.mjs ../deadworld-release
