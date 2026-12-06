@@ -21,7 +21,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     show(status, 'World renderer failed: ' + error.message);
     return Object.freeze({startGame:()=>({ok:false,reason:'renderer-unavailable'}),
       isStarted:gate.isStarted,isDebugEnabled:gate.isDebugEnabled,getConfiguration:gate.getConfiguration,
-      debugTeleport:()=>false});
+      debugTeleport:()=>false,resetCameraCalibration:()=>false});
   }
 
   const rad = Math.PI / 180, radius = 6371000;
@@ -43,6 +43,25 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   const pressed = new Set();
   const forwardSwing = createForwardSwing();
   const eyeCalibration = createEyeHeightCalibration();
+  let referenceSpaceType=null, xrSessionNumber=0, calibrationNumber=0;
+  let calibrationStartedAt=null, firstAcceptedAt=null, settledLogged=false;
+  const releaseId=globalThis.location?.pathname.match(/\/releases\/([a-f0-9]{64})\/index\.html$/)?.[1] ?? null;
+  function xrDiagnostic(event,details={}) {
+    if(gate.isDebugEnabled()) console.info('[Deadworld XR]',{event,releaseId,
+      session:xrSessionNumber,calibration:calibrationNumber,referenceSpaceType,...details});
+  }
+  function resetReferenceCalibration(reason) {
+    eyeCalibration.reset();forwardSwing.reset();lastTime=null;speed=0;
+    calibrationNumber++;calibrationStartedAt=performance.now();firstAcceptedAt=null;settledLogged=false;
+    xrDiagnostic('calibration-reset',{reason});
+  }
+  // Runtime lifecycle operation; Input supplies the intentional player gesture.
+  // Only the existing eye-height calibration is invalidated, not heading or world position.
+  function resetCameraCalibration() {
+    if(!gate.isStarted() || !session || !space) return false;
+    resetReferenceCalibration('player-request');
+    return true;
+  }
 
   let roomAnchor = null, trackedHead = null, keypad = null;
   let aHeld=false, bHeld=false, xHeld=false, yHeld=false, triggerHeld=false, stickHeld=false, movementLocked=false;
@@ -380,6 +399,16 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     // Apply a common vertical translation to both eyes, even near the ground.
     const lowestEye=Math.min(raw[13],...pose.views.map(view=>view.transform.matrix[13]));
     const eyeOffset=Math.max(calibratedOffset,.02-lowestEye);
+    if(firstAcceptedAt===null || (!settledLogged && time-firstAcceptedAt>=1000)) {
+      const first=firstAcceptedAt===null;
+      if(first) firstAcceptedAt=time; else settledLogged=true;
+      xrDiagnostic(first?'first-accepted-pose':'settled-pose',{
+        elapsedMs:time-calibrationStartedAt,characterHeightMeters:gate.getCharacter().heightMeters,
+        rawHeadY:raw[13],calibrationOffsetMeters:calibratedOffset,appliedOffsetMeters:eyeOffset,
+        calibratedHeadY:raw[13]+eyeOffset,emulatedPosition:pose.emulatedPosition,
+        eyes:pose.views.map(view=>({eye:view.eye,rawY:view.transform.matrix[13],
+          calibratedY:view.transform.matrix[13]+eyeOffset}))});
+    }
     trackedHead={x:raw[12],z:raw[14]};
     function anchored(m){
       const adjusted=new Float32Array(m);
@@ -426,21 +455,23 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       const active=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});
       session=active; cancelAnimationFrame(desktopRequest); pressed.clear(); lastTime=null; xrYaw=yaw;
       const resetSwing=()=>{forwardSwing.reset();lastTime=null;};
-      const resetReference=()=>{resetSwing();eyeCalibration.reset();};
-      resetReference();
+      xrSessionNumber++;calibrationNumber=0;referenceSpaceType=null;
+      const resetReference=()=>resetReferenceCalibration('reference-space-reset');
+      resetReferenceCalibration('session-entry');
       active.addEventListener('visibilitychange',resetSwing);
       active.addEventListener('end',()=>{
         active.removeEventListener('visibilitychange',resetSwing);
         space?.removeEventListener('reset',resetReference);
-        resetReference();
+        resetReferenceCalibration('session-end');referenceSpaceType=null;
         keypad=null;roomAnchor=null;trackedHead=null;aHeld=false;bHeld=false;xHeld=false;yHeld=false;triggerHeld=false;stickHeld=false;movementLocked=false;
         session=null;space=null;lastTime=null;displayTick=-Infinity;yaw=signedHeading;
         show(enter,'Enter VR');enter.disabled=false;show(status,'Desktop preview');
         desktopRequest=requestAnimationFrame(desktop);
       },{once:true});
       if(gl.makeXRCompatible)await gl.makeXRCompatible();
-      try {space=await active.requestReferenceSpace('local-floor');}
-      catch {space=await active.requestReferenceSpace('local');}
+      try {space=await active.requestReferenceSpace('local-floor');referenceSpaceType='local-floor';}
+      catch {space=await active.requestReferenceSpace('local');referenceSpaceType='local';}
+      xrDiagnostic('reference-space-selected');
       space.addEventListener('reset',resetReference);
       const layer=new XRWebGLLayer(active,gl,{alpha:false,antialias:false,depth:false,stencil:false});
       active.updateRenderState({baseLayer:layer});
@@ -466,5 +497,5 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   enter.addEventListener('click',begin);
   desktopRequest=requestAnimationFrame(desktop);
   return Object.freeze({startGame,isStarted:gate.isStarted,isDebugEnabled:gate.isDebugEnabled,
-    getConfiguration:gate.getConfiguration,debugTeleport:teleport});
+    getConfiguration:gate.getConfiguration,debugTeleport:teleport,resetCameraCalibration});
 }
