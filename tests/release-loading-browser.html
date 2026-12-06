@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release loading fixture</title><link rel="stylesheet" href="../styles/release-loading.css"></head>
+<body style="margin:0;background:#090d12;color:white">
+<header style="text-align:center;padding:1rem" data-project-name></header>
+<main id="loading"></main>
+<script type="module">
+import '../src/ui/branding.js';
+import {initializeReleaseLoading} from '../src/ui/release-loading.js';
+initializeReleaseLoading({root:document.querySelector('#loading'),createLauncher:emit=>{
+  let timer, step=0;
+  function check(){
+    clearInterval(timer);step=0;emit({phase:'checking'});
+    timer=setInterval(()=>{
+      step++;
+      if(step<=5)emit({phase:'downloading',bytesDone:step*100000000,bytesTotal:500000000,
+        networkBytesDone:step*100000000,networkBytesTotal:500000000,downloadBytesPerSecond:100000000,
+        versionStatus:'new-version',message:'Fixture: simulated transfer'});
+      else if(step===6)emit({phase:'verifying',bytesDone:500000000,bytesTotal:500000000});
+      else {clearInterval(timer);emit({phase:'ready',latestConfirmed:true});}
+    },1000);
+  }
+  return {check,retry:check,cancel(){clearInterval(timer);emit({phase:'offline-available',reason:'cancelled',releaseId:'fixture-local'});},
+    launchOffline(){emit({phase:'ready',latestConfirmed:false});}};
+}});
+</script></body></html>
