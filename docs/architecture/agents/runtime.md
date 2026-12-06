@@ -14,6 +14,7 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 ## Boundaries
 
 - Do not own gameplay rules, domain state, UI presentation, rendering internals or save formats/storage backends. Persistence owns local release-package storage and transactional installation; surface owns geographic package content, interpretation and streaming. Runtime owns distribution and release activation policy, not those domain implementations.
+- Runtime owns XR session entry/exit and frame scheduling; input owns device tracking, gameplay input, locomotion and player viewpoint. Coordinate XR reference-space and frame integration through explicit contracts.
 - Runtime coordination does not authorize editing another role's implementation. Request integrations through issues.
 
 ## Starting contracts

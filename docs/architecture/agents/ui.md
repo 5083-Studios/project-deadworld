@@ -12,6 +12,7 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 ## Boundaries
 
 - Domain modules own option definitions, semantics and gameplay effects. Runtime owns finalized configuration, startup gating, release/update orchestration and debug authorization. UI does not decide release validity or activation.
+- UI owns menu/interface interaction behavior; input owns non-UI player controls and shared device-input adapters when needed. Coordinate input focus/routing and prevent UI actions from leaking into gameplay; UI presents input-owned settings without owning their semantics.
 - Presets are not world saves. Persistence owns world-save infrastructure; coordinate any shared storage integration. No gameplay rules or unauthorized unpaused production 2D UI.
 
 ## Starting contracts

@@ -7,7 +7,7 @@ Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a docume
 | Task | Minimum starting documents (plus relevant code and direct contracts) |
 |---|---|
 | Any feature | Repository `AGENTS.md`, developer registry and own role specification, requirements, foundations, development standard, affected system specification |
-| Input, VR, rendering | Foundations, development standard, applicable input/rendering contracts |
+| Input, VR, rendering | [Input role](agents/input.md) for player controls, foundations, development standard, applicable input/rendering contracts |
 | World content, generation, streaming | World data, lifecycle, affected content specifications |
 | Time, decay, save, activation | Lifecycle, applicable state-owner specification |
 | Sandbox options, initialization | [ADR-004](adr/004-modular-sandbox-configuration.md), foundations, lifecycle for persistence, affected system specifications |
