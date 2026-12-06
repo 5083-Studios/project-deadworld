@@ -110,7 +110,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       handle.bytesTotal>=0 && (id===undefined || handle.releaseId===id) &&
       (total===undefined || handle.bytesTotal===total);
   }
-  async function activate(handle,signal,latestConfirmed) {
+  async function activate(handle,signal,latestConfirmed,versionStatus) {
     abortCheck(signal);
     await ensureController(signal,{latestConfirmed});
     abortCheck(signal);
@@ -123,7 +123,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
         entry.hash || !entry.searchParams.get('dw-pin'))
         throw fail('routing','Unexpected pinned entry URL');
       publish({phase:'ready',releaseId:handle.releaseId,bytesDone:handle.bytesTotal,
-        bytesTotal:handle.bytesTotal,latestConfirmed});
+        bytesTotal:handle.bytesTotal,latestConfirmed,...(versionStatus?{versionStatus}:{})});
       abortCheck(signal);
       await navigate(reservation.entryUrl);
       activated=true;
@@ -172,12 +172,24 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       const manifest=await discover(signal);
       abortCheck(signal);
       const total=manifest.files.reduce((sum,file)=>sum+file.bytes,0);
-      const progress=(phase,bytesDone)=>publish({phase,releaseId:manifest.releaseId,
-        bytesDone,bytesTotal:total});
+      let versionStatus;
+      const progress=(phase,bytesDone,telemetry={})=>publish({phase,releaseId:manifest.releaseId,
+        bytesDone,bytesTotal:total,...(versionStatus?{versionStatus}:{}),
+        ...Object.fromEntries(['networkBytesDone','networkBytesTotal','downloadBytesPerSecond']
+          .filter(key=>Number.isFinite(telemetry[key]) && telemetry[key]>=0 &&
+            (key!=='downloadBytesPerSecond' || telemetry[key]>0))
+          .map(key=>[key,telemetry[key]]))});
       progress('verifying',0);
       let handle=await storage.getInstalled(manifest.releaseId);
       abortCheck(signal);
-      if(!handle) {
+      if(handle) versionStatus='current';
+      else {
+        // A verified fallback identifies an update; absence cannot distinguish repair from first install.
+        try {
+          const previous=await storage.getLastVerified();
+          if(validHandle(previous)) versionStatus=previous.releaseId===manifest.releaseId?'repair':'new-version';
+        } catch {}
+        abortCheck(signal);
         progress('downloading',0);
         handle=await storage.install(manifest,{
           signal,
@@ -187,11 +199,11 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
             return networkResponse(fetchImpl,url,{signal:downloadSignal,headers,
               redirect:'error',cache:'no-store'});
           },
-          onProgress:({bytesDone})=>progress(bytesDone===total?'verifying':'downloading',bytesDone)
+          onProgress:telemetry=>progress(telemetry.bytesDone===total?'verifying':'downloading',telemetry.bytesDone,telemetry)
         });
       }
       if(!validHandle(handle,manifest.releaseId,total)) throw fail('integrity','Unexpected installed release');
-      return await activate(handle,signal,true);
+      return await activate(handle,signal,true,versionStatus);
     } catch(error) {
       const reason=signal.aborted?'cancelled':codeOf(error);
       if(!signal.aborted && !useOffline) {
