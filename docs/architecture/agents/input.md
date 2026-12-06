@@ -17,10 +17,12 @@ Follow [AGENTS.md](../../../AGENTS.md) and the [developer registry](../developer
 - Runtime owns XR session entry/exit, frame loop, scheduling, composition, pause and debug authorization. Input owns device/tracking resources within that lifecycle; gameplay input obeys runtime gates, while headset viewpoint tracking remains distinct from simulation advancement.
 - UI owns interface behavior and settings presentation; coordinate focus/routing and shared device adapters. Desktop gameplay controls remain debug-only under R-03.
 - Surface owns geographic/terrain queries; structures owns structural collision geometry. Input owns player movement response, not general physics, terrain or building generation. Do not treat visual terrain fields as authoritative collision data without an approved contract.
+- Character owns intrinsic attributes, anatomical height, physiology and physical capabilities/limitations; input owns tracked/viewpoint height, movement state and movement execution. Consume character capabilities through documented contracts and request physiological effects rather than mutating character state. See [character role](character.md).
 - Rendering owns drawing/GPU internals where assigned; input supplies viewpoint/pose data, not rendering internals. Other domain owners validate and apply object, inventory and other gameplay consequences; persistence owns save infrastructure, not player movement rules. Unassigned domains remain unassigned.
 
 ## Starting contracts
 
+- [Character height contract](../../systems/character.md) for anatomical height and eye-level calibration (#13).
 - [Requirements](../requirements.md) R-02, R-03, R-12, R-13; [foundations](../foundations.md) F-01–F-10; [lifecycle](../lifecycle.md); [ADR-004](../adr/004-modular-sandbox-configuration.md) for options.
 - Existing input, movement and camera logic is mixed into `src/world.js`; trace the relevant paths from `src/main.js`. Coordinate with Runtime, UI and affected rendering/surface owners before editing shared files. Extract device adapters into `src/input/` and gameplay rules into simulation modules only when warranted and authorized.
 - Validate device-independent movement rules, pause/debug gates, tracking cancellation, XR session re-entry and desktop behavior as applicable; check Quest comfort/frame time and report headset testing status.

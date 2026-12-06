@@ -29,10 +29,10 @@ const schema=createSchema([
   ]},
   {id:'other',label:'Other',options:[{id:'other.enabled',label:'Enabled',description:'',type:'boolean',default:true}]}
 ]);
-let snapshot;
+let snapshot, properties, started=false, calls=0, reject=false;
 initializeStartupMenu({schema,runtime:{
-  startGame(values){snapshot=values;return {ok:true};},
-  isStarted:()=>true,isDebugEnabled:()=>false
+  startGame(values,character){calls++;if(reject)return {ok:false,reason:'test-rejection'};snapshot=values;properties=character;started=true;return {ok:true};},
+  isStarted:()=>started,isDebugEnabled:()=>false
 }});
 const all=node=>[node,...node.children.flatMap(all)];
 const nodes=all(elements.get('sandbox-fields'));
@@ -56,7 +56,7 @@ const state=nodes.find(node=>node.tag==='span');
 const edit=()=>{checkbox.checked=true;checkbox.listeners.change();number.value='7';text.value='changed';select.value='b';other.checked=false;};
 edit();tab('other').onclick();tab('sample').onclick();
 assert.equal(number.value,'7');assert.equal(other.checked,false);
-elements.get('open-options').onclick();
+elements.get('start-game').onclick();
 assert.equal(elements.get('startup-home').hidden,true);assert.equal(elements.get('startup-options').hidden,false);
 elements.get('back-options').onclick();
 assert.equal(elements.get('startup-home').hidden,false);assert.equal(elements.get('startup-options').hidden,true);
@@ -75,6 +75,40 @@ assert.equal(otherPanel.hidden,false);assert.equal(samplePanel.hidden,true);
 assert.equal(checkbox.checked,false);assert.equal(state.textContent,'Off');
 assert.equal(number.value,'0');assert.equal(text.value,'');assert.equal(select.value,'a');
 assert.equal(other.checked,false);assert.equal(snapshot,undefined);
-elements.get('start-game').onclick();
+const click=id=>elements.get(id).onclick();
+click('start-game');
+number.value='';click('next-options');
+assert.equal(elements.get('startup-options').hidden,false);
+assert.equal(calls,0);
+number.value='0';click('next-options');
+assert.equal(elements.get('startup-character').hidden,false);
+assert.equal(elements.get('startup-options').hidden,true);
+assert.equal(calls,0);
+const unit=elements.get('height-unit'), cm=elements.get('height-cm'), ft=elements.get('height-ft'), inch=elements.get('height-in');
+assert.equal(cm.value,'175');
+cm.value='180';unit.value='imperial';unit.onchange();
+assert.equal(elements.get('height-imperial').hidden,false);
+assert.ok(Math.abs((Number(ft.value)*12+Number(inch.value))*0.0254-1.8)<1e-12);
+unit.value='metric';unit.onchange();assert.equal(cm.value,'180');
+click('back-character');assert.equal(elements.get('startup-options').hidden,false);
+assert.equal(other.checked,false);click('back-options');click('start-game');click('next-options');
+assert.equal(cm.value,'180');assert.equal(calls,0);
+cm.value='';click('play-game');assert.equal(calls,0);
+cm.value='-5';click('play-game');assert.equal(calls,0);
+const originalRandom=Math.random;
+try {Math.random=()=>0;click('random-height');assert.equal(cm.value,'150');
+  Math.random=()=>0.999999;click('random-height');assert.equal(cm.value,'200');}
+finally {Math.random=originalRandom;}
+unit.value='imperial';unit.onchange();ft.value='5';inch.value='12';
+click('play-game');assert.equal(calls,0);
+inch.value='9';reject=true;click('play-game');assert.equal(calls,1);
+assert.equal(elements.get('startup-character').hidden,false);
+assert.match(elements.get('startup-feedback').textContent,/test-rejection/);
+reject=false;click('play-game');
+assert.equal(calls,2);
 assert.deepEqual(snapshot,{...schema.defaults(),'other.enabled':false});
+assert.ok(Math.abs(properties.heightMeters-1.7526)<1e-12);
+assert.deepEqual(Object.keys(properties),['heightMeters']);
+assert.equal(elements.get('startup-menu').hidden,true);
+click('play-game');assert.equal(calls,2);
 console.log('Sandbox reset interactions passed.');

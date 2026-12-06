@@ -4,8 +4,10 @@ const prefix='deadworld.sandbox.preset.v1:';
 const el=id=>document.getElementById(id);
 export function initializeStartupMenu({schema,runtime}) {
   const menu=el('startup-menu'), home=el('startup-home'), options=el('startup-options');
-  const fields=el('sandbox-fields'), feedback=el('startup-feedback');
+  const fields=el('sandbox-fields'), feedback=el('startup-feedback'), character=el('startup-character');
   const start=el('start-game'), name=el('preset-name'), saved=el('preset-list'), file=el('preset-file');
+  const play=el('play-game'), unit=el('height-unit'), cm=el('height-cm'), ft=el('height-ft'), inch=el('height-in');
+  const metric=el('height-metric'), imperial=el('height-imperial');
   const inputs=new Map(), groups=[];
   const navigation=document.createElement('nav');navigation.className='sandbox-navigation';
   navigation.setAttribute('aria-label','Sandbox categories');
@@ -19,8 +21,42 @@ export function initializeStartupMenu({schema,runtime}) {
       group.button.setAttribute('aria-pressed',String(active));
     }
   }
-  let importing=false;
+  let importing=false, starting=false;
   const report=message=>{feedback.textContent=message;};
+  // UI draft only; Runtime owns the finalized character. Preserve the canonical
+  // value when switching presentation units without editing the displayed fields.
+  let heightMeters=1.75, heightUnit='metric', displayed=[];
+  function readHeight() {
+    const values=heightUnit==='metric'?[cm.value]:[ft.value,inch.value];
+    if(values.every((v,i)=>v===displayed[i]))return heightMeters;
+    const feet=ft.valueAsNumber, inches=inch.valueAsNumber;
+    if(heightUnit==='imperial' && (!Number.isInteger(feet)||feet<0||!Number.isFinite(inches)||inches<0||inches>=12))
+      throw Error('Enter whole feet and inches from 0 to less than 12.');
+    const value=heightUnit==='metric'?cm.valueAsNumber/100:(feet*12+inches)*0.0254;
+    if(!Number.isFinite(value)||value<=0)throw Error('Enter a positive, finite height.');
+    return value;
+  }
+  function renderHeight() {
+    unit.value=heightUnit;
+    metric.hidden=heightUnit!=='metric';imperial.hidden=heightUnit!=='imperial';
+    if(heightUnit==='metric') {
+      cm.value=String(heightMeters*100);displayed=[cm.value];
+    } else {
+      const total=heightMeters/0.0254, feet=Math.floor(total/12);
+      ft.value=String(feet);inch.value=String(total-feet*12);
+      displayed=[ft.value,inch.value];
+    }
+  }
+  unit.onchange=()=>{
+    try {heightMeters=readHeight();heightUnit=unit.value;renderHeight();report('');}
+    catch(error){unit.value=heightUnit;report(error.message);}
+  };
+  el('random-height').onclick=()=>{
+    // Provisional UI suggestion range, not a character validity restriction.
+    heightMeters=(150+Math.floor(Math.random()*51))/100;
+    renderHeight();report('');
+  };
+  renderHeight();
   function resetButton(label,accessibleLabel,onReset) {
     const button=document.createElement('button');
     button.type='button';button.textContent=label;button.className='sandbox-reset';button.title=accessibleLabel;
@@ -115,13 +151,25 @@ export function initializeStartupMenu({schema,runtime}) {
   }
   const action=fn=>()=>{try{fn();}catch(error){report(error.message||'Preset operation failed.');}};
   apply(schema.defaults());
-  el('open-options').onclick=()=>{
+  start.onclick=()=>{
     home.hidden=true;options.hidden=false;report('');refreshPresets();
     (groups.find(group=>!group.panel.hidden)?.button??el('back-options')).focus();
   };
   el('back-options').onclick=()=>{
     if(importing)return;
-    options.hidden=true;home.hidden=false;report('');el('open-options').focus();
+    options.hidden=true;home.hidden=false;report('');start.focus();
+  };
+  el('next-options').onclick=()=>{
+    if(importing)return;
+    try {
+      schema.finalize(draft());
+      options.hidden=true;character.hidden=false;report('');
+      unit.focus();
+    } catch(error){report(error.message||'Invalid sandbox options.');}
+  };
+  el('back-character').onclick=()=>{
+    if(starting)return;
+    character.hidden=true;options.hidden=false;report('');el('next-options').focus();
   };
   el('save-preset').onclick=action(()=>{
     const key=presetName(), data=encodePreset(schema,draft());
@@ -153,14 +201,18 @@ export function initializeStartupMenu({schema,runtime}) {
     } catch(error){report(error.message||'Import failed.');}
     finally{importing=false;buttons.forEach(button=>button.disabled=false);}
   };
-  start.onclick=()=>{
+  play.onclick=()=>{
+    if(starting || runtime.isStarted())return;
+    starting=true;
     try {
-      const snapshot=schema.finalize(draft()), result=runtime.startGame(snapshot);
+      const snapshot=schema.finalize(draft());
+      const result=runtime.startGame(snapshot,{heightMeters:readHeight()});
       if(!result.ok || !runtime.isStarted())throw Error('Start rejected: '+result.reason);
       document.body.classList.remove('startup-pending');
       document.body.classList.toggle('debug-enabled',runtime.isDebugEnabled());
       menu.hidden=true;el('enter').focus();
     } catch(error){report(error.message||'Unable to start.');}
+    finally{starting=false;}
   };
   start.focus();
 }

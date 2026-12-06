@@ -1,3 +1,5 @@
+import { createCharacter } from './simulation/character.js';
+
 // Runtime owns startup and the debug option's semantics. UI owns schema validation.
 // Read once at page initialization; a URL flag changes only the declared default.
 const debugValues = new URLSearchParams(globalThis.location?.search).getAll('debug');
@@ -25,15 +27,23 @@ function validRuntimeSnapshot(snapshot) {
 export function createStartupGate({
   validateFinalizedConfiguration = snapshot => Object.keys(snapshot).length === 1
 } = {}) {
-  let configuration = null, starting = false;
-  function startGame(snapshot) {
+  let configuration = null, character = null, starting = false;
+  function startGame(snapshot, characterProperties) {
     if(configuration) return {ok:false, reason:'already-started'};
     if(starting) return {ok:false, reason:'start-in-progress'};
     starting = true;
     try {
       if(!validRuntimeSnapshot(snapshot) || validateFinalizedConfiguration(snapshot) !== true)
         return {ok:false, reason:'invalid-configuration'};
-      configuration = Object.freeze({...snapshot});
+      const finalized = Object.freeze({...snapshot});
+      let nextCharacter;
+      try {
+        nextCharacter = createCharacter(characterProperties);
+      } catch {
+        return {ok:false, reason:'invalid-character'};
+      }
+      character = nextCharacter;
+      configuration = finalized;
       return {ok:true};
     } catch {
       return {ok:false, reason:'invalid-configuration'};
@@ -45,6 +55,7 @@ export function createStartupGate({
     startGame,
     isStarted: () => configuration !== null,
     isDebugEnabled: () => configuration?.['debug.enabled'] === true,
-    getConfiguration: () => configuration
+    getConfiguration: () => configuration,
+    getCharacter: () => character
   });
 }
