@@ -59,7 +59,15 @@ async function run() {
     }
     const a=makeData(1), b=makeData(2), c=makeData(3), d=makeData(4);
     const ma=await manifestOf(a), mb=await manifestOf(b), mc=await manifestOf(c), md=await manifestOf(d);
-    validateManifest(ma);
+    // Install and navigate the SHA-256 Git provenance release through the real worker.
+    const legacy=validateManifest(ma);
+    ma.sourceCommit='b'.repeat(64);
+    assert(validateManifest(ma).sourceCommit===ma.sourceCommit &&
+      legacy.releaseId===ma.releaseId,'Provenance must not alter release identity');
+    for(const sourceCommit of ['a'.repeat(39),'a'.repeat(41),'a'.repeat(63),
+      'a'.repeat(65),'g'.repeat(64),'A'.repeat(64),'a'.repeat(64)+'\n',null,123]) {
+      await rejects(()=>validateManifest({...ma,sourceCommit}),'invalid-manifest');
+    }
     await rejects(()=>validateManifest({...ma,releaseId:'0'.repeat(64)}),'invalid-manifest');
     await rejects(()=>validateManifest({...ma,files:[{...ma.files[0],path:'../app.js'},ma.files[1]]}),'invalid-manifest');
     let calls=[],progress=[];
@@ -93,6 +101,7 @@ async function run() {
     assert((await storage.getLastVerified()).releaseId===mb.releaseId,'Quota failure replaced previous');
     await navigator.serviceWorker.register(new URL('release-storage-worker.js',baseUrl),{type:'module',scope:baseUrl,updateViaCache:'none'});
     await waitForControl();
+    assert((await storage.getInstalled(ma.releaseId))?.releaseId===ma.releaseId,'SHA-256 provenance commit not readable');
     const pin=await storage.pin(ha);
     const iframe=document.createElement('iframe');
     iframe.src=pin.entryUrl;
@@ -131,7 +140,7 @@ async function run() {
       localStorage.getItem('deadworld-fixture-preset')==='preserve','Unrelated storage modified');
     await pin.release();
     iframe.remove();
-    output.textContent='PASS: streaming SHA-256, first/repeat/update, integrity, size conflict, cancellation, quota, worker routing, concurrent install, old pin, eviction/recovery, unrelated storage';
+    output.textContent='PASS: streaming SHA-256, Git SHA-1/SHA-256 provenance and worker navigation, first/repeat/update, integrity, size conflict, cancellation, quota, worker routing, concurrent install, old pin, eviction/recovery, unrelated storage';
     document.title='PASS';
   } finally {
     // The disposable origin is isolated from actual saves and releases.
