@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readXrPerformanceOptions,createXrLayer,summarizeMilliseconds,createXrPerformanceMonitor } from '../src/runtime/xr-performance.js';
+import { readXrPerformanceOptions,createXrLayer,summarizeMilliseconds,createXrPerformanceMonitor,createPerformanceReport } from '../src/runtime/xr-performance.js';
 import { forwardDebugStartupQuery } from '../src/runtime/release-launcher.js';
 
 assert.deepEqual(readXrPerformanceOptions(''),{enabled:false,scale:undefined,foveation:undefined});
@@ -55,4 +55,44 @@ assert.equal(gpuReports[1].gpuMs,null);
 gpuMon.dispose();
 assert.equal(created,deleted);
 assert.equal(ends,created);
-console.log('XR performance tests passed');
+// Phase 2: Canvas/desktop has no GPU timer or authoritative refresh rate.
+const desktopReports=[];
+const desktopMon=createXrPerformanceMonitor({gl:null,now:()=>tick,report:r=>desktopReports.push(r)});
+assert.equal(desktopMon.gpuTimerSupported,false);
+for(let t=0;t<=2000;t+=10){
+  tick=t;const start=desktopMon.begin();tick+=4;
+  desktopMon.end(t,start,true,{prepareMs:1,sceneMs:2,debugMs:.5});
+}
+assert.equal(desktopReports.length,1);
+assert.equal(desktopReports[0].frameCount,201);
+assert.equal(desktopReports[0].callbackFps,100);
+assert.equal(desktopReports[0].gpuMs,null);
+assert.equal(desktopReports[0].refreshRateHz,null);
+assert.equal(desktopReports[0].longIntervals,null);
+assert.equal(desktopReports[0].stages.prepareMs.mean,1);
+assert.equal(desktopReports[0].stages.sceneMs.mean,2);
+assert.equal(desktopReports[0].stages.debugMs.mean,.5);
+assert.equal(desktopReports[0].intervalSamplesMs.length,200);
+tick=2010;desktopMon.end(2010,desktopMon.begin(),true,{sceneMs:3});
+assert.equal(desktopMon.flush(),true);
+assert.equal(desktopReports[1].frameCount,1);
+assert.equal(desktopReports[1].stages.prepareMs,null);
+assert.equal(desktopReports[1].stages.sceneMs.mean,3);
+assert.equal(desktopMon.flush(),false);
+desktopMon.reset();
+tick=9000;desktopMon.end(9000,desktopMon.begin(),true);
+tick=9010;desktopMon.end(9010,desktopMon.begin(),false);
+assert.equal(desktopReports[2].frameCount,1);
+assert.equal(desktopReports[2].intervalMs,null);
+desktopMon.dispose();
+const history=createPerformanceReport({releaseId:'test'},{limit:2});
+history.record({mode:'desktop'});history.record({mode:'xr'});history.record({event:'session-end'});
+const snapshot=history.snapshot();
+assert.equal(snapshot.schemaVersion,1);
+assert.equal(snapshot.releaseId,'test');
+assert.equal(snapshot.omittedRecords,1);
+assert.deepEqual(snapshot.records,[{mode:'xr'},{event:'session-end'}]);
+assert.equal(history.snapshot().records.length,2);
+assert.throws(()=>createPerformanceReport({}, {limit:0}),RangeError);
+assert.throws(()=>createPerformanceReport({}, {limit:301}),RangeError);
+console.log('XR and desktop performance tests passed');
