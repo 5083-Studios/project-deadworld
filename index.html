@@ -4,13 +4,14 @@
   <div class="startup-panel">
     <h1 id="startup-title" data-project-name></h1>
     <div id="startup-home">
-      <p>Simulation paused</p>
-      <button id="start-game" type="button">Start</button>
-      <button id="open-options" type="button">Options</button>
+      <button id="start-game" type="button">Start Game</button>
     </div>
     <div id="startup-options" hidden>
       <h2>Sandbox Options</h2>
-      <button id="back-options" type="button">Back</button>
+      <div class="startup-actions">
+        <button id="back-options" type="button">Back</button>
+        <button id="next-options" type="button">Next</button>
+      </div>
       <div id="sandbox-fields"></div>
       <fieldset class="sandbox-presets"><legend>Presets</legend>
         <div class="preset-row">
@@ -23,6 +24,35 @@
         <button id="load-preset" type="button">Load preset</button>
         <button id="import-preset" type="button">Import preset</button>
         </div><input id="preset-file" type="file" accept=".json,application/json" hidden>
+      </fieldset>
+    </div>
+    <div id="startup-character" hidden>
+      <div class="character-heading">
+        <h2>Character Creation</h2>
+        <div class="startup-actions">
+          <button id="back-character" type="button">Back</button>
+          <button id="play-game" type="button">Play</button>
+        </div>
+      </div>
+      <fieldset class="character-properties">
+        <legend>Height</legend>
+        <label for="height-unit">Measurement system</label>
+        <select id="height-unit">
+          <option value="metric">Metric (cm)</option>
+          <option value="imperial">Imperial (ft / in)</option>
+        </select>
+        <div id="height-metric" class="height-fields">
+          <label for="height-cm">Centimetres</label>
+          <input id="height-cm" type="number" step="any" required>
+        </div>
+        <div id="height-imperial" class="height-fields" hidden>
+          <label for="height-ft">Feet</label>
+          <input id="height-ft" type="number" min="0" step="1" required>
+          <label for="height-in">Inches</label>
+          <input id="height-in" type="number" min="0" step="any" required>
+        </div>
+        <button id="random-height" type="button">Random</button>
+        <small>Standing height, from sole to crown.</small>
       </fieldset>
     </div>
     <p id="startup-feedback" role="status" aria-live="polite"></p>
