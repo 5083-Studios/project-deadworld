@@ -6,6 +6,7 @@ import { createSoilLookup, MAP_SIZE } from '../world-data/soil-lookup.js';
 import { buildSoilPattern, PATTERN_SIZE } from './soil-pattern.js';
 import { createTerrainLookup } from '../world-data/terrain-lookup.js';
 import { FIELD_SIZE } from '../world-data/terrain.js';
+import { terrainFloatPixels, supportsLinearTerrain, optimizedTerrainFragment } from './terrain-rendering.js';
 import { readSurfaceDiagnostic, terrainRenderActive, surfaceDiagnosticFragment, constantSurfaceVertex, constantSurfaceFragment } from './surface-diagnostic.js';
 
 const landVert = `
@@ -217,7 +218,11 @@ function program(gl, vs, fs) {
 export function createRenderer(gl,getConfiguration=()=>null){
   const diagnostic=readSurfaceDiagnostic(globalThis.location?.search);
   const terrainFree=diagnostic==='terrain-free';
-  const land=program(gl,landVert,surfaceDiagnosticFragment(landFrag,diagnostic)),stars=program(gl,starVert,starFrag);
+  const optimized=diagnostic==='optimized'||diagnostic==='optimized-packed';
+  const linearTerrain=diagnostic==='optimized'&&supportsLinearTerrain(gl);
+  const fragment=optimized?optimizedTerrainFragment(landFrag,linearTerrain):surfaceDiagnosticFragment(landFrag,diagnostic);
+  const land=program(gl,landVert,fragment),stars=program(gl,starVert,starFrag);
+  if(optimized)console.info('[Deadworld Surface diagnostic] optimized: '+(linearTerrain?'float-linear':'packed-bilinear')+' heights, adaptive refinement');
   if(terrainFree) console.info('[Deadworld Surface diagnostic] terrain-free: elevation code removed before compilation; soil, sky and terrain streaming/uploads retained');
   if(['march64','nearest-height','gradient-off','refine6'].includes(diagnostic))
     console.info('[Deadworld Surface diagnostic] '+diagnostic+' active; terrain streaming/uploads retained');
@@ -241,7 +246,11 @@ export function createRenderer(gl,getConfiguration=()=>null){
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   }
   bind(4,terrainTexture);nearest();
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,0,0,255]));
+  if(linearTerrain){
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,1,1,0,gl.LUMINANCE,gl.FLOAT,new Float32Array([0]));
+  }else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,0,0,255]));
   bind(0,mapTexture);nearest();
   gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,MAP_SIZE,MAP_SIZE,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,new Uint8Array(MAP_SIZE*MAP_SIZE));
   for(const [unit,texture] of [[1,colorTexture],[2,recipeTexture]]){
@@ -286,7 +295,8 @@ export function createRenderer(gl,getConfiguration=()=>null){
     if(!terrainFree)gl.uniform1i(land.uTerrain,4);
     if(terrain&&terrain.field!==uploadedTerrain){
       const f=terrain.field;
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,f.size,f.size,0,gl.RGBA,gl.UNSIGNED_BYTE,f.pixels);
+      if(linearTerrain)gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,f.size,f.size,0,gl.LUMINANCE,gl.FLOAT,terrainFloatPixels(f));
+      else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,f.size,f.size,0,gl.RGBA,gl.UNSIGNED_BYTE,f.pixels);
       uploadedTerrain=f;
     }
     if(!terrainFree){
