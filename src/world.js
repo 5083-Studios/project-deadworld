@@ -2,7 +2,7 @@ import { createRenderer } from './rendering/webgl.js';
 import { createFallback } from './rendering/canvas.js';
 import { createEarthTime } from './simulation/clock.js';
 import { createStartupGate } from './startup.js';
-import { readXrPerformanceOptions, createXrLayer, createXrPerformanceMonitor } from './runtime/xr-performance.js';
+import { readXrPerformanceOptions, createXrLayer, createXrPerformanceMonitor, createPerformanceReport, downloadPerformanceReport } from './runtime/xr-performance.js';
 import { standingEyeHeightMeters, createEyeHeightCalibration } from './input/eye-height.js';
 import { createForwardSwing } from './input/forward-swing.js';
 import { createRecenterGesture, confirmRecenter } from './input/recenter-gesture.js';
@@ -43,7 +43,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   let xrYaw = yaw, signedHeading = yaw, displayTick = -Infinity;
   let desktopRequest = 0, hud;
   const xrOptions=readXrPerformanceOptions(globalThis.location?.search);
-  let xrPerformance=null;
+  let xrPerformance=null, desktopPerformance=null, xrSkippedFrames=0;
   const pressed = new Set();
   const forwardSwing = createForwardSwing();
   const eyeCalibration = createEyeHeightCalibration();
@@ -51,6 +51,43 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   let referenceSpaceType=null, xrSessionNumber=0, calibrationNumber=0;
   let calibrationStartedAt=null, firstAcceptedAt=null, settledLogged=false;
   const releaseId=globalThis.location?.pathname.match(/\/releases\/([a-f0-9]{64})\/index\.html$/)?.[1] ?? null;
+  const performanceHistory=xrOptions.enabled?createPerformanceReport({
+    releaseId,requestedScale:xrOptions.scale??null,requestedFoveation:xrOptions.foveation??null,
+    renderer:gl?'webgl1':'canvas2d',userAgent:navigator.userAgent
+  }):null;
+  function recordPerformance(mode,metrics,details={}) {
+    const entry={mode,debug:gate.isDebugEnabled(),...details,...metrics};
+    performanceHistory.record(entry);
+    const {intervalSamplesMs,...summary}=entry;
+    console.info(mode==='xr'?'[Deadworld XR performance]':'[Deadworld desktop performance]',summary);
+  }
+  function startDesktopPerformance(){
+    if(!performanceHistory || desktopPerformance || !gate.isStarted())return;
+    const report=metrics=>recordPerformance('desktop',metrics,{
+      framebufferWidth:gl?gl.drawingBufferWidth:canvas.width,
+      framebufferHeight:gl?gl.drawingBufferHeight:canvas.height
+    });
+    desktopPerformance=createXrPerformanceMonitor({gl,report});
+    report({event:'session-start',gpuTimerSupported:desktopPerformance.gpuTimerSupported});
+  }
+  function stopDesktopPerformance(){
+    if(!desktopPerformance)return;
+    desktopPerformance.flush();desktopPerformance.dispose();desktopPerformance=null;
+    recordPerformance('desktop',{event:'session-end'});
+  }
+  // Diagnostic-only operation for the owner, not a gameplay or domain service.
+  function exportPerformance(){
+    if(!performanceHistory)return false;
+    desktopPerformance?.flush();xrPerformance?.flush();
+    const snapshot=performanceHistory.snapshot();
+    try{downloadPerformanceReport(snapshot);return true;}
+    catch(error){console.warn('[Deadworld performance] Download failed; use performanceSnapshot()',error);return false;}
+  }
+  function performanceSnapshot(){
+    if(!performanceHistory)return null;
+    desktopPerformance?.flush();xrPerformance?.flush();
+    return performanceHistory.snapshot();
+  }
   function xrDiagnostic(event,details={}) {
     if(gate.isDebugEnabled()) console.info('[Deadworld XR]',{event,releaseId,
       session:xrSessionNumber,calibration:calibrationNumber,referenceSpaceType,...details});
@@ -267,6 +304,13 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
 
   function desktop(time) {
     if(session) return;
+    const monitor=document.hidden?null:desktopPerformance;
+    if(!monitor){runDesktop(time);return;}
+    const start=monitor.begin(),stages={};let rendered=false;
+    try{runDesktop(time,stages,start);rendered=true;}
+    finally{monitor.end(time,start,rendered,stages);}
+  }
+  function runDesktop(time,stages,start) {
     desktopRequest=requestAnimationFrame(desktop);
     const dt=elapsed(time), ratio=Math.min(1.5,window.devicePixelRatio||1);
     const w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));
@@ -287,8 +331,13 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       gl.bindFramebuffer(gl.FRAMEBUFFER,null);
       gl.viewport(0,0,w,h);
     }
+    const beforeScene=stages?performance.now():0;
+    if(stages)stages.prepareMs=beforeScene-start;
     render({projection,transform,lat:latitude/rad,lon:longitude/rad,date,east,north,height:eyeHeight});
+    const beforeInfo=stages?performance.now():0;
+    if(stages)stages.sceneMs=beforeInfo-beforeScene;
     info(time,date,latitude,longitude);
+    if(stages)stages.debugMs=performance.now()-beforeInfo;
   }
   let drag=null;
   canvas.addEventListener('pointerdown',e=>{if(!gate.isDebugEnabled())return;canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};});
@@ -304,7 +353,11 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   window.addEventListener('keydown',e=>{if(gate.isDebugEnabled()&&!isField(e.target)&&keys.includes(e.code)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();pressed.add(e.code);}});
   window.addEventListener('keyup',e=>pressed.delete(e.code));
   window.addEventListener('blur',()=>{pressed.clear();lastTime=null;});
-  document.addEventListener('visibilitychange',()=>{pressed.clear();lastTime=null;forwardSwing.reset();});
+  document.addEventListener('visibilitychange',()=>{
+    pressed.clear();lastTime=null;forwardSwing.reset();
+    if(desktopPerformance){desktopPerformance.flush();desktopPerformance.reset();
+      recordPerformance('desktop',{event:'visibility',hidden:document.hidden});}
+  });
 
   // A small stereoscopic panel 1.35 m from the viewer, using each eye's own frustum.
   function makeHud() {
@@ -393,11 +446,11 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   function xrFrame(time,frame) {
     const monitor=frame.session===session?xrPerformance:null;
     if(!monitor){runXrFrame(time,frame);return;}
-    const start=monitor.begin();let rendered=false;
-    try{rendered=runXrFrame(time,frame)===true;}
-    finally{monitor.end(time,start,rendered);}
+    const start=monitor.begin(),stages={};let rendered=false;
+    try{rendered=runXrFrame(time,frame,stages,start)===true;}
+    finally{if(!rendered)xrSkippedFrames++;monitor.end(time,start,rendered,stages);}
   }
-  function runXrFrame(time,frame) {
+  function runXrFrame(time,frame,stages,start) {
     const active=frame.session;
     if(active!==session) return;
     if(!gate.isStarted()){forwardSwing.reset();recenterGesture.reset();return;}
@@ -455,14 +508,23 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     if(!layer)return;
     center=anchored(raw);
     const [lat,lon]=destination(latitude,longitude,center[12],-center[14]);
+    const beforeInfo=stages?performance.now():0;
+    if(stages){stages.prepareMs=beforeInfo-start;stages.sceneMs=0;}
     info(time,date,lat,lon);
+    if(stages)stages.debugMs=performance.now()-beforeInfo;
     gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
     for(const view of pose.views){
       const v=layer.getViewport(view);gl.viewport(v.x,v.y,v.width,v.height);
       const transform=anchored(view.transform.matrix);
+      const beforeScene=stages?performance.now():0;
       render({projection:view.projectionMatrix,transform,lat:lat/rad,lon:lon/rad,date,
         east:east+transform[12],north:north-transform[14],height:transform[13]});
-      if(gate.isDebugEnabled() && hud) hud.draw(view,pose);
+      if(stages)stages.sceneMs+=performance.now()-beforeScene;
+      if(gate.isDebugEnabled() && hud){
+        const beforeHud=stages?performance.now():0;
+        hud.draw(view,pose);
+        if(stages)stages.debugMs+=performance.now()-beforeHud;
+      }
     }
     return true;
   }
@@ -473,20 +535,33 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     enter.disabled=true;
     try{
       const active=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});
-      session=active; cancelAnimationFrame(desktopRequest); pressed.clear(); lastTime=null; xrYaw=yaw;
-      const resetSwing=()=>{forwardSwing.reset();recenterGesture.reset();lastTime=null;xrPerformance?.reset();};
+      session=active; cancelAnimationFrame(desktopRequest); stopDesktopPerformance(); pressed.clear(); lastTime=null; xrYaw=yaw;
+      xrSkippedFrames=0;
+      const resetSwing=()=>{
+        forwardSwing.reset();recenterGesture.reset();lastTime=null;
+        if(xrPerformance){xrPerformance.flush();xrPerformance.reset();
+          recordPerformance('xr',{event:'visibility',visibility:active.visibilityState,session:xrSessionNumber});}
+      };
       xrSessionNumber++;calibrationNumber=0;referenceSpaceType=null;
       const resetReference=()=>resetReferenceCalibration('reference-space-reset');
       resetReferenceCalibration('session-entry');
       active.addEventListener('visibilitychange',resetSwing);
       active.addEventListener('end',()=>{
         active.removeEventListener('visibilitychange',resetSwing);
-        xrPerformance?.dispose();xrPerformance=null;
+        const hadPerformance=!!xrPerformance;
+        if(xrPerformance){
+          xrPerformance.flush();xrPerformance.dispose();xrPerformance=null;
+          recordPerformance('xr',{event:'session-end',session:xrSessionNumber,unrenderedCallbacks:xrSkippedFrames});
+        }
         space?.removeEventListener('reset',resetReference);
         resetReferenceCalibration('session-end');referenceSpaceType=null;
         keypad=null;roomAnchor=null;trackedHead=null;aHeld=false;bHeld=false;xHeld=false;yHeld=false;triggerHeld=false;stickHeld=false;movementLocked=false;
         session=null;space=null;lastTime=null;displayTick=-Infinity;yaw=signedHeading;
         show(enter,'Enter VR');enter.disabled=false;show(status,'Desktop preview');
+        // The headset owner can retrieve the JSON from browser downloads after leaving VR.
+        // Browsers may block automatic downloads; explicit export remains available.
+        if(hadPerformance)exportPerformance();
+        startDesktopPerformance();
         desktopRequest=requestAnimationFrame(desktop);
       },{once:true});
       if(gl.makeXRCompatible)await gl.makeXRCompatible();
@@ -497,8 +572,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       const {layer,details}=createXrLayer(active,gl,xrOptions);
       active.updateRenderState({baseLayer:layer});
       if(xrOptions.enabled){
-        const report=metrics=>console.info('[Deadworld XR performance]',{releaseId,session:xrSessionNumber,
-          debug:gate.isDebugEnabled(),...details,...metrics});
+        const report=metrics=>recordPerformance('xr',metrics,{...details,session:xrSessionNumber});
         xrPerformance=createXrPerformanceMonitor({gl,report,refreshRate:()=>active.frameRate});
         report({event:'session-start',refreshRateHz:active.frameRate??null,
           gpuTimerSupported:xrPerformance.gpuTimerSupported});
@@ -520,10 +594,12 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     forwardSwing.reset();
     pressed.clear(); drag=null; lastTime=null; displayTick=-Infinity;
     enter.disabled = !gl;
+    startDesktopPerformance();
     return result;
   }
   enter.addEventListener('click',begin);
   desktopRequest=requestAnimationFrame(desktop);
   return Object.freeze({startGame,isStarted:gate.isStarted,isDebugEnabled:gate.isDebugEnabled,
-    getConfiguration:gate.getConfiguration,debugTeleport:teleport,resetCameraCalibration});
+    getConfiguration:gate.getConfiguration,debugTeleport:teleport,resetCameraCalibration,
+    ...(performanceHistory?{exportPerformance,performanceSnapshot}:{})});
 }
