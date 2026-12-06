@@ -6,6 +6,7 @@ import { createSoilLookup, MAP_SIZE } from '../world-data/soil-lookup.js';
 import { buildSoilPattern, PATTERN_SIZE } from './soil-pattern.js';
 import { createTerrainLookup } from '../world-data/terrain-lookup.js';
 import { FIELD_SIZE } from '../world-data/terrain.js';
+import { readTerrainPerformanceOptions } from './terrain-performance.js';
 
 const landVert = `
   attribute vec2 aPos;
@@ -208,6 +209,8 @@ function program(gl, vs, fs) {
 }
 
 export function createRenderer(gl,getConfiguration=()=>null){
+  const terrainPerformance=readTerrainPerformanceOptions(new URLSearchParams(globalThis.location?.search));
+  if(terrainPerformance.diagnostic) console.info('[Deadworld terrain performance]',{raymarch:terrainPerformance.raymarch});
   const land=program(gl,landVert,landFrag),stars=program(gl,starVert,starFrag);
   const triangle=gl.createBuffer(), catalog=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,triangle);
@@ -272,7 +275,8 @@ export function createRenderer(gl,getConfiguration=()=>null){
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,f.size,f.size,0,gl.RGBA,gl.UNSIGNED_BYTE,f.pixels);
       uploadedTerrain=f;
     }
-    gl.uniform1f(land.uTerrainActive,terrain?1:0);
+    // Keep field lookup/upload identical in both experiments; bypass only ray marching and terrain gradients.
+    gl.uniform1f(land.uTerrainActive,terrain&&terrainPerformance.raymarch?1:0);
     gl.uniformMatrix2fv(land.uTerrainAxes,false,terrain?.axes??[1,0,0,1]);
     gl.uniform2f(land.uTerrainOffset,terrain?.x??0,terrain?.y??0);
     gl.uniform2f(land.uTerrainSize,terrain?.field.pack.width??1,terrain?.field.pack.height??1);
