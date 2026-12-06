@@ -37,7 +37,7 @@ export function validateManifest(manifest) {
   const bad=()=>{throw failure('invalid-manifest','Invalid release manifest or inventory identity');};
   if(!manifest || manifest.schemaVersion!==1 || !HEX.test(manifest.releaseId) ||
     typeof manifest.releaseId!=='string' || typeof manifest.sourceCommit!=='string' ||
-    !/^[a-f0-9]{40}$/.test(manifest.sourceCommit) || manifest.entryPath!=='index.html' ||
+    !(/^[a-f0-9]{40}$/.test(manifest.sourceCommit) || HEX.test(manifest.sourceCommit)) || manifest.entryPath!=='index.html' ||
     !Array.isArray(manifest.files) || manifest.files.length>MAX_FILES) bad();
   const seen=new Set();
   let prior='';
