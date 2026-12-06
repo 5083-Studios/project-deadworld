@@ -3,7 +3,7 @@ export function readSurfaceDiagnostic(search) {
   const params = new URLSearchParams(search);
   const perf = params.getAll('xrPerf'), variant = params.getAll('surfaceTest');
   if (perf.length !== 1 || perf[0] !== '1' || variant.length !== 1) return 'normal';
-  return ['constant', 'terrain-off', 'terrain-free', 'march64', 'nearest-height', 'gradient-off', 'refine6'].includes(variant[0]) ? variant[0] : 'normal';
+  return ['constant', 'terrain-off', 'terrain-free', 'march64', 'nearest-height', 'gradient-off', 'refine6', 'optimized', 'optimized-packed'].includes(variant[0]) ? variant[0] : 'normal';
 }
 
 // Preserve the existing test helper and keep terrain availability separate from rendering.
