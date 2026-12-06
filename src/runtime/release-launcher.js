@@ -3,6 +3,15 @@ const HEX=/^[a-f0-9]{64}$/;
 const MAX_MANIFEST_BYTES=32*1024*1024;
 const MAX_FILES=100000;
 
+// Forward only the startup option; keep the verified entry and reservation token.
+export function forwardDebugStartupQuery(entryUrl,search) {
+  const values=new URLSearchParams(search).getAll('debug');
+  if(!values.length) return entryUrl;
+  const entry=new URL(entryUrl);
+  for(const value of values) entry.searchParams.append('debug',value);
+  return entry.href;
+}
+
 export class ReleaseLauncherError extends Error {
   constructor(code,message) {super(message);this.code=code;}
 }
