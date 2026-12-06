@@ -12,7 +12,7 @@ From the repository root, run `python -m http.server 8000` and open http://local
 
 On Windows, double-click `init_server.bat` from a clean committed checkout with Node.js, Git and Python installed. It builds a fresh sibling release directory (keeping previous builds), starts the local server on port 8000, and opens your default browser after the server binds successfully. Close the server window or press Ctrl+C to stop it. Old generated sibling directories may be deleted manually when no longer needed.
 
-Both Windows batch files first present four XR performance presets: 1 = full/default resolution (baseline), 2 = 80% resolution, 3 = 70% resolution, 4 = 80% resolution plus maximum supported fixed foveation. All four enable performance logging via `xrPerf=1`. The selected URL is printed and opened automatically. See [XR performance experiments](docs/systems/xr-performance.md) for measurement instructions.
+Both Windows batch files first present four XR performance presets: 1 = full/default resolution (baseline), 2 = 80% resolution, 3 = 70% resolution, 4 = 80% resolution plus maximum supported fixed foveation. All four enable desktop/XR performance logging via `xrPerf=1`. The selected URL is printed and opened automatically. Exiting XR attempts to download a local performance JSON; desktop-only tests can export through the developer console. See [XR performance experiments](docs/systems/xr-performance.md#phase-2-collecting-and-exporting-test-evidence) for the exact export command and owner headset test procedure.
 
 For Sandbox Debug mode On by default, double-click `init_server_debug.bat` instead. It uses the same menu and build/server workflow, adding `debug=1` to the chosen URL; Start remains explicit.
 
