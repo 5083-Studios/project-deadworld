@@ -2,6 +2,7 @@ import { createRenderer } from './rendering/webgl.js';
 import { createFallback } from './rendering/canvas.js';
 import { createEarthTime } from './simulation/clock.js';
 import { createStartupGate } from './startup.js';
+import { standingEyeHeightMeters } from './input/eye-height.js';
 export function createWorld({validateFinalizedConfiguration} = {}) {
   const el = id => document.getElementById(id);
   const canvas = el('world'), enter = el('enter'), status = el('status');
@@ -249,14 +250,15 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       signedHeading=yaw;
     }
     const cp=Math.cos(pitch),sp=Math.sin(pitch),f=1/Math.tan(32*rad);
-    const transform=rotate([1,0,0,0,0,cp,sp,0,0,-sp,cp,0,0,1.65,0,1],yaw);
+    const eyeHeight=standingEyeHeightMeters(gate.getCharacter());
+    const transform=rotate([1,0,0,0,0,cp,sp,0,0,-sp,cp,0,0,eyeHeight,0,1],yaw);
     const projection=new Float32Array([f*h/w,0,0,0,0,f,0,0,0,0,-1.0001,-1,0,0,-.10001,0]);
     const date=earthTime.now(time);
     if (gl) {
       gl.bindFramebuffer(gl.FRAMEBUFFER,null);
       gl.viewport(0,0,w,h);
     }
-    render({projection,transform,lat:latitude/rad,lon:longitude/rad,date,east,north,height:1.65});
+    render({projection,transform,lat:latitude/rad,lon:longitude/rad,date,east,north,height:eyeHeight});
     info(time,date,latitude,longitude);
   }
   let drag=null;
@@ -414,7 +416,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       },{once:true});
       if(gl.makeXRCompatible)await gl.makeXRCompatible();
       try {space=await active.requestReferenceSpace('local-floor');floorOffset=0;}
-      catch {space=await active.requestReferenceSpace('local');floorOffset=1.65;}
+      catch {space=await active.requestReferenceSpace('local');floorOffset=standingEyeHeightMeters(gate.getCharacter());}
       const layer=new XRWebGLLayer(active,gl,{alpha:false,antialias:false,depth:false,stencil:false});
       active.updateRenderState({baseLayer:layer});
       if(gate.isDebugEnabled()) hud ||= makeHud();
@@ -426,8 +428,8 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       show(status,'VR session could not start. '+error.message);enter.disabled=false;
     }
   }
-  function startGame(finalizedConfiguration) {
-    const result = gate.startGame(finalizedConfiguration);
+  function startGame(finalizedConfiguration, characterProperties) {
+    const result = gate.startGame(finalizedConfiguration, characterProperties);
     if(!result.ok) return result;
     // The clock starts at the scenario epoch, not the time spent in the menu.
     earthTime.begin(performance.now());
