@@ -1,6 +1,8 @@
 // Runtime owns startup and the debug option's semantics. UI owns schema validation.
+// Read once at page initialization; a URL flag changes only the declared default.
+const debugValues = new URLSearchParams(globalThis.location?.search).getAll('debug');
 export const debugOptionDefinition = Object.freeze({
-  id:'debug.enabled', type:'boolean', default:false,
+  id:'debug.enabled', type:'boolean', default:debugValues.length === 1 && debugValues[0] === '1',
   description:'Enable desktop development controls and desktop/XR diagnostics and debug commands.'
 });
 
