@@ -56,7 +56,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     renderer:gl?'webgl1':'canvas2d',userAgent:navigator.userAgent
   }):null;
   function recordPerformance(mode,metrics,details={}) {
-    const entry={mode,debug:gate.isDebugEnabled(),...details,...metrics};
+    const entry={mode,releaseId,debug:gate.isDebugEnabled(),...details,...metrics};
     performanceHistory.record(entry);
     const {intervalSamplesMs,...summary}=entry;
     console.info(mode==='xr'?'[Deadworld XR performance]':'[Deadworld desktop performance]',summary);
@@ -304,7 +304,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
 
   function desktop(time) {
     if(session) return;
-    const monitor=document.hidden?null:desktopPerformance;
+    const monitor=desktopPerformance&&!document.hidden?desktopPerformance:null;
     if(!monitor){runDesktop(time);return;}
     const start=monitor.begin(),stages={};let rendered=false;
     try{runDesktop(time,stages,start);rendered=true;}
