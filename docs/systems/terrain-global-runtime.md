@@ -27,3 +27,26 @@ Fetch only same-origin installed index and the neighborhood required by the fiel
 - Significant open concerns: visual quality near coarse/deep transitions, recenter changes, preview range/LOD, render cost globally, exact coast mask, installed/offline Quest packaging. Do not merge into main as production data before owner visual and device review.
 
 Scope: surface domain only, existing renderer terrain additions; no main, runtime coordinator, physics, UI, structures or save contracts changed. Context manifest: AGENTS, registry, role, world-data, ADR-002, development/foundations/lifecycle, issue #6 and relevant comments, terrain system spec, main/world trace, terrain core/loader, WebGL/Canvas terrain code, tests, all manifest summaries and directory metadata. Estimated under 60k retrieved tokens; raw bulk bytes handled as tool data without model context.
+
+
+## Issue #15 — branch-only GPU isolation, test 1
+
+Status: owner-approved diagnostic, hardware acceptance pending. R-01/02/11/12/13, F-06/07/08/10. Scope: Surface fullscreen draw selection only. No shared profiling, depth, renderer interface, runtime, planetary shader logic, Canvas or game-state changes. Existing Runtime GPU timing measures the whole callback, not an individual draw.
+
+From the repository root on `surface/gpu-isolation`, run `python -m http.server 8000` and open the following raw development URLs in the same browser:
+- A (normal): `http://localhost:8000/index.html?xrPerf=1&debug=1`
+- B (constant): `http://localhost:8000/index.html?xrPerf=1&debug=1&surfaceTest=constant`
+
+Start the game with identical options, daytime, geographic position, camera direction and browser window dimensions. Wait for terrain/soil fields to settle; test desktop first, staying at the same position and repeating the same camera motion for at least 30 seconds. B must display a flat blue scene and log "[Deadworld Surface diagnostic] constant fullscreen shader active; stars and HUD unchanged". Daytime avoids the independent star draw. This variant is selected once at renderer creation and only when each opt-in parameter appears exactly once with its expected value. Normal rendering is the default, including malformed/duplicate parameters. The original scene program is still compiled, and scene preparation, terrain/soil streaming, texture uploads and uniforms still run; a separate minimal shader draws the same fullscreen triangle instead of the original combined ground/sky fragment shader. Stars and HUD remain unchanged. No nested GPU queries or extra per-frame clocks. No fallback to Canvas-specific diagnostics; verify WebGL is active.
+
+Before leaving each activated page, copy the desktop performance report via F12 Console:
+```js
+JSON.stringify((await import(new URL('src/main.js', location.href).href)).runtime.performanceSnapshot())
+```
+Alternatively invoke runtime.exportPerformance() as in [Runtime performance instructions](xr-performance.md). Label each report A or B manually (Runtime schema intentionally unchanged). Preserve the same dimensions/debug options and record the actual GPU adapter from edge://gpu. If using the verified launcher instead, its allowlist drops surfaceTest; use the raw development entry above to avoid release-pin ambiguity. Do not compare an installed release with a raw-development run.
+
+Acceptance: the A scene remains unchanged, B visibly constant, both WebGL reports available, compare sustained GPU mean/p95 and frame intervals after excluding startup/visibility transitions. A much cheaper B implicates the combined scene shader; it does not distinguish terrain, soil or sky. A similarly expensive B motivates investigating host/adapter, timing or other GPU work. No VR retest requested until desktop evidence is available.
+
+Verification: `node --experimental-default-type=module tests/surface-diagnostic.test.mjs` (15 assertions for option selection and minimal shader shape). Exact branch source exercised in a JS isolate with URLSearchParams/assert fixtures: all 15 passed, renderer syntax parsed. Fake WebGL daytime render verified normal program vs separate constant program, one triangle each, equal 28 uniform calls and five initialization texture uploads with unavailable fields. Not native Node, actual GLSL compilation, HTTP/browser/Canvas smoke or headset validation. No measured improvement yet.
+
+Context manifest: AGENTS, registry, Surface role, architecture index/requirements/foundations/development, relevant open issues and #15 discussion, terrain/runtime performance/release launcher specs, main/world trace, renderer, diagnostic helper/tests, raw entry. Conservative estimate under 50k initial retrieved tokens and under 80k cumulative (not tokenizer-measured). No production/main changes intended. Retire branch after experiments are documented.
