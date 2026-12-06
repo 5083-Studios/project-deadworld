@@ -8,7 +8,10 @@ Append to the normal generated release launcher URL (or raw development index):
 
 - `?xrPerf=1`: default render settings, console measurements.
 - `?xrPerf=1&xrScale=0.8`: request 80% linear framebuffer scale.
+- `?xrPerf=1&xrScale=0.7`: request 70% linear framebuffer scale.
 - `?xrPerf=1&xrScale=0.8&xrFoveation=1`: also request strongest fixed foveation if supported.
+
+On Windows, `init_server.bat` and `init_server_debug.bat` offer these four presets as options 1–4 in the order shown above. The debug wrapper adds `debug=1`. Direct Python server invocation accepts `--xr-preset 1` through `--xr-preset 4`; omitting it preserves the original URL behavior. Run `python tests/serve-release.test.py` to check the preset URL mapping.
 
 Scale accepts 0.5–1, foveation 0–1. Missing, malformed or duplicate values preserve defaults; no forced refresh change. The launcher forwards only these options and the existing debug flag, preserving its verified release pin. Settings are page-local, not persisted. xrPerf=1 explicitly opts into console-only diagnostics without the debug HUD; optional &debug=1 remains the existing sandbox default.
 
