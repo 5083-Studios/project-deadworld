@@ -49,6 +49,10 @@ Register new grouped options in `src/ui/sandbox-options.js` (commented examples 
 
 Regression: `node tests/runtime-startup.test.mjs`, `node tests/runtime-debug-url.test.mjs` and `node tests/sandbox-ui.test.mjs`. Browser and Quest acceptance remain pending.
 
+## VR eye-height recalibration (issue #14)
+
+While standing upright in active VR, click and hold both neutral thumbsticks for two seconds, then release both. Locomotion is suppressed during the gesture; a short pulse on each supported controller confirms the new eye-height calibration. This works without Debug mode and does not change geographic position or viewing direction. Tracking loss, session/reference reset, interrupted frame sampling or opening the debug keypad cancels the hold. In Debug mode, compare the `[Deadworld XR]` `player-request` calibration reset and subsequent pose diagnostics when investigating height. Regression: `node tests/recenter-gesture.test.mjs`.
+
 ## Contributing
 
 Use relative ES module imports with explicit file extensions. Keep sky calculations shared between renderers. Group new assets by type and keep attribution with the files. When changing movement or time controls, check desktop and immersive input paths. For rendering changes, exercise both WebGL and the Canvas fallback.
