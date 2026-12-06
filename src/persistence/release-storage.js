@@ -183,7 +183,7 @@ export function createReleaseStorage({
       return null;
     },undefined,'shared');
   }
-  async function stage(cache,manifest,file,fetchFile,signal) {
+  async function stage(cache,manifest,file,fetchFile,signal,transfer) {
     const url=fileUrl(manifest.releaseId,file.path);
     let response;
     try {response=await fetchFile(file,{url,signal,headers:{'X-Deadworld-Release-Download':'1'}});}
@@ -196,17 +196,20 @@ export function createReleaseStorage({
     }
     const hash=new Sha256();
     let bytes=0, streamError;
+    transfer.start();
     const stream=(response.body || new Blob([]).stream()).pipeThrough(new TransformStream({
       transform(chunk,controller) {
         try {
           checkAbort(signal);
           bytes+=chunk.byteLength;
           if(bytes>file.bytes) throw failure('integrity','Wrong file size: '+file.path);
+          transfer.add(chunk.byteLength);
           hash.update(chunk);
           controller.enqueue(chunk);
         } catch(error) {streamError=error;throw error;}
       },
       flush() {
+        transfer.stop();
         try {
           checkAbort(signal);
           if(bytes!==file.bytes || hash.hex()!==file.sha256) throw failure('integrity','Wrong size or SHA-256: '+file.path);
@@ -239,18 +242,69 @@ export function createReleaseStorage({
     if(typeof fetchFile!=='function') throw failure('invalid-manifest','fetchFile callback required');
     const result=await locked(async cache=>{
       const bytesTotal=totalBytes(manifest.files);
-      let bytesDone=0;
-      const report=()=>{try {onProgress(Object.freeze({bytesDone,bytesTotal}));} catch {}};
+      let bytesDone=0, networkBytesDone=0, networkBytesTotal, downloadBytesPerSecond;
+      const report=()=>{
+        const progress={bytesDone,bytesTotal,networkBytesDone};
+        if(networkBytesTotal!==undefined) progress.networkBytesTotal=networkBytesTotal;
+        if(downloadBytesPerSecond!==undefined) progress.downloadBytesPerSecond=downloadBytesPerSecond;
+        try {onProgress(Object.freeze(progress));} catch {}
+      };
+      // Sample decoded response-body delivery, not cache reads or verified bytes.
+      // A zero-byte sample clears the rate; there is no rate between transfers.
+      let timer, sampleTime, sampleBytes;
+      const transfer={
+        start(){
+          sampleTime=performance.now();
+          sampleBytes=networkBytesDone;
+          timer=setInterval(()=>{
+            const time=performance.now(), elapsed=time-sampleTime;
+            const delta=networkBytesDone-sampleBytes;
+            if(elapsed<=0) return;
+            const previous=downloadBytesPerSecond;
+            downloadBytesPerSecond=delta>0?delta*1000/elapsed:undefined;
+            sampleTime=time;
+            sampleBytes=networkBytesDone;
+            if(delta>0 || previous!==undefined) report();
+          },500);
+        },
+        add(bytes){networkBytesDone+=bytes;},
+        stop(){
+          if(timer===undefined) return;
+          clearInterval(timer);
+          timer=undefined;
+          downloadBytesPerSecond=undefined;
+          report();
+        }
+      };
       report();
       // Interrupted stages are unreachable; remove only unreferenced blobs.
       await removeOrphans(cache);
       try {
+        // Plan missing unique blobs under the installation lock. Identical
+        // digest/size pairs are fetched once even if several paths use them.
+        const plan=new Map();
         for(const file of manifest.files) {
           checkAbort(signal);
-          if(!await verifyResponse(await cache.match(blobKey(file)),file,signal)) {
-            await stage(cache,manifest,file,fetchFile,signal);
+          const key=blobKey(file);
+          let item=plan.get(key);
+          if(!item) {
+            item={file,available:await verifyResponse(await cache.match(key),file,signal),requiredBytes:0};
+            plan.set(key,item);
           }
-          bytesDone+=file.bytes;
+          item.requiredBytes+=file.bytes;
+        }
+        networkBytesTotal=0;
+        for(const item of plan.values()) {
+          if(item.available) bytesDone+=item.requiredBytes;
+          else networkBytesTotal+=item.file.bytes;
+        }
+        report();
+        for(const item of plan.values()) {
+          checkAbort(signal);
+          if(item.available) continue;
+          try {await stage(cache,manifest,item.file,fetchFile,signal,transfer);}
+          finally {transfer.stop();}
+          bytesDone+=item.requiredBytes;
           report();
         }
         // Recheck the entire closure immediately before the one-entry commit.
