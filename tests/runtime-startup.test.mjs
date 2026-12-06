@@ -23,6 +23,23 @@ assert.ok(Object.isFrozen(gate.getConfiguration()));
 assert.deepEqual(gate.startGame(on),{ok:false,reason:'already-started'});
 assert.equal(gate.getConfiguration()['debug.enabled'],false);
 
+const characterGate = createStartupGate();
+assert.equal(characterGate.getCharacter(),null);
+for(const heightMeters of [0,-1,Infinity,NaN,'1.8',null]) {
+  assert.deepEqual(characterGate.startGame(off,{heightMeters}),{ok:false,reason:'invalid-character'});
+  assert.equal(characterGate.isStarted(),false);
+  assert.equal(characterGate.getCharacter(),null);
+  assert.equal(characterGate.getConfiguration(),null);
+}
+assert.deepEqual(characterGate.startGame(off,{heightMeters:1.82}),{ok:true});
+const character = characterGate.getCharacter();
+assert.equal(character.heightMeters,1.82);
+assert.ok(Object.isFrozen(character));
+assert.deepEqual(characterGate.startGame(on,{heightMeters:1.9}),{ok:false,reason:'already-started'});
+assert.equal(characterGate.getCharacter(),character);
+assert.equal(gate.getCharacter().heightMeters,1.75);
+assert.notEqual(gate.getCharacter(),character);
+
 const schemaGate = createStartupGate({
   validateFinalizedConfiguration: snapshot => Object.keys(snapshot).length === 2 && snapshot['world.seed'] === 7
 });
