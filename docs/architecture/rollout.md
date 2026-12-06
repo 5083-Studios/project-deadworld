@@ -75,3 +75,7 @@ Tasks combining multiple changes (e.g. proposing and implementing a transition) 
 - Deferred interaction across systems needs historical inputs and explicit ordering; no universal exact algorithm exists.
 - Generated interiors are plausible reconstructions; geographic coverage and source licensing vary.
 - Quest performance and Steam Frame compatibility are untested; context compliance has not been measured.
+
+## Rendering performance follow-up — 2026-12-06
+
+Issue [#15](https://github.com/5083-Studios/project-deadworld/issues/15) identifies material elevation-shader GPU cost in desktop diagnostics. The current fullscreen ray-marched terrain is a scalability risk, with depth testing disabled; native Quest acceptance remains open. Adopt the [initial VR budgets](performance.md) and review the staged [geometry-rendering proposal](adr/008-geometry-rendering.md). Existing developer roles remain unchanged; no shared renderer implementation or production merge authorized by this documentation. No hardware improvement claimed.

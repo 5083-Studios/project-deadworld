@@ -7,7 +7,7 @@ Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a docume
 | Task | Minimum starting documents (plus relevant code and direct contracts) |
 |---|---|
 | Any feature | Repository `AGENTS.md`, developer registry and own role specification, requirements, foundations, development standard, affected system specification |
-| Input, VR, rendering | [Input role](agents/input.md) for player controls, foundations, development standard, [character height](../systems/character.md) for eye-level calibration, applicable input/rendering contracts |
+| Input, VR, rendering | [Input role](agents/input.md) for player controls, foundations, development standard, [performance budgets](performance.md), [character height](../systems/character.md) for eye-level calibration, applicable input/rendering contracts |
 | Character attributes, physiology, health | [Character role](agents/character.md), foundations, lifecycle, [character height](../systems/character.md) and applicable direct consumer contracts |
 | World content, generation, streaming | World data, lifecycle, affected content specifications |
 | Time, decay, save, activation | Lifecycle, applicable state-owner specification |
@@ -22,6 +22,7 @@ Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a docume
 - [Foundations](foundations.md): dependency rules, responsibility boundaries and runtime organization.
 - [World data](world-data.md): geography, procedural generation, packaging, weather and offline operation.
 - [Lifecycle and persistence](lifecycle.md): activity states, time, save identity, authority and failure semantics.
+- [Performance budgets](performance.md): mandatory initial VR envelopes, workload allocations and acceptance gates (#15).
 - [Development standard](development.md): task scope, context budget, tests, performance and system specification template.
 - [Repository assessment and rollout](rollout.md): observed implementation and bounded migration candidates.
 - [Decision records](adr/README.md): accepted ADRs, not implementation authorizations.

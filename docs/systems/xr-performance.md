@@ -1,6 +1,6 @@
 # XR performance experiments (issue #15)
 
-Owner-authorized runtime Phases 1 and 2 (runtime-local capture/export); hardware acceptance pending. The project owner is the only person who can test a physical Meta Quest; agents must not claim headset verification. R-01/R-02/R-12/R-13, F-06/F-07/F-10 and [VR performance standard](../architecture/development.md#vr-performance). Runtime owns XR layer creation and per-session measurements. Surface owns terrain rendering and the controlled terrain-on/off comparison; no renderer, camera calibration, input or simulation changes here.
+Owner-authorized runtime Phases 1 and 2 (runtime-local capture/export); hardware acceptance pending. The project owner is the only person who can test a physical Meta Quest; agents must not claim headset verification. R-01/R-02/R-12/R-13, F-06/F-07/F-10 and [VR performance standard](../architecture/development.md#vr-performance) and [performance budgets and acceptance gates](../architecture/performance.md). Runtime owns XR layer creation and per-session measurements. Surface owns terrain rendering and the controlled terrain-on/off comparison; no renderer, camera calibration, input or simulation changes here.
 
 ## Test procedure
 
