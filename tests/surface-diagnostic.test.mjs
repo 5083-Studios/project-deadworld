@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readSurfaceDiagnostic, terrainRenderActive, useConstantSurfaceShader, constantSurfaceVertex, constantSurfaceFragment } from '../src/rendering/surface-diagnostic.js';
+import { readFileSync } from 'node:fs';
+import { readSurfaceDiagnostic, terrainRenderActive, terrainFreeFragment, useConstantSurfaceShader, constantSurfaceVertex, constantSurfaceFragment } from '../src/rendering/surface-diagnostic.js';
 
 const cases = [
   [undefined,false], ['',false], ['?xrPerf=1',false],
@@ -29,9 +30,28 @@ const diagnosticCases = [
   ['?xrPerf=1&surfaceTest=unknown','normal'],
 ];
 for (const [query,expected] of diagnosticCases) assert.equal(readSurfaceDiagnostic(query),expected,String(query));
-for (const mode of ['normal','constant','terrain-off']) {
+for (const mode of ['normal','constant','terrain-off','terrain-free']) {
   assert.equal(terrainRenderActive(null,mode),0);
-  assert.equal(terrainRenderActive({},mode),mode==='terrain-off'?0:1);
+  assert.equal(terrainRenderActive({},mode),mode==='terrain-off'||mode==='terrain-free'?0:1);
 }
 assert.equal(useConstantSurfaceShader('?xrPerf=1&surfaceTest=terrain-off'),false);
-console.log('Surface diagnostics: 33 assertions passed');
+for (const [query,expected] of [
+  ['?xrPerf=1&surfaceTest=terrain-free','terrain-free'],
+  ['?surfaceTest=terrain-free','normal'],
+  ['?xrPerf=0&surfaceTest=terrain-free','normal'],
+  ['?xrPerf=1&xrPerf=1&surfaceTest=terrain-free','normal'],
+  ['?xrPerf=1&surfaceTest=terrain-free&surfaceTest=terrain-off','normal'],
+  ['?xrPerf=1&surfaceTest=terrain-free&surfaceTest=terrain-free','normal'],
+]) assert.equal(readSurfaceDiagnostic(query),expected,String(query));
+const webgl=readFileSync(new URL('../src/rendering/webgl.js',import.meta.url),'utf8');
+const original=webgl.match(/const landFrag = `([\s\S]*?)`;/)[1];
+const stripped=terrainFreeFragment(original);
+assert.match(original,/terrainDistance\(ray\)/);
+assert.doesNotMatch(stripped,/\buTerrain\w*|\bterrain(?:Hit|Delta|Contains|Texel|Height|Difference|Distance)\b|SURFACE_TERRAIN_/);
+assert.match(stripped,/if\(b<0\.&&disc>=0\.\)distance=h\/\(-b\+sqrt\(disc\)\);/);
+assert.match(stripped,/texture2D\(uSoilPattern/);
+assert.match(stripped,/gl_FragColor=vec4\(sky,1\.\);/);
+assert.equal(stripped,original.split('/* SURFACE_TERRAIN_BEGIN */').map((part,i)=>i?part.split('/* SURFACE_TERRAIN_END */')[1]:part).join(''));
+assert.throws(()=>terrainFreeFragment(original.replace('/* SURFACE_TERRAIN_BEGIN */','')), /markers are invalid/);
+assert.throws(()=>terrainFreeFragment(original+'\nuniform float uTerrainExtra;'), /markers are invalid/);
+console.log('Surface diagnostics: 49 assertions passed');
