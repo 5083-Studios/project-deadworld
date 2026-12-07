@@ -6,7 +6,7 @@ const MAX_FILES=100000;
 // Forward only allowlisted startup/diagnostic options, preserving the release pin.
 export function forwardDebugStartupQuery(entryUrl,search) {
   const query=new URLSearchParams(search);
-  const values=['debug','xrPerf','xrScale','xrFoveation','geometry'].flatMap(key=>query.getAll(key).map(value=>[key,value]));
+  const values=['debug','xrPerf','xrScale','xrFoveation'].flatMap(key=>query.getAll(key).map(value=>[key,value]));
   if(!values.length) return entryUrl;
   const entry=new URL(entryUrl);
   for(const [key,value] of values)entry.searchParams.append(key,value);
