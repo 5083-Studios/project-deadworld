@@ -59,7 +59,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   function recordPerformance(mode,metrics,details={}) {
     const entry={mode,releaseId,debug:gate.isDebugEnabled(),...details,...metrics};
     performanceHistory.record(entry);
-    const {intervalSamplesMs,...summary}=entry;
+    const {intervalSamplesMs,cpuSamplesMs,gpuSamplesMs,...summary}=entry;
     console.info(mode==='xr'?'[Deadworld XR performance]':'[Deadworld desktop performance]',summary);
   }
   function startDesktopPerformance(){
