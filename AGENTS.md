@@ -27,7 +27,7 @@ These instructions apply throughout the repository.
 ## Architecture and task context
 
 - Follow the accepted [architecture baseline](docs/architecture/README.md), including [requirements](docs/architecture/requirements.md), [foundations](docs/architecture/foundations.md) and [development standard](docs/architecture/development.md). Use the index to retrieve applicable system contracts and ADRs; do not load unrelated systems.
-- Scope tasks to one independently verifiable outcome. Initial context target is at most 60,000 tokens; 100,000 tokens is the hard total per-task limit. Measure or conservatively estimate context, including tool outputs; split tasks or narrow retrieval before exceeding the limit.
+- Scope tasks to one independently verifiable outcome achievable within 100,000 context tokens (target ≤60,000 initial tokens). Larger-window models MAY use additional context, but tasks MUST NOT require it. Measure or conservatively estimate the minimum complete execution path, including tool outputs; follow the [context budget](docs/architecture/development.md#context-budget) and actual-window warning rule.
 - Significant architectural refactoring and shared-contract changes require explicit owner approval. Existing prototype deviations are tracked in the [rollout](docs/architecture/rollout.md); do not refactor unrelated code merely to align it with the baseline. Internal contract-preserving refactoring within the authorized task is permitted.
 
 - For sandbox options, follow [ADR-004](docs/architecture/adr/004-modular-sandbox-configuration.md); modules own option semantics, and the UI consumes their definitions through the shared contract.
