@@ -1,6 +1,6 @@
 # XR performance experiments (issue #15)
 
-Owner-authorized runtime Phases 1 and 2 (runtime-local capture/export); hardware acceptance pending. The project owner is the only person who can test a physical Meta Quest; agents must not claim headset verification. R-01/R-02/R-12/R-13, F-06/F-07/F-10 and [VR performance standard](../architecture/development.md#vr-performance) and [performance budgets and acceptance gates](../architecture/performance.md). Runtime owns XR layer creation and per-session measurements. Surface owns terrain rendering and the controlled terrain-on/off comparison; no renderer, camera calibration, input or simulation changes here.
+Owner-authorized runtime Phases 1 and 2 (runtime-local capture/export); hardware acceptance pending. The project owner is the only person who can test a physical Meta Quest; agents must not claim headset verification. R-01/R-02/R-12/R-13, F-06/F-07/F-10 and [VR performance standard](../architecture/development.md#vr-performance) and [performance budgets and acceptance gates](../architecture/performance.md). Runtime owns XR layer creation and per-session measurements. Surface owns terrain rendering; Runtime owns geometry frame coordination, not camera calibration, input or simulation rules.
 
 ## Test procedure
 
@@ -60,3 +60,20 @@ Flush partial windows at export, visibility discontinuity and mode exit; reset p
 ### Phase 2 boundaries
 
 The runtime-local extension does not establish a new cross-domain contract. Domain instrumentation, UI presentation, shared renderer/planetary isolation and targeted frame-loop or camera optimizations need evidence and/or the shared profiling ADR review requested by the architect in #15. Existing Phase 1 and Phase 2 regression checks are in `tests/xr-performance.test.mjs`; hardware verification remains owner-only.
+
+
+## ADR-008 default geometry integration (#15)
+
+Owner confirmed that Surface's corrective revision 640b740 eliminated visible black peripheral bars during VR head rotation and explicitly directed default activation, removal of the expensive legacy renderer, and merge to main. This is explicit owner acceptance of merging before full quantitative hardware/workload validation; remaining verification is not waived as a long-term performance goal.
+
+Every WebGL desktop and XR frame now supplies geometryFrame and geometryEye, independent of xrPerf or URL flags. The old geometry query parameter is ignored and no longer forwarded by the release launcher. WebGL requests depth by default, XR renderState requests depthNear=.05 m and depthFar=40000 m (provisional precision range); actual asymmetric XR projections retained. Runtime clears depth to 1 with depthMask(true), LESS, viewport-scoped scissor and restored scissor state. Canvas desktop preview remains supported.
+
+Frame contract: geometryFrame shares lat/lon degrees, date, east/north metres at head-center, eyes array and depthBits; each geometryEye supplies camera-to-world transform with horizontal translation relative to head-center, calibrated eye Y above anchor ground, actual projection and pixel viewport. Runtime calls prepareGeometryFrame once before draws, including when depth unavailable. Surface supplies immutable mode/reason (mesh, preview, sky, unavailable) and handles readiness. No raymarch fallback is reachable through Runtime. Temporary bounded-cost preview/sky/unavailable remains for missing data or GPU resources; no valid opaque depth in preview. Surface owns removal of dormant old shader implementation and obsolete A/B tests/docs, coordinated in #15. No calibration or gameplay changes.
+
+Performance reports are retained for future gameplay profiling: opt in with xrPerf=1, or use the existing four batch presets. WebGL metadata terrainPipeline identifies the normal geometry pipeline; terrain-mode events record actual mode/reason and monotonic timeMs at transition, including desktop/XR changes. Windows include raw cpuSamplesMs, gpuSamplesMs and intervalSamplesMs (up to 240 each); empty GPU samples mean unavailable, not zero. Use raw samples for pooled percentiles, exclude transitions, do not interpret requested pipeline as proof of mesh readiness. Console summaries omit raw arrays. Exit VR for automatic download, or on the activated game page use F12 Console:
+
+```js
+(await import(new URL('src/main.js', location.href).href)).runtime.exportPerformance()
+```
+
+If blocked, copy JSON.stringify((await import(new URL('src/main.js', location.href).href)).runtime.performanceSnapshot()) before refreshing. Production play does not need xrPerf. Historical A/B evidence remains in #15 and Git history. Existing quality and performance tests remain useful regressions; native browser/Canvas, post-default headset test, depth/proxy, horizon and standalone hardware budgets still need evidence. Owner's corrected VR report is qualitative; no fresh measured speedup claimed.

@@ -12,7 +12,7 @@ export function readXrPerformanceOptions(search) {
 }
 
 export function createXrLayer(session,gl,options,Layer=globalThis.XRWebGLLayer) {
-  const init={alpha:false,antialias:false,depth:false,stencil:false};
+  const init={alpha:false,antialias:false,depth:true,stencil:false};
   if(options.scale!==undefined)init.framebufferScaleFactor=options.scale;
   const layer=new Layer(session,gl,init);
   let foveationSupported=false,appliedFoveation=null;
@@ -25,7 +25,7 @@ export function createXrLayer(session,gl,options,Layer=globalThis.XRWebGLLayer) 
   }catch{foveationSupported=false;appliedFoveation=null;}
   return {layer,details:{requestedScale:options.scale??null,framebufferWidth:layer.framebufferWidth,
     framebufferHeight:layer.framebufferHeight,requestedFoveation:options.foveation??null,
-    foveationSupported,appliedFoveation}};
+    foveationSupported,appliedFoveation,depthRequested:true}};
 }
 
 export function summarizeMilliseconds(values) {
@@ -88,6 +88,7 @@ export function createXrPerformanceMonitor({gl,report,now=()=>performance.now(),
       intervalMs:cadence,cpuMs:summarizeMilliseconds(cpu),gpuMs:summarizeMilliseconds(gpu),
       stages:Object.fromEntries(Object.entries(stages).map(([key,values])=>[key,summarizeMilliseconds(values)])),
       intervalSamplesMs:intervals.map(ms=>Math.round(ms*1000)/1000),
+      cpuSamplesMs:cpu.map(ms=>Math.round(ms*1000)/1000),gpuSamplesMs:gpu.map(ms=>Math.round(ms*1000)/1000),
       longIntervals:budget===null?null:intervals.filter(ms=>ms>budget*1.5).length});
     windowStart=last;clearWindow();return true;
   }
@@ -143,4 +144,22 @@ export function downloadPerformanceReport(snapshot) {
   }finally{
     link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
+}
+
+// ADR-008 geometry depth and stereo contract.
+export const geometryDepthRange=Object.freeze({depthNear:.05,depthFar:40000});
+export function geometryProjection(x,y){
+  const n=geometryDepthRange.depthNear,f=geometryDepthRange.depthFar;
+  return new Float32Array([x,0,0,0,0,y,0,0,0,0,-(f+n)/(f-n),-1,0,0,-2*f*n/(f-n),0]);
+}
+export function geometryEye(transform,center,projection,viewport){
+  const relative=new Float32Array(transform);
+  relative[12]-=center[12];relative[14]-=center[14];
+  return {transform:relative,projection,viewport:{x:viewport.x,y:viewport.y,width:viewport.width,height:viewport.height}};
+}
+export function clearGeometryDepth(gl,v){
+  const enabled=gl.isEnabled(gl.SCISSOR_TEST),box=gl.getParameter(gl.SCISSOR_BOX);
+  gl.enable(gl.SCISSOR_TEST);gl.scissor(v.x,v.y,v.width,v.height);
+  gl.depthMask(true);gl.clearDepth(1);gl.depthFunc(gl.LESS);gl.clear(gl.DEPTH_BUFFER_BIT);
+  gl.scissor(...box);if(!enabled)gl.disable(gl.SCISSOR_TEST);
 }

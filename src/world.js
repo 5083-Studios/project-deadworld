@@ -2,7 +2,7 @@ import { createRenderer } from './rendering/webgl.js';
 import { createFallback } from './rendering/canvas.js';
 import { createEarthTime } from './simulation/clock.js';
 import { createStartupGate } from './startup.js';
-import { readXrPerformanceOptions, createXrLayer, createXrPerformanceMonitor, createPerformanceReport, downloadPerformanceReport } from './runtime/xr-performance.js';
+import { readXrPerformanceOptions, createXrLayer, createXrPerformanceMonitor, createPerformanceReport, downloadPerformanceReport, geometryDepthRange, geometryProjection, geometryEye, clearGeometryDepth } from './runtime/xr-performance.js';
 import { standingEyeHeightMeters, createEyeHeightCalibration } from './input/eye-height.js';
 import { createForwardSwing } from './input/forward-swing.js';
 import { createRecenterGesture, confirmRecenter } from './input/recenter-gesture.js';
@@ -11,7 +11,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   const canvas = el('world'), enter = el('enter'), status = el('status');
   const gate = createStartupGate({validateFinalizedConfiguration});
   enter.disabled = true;
-  const gl = canvas.getContext('webgl', {alpha:false, antialias:false, depth:false, stencil:false});
+  const gl = canvas.getContext('webgl', {alpha:false, antialias:false, depth:true, stencil:false});
   const show = (node, text) => { if (node && node.textContent !== text) node.textContent = text; };
   if (!gl) {
     show(status, 'Desktop preview · VR requires WebGL');
@@ -53,13 +53,22 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   const releaseId=globalThis.location?.pathname.match(/\/releases\/([a-f0-9]{64})\/index\.html$/)?.[1] ?? null;
   const performanceHistory=xrOptions.enabled?createPerformanceReport({
     releaseId,requestedScale:xrOptions.scale??null,requestedFoveation:xrOptions.foveation??null,
-    renderer:gl?'webgl1':'canvas2d',userAgent:navigator.userAgent
+    renderer:gl?'webgl1':'canvas2d',userAgent:navigator.userAgent,terrainPipeline:gl?'mesh':'canvas-preview'
   }):null;
   function recordPerformance(mode,metrics,details={}) {
     const entry={mode,releaseId,debug:gate.isDebugEnabled(),...details,...metrics};
     performanceHistory.record(entry);
-    const {intervalSamplesMs,...summary}=entry;
+    const {intervalSamplesMs,cpuSamplesMs,gpuSamplesMs,...summary}=entry;
     console.info(mode==='xr'?'[Deadworld XR performance]':'[Deadworld desktop performance]',summary);
+  }
+  let lastTerrainMode=null,lastTerrainReason=null,lastTerrainContext=null;
+  function prepareTerrainFrame(frame,mode,time){
+    const status=render.prepareGeometryFrame(frame);
+    if(performanceHistory&&status&&(mode!==lastTerrainContext||status.mode!==lastTerrainMode||status.reason!==lastTerrainReason)){
+      lastTerrainContext=mode;lastTerrainMode=status.mode;lastTerrainReason=status.reason;
+      recordPerformance(mode,{event:'terrain-mode',timeMs:time,terrainMode:status.mode,reason:status.reason},
+        mode==='xr'?{session:xrSessionNumber}:{});
+    }
   }
   function startDesktopPerformance(){
     if(!performanceHistory || desktopPerformance || !gate.isStarted())return;
@@ -325,15 +334,23 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     const cp=Math.cos(pitch),sp=Math.sin(pitch),f=1/Math.tan(32*rad);
     const eyeHeight=standingEyeHeightMeters(gate.getCharacter());
     const transform=rotate([1,0,0,0,0,cp,sp,0,0,-sp,cp,0,0,eyeHeight,0,1],yaw);
-    const projection=new Float32Array([f*h/w,0,0,0,0,f,0,0,0,0,-1.0001,-1,0,0,-.10001,0]);
+    const projection=gl?geometryProjection(f*h/w,f):new Float32Array([f*h/w,0,0,0,0,f,0,0,0,0,-1.0001,-1,0,0,-.10001,0]);
     const date=earthTime.now(time);
     if (gl) {
       gl.bindFramebuffer(gl.FRAMEBUFFER,null);
       gl.viewport(0,0,w,h);
+      clearGeometryDepth(gl,{x:0,y:0,width:w,height:h});
     }
     const beforeScene=stages?performance.now():0;
     if(stages)stages.prepareMs=beforeScene-start;
-    render({projection,transform,lat:latitude/rad,lon:longitude/rad,date,east,north,height:eyeHeight});
+    const scene={projection,transform,lat:latitude/rad,lon:longitude/rad,date,east,north,height:eyeHeight};
+    if(gl){
+      const eye=geometryEye(transform,transform,projection,{x:0,y:0,width:w,height:h});
+      const frame={lat:scene.lat,lon:scene.lon,date,east,north,eyes:[eye],depthBits:gl.getParameter(gl.DEPTH_BITS)};
+      scene.geometryFrame=frame;scene.geometryEye=eye;
+      prepareTerrainFrame(frame,'desktop',time);
+    }
+    render(scene);
     const beforeInfo=stages?performance.now():0;
     if(stages)stages.sceneMs=beforeInfo-beforeScene;
     info(time,date,latitude,longitude);
@@ -513,12 +530,18 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     info(time,date,lat,lon);
     if(stages)stages.debugMs=performance.now()-beforeInfo;
     gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
+    const geometryViews=Array.from(pose.views,view=>geometryEye(anchored(view.transform.matrix),center,view.projectionMatrix,layer.getViewport(view)));
+    const geometryFrame={lat:lat/rad,lon:lon/rad,date,east:east+center[12],north:north-center[14],eyes:geometryViews,depthBits:gl.getParameter(gl.DEPTH_BITS)};
+    prepareTerrainFrame(geometryFrame,'xr',time);
+    let eyeIndex=0;
     for(const view of pose.views){
       const v=layer.getViewport(view);gl.viewport(v.x,v.y,v.width,v.height);
+      clearGeometryDepth(gl,v);
       const transform=anchored(view.transform.matrix);
       const beforeScene=stages?performance.now():0;
       render({projection:view.projectionMatrix,transform,lat:lat/rad,lon:lon/rad,date,
-        east:east+transform[12],north:north-transform[14],height:transform[13]});
+        east:east+transform[12],north:north-transform[14],height:transform[13],geometryFrame,geometryEye:geometryViews[eyeIndex++]});
+      gl.disable(gl.DEPTH_TEST);gl.depthMask(true);
       if(stages)stages.sceneMs+=performance.now()-beforeScene;
       if(gate.isDebugEnabled() && hud){
         const beforeHud=stages?performance.now():0;
@@ -570,7 +593,8 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       xrDiagnostic('reference-space-selected');
       space.addEventListener('reset',resetReference);
       const {layer,details}=createXrLayer(active,gl,xrOptions);
-      active.updateRenderState({baseLayer:layer});
+      active.updateRenderState({baseLayer:layer,...geometryDepthRange});
+      gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);details.depthBits=gl.getParameter(gl.DEPTH_BITS);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
       if(xrOptions.enabled){
         const report=metrics=>recordPerformance('xr',metrics,{...details,session:xrSessionNumber});
         xrPerformance=createXrPerformanceMonitor({gl,report,refreshRate:()=>active.frameRate});
