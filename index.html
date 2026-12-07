@@ -6,6 +6,28 @@
     <div id="startup-home">
       <button id="start-game" type="button">Start Game</button>
     </div>
+    <div id="startup-scenario" hidden>
+      <div class="character-heading">
+        <h2>Where and When</h2>
+        <div class="startup-actions">
+          <button id="back-scenario" type="button">Back</button>
+          <button id="next-scenario" type="button">Next</button>
+        </div>
+      </div>
+      <fieldset class="character-properties">
+        <legend>Starting date and time</legend>
+        <label for="start-date">Date (1991)</label>
+        <div class="height-fields">
+          <input id="start-date" type="date" min="1991-01-01" max="1991-12-31" value="1991-08-17" required>
+          <button id="random-date" type="button" aria-label="Random date">Random</button>
+        </div>
+        <label for="start-time">Time (UTC)</label>
+        <div class="height-fields">
+          <select id="start-time" required></select>
+          <button id="random-time" type="button" aria-label="Random time">Random</button>
+        </div>
+      </fieldset>
+    </div>
     <div id="startup-options" hidden>
       <h2>Sandbox Options</h2>
       <div class="startup-actions">
