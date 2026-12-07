@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<title>Project Deadworld — silent highway at dusk</title>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101211"/><stop offset=".55" stop-color="#666D60"/><stop offset="1" stop-color="#A44739"/></linearGradient>
+<linearGradient id="ground" x2="0" y2="1"><stop stop-color="#666D60"/><stop offset="1" stop-color="#101211"/></linearGradient>
+<g id="tree"><path d="M0 0 20-45 10-43 37-95 24-89 52-155 80-89 67-95 94-43 84-45 104 0 58-5 58 29 46 29 46-5Z" fill="#101211"/></g>
+<g id="pole" stroke="#101211" stroke-width="5" fill="none"><path d="M0 0V-180M-32-158H32M-20-168v20M20-168v20"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1920v1080H0z"/>
+<circle cx="1420" cy="350" r="135" fill="#A44739"/>
+<g fill="#101211" opacity=".27"><path d="M0 230 240 205 410 230 670 199 940 211 1200 186 1450 200 1920 162v35l-330 34-330-13-310 32-350-10-420 28L0 265Z"/><path d="M770 420l290-15 255 21 180-13 425 19v23l-370-11-190 14-330-16-260 9Z"/></g>
+<path d="M0 550 170 458 310 490 490 426 700 520 850 474 1005 548 1180 500 1380 535 1580 470 1740 510 1920 450V690H0Z" fill="#666D60"/>
+<path d="M0 588 185 530 340 558 530 503 720 573 870 538 1060 589 1260 550 1490 579 1700 534 1920 556V720H0Z" fill="#101211" opacity=".62"/>
+<g fill="#101211"><path d="M1100 615v-56h25v-15h24v71h12v-90h42v90h14v-73h26v-35h43v108h15v-135h28v-31h12v31h21v135h14v-80h47v80h20v-104h26v104h20v-68h34v68h10v-50h30v65Z"/><path d="M1308 479h14v-40h3v40h15v5h-32Z"/></g>
+<path d="M0 650 260 608 470 670 690 620 920 650 1100 608 1350 626 1590 603 1920 645V1080H0Z" fill="url(#ground)"/>
+<path d="M1275 622 1310 622 1840 1080H820Z" fill="#101211"/>
+<path d="M1275 622 1280 622 855 1080H820ZM1305 622h5l530 458h-34Z" fill="#666D60"/>
+<g fill="#E1E1D7" opacity=".6"><path d="m1291 633 4 0 8 18h-4zM1310 677h5l22 46h-8zM1351 772h11l41 93h-16zM1443 957h22l51 123h-34z"/></g>
+<g opacity=".85"><use href="#tree" transform="translate(55 774) scale(2.5)"/><use href="#tree" transform="translate(220 740) scale(1.8)"/><use href="#tree" transform="translate(360 730) scale(1.6)"/><use href="#tree" transform="translate(550 684) scale(1.1)"/><use href="#tree" transform="translate(685 662) scale(.85)"/><use href="#tree" transform="translate(820 655) scale(.65)"/><use href="#tree" transform="translate(1720 730) scale(1.4)"/><use href="#tree" transform="translate(1810 778) scale(2.3)"/></g>
+<g><use href="#pole" transform="translate(1695 890) scale(2)"/><use href="#pole" transform="translate(1515 767) scale(1.2)"/><use href="#pole" transform="translate(1408 699) scale(.65)"/><use href="#pole" transform="translate(1350 661) scale(.38)"/><path d="M1632 574Q1550 652 1477 578Q1432 626 1387 596Q1360 624 1338 601M1758 574Q1635 656 1553 578Q1465 628 1429 596Q1390 627 1362 601" fill="none" stroke="#101211" stroke-width="3"/></g>
+<path d="M0 920 180 875 400 940 590 908 800 1020 0 1080ZM1920 890 1810 907 1880 980 1920 1010Z" fill="#101211"/>
+</svg>

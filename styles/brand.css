@@ -1,0 +1,16 @@
+/* Project Deadworld brand, approved 2026-12-07. Local Anton Regular; see assets/fonts/Anton-OFL.txt. */
+@font-face {
+  font-family: Anton;
+  src: url("../assets/fonts/Anton-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --brand-carbon: #101211;
+  --brand-ash: #E1E1D7;
+  --brand-red: #A44739;
+  --brand-military: #666D60;
+  --brand-font: Anton, "Arial Narrow", Arial, sans-serif;
+  color-scheme: dark;
+}
