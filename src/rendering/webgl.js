@@ -247,7 +247,7 @@ export function createRenderer(gl,getConfiguration=()=>null){
   fetch(starCatalog).then(response=>{if(!response.ok) throw new Error('Star catalog unavailable');return response.arrayBuffer();}).then(bytes=>{
     gl.bindBuffer(gl.ARRAY_BUFFER,catalog);gl.bufferData(gl.ARRAY_BUFFER,bytes,gl.STATIC_DRAW);count=bytes.byteLength/20;
   }).catch(console.error);
-  let geometry=null,background=null,geometryFailed=false,prepared=null,lastMode=null;
+  let geometry=null,background=null,preview=null,programsAttempted=false,prepared=null,lastMode=null;
   function uploadTerrain(terrain){
     bind(4,terrainTexture);
     if(terrain&&terrain.field!==uploadedTerrain){
@@ -272,16 +272,25 @@ export function createRenderer(gl,getConfiguration=()=>null){
     const terrain=terrainLookup(frame.lat,frame.lon),region=lookup(frame.lat,frame.lon);
     const sky=skyAt(frame.lat,frame.lon,frame.date),lighting=atmosphereLighting(getConfiguration(),sky.sun);
     uploadSoil(region);
-    if(frame.depthBits>0&&!geometry&&!geometryFailed){
-      try{const sources=makeGeometrySources(landFrag);background=program(gl,landVert,sources.background);geometry=createTerrainMeshRenderer(gl,program,sources);}
-      catch(e){geometryFailed=true;if(background)gl.deleteProgram(background.p);background=null;console.warn('Geometry program unavailable:',e);}
+    if(!programsAttempted){
+      programsAttempted=true;
+      try{
+        const sources=makeGeometrySources(landFrag);
+        // Independent programs: a mesh shader failure cannot re-enable the ray marcher.
+        try{background=program(gl,landVert,sources.background);}catch(e){console.warn('Geometry sky unavailable:',e);}
+        try{preview=program(gl,landVert,sources.preview);}catch(e){console.warn('Geometry preview unavailable:',e);}
+        try{geometry=createTerrainMeshRenderer(gl,program,sources);}catch(e){console.warn('Geometry program unavailable:',e);}
+      }catch(e){console.warn('Geometry source unavailable:',e);}
     }
-    const mesh=frame.depthBits>0&&geometry?geometry.prepare(terrain):{ready:false,reason:'depth/program unavailable'};
-    const ready=Boolean(mesh.ready&&region&&blendField);
-    if(!ready)uploadTerrain(terrain);
-    const mode=ready?'mesh':('legacy: '+(mesh.ready?'soil unavailable':mesh.reason));
-    if(mode!==lastMode){console.info('Surface geometry:',mode,mesh.error??'');lastMode=mode;}
-    prepared={frame,terrain,region,sky,lighting,blendField,mesh,ready};
+    const mesh=frame.depthBits>0&&geometry?geometry.prepare(terrain):{ready:false,reason:frame.depthBits>0?'program unavailable':'depth unavailable'};
+    const ready=Boolean(mesh.ready&&region&&blendField&&background);
+    const reason=ready?'ready':mesh.ready?(!background?'program unavailable':'soil unavailable'):mesh.reason;
+    const mode=ready?'mesh':preview&&region?'preview':background?'sky':'unavailable';
+    const status=Object.freeze({mode,reason});
+    const label=mode==='mesh'?'mesh':mode+': '+reason;
+    if(label!==lastMode){console.info('Surface geometry:',label,mesh.error??'');lastMode=label;}
+    prepared={frame,terrain,region,sky,lighting,blendField,mesh,ready,status};
+    return status;
   }
   function render({projection,transform,lat,lon,date,east,north,height,geometryFrame,geometryEye}){
     if(geometryFrame&&prepared?.frame!==geometryFrame)prepareGeometryFrame(geometryFrame);
@@ -289,10 +298,22 @@ export function createRenderer(gl,getConfiguration=()=>null){
     const sky=snapshot?snapshot.sky:skyAt(lat,lon,date);
     const lighting=snapshot?snapshot.lighting:atmosphereLighting(getConfiguration(),sky.sun);
     const meshReady=Boolean(snapshot?.ready&&geometryEye);
-    const pass=meshReady?background:land;
+    // Candidate mode NEVER selects the old terrain ray marcher, even with no depth.
+    const pass=snapshot?(meshReady?background:(snapshot.status.mode==='preview'?preview:background)):land;
     const m=transform;
     gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
     if(geometryFrame)gl.depthMask(false);
+    if(!pass){
+      // Last-resort explicit unavailable display, restricted to this eye's viewport.
+      const v=geometryEye?.viewport;
+      if(v){
+        const enabled=gl.isEnabled(gl.SCISSOR_TEST),box=gl.getParameter(gl.SCISSOR_BOX),color=gl.getParameter(gl.COLOR_CLEAR_VALUE);
+        gl.enable(gl.SCISSOR_TEST);gl.scissor(v.x,v.y,v.width,v.height);
+        gl.clearColor(.025,.035,.05,1);gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.clearColor(...color);gl.scissor(...box);if(!enabled)gl.disable(gl.SCISSOR_TEST);
+      }
+      gl.depthMask(true);return;
+    }
     gl.useProgram(pass.p);
     gl.uniformMatrix3fv(pass.uRotation,false,[m[0],m[1],m[2],m[4],m[5],m[6],m[8],m[9],m[10]]);
     gl.uniform4f(pass.uFrustum,projection[0],projection[5],projection[8],projection[9]);
@@ -304,10 +325,11 @@ export function createRenderer(gl,getConfiguration=()=>null){
     gl.uniform3fv(pass.uMoonColor,sky.moon.color);
     gl.uniform1f(pass.uMoonRadius,sky.moon.angularRadius);
     gl.uniform1f(pass.uMoonScale,sky.moon.verticalScale);
-    gl.uniform1f(pass.uMoonlight,sky.moon.moonlight*lighting.moon);
+    if(pass.uMoonlight!=null)gl.uniform1f(pass.uMoonlight,sky.moon.moonlight*lighting.moon);
     gl.uniform3f(pass.uTwilightStrength,lighting.horizon,lighting.zenith,lighting.illumination);
-    if(!meshReady){
-    gl.uniform1f(land.uHeight,Math.max(.01,height));
+    if(!snapshot||pass===preview){
+    gl.uniform1f(pass.uHeight,Math.max(.01,height));
+    if(!snapshot){
     const terrain=snapshot?snapshot.terrain:terrainLookup(lat,lon);
     if(!snapshot)uploadTerrain(terrain);
     bind(4,terrainTexture);gl.uniform1i(land.uTerrain,4);
@@ -318,19 +340,20 @@ export function createRenderer(gl,getConfiguration=()=>null){
     gl.uniform1f(land.uTerrainGround,terrain?.ground??0);
     gl.uniform1f(land.uTerrainMaximum,terrain?.field.maxHeight??0);
     gl.uniform1f(land.uTerrainGrid,terrain?.field.size??FIELD_SIZE);
+    }
     const region=snapshot?snapshot.region:lookup(lat,lon);
     if(!snapshot)uploadSoil(region);
     bind(0,mapTexture);
-    gl.uniform1f(land.uRegionActive,region?1:0);
-    gl.uniform2f(land.uRegionOffset,region?.dx??0,region?.dy??0);
-    gl.uniform2f(land.uRegionSize,region?.map.sizeX??1,region?.map.sizeY??1);
-    gl.uniform1i(land.uSoilMap,0);
-    bind(1,colorTexture);gl.uniform1i(land.uBlendColor,1);
-    bind(2,recipeTexture);gl.uniform1i(land.uBlendRecipe,2);
-    bind(3,patternTexture);gl.uniform1i(land.uSoilPattern,3);
+    gl.uniform1f(pass.uRegionActive,region?1:0);
+    gl.uniform2f(pass.uRegionOffset,region?.dx??0,region?.dy??0);
+    gl.uniform2f(pass.uRegionSize,region?.map.sizeX??1,region?.map.sizeY??1);
+    gl.uniform1i(pass.uSoilMap,0);
+    bind(1,colorTexture);gl.uniform1i(pass.uBlendColor,1);
+    bind(2,recipeTexture);gl.uniform1i(pass.uBlendRecipe,2);
+    bind(3,patternTexture);gl.uniform1i(pass.uSoilPattern,3);
     if(blendField){
-      gl.uniform3fv(land.uBlendWaveA,blendField.waves[0]);
-      gl.uniform3fv(land.uBlendWaveB,blendField.waves[1]);
+      gl.uniform3fv(pass.uBlendWaveA,blendField.waves[0]);
+      gl.uniform3fv(pass.uBlendWaveB,blendField.waves[1]);
     }
     }
     gl.activeTexture(gl.TEXTURE0);

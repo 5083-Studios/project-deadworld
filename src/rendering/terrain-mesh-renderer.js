@@ -1,4 +1,4 @@
-import {planTerrainChunks,buildTerrainChunk,FIELD_CELLS} from './terrain-mesh.js';
+import {planTerrainChunks,buildTerrainChunk,FIELD_CELLS,CHUNK_CELLS,CHUNKS_PER_AXIS} from './terrain-mesh.js';
 
 export const MAX_VERTICES=32768,MAX_INDICES=196608,ANCHOR_ERROR_LIMIT=.20;
 const R=6371000;
@@ -19,6 +19,23 @@ export function anchorHeightError(view){
   const sw=h(i,j),ne=h(i+1,j+1);
   return Math.abs(u>=v?(1-u)*sw+(u-v)*h(i+1,j)+v*ne:(1-v)*sw+(v-u)*h(i,j+1)+u*ne);
 }
+// Replace only the head-anchor cell with a fan sampled from the SAME bilinear field.
+// Neighboring edges retain their exact source endpoints. No eye-height or global datum shift.
+export function anchorCellPatch(view){
+  const {field,x,y}=view,dx=field.pack.width/FIELD_CELLS,dy=field.pack.height/FIELD_CELLS;
+  const i=Math.min(FIELD_CELLS-1,Math.floor(x/dx)),j=Math.min(FIELD_CELLS-1,Math.floor(y/dy));
+  const sample=(a,b)=>{
+    const h=field.sample(a,b);if(!Number.isFinite(h))throw Error('Invalid anchor cell sample');return h;
+  };
+  const points=[[i*dx,j*dy],[(i+1)*dx,j*dy],[(i+1)*dx,(j+1)*dy],[i*dx,(j+1)*dy],[x,y]];
+  const vertices=new Float32Array(points.flatMap(([a,b])=>{
+    const x0=Math.max(0,a-dx),x1=Math.min(field.pack.width,a+dx),y0=Math.max(0,b-dy),y1=Math.min(field.pack.height,b+dy);
+    return [a,b,sample(a,b),(sample(x1,b)-sample(x0,b))/(x1-x0),(sample(a,y1)-sample(a,y0))/(y1-y0)];
+  }));
+  return {i,j,vertices};
+}
+const PATCH_VERT=MAX_VERTICES-5,PATCH_INDEX=MAX_INDICES-12;
+const PATCH_INDICES=Uint16Array.from([4,0,1,4,1,2,4,2,3,4,3,0],i=>i+PATCH_VERT);
 const vertexSource=`
   precision highp float;
   attribute vec3 aField;
@@ -70,7 +87,14 @@ export function makeGeometrySources(legacy){
       float haze=(1.-exp(-distance*.00017))*.81;
       gl_FragColor=vec4(mix(soil,horizon,haze),1.);
     }`;
-  return {vertex:vertexSource,fragment,background};
+  // Compile-time terrain-free spherical preview: same existing analytic ground/soil/sky,
+  // but no terrain declarations, sampling, loops or gradient branch.
+  const preview=legacy
+    .replace(slice('  uniform sampler2D uTerrain;','  void main(){'),'')
+    .replace(slice('    bool terrainHit=false;','    if(distance>=0.){'),'')
+    .replace(slice('      if(terrainHit){','      vec3 soil=dirt*light;'),'');
+  if(/uTerrain|terrainDistance|terrainHeight|terrainHit/.test(preview))throw Error('Terrain code in preview');
+  return {vertex:vertexSource,fragment,background,preview};
 }
 export function createTerrainMeshRenderer(gl,program,sources){
   const shader=program(gl,sources.vertex,sources.fragment);
@@ -83,7 +107,7 @@ export function createTerrainMeshRenderer(gl,program,sources){
   const compatible=(l,v,c)=>l?.field===v.field&&Math.abs(l.cx-c[0])<=1&&Math.abs(l.cy-c[1])<=1;
   function checkError(){if(gl.isContextLost?.()||gl.getError()!==gl.NO_ERROR)throw Error('Terrain mesh GPU allocation/upload failed');}
   function begin(view,c){
-    const l={field:view.field,cx:c[0],cy:c[1],plan:planTerrainChunks(view),next:0,vertices:0,indices:0,vbo:null,ibo:null};
+    const l={field:view.field,cx:c[0],cy:c[1],plan:planTerrainChunks(view),next:0,vertices:0,indices:0,vbo:null,ibo:null,offsets:[],patch:null};
     pending=l;l.vbo=gl.createBuffer();l.ibo=gl.createBuffer();
     if(!l.vbo||!l.ibo)throw Error('Terrain mesh buffer unavailable');
     gl.bindBuffer(gl.ARRAY_BUFFER,l.vbo);gl.bufferData(gl.ARRAY_BUFFER,MAX_VERTICES*20,gl.STATIC_DRAW);
@@ -91,7 +115,8 @@ export function createTerrainMeshRenderer(gl,program,sources){
   }
   function step(){
     const l=pending,m=buildTerrainChunk(l.field,l.plan[l.next]);
-    if(l.vertices+m.vertices.length/5>MAX_VERTICES||l.indices+m.indices.length>MAX_INDICES)throw Error('Terrain mesh buffer cap exceeded');
+    if(l.vertices+m.vertices.length/5>PATCH_VERT||l.indices+m.indices.length>PATCH_INDEX)throw Error('Terrain mesh buffer cap exceeded');
+    l.offsets[l.next]=l.indices;
     const shifted=Uint16Array.from(m.indices,i=>i+l.vertices);
     gl.bindBuffer(gl.ARRAY_BUFFER,l.vbo);gl.bufferSubData(gl.ARRAY_BUFFER,l.vertices*20,m.vertices);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,l.ibo);gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER,l.indices*2,shifted);checkError();
@@ -109,7 +134,19 @@ export function createTerrainMeshRenderer(gl,program,sources){
       if(pending)step();
       if(!compatible(active,view,c))return {ready:false,reason:'mesh staging'};
       const error=anchorHeightError(view);
-      if(!Number.isFinite(error)||error>ANCHOR_ERROR_LIMIT)return {ready:false,reason:'anchor height error',error};
+      if(!Number.isFinite(error))throw Error('Invalid anchor height error');
+      // The active layout always has step=1 in its own anchor chunk and immediate neighbors.
+      // Replace this cell even for small errors so room-scale movement stays continuous.
+      if(active.patch?.x!==view.x||active.patch?.y!==view.y){
+        const p=anchorCellPatch(view),cx=Math.floor(p.i/CHUNK_CELLS),cy=Math.floor(p.j/CHUNK_CELLS);
+        const chunkId=cy*CHUNKS_PER_AXIS+cx,c=active.plan[chunkId];
+        if(c.step!==1)throw Error('Anchor cell is not full resolution');
+        const offset=active.offsets[chunkId]+((p.j%CHUNK_CELLS)*CHUNK_CELLS+p.i%CHUNK_CELLS)*6;
+        gl.bindBuffer(gl.ARRAY_BUFFER,active.vbo);gl.bufferSubData(gl.ARRAY_BUFFER,PATCH_VERT*20,p.vertices);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,active.ibo);gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER,PATCH_INDEX*2,PATCH_INDICES);
+        checkError();
+        active.patch={x:view.x,y:view.y,offset};
+      }
       return {ready:true,layout:active,error};
     }catch(e){discard();release(active);active=null;failedField=view.field;console.warn('Terrain mesh fallback:',e);return {ready:false,reason:'GPU/build failure'};}
     finally{gl.bindBuffer(gl.ARRAY_BUFFER,null);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);}
@@ -134,7 +171,11 @@ export function createTerrainMeshRenderer(gl,program,sources){
     gl.bindBuffer(gl.ARRAY_BUFFER,l.vbo);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,l.ibo);
     gl.enableVertexAttribArray(shader.aField);gl.vertexAttribPointer(shader.aField,3,gl.FLOAT,false,20,0);
     gl.enableVertexAttribArray(shader.aGradient);gl.vertexAttribPointer(shader.aGradient,2,gl.FLOAT,false,20,12);
-    try{gl.drawElements(gl.TRIANGLES,l.indices,gl.UNSIGNED_SHORT,0);}
+    try{
+      const draw=(count,offset)=>{if(count>0)gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,offset*2);};
+      const at=l.patch.offset;
+      draw(at,0);draw(l.indices-at-6,at+6);draw(12,PATCH_INDEX);
+    }
     finally{
       gl.disableVertexAttribArray(shader.aField);gl.disableVertexAttribArray(shader.aGradient);
       gl.bindBuffer(gl.ARRAY_BUFFER,null);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
