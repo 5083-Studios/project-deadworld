@@ -5,6 +5,7 @@ import { createStartupGate } from './startup.js';
 import { readXrPerformanceOptions, createXrLayer, createXrPerformanceMonitor, createPerformanceReport, downloadPerformanceReport, geometryDepthRange, geometryProjection, geometryEye, clearGeometryDepth } from './runtime/xr-performance.js';
 import { standingEyeHeightMeters, createEyeHeightCalibration } from './input/eye-height.js';
 import { createForwardSwing } from './input/forward-swing.js';
+import { createSwingTrace } from './input/swing-trace.js';
 import { createRecenterGesture, confirmRecenter } from './input/recenter-gesture.js';
 export function createWorld({validateFinalizedConfiguration} = {}) {
   const rad = Math.PI / 180, radius = 6371000;
@@ -56,6 +57,8 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     releaseId,requestedScale:xrOptions.scale??null,requestedFoveation:xrOptions.foveation??null,
     renderer:gl?'webgl1':'canvas2d',userAgent:navigator.userAgent,terrainPipeline:gl?'mesh':'canvas-preview'
   }):null;
+  // Branch-local input evidence, using the existing explicit performance opt-in.
+  const swingTrace=xrOptions.enabled?createSwingTrace({releaseId,userAgent:navigator.userAgent}):null;
   function recordPerformance(mode,metrics,details={}) {
     const entry={mode,releaseId,debug:gate.isDebugEnabled(),...details,...metrics};
     performanceHistory.record(entry);
@@ -473,8 +476,11 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     if(active!==session) return;
     if(!gate.isStarted()){forwardSwing.reset();recenterGesture.reset();return;}
     active.requestAnimationFrame(xrFrame);
+    const diagnostic=gate.isDebugEnabled()?swingTrace?.beginFrame(active,time):null;
     const pose=frame.getViewerPose(space),dt=elapsed(time);
+    if(diagnostic)diagnostic.frameDtMs=dt*1000;
     if(!pose||active.visibilityState!=='visible'){
+      if(diagnostic)diagnostic.status=!pose?'no-viewer-pose':'not-visible';
       forwardSwing.reset();recenterGesture.reset();lastTime=null;speed=0;return;
     }
     const raw=pose.transform.matrix;
@@ -484,7 +490,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     const recenter=recenterGesture.sample(frame,space,pose,time,!keypad && !movementLocked && !debugMenuCommand);
     const requested=recenter.request && resetCameraCalibration();
     const calibratedOffset=eyeCalibration.sample(gate.getCharacter(),raw[13],pose.emulatedPosition);
-    if(calibratedOffset===null){forwardSwing.reset();recenterGesture.reset();lastTime=null;speed=0;return;}
+    if(calibratedOffset===null){if(diagnostic)diagnostic.status='awaiting-calibration';forwardSwing.reset();recenterGesture.reset();lastTime=null;speed=0;return;}
     if(requested)confirmRecenter(recenter.request);
     // Apply a common vertical translation to both eyes, even near the ground.
     const lowestEye=Math.min(raw[13],...pose.views.map(view=>view.transform.matrix[13]));
@@ -513,7 +519,8 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     const heading=Math.hypot(center[8],center[10])>.001 ? Math.atan2(-center[8],center[10]) : signedHeading;
     let right=0,forward=0;
     // Sample once per frame in tracking space; convert metres to the existing m/s command.
-    const swing=forwardSwing.sample(frame,space,pose,time,!editing && !recenter.active);
+    if(diagnostic){diagnostic.status='movement';diagnostic.editing=Boolean(editing);diagnostic.recenterActive=Boolean(recenter.active);}
+    const swing=forwardSwing.sample(frame,space,pose,time,!editing && !recenter.active,diagnostic);
     if(swing.active){
       forward=dt>0 ? swing.distance/dt : 0;
     }else if(!editing && !recenter.active)for(const input of active.inputSources) {
@@ -521,7 +528,11 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       const [x,y]=stick(input),gain=input.handedness==='left'?walk:car;
       right+=gain*x;forward+=gain*y;
     }
+    const beforeEast=diagnostic?east:0,beforeNorth=diagnostic?north:0;
     move(right,forward,heading,dt);signedHeading=heading;
+    if(diagnostic){diagnostic.mode=swing.active?'swing':editing||recenter.active?'blocked':'stick';
+      diagnostic.requestedForwardM=forward*dt;diagnostic.requestedRightM=right*dt;
+      diagnostic.appliedM=Math.hypot(east-beforeEast,north-beforeNorth);}
     const date=earthTime.now(time), layer=active.renderState.baseLayer;
     if(!layer)return;
     center=anchored(raw);
@@ -627,5 +638,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   return Object.freeze({startGame,isStarted:gate.isStarted,isDebugEnabled:gate.isDebugEnabled,
     getConfiguration:gate.getConfiguration,getStartSettings:gate.getStartSettings,
     getDefaultStartSettings:gate.getDefaultStartSettings,debugTeleport:teleport,resetCameraCalibration,
-    ...(performanceHistory?{exportPerformance,performanceSnapshot}:{})});
+    ...(performanceHistory?{exportPerformance,performanceSnapshot}:{}),
+    ...(swingTrace?{locomotionSnapshot:()=>gate.isDebugEnabled()?swingTrace.snapshot():null,
+      exportLocomotionDiagnostics:()=>gate.isDebugEnabled()&&swingTrace.exportTrace()}: {})});
 }
