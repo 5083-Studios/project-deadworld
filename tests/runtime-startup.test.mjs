@@ -85,5 +85,41 @@ assert.equal(onClock.setSolarTime('12:00',0),true);
 assert.equal(onClock.now().toISOString(),'1989-01-02T12:00:00.000Z');
 assert.equal(onClock.togglePause(),false);
 assert.equal(onClock.isPaused(),false);
+// New-game settings are independent of sandbox and character drafts.
+const startGate = createStartupGate({defaultStartEpoch:epoch+12345});
+const selectedClock = createEarthTime(epoch+12345,startGate.isDebugEnabled);
+assert.equal(startGate.getStartSettings(),null);
+assert.deepEqual(startGate.getDefaultStartSettings(),{date:'1989-01-01',time:'21:00',epochMs:epoch+12345});
+assert.ok(Object.isFrozen(startGate.getDefaultStartSettings()));
+for(const settings of [null,{},[],{date:'2023-02-29',time:'12:00'},
+  {date:'2024-02-30',time:'12:00'},{date:'2024-13-01',time:'12:00'},
+  {date:'2024-01-01',time:'24:00'},{date:'2024-01-01',time:'12:60'},
+  {date:'2024-1-01',time:'12:00'},{date:'2024-01-01',time:'12:00Z'},
+  {date:'2024-01-01',time:'12:00',extra:true},
+  {get date(){throw Error('must not execute');},time:'12:00'}]) {
+  assert.deepEqual(startGate.startGame(off,{heightMeters:1.82},settings),{ok:false,reason:'invalid-start-settings'});
+  assert.equal(startGate.isStarted(),false);
+  assert.equal(startGate.getStartSettings(),null);
+  assert.equal(startGate.getCharacter(),null);
+  assert.equal(selectedClock.now(origin+60000).getTime(),epoch+12345);
+}
+const requested = {date:'2024-02-29',time:'03:15'};
+assert.deepEqual(startGate.startGame(off,{heightMeters:0},requested),{ok:false,reason:'invalid-character'});
+assert.equal(startGate.getStartSettings(),null);
+assert.deepEqual(startGate.startGame(off,{heightMeters:1.82},requested),{ok:true});
+requested.date='2025-01-01';
+const selected = startGate.getStartSettings();
+assert.deepEqual(selected,{date:'2024-02-29',time:'03:15',epochMs:Date.UTC(2024,1,29,3,15)});
+assert.ok(Object.isFrozen(selected));
+assert.equal(selectedClock.begin(origin+60000,NaN),false);
+assert.equal(selectedClock.isPaused(),true);
+assert.equal(selectedClock.begin(origin+60000,selected.epochMs),true);
+assert.equal(selectedClock.now(origin+60000).toISOString(),'2024-02-29T03:15:00.000Z');
+assert.equal(selectedClock.now(origin+61000).getTime(),selected.epochMs+144000);
+assert.equal(startGate.startGame(off,undefined,{date:'2024-01-01',time:'00:00'}).reason,'already-started');
+assert.equal(selectedClock.begin(origin+62000,epoch),false);
+const legacyGate = createStartupGate({defaultStartEpoch:epoch+12345});
+assert.equal(legacyGate.startGame(off).ok,true);
+assert.equal(legacyGate.getStartSettings().epochMs,epoch+12345);
 delete globalThis.document;
 console.log('Runtime startup and calendar debug regression checks passed');

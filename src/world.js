@@ -7,9 +7,20 @@ import { standingEyeHeightMeters, createEyeHeightCalibration } from './input/eye
 import { createForwardSwing } from './input/forward-swing.js';
 import { createRecenterGesture, confirmRecenter } from './input/recenter-gesture.js';
 export function createWorld({validateFinalizedConfiguration} = {}) {
+  const rad = Math.PI / 180, radius = 6371000;
+  const walk = 1.4, car = 200 / 3.6;
+  let latitude = 45.5017 * rad, longitude = -73.5673 * rad, east = 0, north = 0;
+  // The scenario begins on 1989-01-01, shortly before local sunset.
+  const midnight = Date.UTC(1989,0,1);
+  const ordinal = 1;
+  const gamma = (ordinal-1)*2*Math.PI/365;
+  const eq = 229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)-0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));
+  const decl = 0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)-0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
+  const sunsetHour = Math.acos(-Math.tan(latitude)*Math.tan(decl));
+  const epoch = midnight + (720-4*longitude/rad-eq+4*sunsetHour/rad-18)*60000;
+  const gate = createStartupGate({validateFinalizedConfiguration,defaultStartEpoch:epoch});
   const el = id => document.getElementById(id);
   const canvas = el('world'), enter = el('enter'), status = el('status');
-  const gate = createStartupGate({validateFinalizedConfiguration});
   enter.disabled = true;
   const gl = canvas.getContext('webgl', {alpha:false, antialias:false, depth:true, stencil:false});
   const show = (node, text) => { if (node && node.textContent !== text) node.textContent = text; };
@@ -23,20 +34,10 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     show(status, 'World renderer failed: ' + error.message);
     return Object.freeze({startGame:()=>({ok:false,reason:'renderer-unavailable'}),
       isStarted:gate.isStarted,isDebugEnabled:gate.isDebugEnabled,getConfiguration:gate.getConfiguration,
+      getStartSettings:gate.getStartSettings,getDefaultStartSettings:gate.getDefaultStartSettings,
       debugTeleport:()=>false,resetCameraCalibration:()=>false});
   }
 
-  const rad = Math.PI / 180, radius = 6371000;
-  const walk = 1.4, car = 200 / 3.6;
-  let latitude = 45.5017 * rad, longitude = -73.5673 * rad, east = 0, north = 0;
-  // The scenario begins on 1989-01-01, shortly before local sunset.
-  const midnight = Date.UTC(1989,0,1);
-  const ordinal = 1;
-  const gamma = (ordinal-1)*2*Math.PI/365;
-  const eq = 229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)-0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));
-  const decl = 0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)-0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
-  const sunsetHour = Math.acos(-Math.tan(latitude)*Math.tan(decl));
-  const epoch = midnight + (720-4*longitude/rad-eq+4*sunsetHour/rad-18)*60000;
   const earthTime = createEarthTime(epoch,gate.isDebugEnabled);
   let yaw = 2*Math.PI-Math.acos(Math.sin(decl)/Math.cos(latitude));
   let pitch = -0.06, speed = 0, lastTime = null, session = null, space = null;
@@ -610,11 +611,11 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       show(status,'VR session could not start. '+error.message);enter.disabled=false;
     }
   }
-  function startGame(finalizedConfiguration, characterProperties) {
-    const result = gate.startGame(finalizedConfiguration, characterProperties);
+  function startGame(finalizedConfiguration, characterProperties, startSettings) {
+    const result = gate.startGame(finalizedConfiguration, characterProperties, startSettings);
     if(!result.ok) return result;
-    // The clock starts at the scenario epoch, not the time spent in the menu.
-    earthTime.begin(performance.now());
+    // Begin at the validated scenario instant; menu time never counts.
+    earthTime.begin(performance.now(),gate.getStartSettings().epochMs);
     forwardSwing.reset();
     pressed.clear(); drag=null; lastTime=null; displayTick=-Infinity;
     enter.disabled = !gl;
@@ -624,6 +625,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   enter.addEventListener('click',begin);
   desktopRequest=requestAnimationFrame(desktop);
   return Object.freeze({startGame,isStarted:gate.isStarted,isDebugEnabled:gate.isDebugEnabled,
-    getConfiguration:gate.getConfiguration,debugTeleport:teleport,resetCameraCalibration,
+    getConfiguration:gate.getConfiguration,getStartSettings:gate.getStartSettings,
+    getDefaultStartSettings:gate.getDefaultStartSettings,debugTeleport:teleport,resetCameraCalibration,
     ...(performanceHistory?{exportPerformance,performanceSnapshot}:{})});
 }

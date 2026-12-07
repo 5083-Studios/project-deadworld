@@ -17,8 +17,9 @@ export function createEarthTime(epoch, canDebug) {
     base = epoch;
     origin = timestamp;
   }
-  function begin(timestamp = performance.now()) {
-    if(origin !== null) return false;
+  function begin(timestamp = performance.now(), initialEpoch = base) {
+    if(origin !== null || !Number.isFinite(initialEpoch) || !Number.isFinite(new Date(initialEpoch).getTime())) return false;
+    base = initialEpoch;
     origin = timestamp;
     return true;
   }

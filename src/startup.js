@@ -8,6 +8,31 @@ export const debugOptionDefinition = Object.freeze({
   description:'Enable desktop development controls and desktop/XR diagnostics and debug commands.'
 });
 
+// Calendar interchange is UTC, independent of the player's device timezone.
+// Date/time selection ranges belong to UI; reject malformed dates here.
+function calendarSettings(epochMs) {
+  const instant = new Date(epochMs);
+  const iso = instant.toISOString();
+  return Object.freeze({date:iso.slice(0,10), time:iso.slice(11,16), epochMs:instant.getTime()});
+}
+
+function parseStartSettings(settings) {
+  if(!settings || typeof settings !== 'object') return null;
+  const prototype = Object.getPrototypeOf(settings);
+  if(prototype !== Object.prototype && prototype !== null) return null;
+  const keys = Reflect.ownKeys(settings);
+  if(keys.length !== 2 || !keys.includes('date') || !keys.includes('time')) return null;
+  const date = Object.getOwnPropertyDescriptor(settings,'date');
+  const time = Object.getOwnPropertyDescriptor(settings,'time');
+  if(!date?.enumerable || !time?.enumerable || !Object.hasOwn(date,'value') || !Object.hasOwn(time,'value')) return null;
+  if(typeof date.value !== 'string' || typeof time.value !== 'string' ||
+     !/^\d{4}-\d{2}-\d{2}$/.test(date.value) || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time.value)) return null;
+  const iso = date.value + 'T' + time.value + ':00.000Z';
+  const epochMs = Date.parse(iso);
+  if(!Number.isFinite(epochMs) || new Date(epochMs).toISOString() !== iso) return null;
+  return calendarSettings(epochMs);
+}
+
 function validRuntimeSnapshot(snapshot) {
   if(!snapshot || typeof snapshot !== 'object' || !Object.isFrozen(snapshot)) return false;
   const prototype = Object.getPrototypeOf(snapshot);
@@ -25,16 +50,21 @@ function validRuntimeSnapshot(snapshot) {
 // Until the UI schema is connected, only the runtime-owned option is accepted.
 // The composition root injects the full schema's finalized-snapshot validator.
 export function createStartupGate({
-  validateFinalizedConfiguration = snapshot => Object.keys(snapshot).length === 1
+  validateFinalizedConfiguration = snapshot => Object.keys(snapshot).length === 1,
+  defaultStartEpoch = null
 } = {}) {
-  let configuration = null, character = null, starting = false;
-  function startGame(snapshot, characterProperties) {
+  const defaultSettings = defaultStartEpoch === null ? null : calendarSettings(defaultStartEpoch);
+  let configuration = null, character = null, startSettings = null, starting = false;
+  function startGame(snapshot, characterProperties, requestedStartSettings) {
     if(configuration) return {ok:false, reason:'already-started'};
     if(starting) return {ok:false, reason:'start-in-progress'};
     starting = true;
     try {
       if(!validRuntimeSnapshot(snapshot) || validateFinalizedConfiguration(snapshot) !== true)
         return {ok:false, reason:'invalid-configuration'};
+      const nextSettings = requestedStartSettings === undefined ? defaultSettings : parseStartSettings(requestedStartSettings);
+      if(requestedStartSettings !== undefined && !nextSettings)
+        return {ok:false, reason:'invalid-start-settings'};
       const finalized = Object.freeze({...snapshot});
       let nextCharacter;
       try {
@@ -43,6 +73,7 @@ export function createStartupGate({
         return {ok:false, reason:'invalid-character'};
       }
       character = nextCharacter;
+      startSettings = nextSettings;
       configuration = finalized;
       return {ok:true};
     } catch {
@@ -56,6 +87,8 @@ export function createStartupGate({
     isStarted: () => configuration !== null,
     isDebugEnabled: () => configuration?.['debug.enabled'] === true,
     getConfiguration: () => configuration,
-    getCharacter: () => character
+    getCharacter: () => character,
+    getStartSettings: () => startSettings,
+    getDefaultStartSettings: () => defaultSettings
   });
 }
