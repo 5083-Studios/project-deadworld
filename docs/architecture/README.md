@@ -7,11 +7,11 @@ Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a docume
 | Task | Minimum starting documents (plus relevant code and direct contracts) |
 |---|---|
 | Any feature | Repository `AGENTS.md`, developer registry and own role specification, requirements, foundations, development standard, affected system specification |
-| Input, VR, rendering | [Input role](agents/input.md) for player controls, foundations, development standard, [performance budgets](performance.md), [character height](../systems/character.md) for eye-level calibration, applicable input/rendering contracts |
+| Input, VR, rendering | [Input role](agents/input.md) for player controls, foundations, development standard, [performance budgets](performance.md), [player input](../systems/player-input.md), [character height](../systems/character.md), [terrain geometry](../systems/terrain-mesh-integration.md) as applicable |
 | Character attributes, physiology, health | [Character role](agents/character.md), foundations, lifecycle, [character height](../systems/character.md) and applicable direct consumer contracts |
 | World content, generation, streaming | World data, lifecycle, affected content specifications |
 | Time, decay, save, activation | Lifecycle, applicable state-owner specification |
-| Sandbox options, initialization | [ADR-004](adr/004-modular-sandbox-configuration.md), foundations, lifecycle for persistence, affected system specifications |
+| Sandbox options, initialization | [ADR-004](adr/004-modular-sandbox-configuration.md), [startup contract](../systems/game-startup.md), foundations, lifecycle for persistence, affected system specifications |
 | Game launcher, release packaging, hosting, deployment | [ADR-006](adr/006-release-delivery-ownership.md), [ADR-007](adr/007-verified-release-delivery.md), [launcher](../systems/release-launcher.md), [storage](../systems/release-storage.md); [build/hosting](../../tools/README-release.md) and ADR-002 when relevant |
 | Architecture decision | Foundations, relevant requirements and ADRs |
 
@@ -27,7 +27,9 @@ Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a docume
 - [Repository assessment and rollout](rollout.md): observed implementation and bounded migration candidates.
 - [Decision records](adr/README.md): accepted ADRs, not implementation authorizations.
 
-- [Character height](../systems/character.md): height-only draft model and pending runtime/input integration (#13).
+- [Character height](../systems/character.md): integrated immutable anatomical height and ownership (#13).
+- [Player input](../systems/player-input.md): implemented forward-swing pilot and eye calibration (#10/#14).
+- [Game startup](../systems/game-startup.md): separate scenario, sandbox and character payloads (#13/#18).
 - [Sandbox initialization UI](../systems/sandbox-ui.md): schema, initialization menu and presets.
 - [Release launcher](../systems/release-launcher.md): discovery, activation, UI snapshot and telemetry contracts.
 - [Local release storage](../systems/release-storage.md): install, integrity, pinning and recovery.
@@ -40,4 +42,5 @@ System specifications and contract indexes are added only when a system is intro
 - [Global soil atlas and surface appearance](../systems/soil-global-pilot.md): active global preview, source/inference provenance, shared visual blending and validation limits.
 - [Global terrain runtime preview](../systems/terrain-global-runtime.md): active elevation package, bounded streaming, renderer field and verification limits; [record encoding and regional pilot](../systems/terrain-pilot.md).
 
-- [XR performance experiments](../systems/xr-performance.md): runtime diagnostics and opt-in layer settings (#15).
+- [XR performance experiments](../systems/xr-performance.md): runtime diagnostics, default geometry frame contract and opt-in layer settings (#15).
+- [Terrain geometry](../systems/terrain-mesh-integration.md): current WebGL mesh renderer, bounded fallback and remaining acceptance gates (ADR-008).
