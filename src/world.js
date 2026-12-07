@@ -61,6 +61,15 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     const {intervalSamplesMs,cpuSamplesMs,gpuSamplesMs,...summary}=entry;
     console.info(mode==='xr'?'[Deadworld XR performance]':'[Deadworld desktop performance]',summary);
   }
+  let lastTerrainMode=null,lastTerrainReason=null,lastTerrainContext=null;
+  function prepareTerrainFrame(frame,mode,time){
+    const status=render.prepareGeometryFrame(frame);
+    if(performanceHistory&&status&&(mode!==lastTerrainContext||status.mode!==lastTerrainMode||status.reason!==lastTerrainReason)){
+      lastTerrainContext=mode;lastTerrainMode=status.mode;lastTerrainReason=status.reason;
+      recordPerformance(mode,{event:'terrain-mode',timeMs:time,terrainMode:status.mode,reason:status.reason},
+        mode==='xr'?{session:xrSessionNumber}:{});
+    }
+  }
   function startDesktopPerformance(){
     if(!performanceHistory || desktopPerformance || !gate.isStarted())return;
     const report=metrics=>recordPerformance('desktop',metrics,{
@@ -339,7 +348,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       const eye=geometryEye(transform,transform,projection,{x:0,y:0,width:w,height:h});
       const frame={lat:scene.lat,lon:scene.lon,date,east,north,eyes:[eye],depthBits:gl.getParameter(gl.DEPTH_BITS)};
       scene.geometryFrame=frame;scene.geometryEye=eye;
-      if(frame.depthBits>0)render.prepareGeometryFrame?.(frame);
+      prepareTerrainFrame(frame,'desktop',time);
     }
     render(scene);
     const beforeInfo=stages?performance.now():0;
@@ -523,7 +532,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     gl.bindFramebuffer(gl.FRAMEBUFFER,layer.framebuffer);
     const geometryViews=Array.from(pose.views,view=>geometryEye(anchored(view.transform.matrix),center,view.projectionMatrix,layer.getViewport(view)));
     const geometryFrame={lat:lat/rad,lon:lon/rad,date,east:east+center[12],north:north-center[14],eyes:geometryViews,depthBits:gl.getParameter(gl.DEPTH_BITS)};
-    if(geometryFrame?.depthBits>0)render.prepareGeometryFrame?.(geometryFrame);
+    prepareTerrainFrame(geometryFrame,'xr',time);
     let eyeIndex=0;
     for(const view of pose.views){
       const v=layer.getViewport(view);gl.viewport(v.x,v.y,v.width,v.height);
