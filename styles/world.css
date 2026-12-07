@@ -77,9 +77,9 @@ body:not(.debug-enabled) #status{position:absolute;width:1px;height:1px;padding:
 /* Pre-game navigation and character creation. */
 .startup-actions{grid-column:2;grid-row:1;display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
 #next-options,#play-game{background:#fff5df;color:#20211c;border-color:#fff5df}
-#startup-menu:has(#startup-character:not([hidden])){padding:0;place-items:stretch;background:#142328}
-.startup-panel:has(#startup-character:not([hidden])){width:100%;min-height:100%;max-height:none;border:0;border-radius:0;box-shadow:none;padding:clamp(12px,2vw,28px)}
-.startup-panel:has(#startup-character:not([hidden]))>h1{font-size:28px;margin-bottom:12px}
+#startup-menu:has(:is(#startup-character,#startup-scenario):not([hidden])){padding:0;place-items:stretch;background:#142328}
+.startup-panel:has(:is(#startup-character,#startup-scenario):not([hidden])){width:100%;min-height:100%;max-height:none;border:0;border-radius:0;box-shadow:none;padding:clamp(12px,2vw,28px)}
+.startup-panel:has(:is(#startup-character,#startup-scenario):not([hidden]))>h1{font-size:28px;margin-bottom:12px}
 .character-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin-bottom:16px}
 .character-heading h2{margin:0}
 .character-properties{display:grid;gap:12px;max-width:520px;min-width:0;border:1px solid #ffffff30;border-radius:8px;margin:0;padding:16px}
