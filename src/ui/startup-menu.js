@@ -84,6 +84,8 @@ export function initializeStartupMenu({schema,runtime}) {
     return button;
   }
   for(const group of schema.definitions) {
+    // Debug is a runtime-controlled startup default, not a player-facing category.
+    if(group.id==='debug')continue;
     const fieldset=document.createElement('fieldset'), legend=document.createElement('legend');
     legend.textContent=group.label;fieldset.append(legend);
     fieldset.id='sandbox-group-'+group.id;
@@ -148,8 +150,8 @@ export function initializeStartupMenu({schema,runtime}) {
     for(const id of inputs.keys()) applyField(id,values[id]);
   }
   function draft() {
-    return Object.fromEntries([...inputs].map(([id,{field,input}])=>[id,
-      field.type==='boolean'?input.checked:field.type==='number'?input.valueAsNumber:input.value]));
+    return {...schema.defaults(),...Object.fromEntries([...inputs].map(([id,{field,input}])=>[id,
+      field.type==='boolean'?input.checked:field.type==='number'?input.valueAsNumber:input.value]))};
   }
   function refreshPresets(selection='') {
     saved.replaceChildren(new Option('Select a saved preset',''));
