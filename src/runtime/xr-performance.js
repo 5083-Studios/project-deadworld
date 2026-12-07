@@ -11,8 +11,8 @@ export function readXrPerformanceOptions(search) {
     foveation:number('xrFoveation',0,1)});
 }
 
-export function createXrLayer(session,gl,options,Layer=globalThis.XRWebGLLayer,geometry=false) {
-  const init={alpha:false,antialias:false,depth:geometry,stencil:false};
+export function createXrLayer(session,gl,options,Layer=globalThis.XRWebGLLayer) {
+  const init={alpha:false,antialias:false,depth:true,stencil:false};
   if(options.scale!==undefined)init.framebufferScaleFactor=options.scale;
   const layer=new Layer(session,gl,init);
   let foveationSupported=false,appliedFoveation=null;
@@ -25,7 +25,7 @@ export function createXrLayer(session,gl,options,Layer=globalThis.XRWebGLLayer,g
   }catch{foveationSupported=false;appliedFoveation=null;}
   return {layer,details:{requestedScale:options.scale??null,framebufferWidth:layer.framebufferWidth,
     framebufferHeight:layer.framebufferHeight,requestedFoveation:options.foveation??null,
-    foveationSupported,appliedFoveation,...(geometry?{depthRequested:true}:{})}};
+    foveationSupported,appliedFoveation,depthRequested:true}};
 }
 
 export function summarizeMilliseconds(values) {
@@ -146,12 +146,8 @@ export function downloadPerformanceReport(snapshot) {
   }
 }
 
-// Experimental ADR-008 runtime contract; legacy rendering remains the fallback.
+// ADR-008 geometry depth and stereo contract.
 export const geometryDepthRange=Object.freeze({depthNear:.05,depthFar:40000});
-export function geometryCandidate(search){
-  const p=new URLSearchParams(search);
-  return p.getAll('xrPerf').length===1&&p.get('xrPerf')==='1'&&p.getAll('geometry').length===1&&p.get('geometry')==='1';
-}
 export function geometryProjection(x,y){
   const n=geometryDepthRange.depthNear,f=geometryDepthRange.depthFar;
   return new Float32Array([x,0,0,0,0,y,0,0,0,0,-(f+n)/(f-n),-1,0,0,-2*f*n/(f-n),0]);
