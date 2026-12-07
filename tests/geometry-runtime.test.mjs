@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {geometryProjection,geometryDepthRange,geometryEye,clearGeometryDepth,createXrLayer} from '../src/runtime/xr-performance.js';
+const p=geometryProjection(2,3);
 for(const [z,expected] of [[-geometryDepthRange.depthNear,-1],[-geometryDepthRange.depthFar,1]])assert.ok(Math.abs((p[10]*z+p[14])/-z-expected)<1e-6);
 const center=[1,0,0,0,0,1,0,0,0,0,1,0,3,1.6,4,1];
 const eye=center.slice();eye[12]+=0.032;eye[14]-=0.01;eye[13]=1.55;
