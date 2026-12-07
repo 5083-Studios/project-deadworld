@@ -26,7 +26,7 @@ This vision summarizes the approved direction; the requirements below and applic
 | R-10 | Single-player first; future small-group co-op and independent persistent servers. No current obligation to implement network transport or multiplayer gameplay. |
 | R-11 | Build, test and adjust systems incrementally; tolerable simplification/arcade behavior is decided feature by feature. No exhaustive system design required upfront. |
 | R-12 | Preserve the prototype and evolve incrementally. Internal contract-preserving refactoring is welcome; significant architectural refactors require explicit owner clearance. |
-| R-13 | Each task is tightly bounded, independently verifiable, and achievable within a 100,000-token context window, targeting at most 60,000 initial tokens. Models with larger windows MAY use additional capacity, but tasks MUST NOT depend on it. No agent is assigned an entire unspecified system. |
+| R-13 | Organize source code, documentation and issue retrieval so reasonably scoped tasks remain accessible to models with a 100,000-token context window (reference initial context target ≤60,000 tokens). This is an architectural design constraint, not an execution cap. Agents MAY use their full available capacity for necessary task work. No agent is assigned an entire unspecified system. |
 
 ## Open design questions (not blockers for this baseline)
 
