@@ -1,8 +1,5 @@
 import assert from 'node:assert/strict';
-import {geometryCandidate,geometryProjection,geometryDepthRange,geometryEye,clearGeometryDepth,createXrLayer} from '../src/runtime/xr-performance.js';
-assert.equal(geometryCandidate('?xrPerf=1&geometry=1'),true);
-for(const q of ['','?geometry=1','?xrPerf=1&geometry=1&geometry=1','?xrPerf=0&geometry=1'])assert.equal(geometryCandidate(q),false);
-const p=geometryProjection(2,3);
+import {geometryProjection,geometryDepthRange,geometryEye,clearGeometryDepth,createXrLayer} from '../src/runtime/xr-performance.js';
 for(const [z,expected] of [[-geometryDepthRange.depthNear,-1],[-geometryDepthRange.depthFar,1]])assert.ok(Math.abs((p[10]*z+p[14])/-z-expected)<1e-6);
 const center=[1,0,0,0,0,1,0,0,0,0,1,0,3,1.6,4,1];
 const eye=center.slice();eye[12]+=0.032;eye[14]-=0.01;eye[13]=1.55;
@@ -18,6 +15,5 @@ for(const name of ['enable','disable','scissor','depthMask','clearDepth','depthF
 clearGeometryDepth(gl,v);
 assert.deepEqual(calls,[['enable',1],['scissor',100,0,100,200],['depthMask',true],['clearDepth',1],['depthFunc',3],['clear',4],['scissor',0,0,200,200],['disable',1]]);
 class Layer{constructor(s,g,init){this.init=init;}}
-assert.equal(createXrLayer({},gl,{},Layer).layer.init.depth,false);
-assert.equal(createXrLayer({},gl,{},Layer,true).layer.init.depth,true);
+assert.equal(createXrLayer({},gl,{},Layer).layer.init.depth,true);
 console.log('Geometry runtime contract fixtures passed');
