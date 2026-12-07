@@ -29,9 +29,9 @@ const schema=createSchema([
   ]},
   {id:'other',label:'Other',options:[{id:'other.enabled',label:'Enabled',description:'',type:'boolean',default:true}]}
 ]);
-let snapshot, properties, started=false, calls=0, reject=false;
+let snapshot, properties, scenario, started=false, calls=0, reject=false;
 initializeStartupMenu({schema,runtime:{
-  startGame(values,character){calls++;if(reject)return {ok:false,reason:'test-rejection'};snapshot=values;properties=character;started=true;return {ok:true};},
+  startGame(values,character,settings){calls++;if(reject)return {ok:false,reason:'test-rejection'};snapshot=values;properties=character;scenario=settings;started=true;return {ok:true};},
   isStarted:()=>started,isDebugEnabled:()=>false
 }});
 const all=node=>[node,...node.children.flatMap(all)];
@@ -57,8 +57,19 @@ const edit=()=>{checkbox.checked=true;checkbox.listeners.change();number.value='
 edit();tab('other').onclick();tab('sample').onclick();
 assert.equal(number.value,'7');assert.equal(other.checked,false);
 elements.get('start-game').onclick();
-assert.equal(elements.get('startup-home').hidden,true);assert.equal(elements.get('startup-options').hidden,false);
+assert.equal(elements.get('startup-home').hidden,true);assert.equal(elements.get('startup-scenario').hidden,false);
+const date=elements.get('start-date'), time=elements.get('start-time');
+assert.equal(date.value,'1991-08-17');assert.equal(time.value,'09:00');
+assert.equal(time.children.length,96);
+date.value='1992-01-01';elements.get('next-scenario').onclick();assert.equal(elements.get('startup-scenario').hidden,false);
+date.value='1991-02-29';elements.get('next-scenario').onclick();assert.equal(elements.get('startup-scenario').hidden,false);
+const random=Math.random;
+try {Math.random=()=>0;elements.get('random-date').onclick();elements.get('random-time').onclick();assert.equal(date.value,'1991-01-01');assert.equal(time.value,'00:00');
+Math.random=()=>0.999999;elements.get('random-date').onclick();elements.get('random-time').onclick();assert.equal(date.value,'1991-12-31');assert.equal(time.value,'23:45');} finally {Math.random=random;}
+date.value='1991-08-17';time.value='09:01';elements.get('next-scenario').onclick();assert.equal(elements.get('startup-scenario').hidden,false);
+time.value='09:00';elements.get('next-scenario').onclick();assert.equal(elements.get('startup-options').hidden,false);
 elements.get('back-options').onclick();
+assert.equal(elements.get('startup-scenario').hidden,false);elements.get('back-scenario').onclick();
 assert.equal(elements.get('startup-home').hidden,false);assert.equal(elements.get('startup-options').hidden,true);
 assert.equal(number.value,'7');assert.equal(snapshot,undefined);
 assert.equal(button('Reset to default: Sample / Enabled').textContent,'↺');
@@ -76,7 +87,7 @@ assert.equal(checkbox.checked,false);assert.equal(state.textContent,'Off');
 assert.equal(number.value,'0');assert.equal(text.value,'');assert.equal(select.value,'a');
 assert.equal(other.checked,false);assert.equal(snapshot,undefined);
 const click=id=>elements.get(id).onclick();
-click('start-game');
+click('start-game');click('next-scenario');
 number.value='';click('next-options');
 assert.equal(elements.get('startup-options').hidden,false);
 assert.equal(calls,0);
@@ -91,7 +102,7 @@ assert.equal(elements.get('height-imperial').hidden,false);
 assert.ok(Math.abs((Number(ft.value)*12+Number(inch.value))*0.0254-1.8)<1e-12);
 unit.value='metric';unit.onchange();assert.equal(cm.value,'180');
 click('back-character');assert.equal(elements.get('startup-options').hidden,false);
-assert.equal(other.checked,false);click('back-options');click('start-game');click('next-options');
+assert.equal(other.checked,false);click('back-options');assert.equal(date.value,'1991-08-17');assert.equal(time.value,'09:00');click('back-scenario');click('start-game');click('next-scenario');click('next-options');
 assert.equal(cm.value,'180');assert.equal(calls,0);
 cm.value='';click('play-game');assert.equal(calls,0);
 cm.value='-5';click('play-game');assert.equal(calls,0);
@@ -109,6 +120,7 @@ assert.equal(calls,2);
 assert.deepEqual(snapshot,{...schema.defaults(),'other.enabled':false});
 assert.ok(Math.abs(properties.heightMeters-1.7526)<1e-12);
 assert.deepEqual(Object.keys(properties),['heightMeters']);
+assert.deepEqual(scenario,{date:'1991-08-17',time:'09:00'});
 assert.equal(elements.get('startup-menu').hidden,true);
 click('play-game');assert.equal(calls,2);
 console.log('Sandbox reset interactions passed.');
