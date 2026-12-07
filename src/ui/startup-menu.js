@@ -8,6 +8,25 @@ export function initializeStartupMenu({schema,runtime}) {
   const start=el('start-game'), name=el('preset-name'), saved=el('preset-list'), file=el('preset-file');
   const play=el('play-game'), unit=el('height-unit'), cm=el('height-cm'), ft=el('height-ft'), inch=el('height-in');
   const metric=el('height-metric'), imperial=el('height-imperial');
+  const scenario=el('startup-scenario'), date=el('start-date'), time=el('start-time');
+  const firstDay=Date.UTC(1991,0,1), dayMs=86400000;
+  const dates=Array.from({length:365},(_,i)=>new Date(firstDay+i*dayMs).toISOString().slice(0,10));
+  const times=Array.from({length:96},(_,i)=>String(Math.floor(i/4)).padStart(2,'0')+':'+String(i%4*15).padStart(2,'0'));
+  for(const value of times) {
+    const option=document.createElement('option');
+    option.value=value;
+    const hour=Number(value.slice(0,2));
+    option.textContent=(hour%12||12)+value.slice(2)+(hour<12?' AM':' PM');
+    time.append(option);
+  }
+  date.value='1991-08-17';time.value='09:00';
+  function readScenario() {
+    if(!dates.includes(date.value)||!times.includes(time.value))
+      throw Error('Select a date in 1991 and a valid quarter-hour time (UTC).');
+    return {date:date.value,time:time.value};
+  }
+  el('random-date').onclick=()=>{date.value=dates[Math.floor(Math.random()*dates.length)];report('');};
+  el('random-time').onclick=()=>{time.value=times[Math.floor(Math.random()*times.length)];report('');};
   const inputs=new Map(), groups=[];
   const navigation=document.createElement('nav');navigation.className='sandbox-navigation';
   navigation.setAttribute('aria-label','Sandbox categories');
@@ -152,12 +171,20 @@ export function initializeStartupMenu({schema,runtime}) {
   const action=fn=>()=>{try{fn();}catch(error){report(error.message||'Preset operation failed.');}};
   apply(schema.defaults());
   start.onclick=()=>{
-    home.hidden=true;options.hidden=false;report('');refreshPresets();
-    (groups.find(group=>!group.panel.hidden)?.button??el('back-options')).focus();
+    home.hidden=true;scenario.hidden=false;report('');date.focus();
+  };
+  el('back-scenario').onclick=()=>{
+    scenario.hidden=true;home.hidden=false;report('');start.focus();
+  };
+  el('next-scenario').onclick=()=>{
+    try {
+      readScenario();scenario.hidden=true;options.hidden=false;report('');refreshPresets();
+      (groups.find(group=>!group.panel.hidden)?.button??el('back-options')).focus();
+    } catch(error){report(error.message);}
   };
   el('back-options').onclick=()=>{
     if(importing)return;
-    options.hidden=true;home.hidden=false;report('');start.focus();
+    options.hidden=true;scenario.hidden=false;report('');el('next-scenario').focus();
   };
   el('next-options').onclick=()=>{
     if(importing)return;
@@ -206,7 +233,7 @@ export function initializeStartupMenu({schema,runtime}) {
     starting=true;
     try {
       const snapshot=schema.finalize(draft());
-      const result=runtime.startGame(snapshot,{heightMeters:readHeight()});
+      const result=runtime.startGame(snapshot,{heightMeters:readHeight()},readScenario());
       if(!result.ok || !runtime.isStarted())throw Error('Start rejected: '+result.reason);
       document.body.classList.remove('startup-pending');
       document.body.classList.toggle('debug-enabled',runtime.isDebugEnabled());
