@@ -88,6 +88,7 @@ export function createXrPerformanceMonitor({gl,report,now=()=>performance.now(),
       intervalMs:cadence,cpuMs:summarizeMilliseconds(cpu),gpuMs:summarizeMilliseconds(gpu),
       stages:Object.fromEntries(Object.entries(stages).map(([key,values])=>[key,summarizeMilliseconds(values)])),
       intervalSamplesMs:intervals.map(ms=>Math.round(ms*1000)/1000),
+      cpuSamplesMs:cpu.map(ms=>Math.round(ms*1000)/1000),gpuSamplesMs:gpu.map(ms=>Math.round(ms*1000)/1000),
       longIntervals:budget===null?null:intervals.filter(ms=>ms>budget*1.5).length});
     windowStart=last;clearWindow();return true;
   }
