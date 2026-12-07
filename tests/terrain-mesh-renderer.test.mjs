@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {makeGeometrySources,anchorHeightError,anchorCellPatch,inverseAxes,createTerrainMeshRenderer,MAX_VERTICES,MAX_INDICES} from '../src/rendering/terrain-mesh-renderer.js';
-const legacy=readFileSync(new URL('../src/rendering/webgl.js',import.meta.url),'utf8').split('const landFrag = `')[1].split('`;')[0];
-const sources=makeGeometrySources(legacy);
+const webglSource=readFileSync(new URL('../src/rendering/webgl.js',import.meta.url),'utf8');
+const meshSource=readFileSync(new URL('../src/rendering/terrain-mesh-renderer.js',import.meta.url),'utf8');
+const sources=makeGeometrySources();
+assert.ok(!/landFrag|terrainTexture|uploadTerrain|uTerrain|terrainDistance|terrainTexel/.test(webglSource));
+assert.ok(!/uTerrain|terrainDistance|terrainTexel|terrainHit/.test(meshSource));
 assert.ok(!/terrainDistance|uTerrain|texture2D/.test(sources.background));
 assert.ok(!/terrainDistance|uTerrain/.test(sources.fragment));
 assert.ok(sources.background.includes('sky=mix(sky'));

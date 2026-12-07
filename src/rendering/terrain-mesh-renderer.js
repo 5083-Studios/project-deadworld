@@ -57,16 +57,86 @@ const vertexSource=`
     vEyeDelta=vec3(en.x,up,-en.y)-uEye;
     gl_Position=uProjection*vec4(uView*vEyeDelta,1.);
   }`;
-// Derive separate programs from unchanged original material and sky expressions.
-// Fail closed on unexpected source structure rather than silently changing lighting.
-export function makeGeometrySources(legacy){
-  const slice=(a,b)=>{const i=legacy.indexOf(a),j=legacy.indexOf(b,i+a.length);if(i<0||j<0)throw Error('Unexpected legacy shader structure');return legacy.slice(i,j);};
-  const skyUniforms=slice('  precision highp float;','  uniform vec2 uRegionOffset');
-  const skyMath=slice('    vec3 ray = normalize(vRay);','    float b=(R+uHeight)');
-  const skyBody=slice('      sky+=vec3(.28','      gl_FragColor=vec4(sky,1.);')+'      gl_FragColor=vec4(sky,1.);';
-  const background=skyUniforms+'  void main(){\n'+skyMath+skyBody+'\n  }';
-  const material=slice('      vec2 uv=pos/uRegionSize+.5;','      if(terrainHit){');
-  const horizonMath=slice('    float elevation=uSun.y;','    float air=exp');
+// Shared GLSL blocks keep sky and soil formulas identical in the mesh and loading passes.
+const skyUniforms=`  precision highp float;
+  varying vec3 vRay;
+  uniform vec3 uSun;
+  uniform vec3 uApparentSun;
+  uniform float uVerticalScale;
+  uniform vec3 uMoon, uMoonLight, uMoonColor;
+  uniform float uMoonRadius, uMoonScale, uMoonlight;
+  uniform vec3 uTwilightStrength;
+  uniform float uHeight;
+`;
+const horizonMath=`    float elevation=uSun.y;
+    float day=smoothstep(-.13,.16,elevation);
+    float twilight=(.03*smoothstep(-.309,-.105,elevation)+.97*smoothstep(-.105,-.012,elevation))*(1.-smoothstep(.01,.30,elevation));
+    float glow=max(0.,dot(ray,uSun));
+    float facing=pow(glow,4.);
+    vec3 zenith=mix(vec3(.008,.014,.036),vec3(.105,.346,.60),day);
+    zenith+=vec3(.085,.039,.075)*twilight*uTwilightStrength.y;
+    vec3 horizon=mix(vec3(.042,.057,.086),vec3(.736,.821,.849),day);
+    horizon=mix(horizon,vec3(.93,.571,.355),clamp(twilight*(.38+.56*facing)*uTwilightStrength.x,0.,1.));
+`;
+const skyMix=`    float air=exp(-max(0.,ray.y)*3.5);
+    vec3 sky=mix(zenith,horizon,air);
+`;
+const skyBody=`      sky+=vec3(.28,.19,.085)*pow(glow,24.)*smoothstep(-.13,.03,elevation);
+      sky+=vec3(.29,.21,.10)*pow(glow,220.)*smoothstep(-.035,.04,elevation);
+      vec3 delta=ray-uApparentSun;
+      delta.y*=uVerticalScale;
+      float sep=length(delta);
+      float solar=1.-smoothstep(.00415,.00515,sep);
+      sky=mix(sky,mix(vec3(1.,.63,.23),vec3(1.,.98,.86),smoothstep(-.006,.17,elevation)),solar);
+      // Angular disk at infinity; tangent normal gives the Sun-facing terminator.
+      if(dot(ray,uMoon)>.9998 && solar<.01){
+        vec3 tangent=ray-uMoon*dot(ray,uMoon);
+        vec3 up=vec3(0.,1.,0.)-uMoon*uMoon.y;
+        tangent+=(uMoonScale-1.)*up*dot(tangent,up)/max(1e-8,dot(up,up));
+        vec3 offset=tangent/uMoonRadius;
+        float r=length(offset);
+        if(r<1.15){
+          float mu=sqrt(max(0.,1.-min(1.,r*r)));
+          vec3 normal=normalize(offset-uMoon*mu);
+          float incidence=max(0.,dot(normal,uMoonLight));
+          float lit=clamp(2.*incidence/max(.001,incidence+mu),0.,1.);
+          float edge=1.-smoothstep(.86,1.12,r);
+          sky=sky*(1.-edge*(1.-day))+edge*uMoonColor*lit;
+        }
+      }
+      gl_FragColor=vec4(sky,1.);`;
+const material=`      vec2 uv=pos/uRegionSize+.5;
+      if(uRegionActive<.5 || any(lessThan(uv,vec2(0.))) || any(greaterThanEqual(uv,vec2(1.)))){
+        gl_FragColor=vec4(0.,0.,0.,1.);return;
+      }
+      float id=floor(texture2D(uSoilMap,uv).r*255.+.5);
+      if(id<.5){gl_FragColor=vec4(0.,0.,0.,1.);return;}
+      // Keep IDs nearest-filtered; interpolate actual colors and recipes, never IDs.
+      float p=uBlendWaveA.x+dot(uBlendWaveA.yz,pos);
+      float q=uBlendWaveB.x+dot(uBlendWaveB.yz,pos);
+      vec2 warp=22.*vec2(sin(p),cos(p))+8.*vec2(sin(q),cos(q));
+      vec2 blendUV=(pos+warp)/uRegionSize+.5;
+      vec3 base=texture2D(uBlendColor,blendUV).rgb;
+      vec4 weights=texture2D(uBlendRecipe,blendUV);
+      vec4 pattern=texture2D(uSoilPattern,pos/2.);
+      // Broader, rotated ground-space patterns survive grazing-angle mip filtering.
+      vec2 rotated=vec2(.8*pos.x+.6*pos.y,-.6*pos.x+.8*pos.y);
+      vec4 medium=texture2D(uSoilPattern,rotated/24.+vec2(.37,.19));
+      vec4 broad=texture2D(uSoilPattern,pos/192.+vec2(.13,.71));
+      float shade=clamp(1.+2.*dot(pattern-.5,weights)
+        +1.5*dot(medium-.5,weights)+1.1*dot(broad-.5,weights),.35,1.65);
+      vec3 dirt=base*shade;
+      float sunlit=smoothstep(-.09,.26,elevation);
+      vec3 light=mix(vec3(.108,.133,.17),vec3(1.04,1.03,1.),sunlit);
+      light+=vec3(.27,.085,.015)*twilight*uTwilightStrength.z;
+      light+=vec3(.025,.029,.036)*uMoonlight*(1.-day);
+`;
+
+export function makeGeometrySources(){
+  const background=`${skyUniforms}  void main(){
+    vec3 ray = normalize(vRay);
+${horizonMath}${skyMix}${skyBody}
+  }`;
   const fragment=`
     precision highp float;
     varying highp vec2 vPos;
@@ -80,20 +150,37 @@ export function makeGeometrySources(legacy){
       vec3 ray=normalize(vEyeDelta);
       vec2 pos=vPos;
       float distance=length(vEyeDelta);
-  `+horizonMath+material+`
+  ${horizonMath}${material}
       vec3 normal=normalize(vNormal);
       dirt*=clamp(1.+.55*sunlit*(max(0.,dot(normal,uSun))-max(0.,uSun.y)),.45,1.55);
       vec3 soil=dirt*light;
       float haze=(1.-exp(-distance*.00017))*.81;
       gl_FragColor=vec4(mix(soil,horizon,haze),1.);
     }`;
-  // Compile-time terrain-free spherical preview: same existing analytic ground/soil/sky,
-  // but no terrain declarations, sampling, loops or gradient branch.
-  const preview=legacy
-    .replace(slice('  uniform sampler2D uTerrain;','  void main(){'),'')
-    .replace(slice('    bool terrainHit=false;','    if(distance>=0.){'),'')
-    .replace(slice('      if(terrainHit){','      vec3 soil=dirt*light;'),'');
-  if(/uTerrain|terrainDistance|terrainHeight|terrainHit/.test(preview))throw Error('Terrain code in preview');
+  // Analytic spherical loading preview: no geographic elevation or opaque depth.
+  const preview=`
+${skyUniforms}  uniform vec2 uRegionOffset, uRegionSize;
+  uniform float uRegionActive;
+  uniform sampler2D uSoilMap, uBlendColor, uBlendRecipe, uSoilPattern;
+  uniform vec3 uBlendWaveA, uBlendWaveB;
+  const float R = 6371000.;
+  void main(){
+    vec3 ray = normalize(vRay);
+${horizonMath}${skyMix}    float b=(R+uHeight)*ray.y;
+    float h=uHeight*(2.*R+uHeight);
+    float disc=b*b-h;
+    float distance=-1.;
+    if(b<0.&&disc>=0.)distance=h/(-b+sqrt(disc));
+    if(distance>=0.){
+      // Select the material at the ground intersection, not at the camera.
+      vec2 pos=vec2(ray.x,-ray.z)*distance+uRegionOffset;
+${material}      vec3 soil=dirt*light;
+      float haze=(1.-exp(-distance*.00017))*.81;
+      gl_FragColor=vec4(mix(soil,horizon,haze),1.);
+    }else{
+${skyBody}
+    }
+  }`;
   return {vertex:vertexSource,fragment,background,preview};
 }
 export function createTerrainMeshRenderer(gl,program,sources){
