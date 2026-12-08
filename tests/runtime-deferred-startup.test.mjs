@@ -5,11 +5,15 @@ import { readXrPerformanceOptions } from '../src/runtime/xr-performance.js';
 
 function verifyDeferredStartup(source,createStartupGate,readXrPerformanceOptions,assert) {
   const off=Object.freeze({'debug.enabled':false});
+  const on=Object.freeze({'debug.enabled':true});
   const settings={date:'1991-08-17',time:'09:00'};
   const noop=()=>{};
-  for(const mode of ['webgl','canvas','failure']) {
+  for(const mode of ['webgl','canvas','failure','production-webgl','production-canvas']) {
+    const production=mode.startsWith('production-');
+    const canvasMode=mode.endsWith('canvas');
+    const snapshot=production?off:on;
     const calls={context:0,renderer:0,clock:0,begin:0,input:0,listeners:0,frames:0};
-    const canvas={getContext(){calls.context++;return mode==='canvas'?null:{};},
+    const canvas={getContext(){calls.context++;return canvasMode?null:{};},
       addEventListener(){calls.listeners++;}};
     const enter={addEventListener(){calls.listeners++;}};
     const document={getElementById:id=>({world:canvas,enter,status:{}}[id]),
@@ -17,7 +21,7 @@ function verifyDeferredStartup(source,createStartupGate,readXrPerformanceOptions
     const window={addEventListener(){calls.listeners++;}};
     const renderer=()=>{calls.renderer++;if(mode==='failure')throw Error('renderer failed');return noop;};
     const input=()=>{calls.input++;return {reset:noop};};
-    const clock=()=>{calls.clock++;return {begin(time,epoch){calls.begin++;assert.equal(epoch,Date.UTC(1991,7,17,9));}};};
+    const clock=()=>{calls.clock++;return {begin(time,epoch){calls.begin++;assert.equal(epoch,Date.UTC(1991,7,17,9)-Math.round(-73.5673*240000));}};};
     const names=['createRenderer','createFallback','createEarthTime','createStartupGate',
       'readXrPerformanceOptions','createForwardSwing','createEyeHeightCalibration','createRecenterGesture',
       'document','window','requestAnimationFrame','performance'];
@@ -40,7 +44,7 @@ function verifyDeferredStartup(source,createStartupGate,readXrPerformanceOptions
       assert.deepEqual(calls,idle);
       assert.equal(runtime.isStarted(),false);
     }
-    const result=runtime.startGame(off,{heightMeters:1.8},settings);
+    const result=runtime.startGame(snapshot,{heightMeters:1.8},settings);
     assert.equal(calls.context,1);
     assert.equal(calls.renderer,1);
     if(mode==='failure'){
@@ -58,13 +62,13 @@ function verifyDeferredStartup(source,createStartupGate,readXrPerformanceOptions
       assert.equal(result.ok,true);
       assert.equal(runtime.isStarted(),true);
       assert.equal(calls.clock,1);
-      assert.equal(calls.begin,1);
+      assert.equal(calls.begin,production?0:1);
       assert.equal(calls.input,3);
       assert.ok(calls.listeners>0);
-      assert.equal(calls.frames,1);
-      assert.equal(enter.disabled,mode==='canvas');
+      assert.equal(calls.frames,production?0:1);
+      assert.equal(enter.disabled,canvasMode);
       assert.equal(runtime.startGame(off,undefined,settings).reason,'already-started');
-      assert.equal(calls.frames,1);
+      assert.equal(calls.frames,production?0:1);
       assert.equal(calls.renderer,1);
     }
   }

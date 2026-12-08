@@ -8,15 +8,15 @@ export const debugOptionDefinition = Object.freeze({
   description:'Enable desktop development controls and desktop/XR diagnostics and debug commands.'
 });
 
-// Calendar interchange is UTC, independent of the player's device timezone.
-// Date/time selection ranges belong to UI; reject malformed dates here.
-function calendarSettings(epochMs) {
-  const instant = new Date(epochMs);
-  const iso = instant.toISOString();
-  return Object.freeze({date:iso.slice(0,10), time:iso.slice(11,16), epochMs:instant.getTime()});
+// Calendar input is local mean solar time at spawn; the simulation instant is UTC.
+// East-positive longitude uses the clock's four minutes per degree.
+function calendarSettings(epochMs, solarOffsetMs) {
+  const instant = new Date(epochMs).getTime();
+  const iso = new Date(instant + solarOffsetMs).toISOString();
+  return Object.freeze({date:iso.slice(0,10), time:iso.slice(11,16), epochMs:instant});
 }
 
-function parseStartSettings(settings) {
+function parseStartSettings(settings, solarOffsetMs) {
   if(!settings || typeof settings !== 'object') return null;
   const prototype = Object.getPrototypeOf(settings);
   if(prototype !== Object.prototype && prototype !== null) return null;
@@ -30,7 +30,9 @@ function parseStartSettings(settings) {
   const iso = date.value + 'T' + time.value + ':00.000Z';
   const epochMs = Date.parse(iso);
   if(!Number.isFinite(epochMs) || new Date(epochMs).toISOString() !== iso) return null;
-  return calendarSettings(epochMs);
+  const utcEpoch = epochMs - solarOffsetMs;
+  if(!Number.isFinite(new Date(utcEpoch).getTime())) return null;
+  return calendarSettings(utcEpoch, solarOffsetMs);
 }
 
 function validRuntimeSnapshot(snapshot) {
@@ -52,9 +54,13 @@ function validRuntimeSnapshot(snapshot) {
 export function createStartupGate({
   validateFinalizedConfiguration = snapshot => Object.keys(snapshot).length === 1,
   defaultStartEpoch = null,
+  spawnLongitudeDegrees = 0,
   prepareStart = () => true
 } = {}) {
-  const defaultSettings = defaultStartEpoch === null ? null : calendarSettings(defaultStartEpoch);
+  if(!Number.isFinite(spawnLongitudeDegrees) || Math.abs(spawnLongitudeDegrees)>180)
+    throw new RangeError('Invalid spawn longitude');
+  const solarOffsetMs = Math.round(spawnLongitudeDegrees * 4 * 60000);
+  const defaultSettings = defaultStartEpoch === null ? null : calendarSettings(defaultStartEpoch, solarOffsetMs);
   let configuration = null, character = null, startSettings = null, starting = false;
   function startGame(snapshot, characterProperties, requestedStartSettings) {
     if(configuration) return {ok:false, reason:'already-started'};
@@ -63,7 +69,7 @@ export function createStartupGate({
     try {
       if(!validRuntimeSnapshot(snapshot) || validateFinalizedConfiguration(snapshot) !== true)
         return {ok:false, reason:'invalid-configuration'};
-      const nextSettings = requestedStartSettings === undefined ? defaultSettings : parseStartSettings(requestedStartSettings);
+      const nextSettings = requestedStartSettings === undefined ? defaultSettings : parseStartSettings(requestedStartSettings, solarOffsetMs);
       if(requestedStartSettings !== undefined && !nextSettings)
         return {ok:false, reason:'invalid-start-settings'};
       const finalized = Object.freeze({...snapshot});

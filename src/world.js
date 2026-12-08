@@ -21,7 +21,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   document.getElementById('enter').disabled = true;
   let active = null, activationFailed = false;
   const gate = createStartupGate({
-    validateFinalizedConfiguration,defaultStartEpoch:epoch,
+    validateFinalizedConfiguration,defaultStartEpoch:epoch,spawnLongitudeDegrees:longitude/rad,
     prepareStart() {
       if(activationFailed) return false;
       try {
@@ -72,6 +72,15 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
   let pitch = -0.06, speed = 0, lastTime = null, session = null, space = null;
   let xrYaw = yaw, signedHeading = yaw, displayTick = -Infinity;
   let desktopRequest = 0, hud;
+  let productionClockStarted=false;
+  function suspendProduction(timestamp=performance.now()) {
+    if(!gate.isDebugEnabled()) earthTime.suspend(timestamp);
+  }
+  function resumeProduction(timestamp) {
+    if(gate.isDebugEnabled()) return;
+    if(!productionClockStarted) productionClockStarted=earthTime.begin(timestamp,gate.getStartSettings().epochMs);
+    else earthTime.resume(timestamp);
+  }
   let xrPerformance=null, desktopPerformance=null, xrSkippedFrames=0;
   const pressed = new Set();
   const forwardSwing = createForwardSwing();
@@ -341,7 +350,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
   }
 
   function desktop(time) {
-    if(!gate.isStarted() || session) return;
+    if(!gate.isStarted() || session || !gate.isDebugEnabled()) return;
     const monitor=desktopPerformance&&!document.hidden?desktopPerformance:null;
     if(!monitor){runDesktop(time);return;}
     const start=monitor.begin(),stages={};let rendered=false;
@@ -480,7 +489,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
       draw(view,pose){
         gl.useProgram(program);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
         gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(corner);gl.vertexAttribPointer(corner,2,gl.FLOAT,false,0,0);
-        gl.uniform3f(loc.panel,keypad ? .99 : .77,keypad ? .657 : .224,keypad?0:-.28);
+        gl.uniform3f(loc.panel,keypad ? .99 : .58,keypad ? .657 : .169,keypad?0:-.28);
         gl.uniformMatrix4fv(loc.projection,false,view.projectionMatrix);
         gl.uniformMatrix4fv(loc.eyeInverse,false,view.transform.inverse.matrix);
         gl.uniformMatrix4fv(loc.head,false,pose.transform.matrix);
@@ -503,6 +512,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
     active.requestAnimationFrame(xrFrame);
     const pose=frame.getViewerPose(space),dt=elapsed(time);
     if(!pose||active.visibilityState!=='visible'){
+      suspendProduction(time);
       forwardSwing.reset();recenterGesture.reset();lastTime=null;speed=0;return;
     }
     const raw=pose.transform.matrix;
@@ -512,8 +522,9 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
     const recenter=recenterGesture.sample(frame,space,pose,time,!keypad && !movementLocked && !debugMenuCommand);
     const requested=recenter.request && resetCameraCalibration();
     const calibratedOffset=eyeCalibration.sample(gate.getCharacter(),raw[13],pose.emulatedPosition);
-    if(calibratedOffset===null){forwardSwing.reset();recenterGesture.reset();lastTime=null;speed=0;return;}
+    if(calibratedOffset===null){suspendProduction(time);forwardSwing.reset();recenterGesture.reset();lastTime=null;speed=0;return;}
     if(requested)confirmRecenter(recenter.request);
+    resumeProduction(time);
     // Apply a common vertical translation to both eyes, even near the ground.
     const lowestEye=Math.min(raw[13],...pose.views.map(view=>view.transform.matrix[13]));
     const eyeOffset=Math.max(calibratedOffset,.02-lowestEye);
@@ -581,7 +592,8 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
     return true;
   }
   async function begin() {
-    if(!gate.isStarted() || !gl || enter.disabled) return;
+    if(!gate.isStarted() || enter.disabled) return;
+    if(!gl){show(status,'VR requires WebGL. Reload in a supported VR browser.');return;}
     if(session){await session.end();return;}
     if(!navigator.xr){show(status,'Open this world in Meta Quest Browser to enter VR.');return;}
     enter.disabled=true;
@@ -590,6 +602,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
       session=active; cancelAnimationFrame(desktopRequest); stopDesktopPerformance(); pressed.clear(); lastTime=null; xrYaw=yaw;
       xrSkippedFrames=0;
       const resetSwing=()=>{
+        if(active.visibilityState!=='visible')suspendProduction();
         forwardSwing.reset();recenterGesture.reset();lastTime=null;
         if(xrPerformance){xrPerformance.flush();xrPerformance.reset();
           recordPerformance('xr',{event:'visibility',visibility:active.visibilityState,session:xrSessionNumber});}
@@ -599,6 +612,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
       resetReferenceCalibration('session-entry');
       active.addEventListener('visibilitychange',resetSwing);
       active.addEventListener('end',()=>{
+        suspendProduction();
         active.removeEventListener('visibilitychange',resetSwing);
         const hadPerformance=!!xrPerformance;
         if(xrPerformance){
@@ -609,16 +623,23 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
         resetReferenceCalibration('session-end');referenceSpaceType=null;
         keypad=null;roomAnchor=null;trackedHead=null;aHeld=false;bHeld=false;xHeld=false;yHeld=false;triggerHeld=false;stickHeld=false;movementLocked=false;
         session=null;space=null;lastTime=null;displayTick=-Infinity;yaw=signedHeading;
-        show(enter,'Enter VR');enter.disabled=false;show(status,'Desktop preview');
+        show(enter,'Enter VR');enter.disabled=false;
+        show(status,gate.isDebugEnabled()?'Desktop preview':'Game paused. Enter VR to resume.');
         // The headset owner can retrieve the JSON from browser downloads after leaving VR.
         // Browsers may block automatic downloads; explicit export remains available.
         if(hadPerformance)exportPerformance();
-        startDesktopPerformance();
-        desktopRequest=requestAnimationFrame(desktop);
+        if(gate.isDebugEnabled()){
+          startDesktopPerformance();
+          desktopRequest=requestAnimationFrame(desktop);
+        }
       },{once:true});
       if(gl.makeXRCompatible)await gl.makeXRCompatible();
-      try {space=await active.requestReferenceSpace('local-floor');referenceSpaceType='local-floor';}
-      catch {space=await active.requestReferenceSpace('local');referenceSpaceType='local';}
+      if(session!==active)return;
+      let nextSpace,nextType;
+      try {nextSpace=await active.requestReferenceSpace('local-floor');nextType='local-floor';}
+      catch {if(session!==active)return;nextSpace=await active.requestReferenceSpace('local');nextType='local';}
+      if(session!==active)return;
+      space=nextSpace;referenceSpaceType=nextType;
       xrDiagnostic('reference-space-selected');
       space.addEventListener('reset',resetReference);
       const {layer,details}=createXrLayer(active,gl,xrOptions);
@@ -641,12 +662,16 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
   }
   function beginGameplay() {
     // Publish validated startup state first; menu and renderer initialization time never count.
-    earthTime.begin(performance.now(),gate.getStartSettings().epochMs);
     forwardSwing.reset();
     pressed.clear(); drag=null; lastTime=null; displayTick=-Infinity;
     enter.disabled = !gl;
-    startDesktopPerformance();
-    desktopRequest=requestAnimationFrame(desktop);
+    if(gate.isDebugEnabled()){
+      earthTime.begin(performance.now(),gate.getStartSettings().epochMs);
+      startDesktopPerformance();
+      desktopRequest=requestAnimationFrame(desktop);
+    }else{
+      show(status,gl?'Game paused. Enter VR to begin.':'VR requires WebGL. Reload in a supported VR browser.');
+    }
   }
   enter.addEventListener('click',begin);
   return Object.freeze({beginGameplay,debugTeleport:teleport,resetCameraCalibration,

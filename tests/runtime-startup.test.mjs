@@ -121,5 +121,24 @@ assert.equal(selectedClock.begin(origin+62000,epoch),false);
 const legacyGate = createStartupGate({defaultStartEpoch:epoch+12345});
 assert.equal(legacyGate.startGame(off).ok,true);
 assert.equal(legacyGate.getStartSettings().epochMs,epoch+12345);
+// Local solar conversion uses spawn longitude, not device timezone.
+for(const longitude of [-73.5673, 179.5, -179.5, 0]) {
+  const localGate=createStartupGate({spawnLongitudeDegrees:longitude,defaultStartEpoch:epoch});
+  const date='1991-08-17', time=longitude>0?'00:00':'23:45';
+  assert.equal(localGate.startGame(off,undefined,{date,time}).ok,true);
+  const selected=localGate.getStartSettings();
+  const expected=Date.parse(date+'T'+time+':00.000Z')-Math.round(longitude*240000);
+  assert.deepEqual(selected,{date,time,epochMs:expected});
+  const clock=createEarthTime(expected,()=>false);
+  assert.equal(clock.local(new Date(expected),longitude).clock,time+':00');
+  assert.equal(clock.begin(1000,expected),true);
+  assert.equal(clock.suspend(2000),true);
+  assert.equal(clock.now(5000).getTime(),expected+144000);
+  assert.equal(clock.resume(5000),true);
+  assert.equal(clock.now(6000).getTime(),expected+288000);
+}
+const pausedClock=createEarthTime(epoch,()=>true);
+pausedClock.begin();pausedClock.togglePause();pausedClock.suspend();pausedClock.resume();
+assert.equal(pausedClock.isPaused(),true);
 delete globalThis.document;
 console.log('Runtime startup and calendar debug regression checks passed');

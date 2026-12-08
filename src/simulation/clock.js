@@ -5,7 +5,7 @@ export function createEarthTime(epoch, canDebug) {
   let base = epoch, origin = null, currentLongitude = 0, editing = false;
   const field = document.getElementById('day-number');
   const feedback = document.getElementById('day-feedback');
-  let paused = false;
+  let paused = false, suspended = false;
   let timeDraft = false;
   const toggle = document.getElementById('clock-toggle');
   const solarForm = document.getElementById('solar-form');
@@ -24,7 +24,20 @@ export function createEarthTime(epoch, canDebug) {
     return true;
   }
   function now(timestamp = performance.now()) {
-    return new Date(origin === null || paused ? base : base + Math.max(0, timestamp - origin) * rate);
+    return new Date(origin === null || paused || suspended ? base : base + Math.max(0, timestamp - origin) * rate);
+  }
+  // Lifecycle suspension is independent of the player's debug pause.
+  function suspend(timestamp = performance.now()) {
+    if(origin === null || suspended) return false;
+    start(now(timestamp).getTime(), timestamp);
+    suspended = true;
+    return true;
+  }
+  function resume(timestamp = performance.now()) {
+    if(origin === null || !suspended) return false;
+    origin = timestamp;
+    suspended = false;
+    return true;
   }
   function local(date, longitude) {
     const shifted = new Date(date.getTime() + Math.round(longitude * 4 * minuteMs));
@@ -89,6 +102,6 @@ export function createEarthTime(epoch, canDebug) {
       field.blur();
     }
   });
-  return Object.freeze({begin, now, local, setDay, refresh, togglePause, setSolarTime,
-    isPaused: () => origin === null || paused});
+  return Object.freeze({begin, suspend, resume, now, local, setDay, refresh, togglePause, setSolarTime,
+    isPaused: () => origin === null || paused || suspended});
 }
