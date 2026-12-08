@@ -151,3 +151,14 @@ assert.deepEqual(scenario,{date:'1991-08-17',time:'09:00'});
 assert.equal(elements.get('startup-menu').hidden,true);
 click('play-game');assert.equal(calls,2);assert.equal(audioStopped,1);assert.equal(vrClicks,1);
 console.log('Sandbox reset interactions passed.');
+
+// A packaged release already showed Continue on the launcher; no second prompt.
+elements.clear();
+Object.defineProperty(globalThis,'location',{value:{pathname:'/releases/'+'a'.repeat(64)+'/index.html'},configurable:true});
+try {
+  initializeStartupMenu({schema,runtime:{isStarted:()=>false,isDebugEnabled:()=>false}});
+  assert.equal(elements.get('startup-ready').hidden,true);
+  assert.equal(elements.get('startup-menu').hidden,false);
+  assert.equal(elements.get('startup-menu').inert,false);
+  assert.equal(audioCreated,2);assert.equal(audioPlays,2);
+} finally {delete globalThis.location;}
