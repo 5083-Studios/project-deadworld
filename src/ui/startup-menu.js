@@ -6,7 +6,7 @@ const el=id=>document.getElementById(id);
 export function initializeStartupMenu({schema,runtime}) {
   const menu=el('startup-menu'), home=el('startup-home'), options=el('startup-options');
   const ready=el('startup-ready'), proceed=el('continue-menu');
-  menu.hidden=true;menu.inert=true;ready.hidden=false;
+  menu.hidden=true;menu.inert=true;ready.hidden=true;
   let menuAudio=null;
   const fields=el('sandbox-fields'), feedback=el('startup-feedback'), character=el('startup-character');
   const start=el('start-game'), name=el('preset-name'), saved=el('preset-list'), file=el('preset-file');
@@ -254,14 +254,22 @@ export function initializeStartupMenu({schema,runtime}) {
     } catch(error){report(error.message||'Unable to start.');}
     finally{starting=false;}
   };
-  proceed.disabled=false;
-  proceed.onclick=()=>{
+  function openMainMenu() {
     if(menuAudio)return;
-    // Keep audio.play() inside this trusted click, in the same document.
+    // Try autoplay on verified release entry; the audio controller retries on a real gesture.
     menuAudio=initializeMenuAudio({audio:new Audio(),mute:el('mute-menu-music'),volume:el('menu-music-volume'),
       status:el('menu-music-status'),gestures:document,storage:()=>window.localStorage});
     proceed.disabled=true;proceed.onclick=null;
     ready.hidden=true;menu.hidden=false;menu.inert=false;start.focus();
-  };
-  proceed.focus();
+  }
+  // The release launcher already presented Continue. This path check is only
+  // presentation, not a release verification or authorization decision.
+  if(/\/releases\/[a-f0-9]{64}\/index\.html$/.test(globalThis.location?.pathname??'')) {
+    openMainMenu();
+  } else {
+    ready.hidden=false;
+    proceed.disabled=false;
+    proceed.onclick=openMainMenu;
+    proceed.focus();
+  }
 }
