@@ -245,8 +245,7 @@ export function initializeStartupMenu({schema,runtime}) {
     } catch(error){report(error.message||'Unable to start.');}
     finally{starting=false;}
   };
-  const menuAudio=initializeMenuAudio({audio:new Audio(),choose:el('choose-menu-music'),
-    file:el('menu-music-file'),mute:el('mute-menu-music'),volume:el('menu-music-volume'),
+  const menuAudio=initializeMenuAudio({audio:new Audio(),mute:el('mute-menu-music'),volume:el('menu-music-volume'),
     status:el('menu-music-status'),gestures:document,storage:()=>window.localStorage});
   start.focus();
 }

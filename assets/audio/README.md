@@ -1,0 +1,5 @@
+# Menu soundtrack — local development only (issue #23)
+
+The menu automatically attempts to play `assets/audio/menu-theme.mp3` when the main menu initializes. For local source-checkout testing, copy your authorized temporary recording to this path (rename it to `menu-theme.mp3`), then serve the repository root using `python -m http.server 8000 --bind 127.0.0.1` and open http://localhost:8000/. A browser may require a click or keyboard interaction before audible playback. The bottom-right speaker icon toggles mute; the slider sets volume.
+
+The MP3 is intentionally Git-ignored and is NOT included in the tracked/verified release package. Do not publish it, force-add it, or expose it over a public server. The public source checkout and verified release remain silent without a cleared soundtrack. See [issue #23](https://github.com/5083-Studios/project-deadworld/issues/23) for the release blocker. Runtime must add a rights-cleared replacement and its license to the verified inventory before public distribution; update the ignore rule only after rights clearance.

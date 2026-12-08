@@ -5,13 +5,16 @@
     <h1 id="startup-title" data-project-name></h1>
     <div id="startup-home">
       <button id="start-game" type="button">Start Game</button>
-      <div class="menu-music" aria-label="Menu music">
+      <div class="menu-music" role="group" aria-label="Menu music">
         <div class="menu-music-controls">
-          <button id="mute-menu-music" type="button" aria-pressed="false">Mute music</button>
-          <label for="menu-music-volume">Volume</label>
-          <input id="menu-music-volume" type="range" min="0" max="100" value="50">
-          <button id="choose-menu-music" type="button">Choose local MP3</button>
-          <input id="menu-music-file" type="file" accept=".mp3,audio/mpeg" hidden>
+          <input id="menu-music-volume" type="range" min="0" max="100" value="50" aria-label="Music volume">
+          <button id="mute-menu-music" type="button" aria-pressed="false" aria-label="Mute music" title="Mute music">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9h4l5-4v14l-5-4H3z"/>
+              <g class="music-audible"><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g>
+              <g class="music-muted"><path d="m16 9 6 6m0-6-6 6"/></g>
+            </svg>
+          </button>
         </div>
         <small id="menu-music-status" role="status"></small>
       </div>

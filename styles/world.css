@@ -135,9 +135,13 @@ button:disabled{opacity:.55;cursor:default}
   .startup-panel:has(#startup-home:not([hidden]))>h1{font-size:clamp(2.65rem,11vw,5rem)}
 }
 
-/* Menu-only music controls; no game HUD or runtime audio dependency. */
-.menu-music{margin-top:1rem;max-width:100%;color:var(--brand-ash,#E1E1D7)}
-.menu-music-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
-.menu-music-controls button{padding:7px 12px;font-size:.85rem}
-.menu-music-controls input[type=range]{width:clamp(5rem,18vw,8rem);accent-color:var(--brand-red,#A44739)}
-#menu-music-status{display:block;margin-top:.5rem;font-size:.85rem}
+/* Fixed main-menu music controls; hidden with startup-home and startup-menu. */
+.menu-music{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:1;max-width:calc(100% - 40px);color:var(--brand-ash,#E1E1D7);background:#101211d9;border:1px solid #e1e1d74d;border-radius:8px;padding:8px 10px;text-align:right}
+.menu-music-controls{display:flex;align-items:center;justify-content:flex-end;gap:.65rem}
+.menu-music-controls input[type=range]{width:clamp(5rem,18vw,9rem);accent-color:var(--brand-red,#A44739);margin:0;cursor:pointer}
+#mute-menu-music{display:grid;place-items:center;width:44px;height:44px;padding:8px}
+#mute-menu-music svg{width:24px;height:24px}
+#mute-menu-music .music-muted,#mute-menu-music[aria-pressed=true] .music-audible{display:none}
+#mute-menu-music[aria-pressed=true] .music-muted{display:inline}
+#menu-music-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:650px){.startup-panel:has(#startup-home:not([hidden])){padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
