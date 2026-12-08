@@ -4,9 +4,9 @@ export function createSwingTrace({releaseId=null,userAgent=null,limit=9000,downl
   if(!Number.isInteger(limit)||limit<1||limit>9000)throw new RangeError('Invalid trace limit');
   let active=null, rows=[], omitted=0, sessionNumber=0, priorTime=null, ended=false;
   function snapshot(){
-    return sessionNumber?{schemaVersion:2,kind:'deadworld-locomotion',iteration:'controller-pointing-4',releaseId,userAgent,
+    return sessionNumber?{schemaVersion:2,kind:'deadworld-locomotion',iteration:'controller-pointing-5',releaseId,userAgent,
       exportedAt:new Date().toISOString(),session:sessionNumber,ended,limit,omitted,
-      thresholds:{neutral:.12,noiseSpeedMps:.04,maxSpeedMps:5,maxGapMs:100,lateralScale:1.5,aimMinHorizontal:.45,aimConfidencePower:2,lateralEnergyTimeSeconds:.25,aimMinAgreement:.25},frames:rows.slice()}:null;
+      thresholds:{neutral:.12,noiseSpeedMps:.04,maxSpeedMps:5,maxGapMs:100,lateralScale:1.5,aimMinHorizontal:.45,aimConfidencePower:2,lateralEnergyTimeSeconds:.25,aimMinAgreement:.25,sprintEnterMps:6,sprintExitMps:5.3,sprintStrokeM:.60,sprintTurnHoldMs:380,sprintAgreementDeg:25,sprintCandidateToleranceDeg:12},frames:rows.slice()}:null;
   }
   function exportTrace(){
     const report=snapshot();
