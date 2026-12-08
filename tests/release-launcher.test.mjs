@@ -16,7 +16,7 @@ const entry=h=>base+'releases/'+h.releaseId+'/index.html?dw-pin=fixture';
 const response=(url,body,redirected=false)=>Object.assign({url,status:200,redirected},{body:new Response(body).body});
 
 function fixture({installed=null,networkError=false,badManifest=false,redirected=false,installError=false,
-  pinError=false,wrongHandle=false,wrongEntry=false,oldHandle=old}={}) {
+  pinError=false,wrongHandle=false,wrongEntry=false,oldHandle=old,deferNavigation=false}={}) {
   const calls=[],snapshots=[];
   const storage={
     async getInstalled(id){calls.push(['get',id]);return id===old.releaseId?oldHandle:installed;},
@@ -36,7 +36,7 @@ function fixture({installed=null,networkError=false,badManifest=false,redirected
       return {entryUrl:wrongEntry?entry(old):entry(h),release:async()=>{calls.push(['release']);}};
     }
   };
-  const launcher=createReleaseLauncher({baseUrl:base,storage,cryptoImpl:webcrypto,
+  const launcher=createReleaseLauncher({baseUrl:base,storage,cryptoImpl:webcrypto,deferNavigation,
     onSnapshot:s=>snapshots.push(s),ensureController:async()=>{calls.push(['control']);},
     navigate:async url=>{calls.push(['navigate',url]);},
     fetchImpl:async(url,options)=>{
@@ -119,5 +119,32 @@ for(const invalid of [{...manifest,files:[{...files[0],path:'../index.html'}]},
   assert.deepEqual(registration,{url:base+'release-storage-worker.js',opts:{type:'module',scope:base,updateViaCache:'none'}});
   sw.register=async()=>{throw new Error('offline registration must not run');};
   await ensureReleaseController(base,new AbortController().signal,{serviceWorker:sw,requireFresh:false});
+}
+{
+  const f=fixture({installed:handle,deferNavigation:true});
+  assert.equal(await f.launcher.continueLaunch(),false);
+  assert.equal(await f.launcher.check(),true);
+  assert.equal(f.launcher.getSnapshot().phase,'awaiting-continue');
+  assert.deepEqual(kinds(f),['fetch','get','control']);
+  assert.equal(await f.launcher.retry(),false);
+  const continuation=f.launcher.continueLaunch();
+  assert.equal(await f.launcher.continueLaunch(),false);
+  assert.equal(await continuation,true);
+  assert.deepEqual(kinds(f),['fetch','get','control','control','pin','navigate']);
+  assert.equal(f.calls.at(-1)[1],entry(handle));
+}
+{
+  const f=fixture({installed:handle,deferNavigation:true,pinError:true});
+  assert.equal(await f.launcher.check(),true);
+  assert.equal(await f.launcher.continueLaunch(),false);
+  assert.equal(f.launcher.getSnapshot().phase,'error');
+  assert.ok(!kinds(f).includes('navigate'));
+}
+{
+  const f=fixture({installed:handle,deferNavigation:true});
+  await f.launcher.check();
+  f.launcher.cancel();
+  assert.equal(await f.launcher.continueLaunch(),false);
+  assert.equal(f.launcher.getSnapshot().reason,'cancelled');
 }
 console.log('Release launcher fixtures passed');
