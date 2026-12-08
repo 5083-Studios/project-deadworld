@@ -4,15 +4,15 @@ export function createForwardSwing() {
   // One controller represents one leg; the missing leg is complementary, not additive.
   const noiseSpeed = 0.04, maxSpeed = 5, maxGap = 100, neutral = 0.12;
   // Exponential stride bonus anchored near the existing 40 cm walk gain.
-  // No discrete run state; the travel cap is unchanged.
-  const baseGain=2, maxGain=10, maxStroke=.90, maxTravelSpeed=5;
-  const smoothingTime=.18, minFade=.24, maxFade=1.05;
+  // No discrete run state; the sprint cap is an input limit, not a physiological limit.
+  const baseGain=2, maxGain=10, maxStroke=.90, maxTravelSpeed=10;
+  const minSmoothing=.20, maxSmoothing=.28, minFade=.28, maxFade=1.20;
   const restDrop=.65, restForward=.20, restLateral=.45;
-  const restSpeed=.12, restHold=.06, restFade=.06;
-  const quietHold=.18, quietFade=.22;
-  const strideGain=amplitude=>Math.min(maxGain,baseGain+.8*Math.expm1(8*Math.min(amplitude,maxStroke))/Math.expm1(3.2));
+  const restSpeed=.12, restHold=.05, restFade=.04;
+  const quietHold=.14, quietFade=.16;
+  const strideGain=amplitude=>Math.min(maxGain,baseGain+1.0*Math.expm1(8*Math.min(amplitude,maxStroke))/Math.expm1(3.2));
   const strideBlend=amplitude=>(strideGain(amplitude)-baseGain)/(maxGain-baseGain);
-  const fadeFor=amplitude=>Math.min(maxFade,minFade+.26*(amplitude/.40)**2);
+  const fadeFor=amplitude=>Math.min(maxFade,minFade+.30*(amplitude/.40)**2);
   let previous = new Map(), lastTime = null, lastSpace = null;
   let velocity=0, stopRate=0, fadeDuration=minFade;
   function stop(){velocity=0;stopRate=0;fadeDuration=minFade;}
@@ -158,6 +158,7 @@ export function createForwardSwing() {
     const blend=strideBlend(driveAmplitude);
     const gain=selected?.gain??baseGain;
     const fade=fadeFor(driveAmplitude);
+    const smoothingTime=minSmoothing+(maxSmoothing-minSmoothing)*blend;
     const reliable=count>0 && count===next.size;
     const restBraking=reliable && restedCount>0 && quietCount===count;
     const quietBraking=reliable && stoppedCount===count;
@@ -197,7 +198,7 @@ export function createForwardSwing() {
       diagnostic.selectedDistanceM=selected?.distance??0;
       diagnostic.selectedStrokeM=driveAmplitude;
       diagnostic.combination='strongest-hand';
-      diagnostic.gainCurve='exponential-v2';diagnostic.restBraking=restBraking;
+      diagnostic.gainCurve='exponential-v3';diagnostic.restBraking=restBraking;
       diagnostic.quietBraking=quietBraking;diagnostic.quietContributors=quietCount;
       diagnostic.restedContributors=restedCount;
       diagnostic.fadeMs=fadeDuration*1000;diagnostic.targetSpeedMps=target;diagnostic.outputSpeedMps=velocity;
