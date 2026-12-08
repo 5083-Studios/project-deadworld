@@ -35,8 +35,9 @@ export function createForwardSwing(configuration) {
   let previous = new Map(), lastTime = null, lastSpace = null;
   let velocity=0, stopRate=0, fadeDuration=minFade;
   // Tracking-space yaw: zero is -Z, positive turns toward +X.
-  let heading=null;
-  const aimMinHorizontal=.35, aimMinAgreement=.25, aimSmoothing=.18;
+  let heading=null, gaitForward=null, turnSign=0, turnAge=0, turning=false;
+  const aimMinHorizontal=.35, aimMinAgreement=.25, lateralScale=1.5;
+  function clearSteering(){heading=null;gaitForward=null;turnSign=0;turnAge=0;turning=false;}
   function refreshConfiguration() {
     const snapshot=readConfiguration();
     if(snapshot===lastConfiguration)return;
@@ -61,7 +62,7 @@ export function createForwardSwing(configuration) {
   function stop(){velocity=0;stopRate=0;fadeDuration=minFade;}
   function reset() {
     previous.clear();
-    heading=null;
+    clearSteering();
     stop();
     lastTime = null;
     lastSpace = null;
@@ -93,18 +94,19 @@ export function createForwardSwing(configuration) {
     let selected=null, restedCount=0, quietCount=0, stoppedCount=0;
     let aimX=0,aimZ=0,aimCount=0,armsMoving=false;
     // Read grip position for gait and target ray for pointing; neither uses head yaw.
-    if(!continuous)heading=null;
+    if(!continuous)clearSteering();
     for (const source of frame.session.inputSources) {
       if (source.handedness !== 'left' && source.handedness !== 'right') continue;
       const pad = source.gamepad, thumb = pad?.buttons?.[3], axes = pad?.axes;
       // xr-standard: buttons[3] and axes[2:4] identify the thumbstick.
-      const hand=diagnostic?{source}:null;
+      const hand=diagnostic?{hand:source.handedness,touched:thumb?.touched===true,pressed:thumb?.pressed===true,axes:axes?[axes[2]??null,axes[3]??null]:null,status:'inactive'}:null;
       if(hand)diagnostic.hands.push(hand);
       if (pad?.mapping !== 'xr-standard' || thumb?.touched !== true ||
           thumb.pressed || !axes || axes.length < 4 ||
           !Number.isFinite(axes[2]) || !Number.isFinite(axes[3]) ||
           Math.hypot(axes[2],axes[3]) > neutral) continue;
       active = true;
+      if(hand)hand.status='missing-grip';
       if (!source.gripSpace) continue;
       const pose = frame.getPose(source.gripSpace,space);
       const p = pose?.transform?.position;
@@ -113,6 +115,7 @@ export function createForwardSwing(configuration) {
       }
       const y=Number.isFinite(p.y)&&Number.isFinite(hy)?p.y-hy:null;
       // WebXR targetRaySpace -Z is the actual pointing ray (not the grip axis).
+      if(hand){hand.status='missing-aim';hand.gripRelativeM=[p.x-hx,y,p.z-hz];}
       const aimPose=source.targetRaySpace?frame.getPose(source.targetRaySpace,space):null;
       const ray=aimPose?.transform?.matrix;
       if(!ray || aimPose.emulatedPosition || !Number.isFinite(ray[8]) || !Number.isFinite(ray[10]))continue;
@@ -123,7 +126,9 @@ export function createForwardSwing(configuration) {
       const ax=horizontalAim>=aimMinHorizontal?-ray[8]/horizontalAim:prior?.ax??null;
       const az=horizontalAim>=aimMinHorizontal?-ray[10]/horizontalAim:prior?.az??null;
       const current={x:p.x-hx,y,z:p.z-hz,ax,az,sign:0,stroke:0,completed:0,idle:0,restIdle:0,quietIdle:0};
+      if(hand){hand.status='tracked';hand.ray=[-ray[8],-ray[9],-ray[10]];hand.horizontalAim=horizontalAim;hand.aimHeld=horizontalAim<aimMinHorizontal;hand.aimHeadingRad=ax===null?null:Math.atan2(ax,-az);}
       if(prior && Math.hypot(current.x-prior.x,current.z-prior.z)>maxSpeed*dt){
+        if(hand)hand.status='tracking-jump';
         discontinuity=true;next.set(source,current);continue;
       }
       next.set(source,current);
@@ -133,17 +138,40 @@ export function createForwardSwing(configuration) {
     // Equal vote by active, reliably tracked pointing rays, not arm velocities.
     // Opposing rays suppress locomotion rather than normalize a tiny resultant.
     for(const source of previous.keys())if(!next.has(source))discontinuity=true;
-    if(discontinuity)heading=null;
+    if(discontinuity)clearSteering();
     const agreement=aimCount?Math.hypot(aimX,aimZ)/aimCount:0;
     const aimValid=aimCount>0 && agreement>=aimMinAgreement;
+    const desired=aimValid?Math.atan2(aimX,-aimZ):null;
+    const speedBlend=Math.min(1,velocity/6);
+    const deadband=(4+5*speedBlend)*Math.PI/180;
+    const turnHold=.10+.14*speedBlend;
+    const turnSmoothing=.18+.12*speedBlend;
     if(aimValid){
-      const desired=Math.atan2(aimX,-aimZ);
+      if(gaitForward===null&&headValid)gaitForward=Math.atan2(fx,-fz);
       if(heading===null)heading=desired;
       else if(armsMoving){
         const delta=Math.atan2(Math.sin(desired-heading),Math.cos(desired-heading));
-        heading+=delta*(-Math.expm1(-dt/aimSmoothing));
-      }
-    }else heading=null;
+        const sign=Math.sign(delta);
+        // Fast return-stroke wrist excursions must not change the heading.
+        // A deliberate turn persists on one side of the current heading.
+        if(turning && (sign!==turnSign || Math.abs(delta)<2*Math.PI/180)){
+          turning=false;turnSign=0;turnAge=0;
+        }
+        if(!turning){
+          if(Math.abs(delta)<=deadband){turnSign=0;turnAge=0;}
+          else{
+            if(sign!==turnSign){turnSign=sign;turnAge=0;}
+            turnAge+=dt;
+            if(turnAge>=turnHold)turning=true;
+          }
+        }
+        if(turning)heading+=delta*(-Math.expm1(-dt/turnSmoothing));
+      }else{turnSign=0;turnAge=0;turning=false;}
+    }else clearSteering();
+    // No torso sensor: use the head azimuth at gait activation as a body-forward
+    // proxy, frozen during the gait so looking around never changes the gain.
+    const lateralness=heading===null||gaitForward===null?0:Math.sin(heading-gaitForward)**2;
+    const compensation=1+(lateralScale-1)*lateralness;
     // The original scalar gait measures travel along the selected forward axis.
     // Only that axis changes: signed stroke reversals remain speed-only.
     const sx=heading===null?0:Math.sin(heading),sz=heading===null?0:-Math.cos(heading);
@@ -167,7 +195,8 @@ export function createForwardSwing(configuration) {
       if(rested)restedCount++;
       if(current.quietIdle>=restHold)quietCount++;
       if(current.quietIdle>=quietHold)stoppedCount++;
-      if(diagnostic){const hand=diagnostic.hands.find(h=>h.source===source);if(hand)hand.rested=rested;}
+      const hand=diagnostic?diagnostic.hands.find(h=>h.hand===source.handedness):null;
+      if(hand){hand.rested=rested;hand.deltaM=[dx,y!==null&&prior.y!==null?y-prior.y:null,dz];hand.projectedM=signed;hand.spatialSpeedMps=spatialSpeed;}
       const accepted=travel/dt >= noiseSpeed;
       // Track one-way fore/aft stroke travel, not instantaneous controller speed.
       // Keep the preceding stroke during reversal; do not grow from sub-noise jitter.
@@ -180,13 +209,14 @@ export function createForwardSwing(configuration) {
           current.completed=current.stroke;current.stroke=0;
         }
         current.sign=sign;
-        current.stroke=Math.min(maxStroke,current.stroke+travel);
+        current.stroke=Math.min(maxStroke,current.stroke+travel*compensation);
       }
       const handAmplitude=Math.max(current.stroke,current.completed);
       amplitude=Math.max(amplitude,handAmplitude);
       const acceptedDistance=accepted?travel:0;
       const handGain=strideGain(handAmplitude);
-      const weightedDistance=acceptedDistance*handGain;
+      const weightedDistance=acceptedDistance*compensation*handGain;
+      if(hand){hand.accepted=accepted;hand.strokeM=current.stroke;hand.completedStrokeM=current.completed;hand.gain=handGain;hand.weightedDistanceM=weightedDistance;}
       // One hand can represent the complementary leg. Select the stronger
       // per-hand command, without summing or diluting it with a stationary hand.
       if(!selected || weightedDistance>selected.weightedDistance ||
@@ -242,13 +272,16 @@ export function createForwardSwing(configuration) {
     }
     tunedDistance=Math.max(0,Math.min(maxTravelSpeed*dt,tunedDistance));
     const result={active,distance:tunedDistance,heading};
+    if(braking&&velocity===0)clearSteering();
     if(diagnostic){
       diagnostic.swingDistanceM=rawDistance;diagnostic.strokeAmplitudeM=amplitude;diagnostic.gain=gain;
       diagnostic.selectedHand=selected?.hand??null;diagnostic.selectedDistanceM=selected?.distance??0;
       diagnostic.restBraking=restBraking;diagnostic.quietBraking=quietBraking;
       diagnostic.restedContributors=restedCount;diagnostic.fadeMs=fadeDuration*1000;
       diagnostic.targetSpeedMps=target;diagnostic.outputSpeedMps=velocity;
-      diagnostic.pointingHeadingRad=heading;diagnostic.pointingAgreement=agreement;
+      diagnostic.pointingHeadingRad=result.heading;diagnostic.rawPointingHeadingRad=desired;diagnostic.pointingAgreement=agreement;
+      diagnostic.gaitForwardRad=gaitForward;diagnostic.lateralCompensation=compensation;diagnostic.turnPendingMs=turnAge*1000;diagnostic.turning=turning;
+      diagnostic.headHeadingRad=headValid?Math.atan2(fx,-fz):null;diagnostic.tunedDistanceM=tunedDistance;diagnostic.configuration={response,smoothness,stopResponse,maxTravelSpeed};
     }
     return result;
   }
