@@ -3,12 +3,14 @@ export function createForwardSwing() {
   // Tracking coordinates and returned distance are metres; time is milliseconds.
   // One controller represents one leg; the missing leg is complementary, not additive.
   const noiseSpeed = 0.04, maxSpeed = 5, maxGap = 100, neutral = 0.12;
-  // Continuous quadratic stride bonus, no walk/run boundary. The cap is a
-  // provisional input comfort limit, not a character physiological limit.
-  const baseGain=2, maxGain=5, maxStroke=.90, maxTravelSpeed=5;
+  // Exponential stride bonus anchored near the existing 40 cm walk gain.
+  // No discrete run state; the travel cap is unchanged.
+  const baseGain=2, maxGain=10, maxStroke=.90, maxTravelSpeed=5;
   const smoothingTime=.16, minFade=.20, maxFade=.90;
-  const strideBlend=amplitude=>(Math.min(amplitude,maxStroke)/maxStroke)**2;
-  const strideGain=amplitude=>baseGain+(maxGain-baseGain)*strideBlend(amplitude);
+  const restDrop=.65, restForward=.20, restLateral=.45;
+  const restSpeed=.12, restHold=.08, restFade=.10;
+  const strideGain=amplitude=>Math.min(maxGain,baseGain+.6*Math.expm1(8*Math.min(amplitude,maxStroke))/Math.expm1(3.2));
+  const strideBlend=amplitude=>(strideGain(amplitude)-baseGain)/(maxGain-baseGain);
   const fadeFor=amplitude=>Math.min(maxFade,minFade+.22*(amplitude/.40)**2);
   let previous = new Map(), lastTime = null, lastSpace = null;
   let velocity=0, stopRate=0, fadeDuration=minFade;
@@ -29,7 +31,7 @@ export function createForwardSwing() {
       reset();
       return stopped;
     }
-    const hx = matrix[12], hz = matrix[14];
+    const hx = matrix[12], hy = matrix[13], hz = matrix[14];
     const length = Math.hypot(matrix[8],matrix[10]);
     if (![hx,hz,length].every(Number.isFinite) || length < 0.001) {
       if(diagnostic)diagnostic.detectorStatus='invalid-heading';
@@ -42,7 +44,7 @@ export function createForwardSwing() {
     if(diagnostic){diagnostic.detectorDtMs=lastTime===null?null:dt*1000;diagnostic.continuous=continuous;diagnostic.baseline=lastTime===null?'new':lastSpace!==space?'space-change':dt<=0?'nonpositive-time':dt>maxGap/1000?'frame-gap':'continuous';}
     const next = new Map();
     let active = false, distance = 0, count = 0, amplitude=0, discontinuity=!continuous;
-    let selected=null;
+    let selected=null, restedCount=0;
     for (const source of frame.session.inputSources) {
       if (source.handedness !== 'left' && source.handedness !== 'right') continue;
       const pad = source.gamepad, thumb = pad?.buttons?.[3], axes = pad?.axes;
@@ -67,8 +69,10 @@ export function createForwardSwing() {
             try {
               const rejectedPose=frame.getPose(source.gripSpace,space);
               const q=rejectedPose?.transform?.position;
-              if(q&&!rejectedPose.emulatedPosition&&Number.isFinite(q.x)&&Number.isFinite(q.z))
+              if(q&&!rejectedPose.emulatedPosition&&Number.isFinite(q.x)&&Number.isFinite(q.z)){
                 hand.relativeXZ=[q.x-hx,q.z-hz];
+                hand.relativeYM=Number.isFinite(q.y)&&Number.isFinite(hy)?q.y-hy:null;
+              }
             } catch {}
           }
         }
@@ -82,16 +86,28 @@ export function createForwardSwing() {
         if(hand)hand.reason=!p?'missing-grip-pose':pose.emulatedPosition?'emulated-grip':'invalid-grip';
         continue;
       }
-      if(hand)hand.relativeXZ=[p.x-hx,p.z-hz];
-      const current = {x:p.x-hx,z:p.z-hz,sign:0,stroke:0,completed:0,idle:0};
+      const y=Number.isFinite(p.y)&&Number.isFinite(hy)?p.y-hy:null;
+      const current = {x:p.x-hx,y,z:p.z-hz,sign:0,stroke:0,completed:0,idle:0,restIdle:0};
+      const fore=current.x*fx+current.z*fz, lateral=current.x*fz-current.z*fx;
+      // Approximate hanging-arm region relative to raw headset, not a tracked waist.
+      const nearRest=y!==null && y<=-restDrop && Math.abs(fore)<=restForward && Math.abs(lateral)<=restLateral;
+      if(hand){hand.relativeXZ=[current.x,current.z];hand.relativeYM=y;
+        hand.foreOffsetM=fore;hand.lateralOffsetM=lateral;hand.nearRest=nearRest;}
       next.set(source,current);
       const prior = continuous ? previous.get(source) : null;
       if (!prior){if(hand)hand.reason='baseline';continue;}
       const dx = current.x-prior.x, dz = current.z-prior.z;
       const horizontal=Math.hypot(dx,dz);
+      const spatialSpeed=y!==null&&prior.y!==null?Math.hypot(dx,y-prior.y,dz)/dt:null;
       const signed=dx*fx+dz*fz, travel=Math.abs(signed);
       if(hand){hand.deltaXZ=[dx,dz];hand.horizontalM=horizontal;hand.projectedM=travel;hand.horizontalMps=horizontal/dt;}
       if (horizontal > maxSpeed*dt){if(hand)hand.reason='tracking-jump';discontinuity=true;continue;}
+      // A moving arm crossing the waist is not a stop. Require a quiet dwell
+      // and every currently eligible, continuously tracked hand to agree.
+      current.restIdle=nearRest&&spatialSpeed!==null&&spatialSpeed<=restSpeed?prior.restIdle+dt:0;
+      const rested=current.restIdle>=restHold;
+      if(rested)restedCount++;
+      if(hand){hand.spatialSpeedMps=spatialSpeed;hand.restIdleMs=current.restIdle*1000;hand.rested=rested;}
       const accepted=travel/dt >= noiseSpeed;
       if(hand){hand.reason=accepted?'accepted':'below-noise';hand.acceptedM=accepted?travel:0;}
       // Track one-way fore/aft stroke travel, not instantaneous controller speed.
@@ -136,7 +152,10 @@ export function createForwardSwing() {
     const blend=strideBlend(driveAmplitude);
     const gain=selected?.gain??baseGain;
     const fade=fadeFor(driveAmplitude);
-    const target=selected?Math.min(maxTravelSpeed,selected.weightedDistance/dt):0;
+    const restBraking=count>0 && restedCount===count && count===next.size;
+    // Confirmed rest overrides tiny accepted jitter and discards old stroke length.
+    if(restBraking)for(const hand of next.values()){hand.sign=0;hand.stroke=0;hand.completed=0;hand.idle=0;}
+    const target=selected&&!restBraking?Math.min(maxTravelSpeed,selected.weightedDistance/dt):0;
     let tunedDistance=0;
     if(count && active){
       if(target>0){
@@ -151,6 +170,7 @@ export function createForwardSwing() {
         // At a reversal or a genuine stop, retain speed briefly, then reach
         // exactly zero within the bounded fade. No extrapolation after gate loss.
         if(stopRate===0)stopRate=velocity/fadeDuration;
+        if(restBraking){fadeDuration=Math.min(fadeDuration,restFade);stopRate=Math.max(stopRate,velocity/restFade);}
         const tailTime=Math.min(dt,velocity/stopRate);
         tunedDistance=velocity*tailTime-.5*stopRate*tailTime*tailTime;
         velocity=Math.max(0,velocity-stopRate*dt);
@@ -167,6 +187,8 @@ export function createForwardSwing() {
       diagnostic.selectedDistanceM=selected?.distance??0;
       diagnostic.selectedStrokeM=driveAmplitude;
       diagnostic.combination='strongest-hand';
+      diagnostic.gainCurve='exponential-v1';diagnostic.restBraking=restBraking;
+      diagnostic.restedContributors=restedCount;
       diagnostic.fadeMs=fadeDuration*1000;diagnostic.targetSpeedMps=target;diagnostic.outputSpeedMps=velocity;
       diagnostic.fadeDistanceM=target===0?tunedDistance:0;
       diagnostic.smoothingDeltaM=tunedDistance-target*dt;
