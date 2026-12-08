@@ -99,11 +99,11 @@ export function initializeStartupMenu({schema,runtime}) {
     tab.onclick=()=>selectGroup(entry);
     const groupRow=document.createElement('div');groupRow.className='sandbox-group-row';
     groupRow.append(tab,resetButton('↺','Reset group to defaults: '+group.label,()=>{
-      for(const field of group.options) applyField(field.id,field.default);
+      for(const field of [...group.options,...group.subgroups.flatMap(subgroup=>subgroup.options)]) applyField(field.id,field.default);
       report('Reset '+group.label+' to defaults.');
     }));
     navigation.append(groupRow);
-    for(const field of group.options) {
+    function renderField(field,parent,scope) {
       const row=document.createElement('div'), label=document.createElement('label');
       row.className='sandbox-field';
       const input=document.createElement(field.type==='select'?'select':'input');
@@ -124,8 +124,8 @@ export function initializeStartupMenu({schema,runtime}) {
       } else {
         if(field.type==='select') for(const choice of field.choices) {
           const option=document.createElement('option');option.value=choice.value;option.textContent=choice.label;input.append(option);
-        } else if(field.type==='number') {
-          input.type='number';input.required=true;input.step=String(field.step??'any');
+        } else if(field.type==='number' || field.type==='slider') {
+          input.type=field.type==='slider'?'range':'number';input.required=true;input.step=String(field.step??'any');
           if(field.min!==undefined)input.min=String(field.min);
           if(field.max!==undefined)input.max=String(field.max);
         } else {
@@ -133,14 +133,35 @@ export function initializeStartupMenu({schema,runtime}) {
           if(field.minLength!==undefined)input.minLength=field.minLength;
           if(field.maxLength!==undefined)input.maxLength=field.maxLength;
         }
-        control.append(input);inputs.set(field.id,{field,input});
+        control.append(input);
+        if(field.type==='slider') {
+          const value=document.createElement('output');value.className='sandbox-slider-value';
+          value.setAttribute('for',input.id);
+          const update=()=>{value.textContent=input.value;};
+          input.addEventListener('input',update);
+          control.append(value);inputs.set(field.id,{field,input,update});
+        } else inputs.set(field.id,{field,input});
       }
       row.append(label,control,description);
-      row.append(resetButton('↺','Reset to default: '+group.label+' / '+field.label,()=>{
+      row.append(resetButton('↺','Reset to default: '+scope+' / '+field.label,()=>{
         applyField(field.id,field.default);
-        report('Reset '+group.label+' / '+field.label+' to default.');
+        report('Reset '+scope+' / '+field.label+' to default.');
       }));
-      fieldset.append(row);
+      parent.append(row);
+    }
+    for(const field of group.options) renderField(field,fieldset,group.label);
+    for(const subgroup of group.subgroups) {
+      const box=document.createElement('fieldset'), heading=document.createElement('legend');
+      box.className='sandbox-subgroup';box.id='sandbox-subgroup-'+group.id+'.'+subgroup.id;
+      heading.textContent=subgroup.label;box.append(heading);
+      const scope=group.label+' / '+subgroup.label;
+      const actions=document.createElement('div');actions.className='sandbox-subgroup-actions';
+      actions.append(resetButton('↺','Reset subgroup to defaults: '+scope,()=>{
+        for(const field of subgroup.options) applyField(field.id,field.default);
+        report('Reset '+scope+' to defaults.');
+      }));box.append(actions);
+      for(const field of subgroup.options) renderField(field,box,scope);
+      fieldset.append(box);
     }
     panels.append(fieldset);
   }
@@ -155,7 +176,7 @@ export function initializeStartupMenu({schema,runtime}) {
   }
   function draft() {
     return {...schema.defaults(),...Object.fromEntries([...inputs].map(([id,{field,input}])=>[id,
-      field.type==='boolean'?input.checked:field.type==='number'?input.valueAsNumber:input.value]))};
+      field.type==='boolean'?input.checked:(field.type==='number'||field.type==='slider')?input.valueAsNumber:input.value]))};
   }
   function refreshPresets(selection='') {
     saved.replaceChildren(new Option('Select a saved preset',''));

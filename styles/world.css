@@ -47,6 +47,10 @@ body:not(.debug-enabled) #status{position:absolute;width:1px;height:1px;padding:
 .sandbox-control{display:flex;align-items:center;gap:8px;min-width:0}
 .sandbox-control input:not([type=checkbox]),.sandbox-control select{width:100%}
 .sandbox-control input[type=checkbox]{flex:none;margin:0}
+.sandbox-control input[type=range]{flex:1;min-width:0;accent-color:var(--brand-red, #A44739)}
+.sandbox-slider-value{flex:none;max-width:45%;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#startup-options fieldset.sandbox-subgroup{margin-top:14px;background:#666d6018}
+.sandbox-subgroup-actions{display:flex;justify-content:flex-end}
 .sandbox-description{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #startup-options .sandbox-reset{padding:6px 10px;min-height:40px;min-width:40px;font-size:20px;line-height:1}
 #startup-options .sandbox-presets{display:grid;grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:8px;background:#666d6018}

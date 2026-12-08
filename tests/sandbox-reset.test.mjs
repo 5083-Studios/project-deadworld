@@ -34,7 +34,9 @@ const schema=createSchema([
     {id:'sample.number',label:'Number',description:'',type:'number',default:0},
     {id:'sample.text',label:'Text',description:'',type:'text',default:''},
     {id:'sample.select',label:'Select',description:'',type:'select',default:'a',choices:[{value:'a',label:'A'},{value:'b',label:'B'}]}
-  ]},
+  ],subgroups:[{id:'difficulty',label:'Difficulty',options:[
+    {id:'sample.multiplier',label:'Multiplier',description:'Scale',type:'slider',default:1,min:0.5,max:3,step:0.1}
+  ]}]},
   {id:'other',label:'Other',options:[{id:'other.enabled',label:'Enabled',description:'',type:'boolean',default:true}]}
 ]);
 let snapshot, properties, scenario, started=false, calls=0, reject=false, vrClicks=0;
@@ -78,6 +80,18 @@ assert.deepEqual(groupRow.children,[tab('sample'),button('Reset group to default
 assert.equal(groupRow.children[1].textContent,'↺');
 const checkbox=input('sample.enabled'), number=input('sample.number'), text=input('sample.text'), select=input('sample.select'), other=input('other.enabled');
 const state=nodes.find(node=>node.tag==='span');
+const slider=input('sample.multiplier'), sliderValue=nodes.find(node=>node.className==='sandbox-slider-value');
+const subgroup=nodes.find(node=>node.id==='sandbox-subgroup-sample.difficulty');
+assert.equal(subgroup.tag,'fieldset');assert.ok(all(subgroup).includes(slider));
+assert.equal(slider.type,'range');assert.equal(slider.min,'0.5');assert.equal(slider.max,'3');assert.equal(slider.step,'0.1');
+assert.equal(slider.title,'Scale');assert.equal(sliderValue.textContent,'1');
+slider.value='2.3';slider.listeners.input();assert.equal(sliderValue.textContent,'2.3');
+number.value='7';
+button('Reset subgroup to defaults: Sample / Difficulty').onclick();
+assert.equal(slider.value,'1');assert.equal(sliderValue.textContent,'1');assert.equal(number.value,'7');
+slider.value='2';slider.listeners.input();
+button('Reset to default: Sample / Difficulty / Multiplier').onclick();
+assert.equal(slider.value,'1');assert.equal(sliderValue.textContent,'1');
 const edit=()=>{checkbox.checked=true;checkbox.listeners.change();number.value='7';text.value='changed';select.value='b';other.checked=false;};
 edit();tab('other').onclick();tab('sample').onclick();
 assert.equal(number.value,'7');assert.equal(other.checked,false);
@@ -104,12 +118,12 @@ assert.equal(number.value,'7');assert.equal(other.checked,false);
 button('Reset to default: Sample / Number').onclick();assert.equal(number.value,'0');
 button('Reset to default: Sample / Text').onclick();assert.equal(text.value,'');
 button('Reset to default: Sample / Select').onclick();assert.equal(select.value,'a');
-edit();
+edit();slider.value='2.3';slider.listeners.input();
 tab('other').onclick();
 button('Reset group to defaults: Sample').onclick();
 assert.equal(otherPanel.hidden,false);assert.equal(samplePanel.hidden,true);
 assert.equal(checkbox.checked,false);assert.equal(state.textContent,'Off');
-assert.equal(number.value,'0');assert.equal(text.value,'');assert.equal(select.value,'a');
+assert.equal(number.value,'0');assert.equal(text.value,'');assert.equal(select.value,'a');assert.equal(slider.value,'1');assert.equal(sliderValue.textContent,'1');
 assert.equal(other.checked,false);assert.equal(snapshot,undefined);
 const click=id=>elements.get(id).onclick();
 click('start-game');click('next-scenario');
@@ -142,9 +156,10 @@ inch.value='9';reject=true;click('play-game');assert.equal(calls,1);
 assert.equal(elements.get('startup-character').hidden,false);
 assert.match(elements.get('startup-feedback').textContent,/test-rejection/);
 assert.equal(audioStopped,0);assert.equal(vrClicks,0);
+slider.value='2.3';slider.listeners.input();
 reject=false;click('play-game');
 assert.equal(calls,2);
-assert.deepEqual(snapshot,{...schema.defaults(),'other.enabled':false});
+assert.deepEqual(snapshot,{...schema.defaults(),'other.enabled':false,'sample.multiplier':2.3});
 assert.ok(Math.abs(properties.heightMeters-1.7526)<1e-12);
 assert.deepEqual(Object.keys(properties),['heightMeters']);
 assert.deepEqual(scenario,{date:'1991-08-17',time:'09:00'});

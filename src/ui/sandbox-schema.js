@@ -6,6 +6,7 @@ export function createSchema(groups) {
   function valid(field,value) {
     switch(field.type) {
       case 'boolean': return typeof value === 'boolean';
+      case 'slider':
       case 'number': {
         if(typeof value !== 'number' || !Number.isFinite(value) || value < (field.min ?? -Infinity) || value > (field.max ?? Infinity)) return false;
         if(field.step === undefined) return true;
@@ -21,10 +22,11 @@ export function createSchema(groups) {
   const definitions = Object.freeze(groups.map(group => {
     if(!plain(group) || !idPattern.test(group.id) || typeof group.id !== 'string' || groupIds.has(group.id) || typeof group.label !== 'string' || !Array.isArray(group.options)) throw Error('Invalid or duplicate group.');
     groupIds.add(group.id);
-    return Object.freeze({id:group.id,label:group.label,options:Object.freeze(group.options.map(option => {
+    const defineField=option => {
       if(!plain(option) || typeof option.id !== 'string' || !option.id.startsWith(group.id+'.') || !idPattern.test(option.id.slice(group.id.length+1)) || fields.has(option.id) || typeof option.label !== 'string' || typeof option.description !== 'string') throw Error('Invalid, ungrouped or duplicate option.');
       const field = {...option};
-      if(field.type === 'number') {
+      if(field.type === 'number' || field.type === 'slider') {
+        if(field.type === 'slider' && ['min','max','step'].some(key=>!Number.isFinite(field[key]))) throw Error('Slider requires finite min, max and step: '+field.id);
         for(const key of ['min','max','step']) if(field[key] !== undefined && !Number.isFinite(field[key])) throw Error('Invalid numeric constraint: '+field.id);
         if((field.min ?? -Infinity) > (field.max ?? Infinity) || (field.step !== undefined && field.step <= 0)) throw Error('Invalid numeric bounds: '+field.id);
       }
@@ -40,7 +42,16 @@ export function createSchema(groups) {
       const definition = Object.freeze(field);
       fields.set(field.id,definition);
       return definition;
-    }))});
+    };
+    const options=Object.freeze(group.options.map(defineField));
+    const subgroupIds=new Set();
+    if(group.subgroups!==undefined && !Array.isArray(group.subgroups)) throw Error('Invalid subgroups: '+group.id);
+    const subgroups=Object.freeze((group.subgroups??[]).map(subgroup=>{
+      if(!plain(subgroup) || typeof subgroup.id!=='string' || !idPattern.test(subgroup.id) || subgroupIds.has(subgroup.id) || typeof subgroup.label!=='string' || !Array.isArray(subgroup.options) || Object.hasOwn(subgroup,'subgroups')) throw Error('Invalid, duplicate or nested subgroup: '+group.id);
+      subgroupIds.add(subgroup.id);
+      return Object.freeze({id:subgroup.id,label:subgroup.label,options:Object.freeze(subgroup.options.map(defineField))});
+    }));
+    return Object.freeze({id:group.id,label:group.label,options,subgroups});
   }));
   function finalize(values) {
     if(!plain(values) || Reflect.ownKeys(values).length !== fields.size) throw Error('Configuration does not match the registered options.');

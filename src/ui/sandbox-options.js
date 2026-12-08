@@ -19,6 +19,13 @@ import { atmosphereOptionGroup } from '../simulation/atmosphere-options.js';
     {id:'example.mode', label:'Mode', type:'select', default:'standard',
       choices:[{value:'standard',label:'Standard'},{value:'custom',label:'Custom'}],
       description:'Returns the selected string value.'}
+  ],
+  // Optional, one level only. IDs remain group.option, even inside subgroups.
+  subgroups:[
+    {id:'difficulty',label:'Difficulty',options:[
+      {id:'example.multiplier',label:'Multiplier',type:'slider',default:1,
+        min:0.5,max:3,step:0.1,description:'Difficulty multiplier.'}
+    ]}
   ]
 }
 */
