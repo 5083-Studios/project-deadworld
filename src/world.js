@@ -554,9 +554,8 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
     // Sample once per frame in tracking space; convert metres to the existing m/s command.
     const swing=forwardSwing.sample(frame,space,pose,time,!editing && !recenter.active);
     if(swing.active){
-      // Convert tracking X/-Z using world alignment only, not headset yaw.
-      right=dt>0?swing.dx/dt:0;forward=dt>0?-swing.dz/dt:0;
-      movementHeading=xrYaw;
+      // Swing pace stays scalar; controller azimuth is relative to XR space.
+      if(swing.heading!==null){forward=dt>0?swing.distance/dt:0;movementHeading=xrYaw+swing.heading;}
     }else if(!editing && !recenter.active)for(const input of active.inputSources) {
       if(input.handedness!=='left'&&input.handedness!=='right')continue;
       const [x,y]=stick(input),gain=input.handedness==='left'?walk:car;
