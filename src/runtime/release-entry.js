@@ -10,7 +10,7 @@ initializeReleaseLoading({
   createLauncher:onSnapshot=>{
     try {
       return createReleaseLauncher({
-        baseUrl,storage:createReleaseStorage({baseUrl}),onSnapshot,
+        baseUrl,storage:createReleaseStorage({baseUrl}),onSnapshot,deferNavigation:true,
         ensureController:(signal,{latestConfirmed})=>
           ensureReleaseController(baseUrl,signal,{requireFresh:latestConfirmed}),
         // Preserve the storage reservation token; the worker transfers the pin.
