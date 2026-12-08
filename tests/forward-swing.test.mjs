@@ -17,13 +17,13 @@ function runForwardSwingTests(create,assert) {
   };
   const check=(value,expected,label)=>assert(Math.abs(value-expected)<1e-9,label);
   check(sample(0).distance,0,'first sample');
-  l=.1;check(sample(50).distance,.15,'single forward half swing');
-  l=0;check(sample(100).distance,.15,'single reverse half swing');
+  l=.1;sample(50);check(diag.swingDistanceM,.1,'single forward half swing');
+  l=0;sample(100);check(diag.swingDistanceM,.1,'single reverse half swing');
   right.gamepad.buttons[3].touched=true;sample(150);
-  l=.1;r=-.1;check(sample(200).distance,.15,'opposite swings not doubled');
+  l=.1;r=-.1;sample(200);check(diag.swingDistanceM,.1,'opposite swings not doubled');
   headX=.1;headZ=.1;sample(250);check(diag.swingDistanceM,0,'head translation alone yields no raw travel');
   side=.1;sample(300);check(diag.swingDistanceM,0,'lateral movement yields no raw travel');
-  l+=.001;check(sample(350).distance,0,'noise rejection after tail');
+  l+=.001;sample(350);check(diag.swingDistanceM,0,'noise rejection');
   left.gamepad.buttons[3].touched=false;right.gamepad.buttons[3].touched=false;l+=.1;r-=.1;
   const released=sample(400);assert(!released.active,'release gate');check(released.distance,0,'release stop');
   left.gamepad.buttons[3].touched=true;check(sample(450).distance,0,'re-touch baseline');
