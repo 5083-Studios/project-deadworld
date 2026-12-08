@@ -1,18 +1,40 @@
 // Input-only forward locomotion pilot. World scale stays in metres; gain maps arm travel to stride.
-export function createForwardSwing() {
+// Sandbox calibration is player comfort/input mapping, not character physiology.
+export const inputOptionGroup = Object.freeze({
+  id:'input', label:'Input', options:Object.freeze([
+    {id:'input.run_response',label:'Running responsiveness',type:'slider',default:100,min:80,max:120,step:5,units:'%',description:'Higher values reach running speed with shorter arm swings; lower values require longer swings.'},
+    {id:'input.sprint_speed',label:'Maximum sprint speed',type:'slider',default:10,min:7,max:12,step:.5,units:'m/s',description:'Maximum forward arm-swing movement speed; an input ceiling, not a character capability.'},
+    {id:'input.smoothness',label:'Movement smoothness',type:'slider',default:100,min:75,max:125,step:5,units:'%',description:'Higher values smooth changes in pace and carry movement through swing reversals.'},
+    {id:'input.stop_response',label:'Stopping responsiveness',type:'slider',default:100,min:75,max:125,step:5,units:'%',description:'Higher values stop more quickly once hands are confirmed still, especially near the waist.'}
+  ].map(Object.freeze))
+});
+
+function optionValue(snapshot, id) {
+  const definition=inputOptionGroup.options.find(option=>option.id===id);
+  const value=snapshot?.[id] ?? definition.default;
+  if(!Number.isFinite(value)||value<definition.min||value>definition.max||
+      Math.abs((value-definition.min)/definition.step-Math.round((value-definition.min)/definition.step))>1e-8)
+    throw new RangeError('Invalid input option: '+id);
+  return value;
+}
+
+export function createForwardSwing(snapshot) {
+  const response=optionValue(snapshot,'input.run_response')/100;
+  const smoothness=optionValue(snapshot,'input.smoothness')/100;
+  const stopResponse=optionValue(snapshot,'input.stop_response')/100;
   // Tracking coordinates and returned distance are metres; time is milliseconds.
   // One controller represents one leg; the missing leg is complementary, not additive.
   const noiseSpeed = 0.04, maxSpeed = 5, maxGap = 100, neutral = 0.12;
   // Exponential stride bonus anchored near the existing 40 cm walk gain.
   // No discrete run state; the sprint cap is an input limit, not a physiological limit.
-  const baseGain=2, maxGain=10, maxStroke=.90, maxTravelSpeed=10;
-  const minSmoothing=.20, maxSmoothing=.28, minFade=.28, maxFade=1.20;
+  const baseGain=2, maxGain=10, maxStroke=.90, maxTravelSpeed=optionValue(snapshot,'input.sprint_speed');
+  const minSmoothing=.20*smoothness, maxSmoothing=.28*smoothness, minFade=.28*smoothness, maxFade=1.20*smoothness;
   const restDrop=.65, restForward=.20, restLateral=.45;
-  const restSpeed=.12, restHold=.05, restFade=.04;
-  const quietHold=.14, quietFade=.16;
-  const strideGain=amplitude=>Math.min(maxGain,baseGain+1.0*Math.expm1(8*Math.min(amplitude,maxStroke))/Math.expm1(3.2));
+  const restSpeed=.12, restHold=.05/stopResponse, restFade=.04/stopResponse;
+  const quietHold=.14/stopResponse, quietFade=.16/stopResponse;
+  const strideGain=amplitude=>Math.min(maxGain,baseGain+1.0*Math.expm1(8*Math.min(amplitude*response,maxStroke))/Math.expm1(3.2));
   const strideBlend=amplitude=>(strideGain(amplitude)-baseGain)/(maxGain-baseGain);
-  const fadeFor=amplitude=>Math.min(maxFade,minFade+.30*(amplitude/.40)**2);
+  const fadeFor=amplitude=>Math.min(maxFade,minFade+.30*smoothness*(amplitude/.40)**2);
   let previous = new Map(), lastTime = null, lastSpace = null;
   let velocity=0, stopRate=0, fadeDuration=minFade;
   function stop(){velocity=0;stopRate=0;fadeDuration=minFade;}
