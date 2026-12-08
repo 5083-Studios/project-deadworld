@@ -4,7 +4,9 @@ import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { generateManifest } from './release-manifest.mjs';
 
+const sharedBrandAssets=['styles/brand.css','assets/fonts/Anton-Regular.ttf','assets/fonts/Anton-OFL.txt'];
 export const launcherFiles=[
+  ...sharedBrandAssets,
   'launcher.html','release-storage-worker.js','styles/release-loading.css',
   'src/runtime/release-entry.js','src/runtime/release-launcher.js',
   'src/persistence/release-storage.js','src/persistence/sha256.js',
@@ -14,7 +16,7 @@ const requiredAssets=[
   'assets/catalogs/stars.bin','assets/catalogs/catalog-license.txt',
   'assets/soil/soil-global.bin.gz','assets/soil/soil-global.json','assets/soil/LICENSE.md',
   'assets/textures/soil.jpg','assets/terrain/global-v2/index-v1.json',
-  'src/world-data/soil-pilot-LICENSE.md'
+  'src/world-data/soil-pilot-LICENSE.md','assets/ui/main-menu.svg'
 ];
 const tilePrefix='assets/terrain/global-v2/';
 
@@ -32,7 +34,7 @@ export function releaseInventory(tracked) {
       String(Math.abs(north)).padStart(2,'0')+(west<0?'w':'e')+
       String(Math.abs(west)).padStart(3,'0')+'_surface.bin');
   }
-  const game=['index.html','styles/world.css',...modules,...requiredAssets,...tiles];
+  const game=['index.html','styles/world.css',...sharedBrandAssets,...modules,...requiredAssets,...tiles];
   for(const path of [...game,...launcherFiles,'src/main.js','src/ui/branding.js'])
     if(!names.has(path)) throw Error('Missing tracked release dependency: '+path);
   return [...new Set(game)].sort();

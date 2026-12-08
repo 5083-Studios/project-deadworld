@@ -21,7 +21,7 @@ try {
   for(const path of [...launcherFiles,'index.html','styles/world.css','src/main.js',
     'assets/catalogs/stars.bin','assets/catalogs/catalog-license.txt','assets/soil/soil-global.bin.gz',
     'assets/soil/soil-global.json','assets/soil/LICENSE.md','assets/textures/soil.jpg',
-    'src/world-data/soil-pilot-LICENSE.md']) await put(path,path);
+    'src/world-data/soil-pilot-LICENSE.md','assets/ui/main-menu.svg']) await put(path,path);
   for(let north=-75;north<=90;north+=15)for(let west=-180;west<=165;west+=15)
     await put(tileRoot+'etopo_2022_v1_15s_'+(north<0?'s':'n')+String(Math.abs(north)).padStart(2,'0')+
       (west<0?'w':'e')+String(Math.abs(west)).padStart(3,'0')+'_surface.bin',bytes);
@@ -36,6 +36,13 @@ try {
   assert.deepEqual(stored,manifest);
   assert.equal(await readFile(join(out,'index.html'),'utf8'),'launcher.html');
   assert.equal(await readFile(join(out,'releases',manifest.releaseId,'index.html'),'utf8'),'index.html');
+  for(const path of ['styles/brand.css','assets/fonts/Anton-Regular.ttf','assets/fonts/Anton-OFL.txt']){
+    assert.equal(await readFile(join(out,path),'utf8'),path);
+    assert.equal(await readFile(join(out,'releases',manifest.releaseId,path),'utf8'),path);
+    assert(manifest.files.some(f=>f.path===path));
+  }
+  assert.equal(await readFile(join(out,'releases',manifest.releaseId,'assets/ui/main-menu.svg'),'utf8'),'assets/ui/main-menu.svg');
+  assert(manifest.files.some(f=>f.path==='assets/ui/main-menu.svg'));
   assert.equal(manifest.files.filter(f=>f.path.endsWith('_surface.bin')).length,288);
   assert(!manifest.files.some(f=>f.path.includes('batch-manifest')||f.path.startsWith('tests/')||
     f.path==='release-storage-worker.js'||f.path==='src/runtime/release-entry.js'));
