@@ -105,9 +105,9 @@ async function networkResponse(fetchImpl,url,options) {
 
 export function createReleaseLauncher({baseUrl,storage,ensureController,navigate,
   onSnapshot=()=>{},fetchImpl=globalThis.fetch,cryptoImpl=globalThis.crypto,
-  manifestTimeoutMs=30000}) {
+  manifestTimeoutMs=30000,deferNavigation=false}) {
   const base=baseOf(baseUrl);
-  let current=null,offline=null,activated=false;
+  let current=null,offline=null,activated=false,ready=null;
   let snapshot=Object.freeze({phase:'checking'});
   const publish=value=>{
     snapshot=Object.freeze(value);
@@ -143,6 +143,27 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       throw error;
     }
   }
+  async function finishVerification(handle,signal,latestConfirmed,versionStatus) {
+    if(!deferNavigation) return activate(handle,signal,latestConfirmed,versionStatus);
+    await ensureController(signal,{latestConfirmed});
+    abortCheck(signal);
+    ready={handle,latestConfirmed,versionStatus};
+    publish({phase:'awaiting-continue',releaseId:handle.releaseId,bytesDone:handle.bytesTotal,
+      bytesTotal:handle.bytesTotal,latestConfirmed,...(versionStatus?{versionStatus}:{})});
+    return true;
+  }
+  async function continueLaunch() {
+    if(current || activated || !ready) return false;
+    const chosen=ready;ready=null;
+    const controller=new AbortController();current=controller;
+    try {
+      // Reserve at click time: an idle verification screen must not age out a pin.
+      return await activate(chosen.handle,controller.signal,chosen.latestConfirmed,chosen.versionStatus);
+    } catch(error) {
+      publish({phase:'error',reason:controller.signal.aborted?'cancelled':codeOf(error)});
+      return false;
+    } finally {current=null;}
+  }
   async function discover(signal) {
     const controller=new AbortController();
     const cancel=()=>controller.abort();
@@ -165,7 +186,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
     }
   }
   async function run(useOffline) {
-    if(current || activated || (useOffline && !offline)) return false;
+    if(current || activated || ready || (useOffline && !offline)) return false;
     const controller=new AbortController();
     current=controller;
     const signal=controller.signal;
@@ -177,7 +198,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
         const handle=await storage.getInstalled(chosen.releaseId);
         if(!validHandle(handle,chosen.releaseId,chosen.bytesTotal))
           throw fail('unavailable','Offline release no longer complete');
-        return await activate(handle,signal,false);
+        return await finishVerification(handle,signal,false);
       }
       const manifest=await discover(signal);
       abortCheck(signal);
@@ -217,7 +238,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
         });
       }
       if(!validHandle(handle,manifest.releaseId,total)) throw fail('integrity','Unexpected installed release');
-      return await activate(handle,signal,true,versionStatus);
+      return await finishVerification(handle,signal,true,versionStatus);
     } catch(error) {
       const reason=signal.aborted?'cancelled':codeOf(error);
       if(!signal.aborted && !useOffline) {
@@ -233,7 +254,8 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
   }
   return Object.freeze({
     check:()=>run(false),retry:()=>run(false),launchOffline:()=>run(true),
-    cancel:()=>current?.abort(),getSnapshot:()=>snapshot
+    continueLaunch,
+    cancel:()=>{if(current)current.abort();else if(ready){ready=null;publish({phase:'error',reason:'cancelled'});}},getSnapshot:()=>snapshot
   });
 }
 
