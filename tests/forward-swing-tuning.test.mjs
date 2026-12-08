@@ -17,7 +17,7 @@ function runTuningTests(assert,createForwardSwing){
     left.gamepad.axes[2]=0;missing=false;emulated=false;frame.session.visibilityState='visible';frame.session.inputSources=[left];sample(0);}
   begin();z=.05;let a=sample(50);
   close(a.swingDistanceM,.05,'raw diagnostic stays raw');
-  const gainAt=a=>Math.min(10,2+.6*Math.expm1(8*a)/Math.expm1(3.2));
+  const gainAt=a=>Math.min(10,2+.8*Math.expm1(8*a)/Math.expm1(3.2));
   close(a.gain,gainAt(.05),'exponential gain from first movement');
   assert.ok(a.distance>0 && a.distance<a.targetSpeedMps*.05,'smooth acceleration');
   const initial=a.outputSpeedMps, duration=a.fadeMs/1000;
@@ -38,7 +38,7 @@ function runTuningTests(assert,createForwardSwing){
   close(gains[1],gainAt(.6),'medium stroke gain');
   close(gains[2],10,'max stroke gain');
   assert.ok(gains[2]-gains[1]>gains[1]-gains[0],'increasing marginal stride gain');
-  close(a.fadeMs,900,'wide stroke longer fade');
+  close(a.fadeMs,1050,'wide stroke longer fade');
   close(a.strokeAmplitudeM,.9,'wide stroke detected');
   for(let i=10;i<=14;i++){z=i*.1;a=sample(i*50);}
   close(a.gain,10,'gain capped beyond maximum stroke');
@@ -88,14 +88,17 @@ function runTuningTests(assert,createForwardSwing){
   }
   prepareStop();let raised=sample(400);sample(450);sample(500);
   assert.ok(!raised.restBraking,'raised pause keeps normal run fade');
-  assert.ok(sample(550).outputSpeedMps>0,'raised pause retains momentum');
+  a=sample(550);assert.ok(a.outputSpeedMps>0&&a.quietBraking,'raised pause retains short braking momentum');
+  assert.ok(a.fadeMs<=220,'confirmed extended stop shortens fade');
+  for(let t=600;t<=800;t+=50)a=sample(t);
+  close(a.outputSpeedMps,0,'extended stop ends promptly');
   prepareStop();y=.85;
   a=sample(400);assert.ok(!a.restBraking,'lowering movement is not resting');
   a=sample(450);assert.ok(!a.restBraking,'quiet dwell required');
   a=sample(500);assert.ok(a.restBraking,'quiet lowered arm invokes braking');
-  assert.ok(a.fadeMs<=100,'shortened braking fade');
-  close(sample(600).outputSpeedMps,0,'lowered arm stops within short fade');
-  z=.20;a=sample(650);assert.ok(!a.restBraking,'fresh movement resumes');
+  assert.ok(a.fadeMs<=60,'shortened braking fade');
+  close(sample(560).outputSpeedMps,0,'lowered arm stops within short fade');
+  z=.20;a=sample(610);assert.ok(!a.restBraking,'fresh movement resumes');
   close(a.gain,gainAt(.05),'no stale running gain after rest');
   prepareStop();y=.85;z=.5;sample(450);sample(500);a=sample(550);
   assert.ok(!a.restBraking,'extended low arm not at rest');
@@ -104,6 +107,13 @@ function runTuningTests(assert,createForwardSwing){
   begin();y=.85;ry=.85;frame.session.inputSources=[left,right];sample(0);
   z=.05;sample(50);z=.10;sample(100);z=.15;a=sample(150);
   assert.ok(!a.restBraking&&a.hands[1].rested,'stationary second hand cannot brake moving first hand');
+  // One lowered hand and one extended hand: both stationary, only one at waist.
+  begin();frame.session.inputSources=[left,right];z=-.55;r=.55;d.reset();sample(0);
+  for(let i=1;i<=7;i++){z=-.55+i*.1;r=.55-i*.1;sample(i*50);}
+  y=.85;sample(400);sample(450);a=sample(500);
+  assert.ok(a.restBraking&&a.restedContributors===1,'one waist hand is sufficient when both stop');
+  assert.ok(a.fadeMs<=60,'one waist hand shortens fade');
+  close(sample(560).outputSpeedMps,0,'one waist hand brakes promptly');
   // Small above-noise drift is suppressed once both hands are quiet at rest.
   begin();y=.85;d.reset();sample(0);z=.003;sample(50);z=.006;a=sample(100);
   assert.ok(a.restBraking&&a.targetSpeedMps===0,'quiet drift cannot sustain motion at rest');
