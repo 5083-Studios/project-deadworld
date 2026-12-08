@@ -126,6 +126,24 @@ function runPointingTests(create,assert){
   reset(0);for(let i=0;i<24;i++)a=swing(0,i%12<6?-.1:.1);
   assert(diag.outputSpeedMps>5,'running before wrist oscillation');
   for(let i=0;i<24;i++){data[0].yaw=data[1].yaw=(i%4<2?1:-1)*.35;a=swing(0,i%12<6?-.1:.1);assert(Math.abs(a.heading)<.01,'short alternating wrist excursions do not steer sprint');}
+  // Reproduce the recorded backswing: stale left yaw -124°, nearly vertical
+  // left ray, near-horizontal right ray straight ahead. No lurch permitted.
+  reset(0);for(let i=0;i<24;i++)a=swing(0,i%12<6?-.1:.1);
+  data[0].yaw=-124*Math.PI/180;data[0].pitch=Math.acos(.21);
+  for(let i=0;i<12;i++){a=swing(0,i%12<6?-.1:.1);assert(Math.abs(a.heading)<.01,'steep left return ray cannot steer');}
+  assert(diag.hands[0].aimExcluded&&diag.hands[0].aimWeight===0,'no stale ray vote');
+  data[0].pitch=Math.acos(.50);data[0].yaw=-.7;
+  data[1].yaw=0;data[1].pitch=0;
+  a=swing(0,-.1);assert(diag.hands[0].aimWeight<diag.hands[1].aimWeight,'steeper fresh ray weighted less');
+  // Mirror physical strokes at equal cadence, even if the pointing angle
+  // differs from body-side by the same amount in either direction.
+  const lateralRun=sign=>{
+    headYaw=0;reset(sign*Math.PI/3);let distance=0;
+    for(let i=0;i<60;i++){a=swing(sign*(i%12<6?.075:-.075),0);distance+=a.distance;}
+    assert(near(diag.lateralCompensation,1.5),'physical lateral stroke gets full compensation independently of pointing angle');
+    return distance;
+  };
+  assert(near(lateralRun(1),lateralRun(-1)),'mirrored lateral gait pace is identical');
   reset(0,false);a=swing(0,-.1);assert(a.distance>0,'one hand works');
   data[0].lost=true;a=swing(0,.1);assert(a.distance===0&&a.heading===null,'aim tracking loss cancels');
   data[0].lost=false;a=sample();assert(a.distance===0,'reacquisition baseline');
