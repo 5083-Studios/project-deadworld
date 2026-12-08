@@ -36,7 +36,7 @@ export function createForwardSwing(configuration) {
   let velocity=0, stopRate=0, fadeDuration=minFade;
   // Tracking-space yaw: zero is -Z, positive turns toward +X.
   let heading=null, gaitForward=null, turnSign=0, turnAge=0, turning=false;
-  const aimMinHorizontal=.35, aimMinAgreement=.25, lateralScale=1.5;
+  const aimMinHorizontal=.45, aimMinAgreement=.25, lateralScale=1.5;
   function clearSteering(){heading=null;gaitForward=null;turnSign=0;turnAge=0;turning=false;}
   function refreshConfiguration() {
     const snapshot=readConfiguration();
@@ -92,7 +92,7 @@ export function createForwardSwing(configuration) {
     const next = new Map();
     let active = false, distance = 0, count = 0, amplitude=0, discontinuity=!continuous;
     let selected=null, restedCount=0, quietCount=0, stoppedCount=0;
-    let aimX=0,aimZ=0,aimCount=0,armsMoving=false;
+    let aimX=0,aimZ=0,aimWeight=0,aimCount=0,armsMoving=false;
     // Read grip position for gait and target ray for pointing; neither uses head yaw.
     if(!continuous)clearSteering();
     for (const source of frame.session.inputSources) {
@@ -121,32 +121,37 @@ export function createForwardSwing(configuration) {
       if(!ray || aimPose.emulatedPosition || !Number.isFinite(ray[8]) || !Number.isFinite(ray[10]))continue;
       const prior=continuous?previous.get(source):null;
       const horizontalAim=Math.hypot(ray[8],ray[10]);
-      // Pitching up/down during a stroke must not make a near-vertical ray
-      // choose an arbitrary yaw. Hold that hand's last reliable azimuth.
-      const ax=horizontalAim>=aimMinHorizontal?-ray[8]/horizontalAim:prior?.ax??null;
-      const az=horizontalAim>=aimMinHorizontal?-ray[10]/horizontalAim:prior?.az??null;
-      const current={x:p.x-hx,y,z:p.z-hz,ax,az,sign:0,stroke:0,completed:0,idle:0,restIdle:0,quietIdle:0};
-      if(hand){hand.status='tracked';hand.ray=[-ray[8],-ray[9],-ray[10]];hand.horizontalAim=horizontalAim;hand.aimHeld=horizontalAim<aimMinHorizontal;hand.aimHeadingRad=ax===null?null:Math.atan2(ax,-az);}
+      // A steep ray has poorly conditioned azimuth. Do not retain or vote
+      // with its last yaw: this caused the recorded return-stroke side lurch.
+      const ax=horizontalAim>=aimMinHorizontal?-ray[8]/horizontalAim:null;
+      const az=horizontalAim>=aimMinHorizontal?-ray[10]/horizontalAim:null;
+      const confidence=ax===null?0:horizontalAim**2;
+      const current={x:p.x-hx,y,z:p.z-hz,sign:0,stroke:0,completed:0,idle:0,restIdle:0,quietIdle:0,lateralEnergy:0,foreEnergy:0};
+      if(hand){hand.status='tracked';hand.ray=[-ray[8],-ray[9],-ray[10]];hand.horizontalAim=horizontalAim;hand.aimHeld=false;hand.aimExcluded=ax===null;hand.aimWeight=confidence;hand.aimHeadingRad=ax===null?null:Math.atan2(ax,-az);}
       if(prior && Math.hypot(current.x-prior.x,current.z-prior.z)>maxSpeed*dt){
         if(hand)hand.status='tracking-jump';
         discontinuity=true;next.set(source,current);continue;
       }
       next.set(source,current);
-      if(ax!==null && az!==null){aimX+=ax;aimZ+=az;aimCount++;}
+      if(confidence>0){aimX+=ax*confidence;aimZ+=az*confidence;aimWeight+=confidence;aimCount++;}
       if(prior && Math.hypot(current.x-prior.x,current.z-prior.z)>=noiseSpeed*dt)armsMoving=true;
     }
-    // Equal vote by active, reliably tracked pointing rays, not arm velocities.
-    // Opposing rays suppress locomotion rather than normalize a tiny resultant.
+    // Fresh, confidence-weighted pointing rays. Opposing reliable rays
+    // suppress locomotion rather than normalize a tiny resultant.
     for(const source of previous.keys())if(!next.has(source))discontinuity=true;
     if(discontinuity)clearSteering();
-    const agreement=aimCount?Math.hypot(aimX,aimZ)/aimCount:0;
-    const aimValid=aimCount>0 && agreement>=aimMinAgreement;
-    const desired=aimValid?Math.atan2(aimX,-aimZ):null;
+    const agreement=aimWeight>0?Math.hypot(aimX,aimZ)/aimWeight:0;
+    const freshAim=aimCount>0 && agreement>=aimMinAgreement;
+    // While both tracked rays are steep, retain the shared travel heading,
+    // not either hand's stale yaw. Actual tracking loss still clears state.
+    const heldHeading=aimCount===0 && next.size>0 && heading!==null;
+    const aimValid=freshAim||heldHeading;
+    const desired=freshAim?Math.atan2(aimX,-aimZ):null;
     const speedBlend=Math.min(1,velocity/6);
     const deadband=(4+5*speedBlend)*Math.PI/180;
     const turnHold=.10+.14*speedBlend;
     const turnSmoothing=.18+.12*speedBlend;
-    if(aimValid){
+    if(freshAim){
       if(gaitForward===null&&headValid)gaitForward=Math.atan2(fx,-fz);
       if(heading===null)heading=desired;
       else if(armsMoving){
@@ -167,11 +172,12 @@ export function createForwardSwing(configuration) {
         }
         if(turning)heading+=delta*(-Math.expm1(-dt/turnSmoothing));
       }else{turnSign=0;turnAge=0;turning=false;}
-    }else clearSteering();
-    // No torso sensor: use the head azimuth at gait activation as a body-forward
-    // proxy, frozen during the gait so looking around never changes the gain.
-    const lateralness=heading===null||gaitForward===null?0:Math.sin(heading-gaitForward)**2;
-    const compensation=1+(lateralScale-1)*lateralness;
+    }else if(heldHeading){turnSign=0;turnAge=0;turning=false;}
+    else clearSteering();
+    // Classify physical stroke energy, not steering angle, against the initial
+    // body-forward proxy. Squared components make left/right mirror symmetric.
+    // No torso sensor: initial headset azimuth is frozen during the gait.
+    const bodyX=gaitForward===null?0:Math.sin(gaitForward),bodyZ=gaitForward===null?-1:-Math.cos(gaitForward);
     // The original scalar gait measures travel along the selected forward axis.
     // Only that axis changes: signed stroke reversals remain speed-only.
     const sx=heading===null?0:Math.sin(heading),sz=heading===null?0:-Math.cos(heading);
@@ -198,6 +204,15 @@ export function createForwardSwing(configuration) {
       const hand=diagnostic?diagnostic.hands.find(h=>h.hand===source.handedness):null;
       if(hand){hand.rested=rested;hand.deltaM=[dx,y!==null&&prior.y!==null?y-prior.y:null,dz];hand.projectedM=signed;hand.spatialSpeedMps=spatialSpeed;}
       const accepted=travel/dt >= noiseSpeed;
+      current.lateralEnergy=prior.lateralEnergy;current.foreEnergy=prior.foreEnergy;
+      if(gaitForward!==null && horizontal/dt>=noiseSpeed){
+        const lat=(dx*-bodyZ+dz*bodyX)/dt,fore=(dx*bodyX+dz*bodyZ)/dt;
+        const weight=prior.lateralEnergy+prior.foreEnergy===0?1:-Math.expm1(-dt/.25);
+        current.lateralEnergy+=(lat*lat-current.lateralEnergy)*weight;
+        current.foreEnergy+=(fore*fore-current.foreEnergy)*weight;
+      }
+      const energy=current.lateralEnergy+current.foreEnergy;
+      const compensation=1+(lateralScale-1)*(gaitForward!==null&&energy>0?current.lateralEnergy/energy:0);
       // Track one-way fore/aft stroke travel, not instantaneous controller speed.
       // Keep the preceding stroke during reversal; do not grow from sub-noise jitter.
       current.sign=prior.sign;current.stroke=prior.stroke;current.completed=prior.completed;
@@ -216,13 +231,13 @@ export function createForwardSwing(configuration) {
       const acceptedDistance=accepted?travel:0;
       const handGain=strideGain(handAmplitude);
       const weightedDistance=acceptedDistance*compensation*handGain;
-      if(hand){hand.accepted=accepted;hand.strokeM=current.stroke;hand.completedStrokeM=current.completed;hand.gain=handGain;hand.weightedDistanceM=weightedDistance;}
+      if(hand){hand.accepted=accepted;hand.strokeM=current.stroke;hand.completedStrokeM=current.completed;hand.gain=handGain;hand.weightedDistanceM=weightedDistance;hand.lateralCompensation=compensation;hand.lateralEnergy=current.lateralEnergy;hand.foreEnergy=current.foreEnergy;}
       // One hand can represent the complementary leg. Select the stronger
       // per-hand command, without summing or diluting it with a stationary hand.
       if(!selected || weightedDistance>selected.weightedDistance ||
           (weightedDistance===selected.weightedDistance && handAmplitude>selected.amplitude)){
         selected={hand:source.handedness,amplitude:handAmplitude,distance:acceptedDistance,
-          gain:handGain,weightedDistance};
+          gain:handGain,weightedDistance,compensation};
       }
       distance += acceptedDistance;
       count++;
@@ -231,7 +246,7 @@ export function createForwardSwing(configuration) {
     // Remaining reliable hands may still produce their own fresh displacement.
     for(const source of previous.keys())if(!next.has(source))discontinuity=true;
     if(discontinuity || !active || !count || !aimValid)stop();
-    if(!aimValid)for(const hand of next.values()){hand.sign=0;hand.stroke=0;hand.completed=0;hand.idle=0;}
+    if(!aimValid)for(const hand of next.values()){hand.sign=0;hand.stroke=0;hand.completed=0;hand.idle=0;hand.lateralEnergy=0;hand.foreEnergy=0;}
     previous = next;
     lastTime = time;
     lastSpace = space;
@@ -246,7 +261,7 @@ export function createForwardSwing(configuration) {
     const quietBraking=reliable && stoppedCount===count;
     const braking=restBraking||quietBraking;
     // Confirmed stop overrides tiny drift and clears old running stride.
-    if(braking)for(const hand of next.values()){hand.sign=0;hand.stroke=0;hand.completed=0;hand.idle=0;}
+    if(braking)for(const hand of next.values()){hand.sign=0;hand.stroke=0;hand.completed=0;hand.idle=0;hand.lateralEnergy=0;hand.foreEnergy=0;}
     const target=selected&&!braking&&aimValid?Math.min(maxTravelSpeed,selected.weightedDistance/dt):0;
     let tunedDistance=0;
     if(count && active){
@@ -280,7 +295,7 @@ export function createForwardSwing(configuration) {
       diagnostic.restedContributors=restedCount;diagnostic.fadeMs=fadeDuration*1000;
       diagnostic.targetSpeedMps=target;diagnostic.outputSpeedMps=velocity;
       diagnostic.pointingHeadingRad=result.heading;diagnostic.rawPointingHeadingRad=desired;diagnostic.pointingAgreement=agreement;
-      diagnostic.gaitForwardRad=gaitForward;diagnostic.lateralCompensation=compensation;diagnostic.turnPendingMs=turnAge*1000;diagnostic.turning=turning;
+      diagnostic.gaitForwardRad=gaitForward;diagnostic.lateralCompensation=selected?.compensation??1;diagnostic.aimWeight=aimWeight;diagnostic.aimCount=aimCount;diagnostic.heldHeading=heldHeading;diagnostic.turnPendingMs=turnAge*1000;diagnostic.turning=turning;
       diagnostic.headHeadingRad=headValid?Math.atan2(fx,-fz):null;diagnostic.tunedDistanceM=tunedDistance;diagnostic.configuration={response,smoothness,stopResponse,maxTravelSpeed};
     }
     return result;
