@@ -15,7 +15,9 @@ assert.equal(view.percent,100);
 assert.equal(view.active,true);
 assert.equal(view.eta,'—');
 assert.equal(releasePresentation({phase:'ready'}).active,false);
-assert.match(releasePresentation({phase:'ready'}).status,/Continue/);
+assert.match(releasePresentation({phase:'ready'}).status,/main menu/);
+assert.equal(releasePresentation({phase:'awaiting-continue'}).canContinue,true);
+assert.equal(releasePresentation({phase:'awaiting-continue'}).percent,100);
 view=releasePresentation({phase:'offline-available',reason:'network'});
 assert.equal(view.offline,true);
 assert.equal(view.retry,true);
@@ -32,13 +34,14 @@ class Element {
   remove(){this.removed=true;}
 }
 const root=new Element('main');root.ownerDocument={createElement:tag=>new Element(tag)};
-let emit,checks=0,retries=0,offlines=0,cancels=0;
+let emit,checks=0,retries=0,offlines=0,cancels=0,continues=0;
 const ui=initializeReleaseLoading({root,createLauncher:callback=>{
-  emit=callback;return {check(){checks++;},retry(){retries++;},launchOffline(){offlines++;},cancel(){cancels++;}};
+  emit=callback;return {check(){checks++;},retry(){retries++;},launchOffline(){offlines++;},cancel(){cancels++;},continueLaunch(){continues++;emit({phase:'ready',bytesDone:2,bytesTotal:2});return true;}};
 }});
 assert.equal(checks,1);
 const panel=root.children[0], actions=panel.children.at(-1);
-const [retry,offline,cancel]=actions.children;
+const [retry,offline,cancel,proceed]=actions.children;
+assert.equal(proceed.hidden,true);
 assert.equal(retry.hidden,true);
 assert.equal(cancel.hidden,false);
 emit({phase:'offline-available',reason:'network',releaseId:'abc'});
@@ -49,6 +52,11 @@ emit({phase:'downloading',bytesDone:1,bytesTotal:2,message:'<script>test</script
 assert.equal(panel.children[2].value,50);
 assert.equal(panel.children[8].textContent,'<script>test</script>');
 cancel.onclick();assert.equal(cancels,1);
+emit({phase:'awaiting-continue',bytesDone:2,bytesTotal:2,versionStatus:'current'});
+assert.equal(proceed.hidden,false);assert.equal(panel.children[2].value,100);
+assert.equal(panel.children[6].textContent,'Your game is up to date.');
+await proceed.onclick();assert.equal(continues,1);assert.equal(proceed.hidden,true);
+await proceed.onclick();assert.equal(continues,1);
 ui.dispose();assert.equal(cancels,2);assert.equal(panel.removed,true);
-emit({phase:'ready'});assert.equal(panel.children[2].value,50);
+emit({phase:'checking'});assert.equal(panel.children[2].value,100);
 console.log('release-loading tests passed');
