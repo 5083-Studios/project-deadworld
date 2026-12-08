@@ -5,6 +5,16 @@
     <h1 id="startup-title" data-project-name></h1>
     <div id="startup-home">
       <button id="start-game" type="button">Start Game</button>
+      <div class="menu-music" aria-label="Menu music">
+        <div class="menu-music-controls">
+          <button id="mute-menu-music" type="button" aria-pressed="false">Mute music</button>
+          <label for="menu-music-volume">Volume</label>
+          <input id="menu-music-volume" type="range" min="0" max="100" value="50">
+          <button id="choose-menu-music" type="button">Choose local MP3</button>
+          <input id="menu-music-file" type="file" accept=".mp3,audio/mpeg" hidden>
+        </div>
+        <small id="menu-music-status" role="status"></small>
+      </div>
     </div>
     <div id="startup-scenario" hidden>
       <div class="character-heading">

@@ -1,4 +1,5 @@
 import { encodePreset, decodePreset } from './sandbox-presets.js';
+import { initializeMenuAudio } from './menu-audio.js';
 
 const prefix='deadworld.sandbox.preset.v1:';
 const el=id=>document.getElementById(id);
@@ -239,9 +240,13 @@ export function initializeStartupMenu({schema,runtime}) {
       if(!result.ok || !runtime.isStarted())throw Error('Start rejected: '+result.reason);
       document.body.classList.remove('startup-pending');
       document.body.classList.toggle('debug-enabled',runtime.isDebugEnabled());
+      menuAudio.stop();
       menu.hidden=true;el('enter').focus();
     } catch(error){report(error.message||'Unable to start.');}
     finally{starting=false;}
   };
+  const menuAudio=initializeMenuAudio({audio:new Audio(),choose:el('choose-menu-music'),
+    file:el('menu-music-file'),mute:el('mute-menu-music'),volume:el('menu-music-volume'),
+    status:el('menu-music-status'),gestures:document,storage:()=>window.localStorage});
   start.focus();
 }
