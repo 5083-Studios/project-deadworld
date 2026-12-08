@@ -515,8 +515,11 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
     if(active!==session) return;
     if(!gate.isStarted()){forwardSwing.reset();recenterGesture.reset();return;}
     active.requestAnimationFrame(xrFrame);
+    const diagnostic=gate.isDebugEnabled()?swingTrace?.beginFrame(active,time):null;
     const pose=frame.getViewerPose(space),dt=elapsed(time);
+    if(diagnostic)diagnostic.frameDtMs=dt*1000;
     if(!pose||active.visibilityState!=='visible'){
+      if(diagnostic)diagnostic.status=!pose?'no-viewer-pose':'not-visible';
       suspendProduction(time);
       forwardSwing.reset();recenterGesture.reset();lastTime=null;speed=0;return;
     }
@@ -527,7 +530,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
     const recenter=recenterGesture.sample(frame,space,pose,time,!keypad && !movementLocked && !debugMenuCommand);
     const requested=recenter.request && resetCameraCalibration();
     const calibratedOffset=eyeCalibration.sample(gate.getCharacter(),raw[13],pose.emulatedPosition);
-    if(calibratedOffset===null){suspendProduction(time);forwardSwing.reset();recenterGesture.reset();lastTime=null;speed=0;return;}
+    if(calibratedOffset===null){if(diagnostic)diagnostic.status='awaiting-calibration';suspendProduction(time);forwardSwing.reset();recenterGesture.reset();lastTime=null;speed=0;return;}
     if(requested)confirmRecenter(recenter.request);
     resumeProduction(time);
     // Apply a common vertical translation to both eyes, even near the ground.
@@ -557,8 +560,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
     const heading=Math.hypot(center[8],center[10])>.001 ? Math.atan2(-center[8],center[10]) : signedHeading;
     let right=0,forward=0,movementHeading=heading;
     // Sample once per frame in tracking space; convert metres to the existing m/s command.
-    const diagnostic=gate.isDebugEnabled()?swingTrace?.beginFrame(active,time):null;
-    if(diagnostic){diagnostic.status='movement';diagnostic.frameDtMs=dt*1000;diagnostic.editing=Boolean(editing);diagnostic.recenterActive=Boolean(recenter.active);}
+    if(diagnostic){diagnostic.status='movement';diagnostic.editing=Boolean(editing);diagnostic.recenterActive=Boolean(recenter.active);}
     const swing=forwardSwing.sample(frame,space,pose,time,!editing && !recenter.active,diagnostic);
     if(swing.active){
       // Swing pace stays scalar; controller azimuth is relative to XR space.
