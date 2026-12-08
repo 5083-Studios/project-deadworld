@@ -196,7 +196,8 @@ export function initializeStartupMenu({schema,runtime}) {
   el('next-options').onclick=()=>{
     if(importing)return;
     try {
-      schema.finalize(draft());
+      const snapshot=schema.finalize(draft());
+      play.textContent=snapshot['debug.enabled']===true?'Play':'Enter VR';
       options.hidden=true;character.hidden=false;report('');
       unit.focus();
     } catch(error){report(error.message||'Invalid sandbox options.');}
@@ -245,7 +246,11 @@ export function initializeStartupMenu({schema,runtime}) {
       document.body.classList.remove('startup-pending');
       document.body.classList.toggle('debug-enabled',runtime.isDebugEnabled());
       menuAudio.stop();
-      menu.hidden=true;el('enter').focus();
+      menu.hidden=true;
+      const enter=el('enter');
+      enter.focus();
+      // Invoke the existing runtime XR handler synchronously within the trusted click.
+      if(!runtime.isDebugEnabled())enter.click();
     } catch(error){report(error.message||'Unable to start.');}
     finally{starting=false;}
   };
