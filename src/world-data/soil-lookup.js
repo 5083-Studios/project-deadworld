@@ -1,6 +1,6 @@
 import {materialIndex} from './soil-appearance.js';
 import {pilotZones,shoreZones} from './soil-pilot-data.js';
-import {atlasCell,globalSoilAtlas} from './soil-global.js';
+import {atlasCell,loadGlobalSoilAtlas} from './soil-global.js';
 
 export const MAP_SIZE=256;
 const HALF=.005, METRES_PER_DEGREE=6371000*Math.PI/180;
@@ -90,7 +90,14 @@ export function globalMaterialAt(atlas,lat,lon,zones=pilotZones,shores=shoreZone
   const z=zones.find(z=>Math.abs(lat-z.lat)<.01&&Math.abs(wrap(lon-z.lon))<.01&&insideWrapped(z.ring,lon,lat));
   return z?(materialIndex[z.soilId]||base):base;
 }
-export function createSoilLookup(zones=pilotZones,shores=shoreZones,atlas=globalSoilAtlas){
+export function createSoilLookup(zones=pilotZones,shores=shoreZones,atlas){
+  // Renderer factories run only after Play validation. Keep the synchronous lookup
+  // contract; pending data is unavailable, not a pilot or fabricated global map.
+  if(atlas===undefined&&typeof document!=='undefined'){
+    let ready=null;
+    loadGlobalSoilAtlas().then(bytes=>{ready=createSoilLookup(zones,shores,bytes);});
+    return (lat,lon)=>ready?ready(lat,lon):null;
+  }
   if(!atlas)return createPilotLookup(zones,shores);
   let cached=null;
   return (lat,lon)=>{

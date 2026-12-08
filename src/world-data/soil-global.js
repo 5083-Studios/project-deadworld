@@ -42,4 +42,12 @@ async function load(){
 }
 // Keep the prior city pilot available if a developer checkout lacks the generated pack;
 // missing data is reported explicitly and must not be considered global coverage.
-export const globalSoilAtlas=typeof document==='undefined'?null:await load().catch(e=>{console.error('Global soil atlas unavailable; city pilot only:',e);return null;});
+let atlasPromise=null;
+// Explicit activation only. Share one verified result (or reported failure) across renderers.
+export function loadGlobalSoilAtlas(){
+  if(!atlasPromise)atlasPromise=load().catch(e=>{
+    console.error('Global soil atlas unavailable; city pilot only:',e);
+    return null;
+  });
+  return atlasPromise;
+}
