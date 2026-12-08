@@ -5,8 +5,11 @@ export function createForwardSwing() {
   const noiseSpeed = 0.04, maxSpeed = 5, maxGap = 100, neutral = 0.12;
   // Continuous quadratic stride bonus, no walk/run boundary. The cap is a
   // provisional input comfort limit, not a character physiological limit.
-  const baseGain=2, maxGain=3.5, maxStroke=.90, maxTravelSpeed=5;
-  const smoothingTime=.16, minFade=.30, maxFade=.45;
+  const baseGain=2, maxGain=5, maxStroke=.90, maxTravelSpeed=5;
+  const smoothingTime=.16, minFade=.20, maxFade=.90;
+  const strideBlend=amplitude=>(Math.min(amplitude,maxStroke)/maxStroke)**2;
+  const strideGain=amplitude=>baseGain+(maxGain-baseGain)*strideBlend(amplitude);
+  const fadeFor=amplitude=>Math.min(maxFade,minFade+.22*(amplitude/.40)**2);
   let previous = new Map(), lastTime = null, lastSpace = null;
   let velocity=0, stopRate=0, fadeDuration=minFade;
   function stop(){velocity=0;stopRate=0;fadeDuration=minFade;}
@@ -39,6 +42,7 @@ export function createForwardSwing() {
     if(diagnostic){diagnostic.detectorDtMs=lastTime===null?null:dt*1000;diagnostic.continuous=continuous;diagnostic.baseline=lastTime===null?'new':lastSpace!==space?'space-change':dt<=0?'nonpositive-time':dt>maxGap/1000?'frame-gap':'continuous';}
     const next = new Map();
     let active = false, distance = 0, count = 0, amplitude=0, discontinuity=!continuous;
+    let selected=null;
     for (const source of frame.session.inputSources) {
       if (source.handedness !== 'left' && source.handedness !== 'right') continue;
       const pad = source.gamepad, thumb = pad?.buttons?.[3], axes = pad?.axes;
@@ -94,7 +98,7 @@ export function createForwardSwing() {
       // Keep the preceding stroke during reversal; do not grow from sub-noise jitter.
       current.sign=prior.sign;current.stroke=prior.stroke;current.completed=prior.completed;
       current.idle=accepted?0:prior.idle+dt;
-      if(current.idle>=maxFade){current.sign=0;current.stroke=0;current.completed=0;}
+      if(current.idle>=fadeFor(Math.max(prior.stroke,prior.completed))){current.sign=0;current.stroke=0;current.completed=0;}
       if(accepted){
         const sign=Math.sign(signed);
         if(current.sign!==0&&sign!==current.sign){
@@ -105,8 +109,19 @@ export function createForwardSwing() {
       }
       const handAmplitude=Math.max(current.stroke,current.completed);
       amplitude=Math.max(amplitude,handAmplitude);
-      if(hand){hand.strokeM=current.stroke;hand.amplitudeM=handAmplitude;}
-      distance += accepted ? travel : 0;
+      const acceptedDistance=accepted?travel:0;
+      const handGain=strideGain(handAmplitude);
+      const weightedDistance=acceptedDistance*handGain;
+      // One hand can represent the complementary leg. Select the stronger
+      // per-hand command, without summing or diluting it with a stationary hand.
+      if(!selected || weightedDistance>selected.weightedDistance ||
+          (weightedDistance===selected.weightedDistance && handAmplitude>selected.amplitude)){
+        selected={hand:source.handedness,amplitude:handAmplitude,distance:acceptedDistance,
+          gain:handGain,weightedDistance};
+      }
+      if(hand){hand.strokeM=current.stroke;hand.amplitudeM=handAmplitude;
+        hand.gain=handGain;hand.targetSpeedMps=Math.min(maxTravelSpeed,weightedDistance/dt);}
+      distance += acceptedDistance;
       count++;
     }
     // No residual movement from a removed, invalid or newly reacquired contributor.
@@ -117,10 +132,11 @@ export function createForwardSwing() {
     lastTime = time;
     lastSpace = space;
     const rawDistance=count?distance/count:0;
-    const blend=(Math.min(amplitude,maxStroke)/maxStroke)**2;
-    const gain=baseGain+(maxGain-baseGain)*blend;
-    const fade=minFade+(maxFade-minFade)*blend;
-    const target=count?Math.min(maxTravelSpeed,rawDistance*gain/dt):0;
+    const driveAmplitude=selected?.amplitude??0;
+    const blend=strideBlend(driveAmplitude);
+    const gain=selected?.gain??baseGain;
+    const fade=fadeFor(driveAmplitude);
+    const target=selected?Math.min(maxTravelSpeed,selected.weightedDistance/dt):0;
     let tunedDistance=0;
     if(count && active){
       if(target>0){
@@ -147,6 +163,10 @@ export function createForwardSwing() {
       diagnostic.detectorStatus='sampled';diagnostic.active=active;diagnostic.contributors=count;
       diagnostic.swingDistanceM=rawDistance;diagnostic.tunedDistanceM=tunedDistance;
       diagnostic.strokeAmplitudeM=amplitude;diagnostic.runBlend=blend;diagnostic.gain=gain;
+      diagnostic.selectedHand=selected?.hand??null;
+      diagnostic.selectedDistanceM=selected?.distance??0;
+      diagnostic.selectedStrokeM=driveAmplitude;
+      diagnostic.combination='strongest-hand';
       diagnostic.fadeMs=fadeDuration*1000;diagnostic.targetSpeedMps=target;diagnostic.outputSpeedMps=velocity;
       diagnostic.fadeDistanceM=target===0?tunedDistance:0;
       diagnostic.smoothingDeltaM=tunedDistance-target*dt;
