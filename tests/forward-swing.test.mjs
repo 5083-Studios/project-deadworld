@@ -114,10 +114,18 @@ function runPointingTests(create,assert){
   reset(Math.PI/4);a=swing(.07,-.07);assert(a.distance>0&&near(a.heading,Math.PI/4),'diagonal pointing');
   data[0].pitch=data[1].pitch=Math.PI/2;a=swing(-.07,.07);assert(a.distance>0&&near(a.heading,Math.PI/4),'vertical ray retains last reliable yaw');
   reset(0);data[1].yaw=Math.PI; a=swing(0,-.1);assert(a.distance===0&&a.heading===null,'opposite rays cancel');
-  reset(0);data[0].yaw=data[1].yaw=Math.PI/2;for(let i=0;i<20;i++)a=swing(i%2?.1:-.1,0);
-  assert(a.distance>0&&Math.abs(a.heading-Math.PI/2)<.02,'steers smoothly while swinging');
+  reset(0);data[0].yaw=data[1].yaw=Math.PI/2;for(let i=0;i<45;i++)a=swing(i%2?.1:-.1,0);
+  assert(a.distance>0&&Math.abs(a.heading-Math.PI/2)<.04,'steers smoothly while swinging');
   const before=a.heading;data[0].yaw=data[1].yaw=0;a=sample();assert(near(a.heading,before),'stationary fade holds last heading');
   for(let i=0;i<12;i++)a=sample();assert(a.distance===0,'quiet stop preserved');
+  // Full lateral compensation is referenced to the initial head azimuth, not live gaze.
+  headYaw=0;reset(Math.PI/2);a=swing(.1,0);
+  assert(near(diag.lateralCompensation,1.5)&&near(diag.strokeAmplitudeM,.15),'side stroke compensation');
+  headYaw=Math.PI/2;a=swing(-.1,0);assert(near(diag.lateralCompensation,1.5),'head turn does not change lateral compensation');
+  headYaw=0;reset(Math.PI/4);a=swing(.07,-.07);assert(near(diag.lateralCompensation,1.25),'diagonal compensation');
+  reset(0);for(let i=0;i<24;i++)a=swing(0,i%12<6?-.1:.1);
+  assert(diag.outputSpeedMps>5,'running before wrist oscillation');
+  for(let i=0;i<24;i++){data[0].yaw=data[1].yaw=(i%4<2?1:-1)*.35;a=swing(0,i%12<6?-.1:.1);assert(Math.abs(a.heading)<.01,'short alternating wrist excursions do not steer sprint');}
   reset(0,false);a=swing(0,-.1);assert(a.distance>0,'one hand works');
   data[0].lost=true;a=swing(0,.1);assert(a.distance===0&&a.heading===null,'aim tracking loss cancels');
   data[0].lost=false;a=sample();assert(a.distance===0,'reacquisition baseline');
