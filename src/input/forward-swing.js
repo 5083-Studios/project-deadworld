@@ -1,23 +1,38 @@
-// Input-only forward locomotion pilot. No world mutation or device-specific gain.
+// Input-only forward locomotion pilot. World scale stays in metres; gain maps arm travel to stride.
 export function createForwardSwing() {
   // Tracking coordinates and returned distance are metres; time is milliseconds.
   // One controller represents one leg; the missing leg is complementary, not additive.
   const noiseSpeed = 0.04, maxSpeed = 5, maxGap = 100, neutral = 0.12;
+  // Exponential stride bonus anchored near the existing 40 cm walk gain.
+  // No discrete run state; the sprint cap is an input limit, not a physiological limit.
+  const baseGain=2, maxGain=10, maxStroke=.90, maxTravelSpeed=10;
+  const minSmoothing=.20, maxSmoothing=.28, minFade=.28, maxFade=1.20;
+  const restDrop=.65, restForward=.20, restLateral=.45;
+  const restSpeed=.12, restHold=.05, restFade=.04;
+  const quietHold=.14, quietFade=.16;
+  const strideGain=amplitude=>Math.min(maxGain,baseGain+1.0*Math.expm1(8*Math.min(amplitude,maxStroke))/Math.expm1(3.2));
+  const strideBlend=amplitude=>(strideGain(amplitude)-baseGain)/(maxGain-baseGain);
+  const fadeFor=amplitude=>Math.min(maxFade,minFade+.30*(amplitude/.40)**2);
   let previous = new Map(), lastTime = null, lastSpace = null;
+  let velocity=0, stopRate=0, fadeDuration=minFade;
+  function stop(){velocity=0;stopRate=0;fadeDuration=minFade;}
   function reset() {
     previous.clear();
+    stop();
     lastTime = null;
     lastSpace = null;
   }
-  function sample(frame, space, viewerPose, time, enabled = true) {
+  // Optional synchronous test observation only; no recording or extra pose queries.
+  function sample(frame, space, viewerPose, time, enabled = true, diagnostic = null) {
     const stopped = {active:false, distance:0};
     const matrix = viewerPose?.transform?.matrix;
+    if(diagnostic)diagnostic.hands=[];
     if (!enabled || !space || !matrix || viewerPose.emulatedPosition ||
         frame?.session?.visibilityState !== 'visible' || !Number.isFinite(time)) {
       reset();
       return stopped;
     }
-    const hx = matrix[12], hz = matrix[14];
+    const hx = matrix[12], hy = matrix[13], hz = matrix[14];
     const length = Math.hypot(matrix[8],matrix[10]);
     if (![hx,hz,length].every(Number.isFinite) || length < 0.001) {
       reset();
@@ -27,11 +42,14 @@ export function createForwardSwing() {
     const dt = lastTime === null ? 0 : (time-lastTime)/1000;
     const continuous = lastSpace === space && dt > 0 && dt <= maxGap/1000;
     const next = new Map();
-    let active = false, distance = 0, count = 0;
+    let active = false, distance = 0, count = 0, amplitude=0, discontinuity=!continuous;
+    let selected=null, restedCount=0, quietCount=0, stoppedCount=0;
     for (const source of frame.session.inputSources) {
       if (source.handedness !== 'left' && source.handedness !== 'right') continue;
       const pad = source.gamepad, thumb = pad?.buttons?.[3], axes = pad?.axes;
       // xr-standard: buttons[3] and axes[2:4] identify the thumbstick.
+      const hand=diagnostic?{}:null;
+      if(hand)diagnostic.hands.push(hand);
       if (pad?.mapping !== 'xr-standard' || thumb?.touched !== true ||
           thumb.pressed || !axes || axes.length < 4 ||
           !Number.isFinite(axes[2]) || !Number.isFinite(axes[3]) ||
@@ -40,21 +58,113 @@ export function createForwardSwing() {
       if (!source.gripSpace) continue;
       const pose = frame.getPose(source.gripSpace,space);
       const p = pose?.transform?.position;
-      if (!p || pose.emulatedPosition || !Number.isFinite(p.x) || !Number.isFinite(p.z)) continue;
-      const current = {x:p.x-hx,z:p.z-hz};
+      if (!p || pose.emulatedPosition || !Number.isFinite(p.x) || !Number.isFinite(p.z)){
+        continue;
+      }
+      const y=Number.isFinite(p.y)&&Number.isFinite(hy)?p.y-hy:null;
+      const current = {x:p.x-hx,y,z:p.z-hz,sign:0,stroke:0,completed:0,idle:0,restIdle:0,quietIdle:0};
+      const fore=current.x*fx+current.z*fz, lateral=current.x*fz-current.z*fx;
+      // Approximate hanging-arm region relative to raw headset, not a tracked waist.
+      const nearRest=y!==null && y<=-restDrop && Math.abs(fore)<=restForward && Math.abs(lateral)<=restLateral;
       next.set(source,current);
       const prior = continuous ? previous.get(source) : null;
       if (!prior) continue;
       const dx = current.x-prior.x, dz = current.z-prior.z;
-      if (Math.hypot(dx,dz) > maxSpeed*dt) continue;
-      const travel = Math.abs(dx*fx+dz*fz);
-      distance += travel/dt >= noiseSpeed ? travel : 0;
+      const horizontal=Math.hypot(dx,dz);
+      const spatialSpeed=y!==null&&prior.y!==null?Math.hypot(dx,y-prior.y,dz)/dt:null;
+      const signed=dx*fx+dz*fz, travel=Math.abs(signed);
+      if (horizontal > maxSpeed*dt){discontinuity=true;continue;}
+      // A moving arm passing the waist is not a stop. All eligible hands
+      // must be quiet, but only one needs to be in the hanging-arm region.
+      const quiet=spatialSpeed!==null&&spatialSpeed<=restSpeed;
+      current.quietIdle=quiet?prior.quietIdle+dt:0;
+      current.restIdle=quiet&&nearRest?prior.restIdle+dt:0;
+      const rested=current.restIdle>=restHold;
+      if(rested)restedCount++;
+      if(current.quietIdle>=restHold)quietCount++;
+      if(current.quietIdle>=quietHold)stoppedCount++;
+      if(hand)hand.rested=rested;
+      const accepted=travel/dt >= noiseSpeed;
+      // Track one-way fore/aft stroke travel, not instantaneous controller speed.
+      // Keep the preceding stroke during reversal; do not grow from sub-noise jitter.
+      current.sign=prior.sign;current.stroke=prior.stroke;current.completed=prior.completed;
+      current.idle=accepted?0:prior.idle+dt;
+      if(current.idle>=fadeFor(Math.max(prior.stroke,prior.completed))){current.sign=0;current.stroke=0;current.completed=0;}
+      if(accepted){
+        const sign=Math.sign(signed);
+        if(current.sign!==0&&sign!==current.sign){
+          current.completed=current.stroke;current.stroke=0;
+        }
+        current.sign=sign;
+        current.stroke=Math.min(maxStroke,current.stroke+travel);
+      }
+      const handAmplitude=Math.max(current.stroke,current.completed);
+      amplitude=Math.max(amplitude,handAmplitude);
+      const acceptedDistance=accepted?travel:0;
+      const handGain=strideGain(handAmplitude);
+      const weightedDistance=acceptedDistance*handGain;
+      // One hand can represent the complementary leg. Select the stronger
+      // per-hand command, without summing or diluting it with a stationary hand.
+      if(!selected || weightedDistance>selected.weightedDistance ||
+          (weightedDistance===selected.weightedDistance && handAmplitude>selected.amplitude)){
+        selected={hand:source.handedness,amplitude:handAmplitude,distance:acceptedDistance,
+          gain:handGain,weightedDistance};
+      }
+      distance += acceptedDistance;
       count++;
     }
+    // No residual movement from a removed, invalid or newly reacquired contributor.
+    // Remaining reliable hands may still produce their own fresh displacement.
+    for(const source of previous.keys())if(!next.has(source))discontinuity=true;
+    if(discontinuity || !active || !count)stop();
     previous = next;
     lastTime = time;
     lastSpace = space;
-    return {active,distance:count ? distance/count : 0};
+    const rawDistance=count?distance/count:0;
+    const driveAmplitude=selected?.amplitude??0;
+    const blend=strideBlend(driveAmplitude);
+    const gain=selected?.gain??baseGain;
+    const fade=fadeFor(driveAmplitude);
+    const smoothingTime=minSmoothing+(maxSmoothing-minSmoothing)*blend;
+    const reliable=count>0 && count===next.size;
+    const restBraking=reliable && restedCount>0 && quietCount===count;
+    const quietBraking=reliable && stoppedCount===count;
+    const braking=restBraking||quietBraking;
+    // Confirmed stop overrides tiny drift and clears old running stride.
+    if(braking)for(const hand of next.values()){hand.sign=0;hand.stroke=0;hand.completed=0;hand.idle=0;}
+    const target=selected&&!braking?Math.min(maxTravelSpeed,selected.weightedDistance/dt):0;
+    let tunedDistance=0;
+    if(count && active){
+      if(target>0){
+        // Exact integration of a one-pole speed filter with constant input over
+        // this tracking interval. Smooth both acceleration and deceleration;
+        // cadence remains proportional to measured travel per second.
+        const weight=-Math.expm1(-dt/smoothingTime);
+        tunedDistance=target*dt+(velocity-target)*smoothingTime*weight;
+        velocity+=(target-velocity)*weight;
+        fadeDuration=fade;stopRate=0;
+      }else if(velocity>0){
+        // At a reversal or a genuine stop, retain speed briefly, then reach
+        // exactly zero within the bounded fade. No extrapolation after gate loss.
+        if(stopRate===0)stopRate=velocity/fadeDuration;
+        if(braking){const limit=restBraking?restFade:quietFade;
+          fadeDuration=Math.min(fadeDuration,limit);stopRate=Math.max(stopRate,velocity/limit);}
+        const tailTime=Math.min(dt,velocity/stopRate);
+        tunedDistance=velocity*tailTime-.5*stopRate*tailTime*tailTime;
+        velocity=Math.max(0,velocity-stopRate*dt);
+        if(velocity<1e-9){velocity=0;stopRate=0;}
+      }
+    }
+    tunedDistance=Math.max(0,Math.min(maxTravelSpeed*dt,tunedDistance));
+    const result={active,distance:tunedDistance};
+    if(diagnostic){
+      diagnostic.swingDistanceM=rawDistance;diagnostic.strokeAmplitudeM=amplitude;diagnostic.gain=gain;
+      diagnostic.selectedHand=selected?.hand??null;diagnostic.selectedDistanceM=selected?.distance??0;
+      diagnostic.restBraking=restBraking;diagnostic.quietBraking=quietBraking;
+      diagnostic.restedContributors=restedCount;diagnostic.fadeMs=fadeDuration*1000;
+      diagnostic.targetSpeedMps=target;diagnostic.outputSpeedMps=velocity;
+    }
+    return result;
   }
   return {sample,reset};
 }

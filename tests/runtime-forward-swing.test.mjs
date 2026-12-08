@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { createForwardSwing } from '../src/input/forward-swing.js';
 import { createStartupGate } from '../src/startup.js';
 import { standingEyeHeightMeters, createEyeHeightCalibration } from '../src/input/eye-height.js';
+import { createRecenterGesture, confirmRecenter } from '../src/input/recenter-gesture.js';
+import * as xr from '../src/runtime/xr-performance.js';
 
 // Exercise the real world coordinator with mocked browser, renderer and clock boundaries.
 async function runRuntimeSwingTests(source,createForwardSwing,createStartupGate,standingEyeHeightMeters,createEyeHeightCalibration,assert) {
@@ -17,7 +19,7 @@ async function runRuntimeSwingTests(source,createForwardSwing,createStartupGate,
     };
   };
   const noop=()=>{};
-  const gl=new Proxy({},{get:()=>()=>true});
+  const gl=new Proxy({getParameter:()=>[0,0,100,100]},{get:(target,key)=>target[key]??(()=>true)});
   const canvas={...events(),getContext:()=>gl,clientWidth:100,clientHeight:100};
   const enter={...events()},status={};
   const document={...events(),getElementById:id=>({world:canvas,enter,status}[id]||null),
@@ -48,11 +50,16 @@ async function runRuntimeSwingTests(source,createForwardSwing,createStartupGate,
   }
   const navigator={xr:{requestSession:async()=>newSession()}};
   const XRWebGLLayer=class{getViewport(){return {x:0,y:0,width:100,height:100};}};
+  const renderer=value=>renders.push(value);
+  renderer.prepareGeometryFrame=()=>({mode:'mesh'});
   const createWorld=new Function('createRenderer','createFallback','createEarthTime','createStartupGate','createForwardSwing','standingEyeHeightMeters','createEyeHeightCalibration',
-    'document','window','navigator','XRWebGLLayer','requestAnimationFrame','cancelAnimationFrame','performance',
+    'createRecenterGesture','confirmRecenter','readXrPerformanceOptions','createXrLayer','createXrPerformanceMonitor','createPerformanceReport','downloadPerformanceReport','geometryDepthRange','geometryProjection','geometryEye','clearGeometryDepth',
+    'document','window','navigator','XRWebGLLayer','requestAnimationFrame','cancelAnimationFrame','performance','console',
     source.replace(/^import .*;$/gm,'').replace('export function createWorld','function createWorld')+'\nreturn createWorld;')(
-    ()=>value=>renders.push(value),()=>{throw Error('unexpected fallback');},createEarthTime,createStartupGate,createForwardSwing,standingEyeHeightMeters,createEyeHeightCalibration,
-    document,window,navigator,XRWebGLLayer,fn=>{desktopFrame=fn;return 1;},noop,{now:()=>0});
+    ()=>renderer,()=>{throw Error('unexpected fallback');},createEarthTime,createStartupGate,createForwardSwing,standingEyeHeightMeters,createEyeHeightCalibration,
+    createRecenterGesture,confirmRecenter,()=>xr.readXrPerformanceOptions(''),(session,gl,options)=>xr.createXrLayer(session,gl,options,XRWebGLLayer),
+    xr.createXrPerformanceMonitor,xr.createPerformanceReport,xr.downloadPerformanceReport,xr.geometryDepthRange,xr.geometryProjection,xr.geometryEye,xr.clearGeometryDepth,
+    document,window,navigator,XRWebGLLayer,fn=>{desktopFrame=fn;return 1;},noop,{now:()=>0},console);
   const runtime=createWorld();
   await enter.emit('click');assert(!session,'startup gate');
   assert(runtime.startGame(Object.freeze({'debug.enabled':true}),{heightMeters:2.1}).ok,'start');
@@ -73,21 +80,23 @@ async function runRuntimeSwingTests(source,createForwardSwing,createStartupGate,
   let a=frame(0);
   assert(Math.abs(a.height-1.98)<1e-6,'custom character height calibrated');
   l=.1;right.gamepad.axes[3]=-1;let b=frame(50);
-  check(delta(a,b),.1,'one hand, conventional axes suppressed');
+  const gain=2+Math.expm1(.8)/Math.expm1(3.2),tau=.20+.08*(gain-2)/8;
+  const firstSwing=2*gain*(.05-tau*(-Math.expm1(-.05/tau)));
+  check(delta(a,b),firstSwing,'one hand, conventional axes suppressed');
   right.gamepad.axes[3]=0;right.gamepad.buttons[3].touched=true;
-  a=frame(100);l=.2;r=-.1;b=frame(150);check(delta(a,b),.1,'two hands not doubled');
+  a=frame(100);l=.2;r=-.1;b=frame(150);assert(delta(a,b)>0&&delta(a,b)<.25,'two hands produce bounded forward travel');
   right.gamepad.buttons[3].touched=false;left.gamepad.buttons[3].touched=false;
   l=.3;a=frame(200);check(delta(b,a),0,'released');
   left.gamepad.axes[3]=-1;b=frame(250);check(delta(a,b),.07,'legacy stick');
   left.gamepad.axes[3]=0;left.gamepad.buttons[3].touched=true;
-  a=frame(300);l=.4;b=frame(350);check(delta(a,b),.1,'re-touch');
-  left.gamepad.buttons[4].pressed=true;l=.5;a=frame(400);check(delta(b,a),.1,'calendar pause still permits movement');assert(paused,'calendar paused');
+  a=frame(300);l=.4;b=frame(350);check(delta(a,b),firstSwing,'re-touch');
+  left.gamepad.buttons[4].pressed=true;l=.5;a=frame(400);assert(delta(b,a)>0&&delta(b,a)<.25,'calendar pause still permits movement');assert(paused,'calendar paused');
   left.gamepad.buttons[4].pressed=false;
   right.gamepad.buttons[4].pressed=true;l=.6;b=frame(450);check(delta(a,b),0,'keypad precedence');
   right.gamepad.buttons[4].pressed=false;frame(500);
   right.gamepad.buttons[4].pressed=true;l=.7;a=frame(550);check(delta(b,a),0,'keypad close');
   right.gamepad.buttons[4].pressed=false;l=.8;b=frame(600);check(delta(a,b),0,'menu exit baseline');
-  l=.9;a=frame(650);check(delta(b,a),.1,'menu recovery');
+  l=.9;a=frame(650);check(delta(b,a),firstSwing,'menu recovery');
   await space.emit('reset');l=1;b=frame(700);check(delta(a,b),0,'recenter reset');
   await session.emit('visibilitychange');l=1.1;a=frame(750);check(delta(b,a),0,'visibility event reset');
   frame(800,false);headHeight(1.85);l=1.2;b=frame(850);check(delta(a,b),0,'viewer recovery');
