@@ -5,6 +5,7 @@ import { createStartupGate } from './startup.js';
 import { readXrPerformanceOptions, createXrLayer, createXrPerformanceMonitor, createPerformanceReport, downloadPerformanceReport, geometryDepthRange, geometryProjection, geometryEye, clearGeometryDepth } from './runtime/xr-performance.js';
 import { standingEyeHeightMeters, createEyeHeightCalibration } from './input/eye-height.js';
 import { createForwardSwing } from './input/forward-swing.js';
+import { createSwingTrace } from './input/swing-trace.js';
 import { createRecenterGesture, confirmRecenter } from './input/recenter-gesture.js';
 export function createWorld({validateFinalizedConfiguration} = {}) {
   const rad = Math.PI / 180;
@@ -45,6 +46,8 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     resetCameraCalibration:()=>active?.resetCameraCalibration() ?? false,
     ...(xrOptions.enabled?{
       exportPerformance:()=>active?.exportPerformance() ?? false,
+      exportLocomotionDiagnostics:()=>active?.exportLocomotionDiagnostics() ?? false,
+      locomotionSnapshot:()=>active?.locomotionSnapshot() ?? null,
       performanceSnapshot:()=>active?.performanceSnapshot() ?? null
     }:{})});
 }
@@ -93,6 +96,8 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
     releaseId,requestedScale:xrOptions.scale??null,requestedFoveation:xrOptions.foveation??null,
     renderer:gl?'webgl1':'canvas2d',userAgent:navigator.userAgent,terrainPipeline:gl?'mesh':'canvas-preview'
   }):null;
+  // Branch-only input evidence, explicitly enabled with xrPerf=1 and Debug.
+  const swingTrace=xrOptions.enabled?createSwingTrace({releaseId,userAgent:navigator.userAgent}):null;
   function recordPerformance(mode,metrics,details={}) {
     const entry={mode,releaseId,debug:gate.isDebugEnabled(),...details,...metrics};
     performanceHistory.record(entry);
@@ -552,7 +557,9 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
     const heading=Math.hypot(center[8],center[10])>.001 ? Math.atan2(-center[8],center[10]) : signedHeading;
     let right=0,forward=0,movementHeading=heading;
     // Sample once per frame in tracking space; convert metres to the existing m/s command.
-    const swing=forwardSwing.sample(frame,space,pose,time,!editing && !recenter.active);
+    const diagnostic=gate.isDebugEnabled()?swingTrace?.beginFrame(active,time):null;
+    if(diagnostic){diagnostic.status='movement';diagnostic.frameDtMs=dt*1000;diagnostic.editing=Boolean(editing);diagnostic.recenterActive=Boolean(recenter.active);}
+    const swing=forwardSwing.sample(frame,space,pose,time,!editing && !recenter.active,diagnostic);
     if(swing.active){
       // Swing pace stays scalar; controller azimuth is relative to XR space.
       if(swing.heading!==null){forward=dt>0?swing.distance/dt:0;movementHeading=xrYaw+swing.heading;}
@@ -561,7 +568,17 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
       const [x,y]=stick(input),gain=input.handedness==='left'?walk:car;
       right+=gain*x;forward+=gain*y;
     }
+    const beforeEast=diagnostic?east:0,beforeNorth=diagnostic?north:0;
+    const traceYaw=diagnostic?xrYaw:0;
     move(right,forward,movementHeading,dt);signedHeading=heading;
+    if(diagnostic){diagnostic.mode=swing.active?'swing':editing||recenter.active?'blocked':'stick';
+      diagnostic.requestedForwardM=forward*dt;diagnostic.requestedRightM=right*dt;
+      diagnostic.movementHeadingRad=movementHeading-traceYaw;
+      const e=east-beforeEast,n=north-beforeNorth;
+      diagnostic.appliedTrackingXM=e*Math.cos(traceYaw)-n*Math.sin(traceYaw);
+      diagnostic.appliedTrackingZM=-e*Math.sin(traceYaw)-n*Math.cos(traceYaw);
+      diagnostic.appliedM=Math.hypot(e,n);
+    }
     const date=earthTime.now(time), layer=active.renderState.baseLayer;
     if(!layer)return;
     center=anchored(raw);
@@ -676,5 +693,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
   }
   enter.addEventListener('click',begin);
   return Object.freeze({beginGameplay,debugTeleport:teleport,resetCameraCalibration,
-    ...(performanceHistory?{exportPerformance,performanceSnapshot}:{})});
+    ...(performanceHistory?{exportPerformance,performanceSnapshot}:{}),
+    ...(swingTrace?{locomotionSnapshot:()=>gate.isDebugEnabled()?swingTrace.snapshot():null,
+      exportLocomotionDiagnostics:()=>gate.isDebugEnabled()&&swingTrace.exportTrace()}: {})});
 }
