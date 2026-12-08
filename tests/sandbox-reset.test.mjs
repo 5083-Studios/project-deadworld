@@ -37,7 +37,9 @@ const schema=createSchema([
   ]},
   {id:'other',label:'Other',options:[{id:'other.enabled',label:'Enabled',description:'',type:'boolean',default:true}]}
 ]);
-let snapshot, properties, scenario, started=false, calls=0, reject=false;
+let snapshot, properties, scenario, started=false, calls=0, reject=false, vrClicks=0;
+elements.set('enter',new Element('button'));
+elements.get('enter').click=()=>{assert.equal(started,true);vrClicks++;};
 initializeStartupMenu({schema,runtime:{
   startGame(values,character,settings){calls++;if(reject)return {ok:false,reason:'test-rejection'};snapshot=values;properties=character;scenario=settings;started=true;return {ok:true};},
   isStarted:()=>started,isDebugEnabled:()=>false
@@ -116,6 +118,7 @@ assert.equal(elements.get('startup-options').hidden,false);
 assert.equal(calls,0);
 number.value='0';click('next-options');
 assert.equal(elements.get('startup-character').hidden,false);
+assert.equal(elements.get('play-game').textContent,'Enter VR');
 assert.equal(elements.get('startup-options').hidden,true);
 assert.equal(calls,0);
 const unit=elements.get('height-unit'), cm=elements.get('height-cm'), ft=elements.get('height-ft'), inch=elements.get('height-in');
@@ -138,7 +141,7 @@ click('play-game');assert.equal(calls,0);
 inch.value='9';reject=true;click('play-game');assert.equal(calls,1);
 assert.equal(elements.get('startup-character').hidden,false);
 assert.match(elements.get('startup-feedback').textContent,/test-rejection/);
-assert.equal(audioStopped,0);
+assert.equal(audioStopped,0);assert.equal(vrClicks,0);
 reject=false;click('play-game');
 assert.equal(calls,2);
 assert.deepEqual(snapshot,{...schema.defaults(),'other.enabled':false});
@@ -146,5 +149,5 @@ assert.ok(Math.abs(properties.heightMeters-1.7526)<1e-12);
 assert.deepEqual(Object.keys(properties),['heightMeters']);
 assert.deepEqual(scenario,{date:'1991-08-17',time:'09:00'});
 assert.equal(elements.get('startup-menu').hidden,true);
-click('play-game');assert.equal(calls,2);assert.equal(audioStopped,1);
+click('play-game');assert.equal(calls,2);assert.equal(audioStopped,1);assert.equal(vrClicks,1);
 console.log('Sandbox reset interactions passed.');
