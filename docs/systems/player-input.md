@@ -22,3 +22,19 @@ Owner accepted the sixth diagnostic iteration (#10; prototype PR #19, commit `24
 Owner physically accepted the last diagnostic revision; supplied recording contained 2,710 callbacks, 37.389 seconds of active swing, 152.600 m applied travel and 9.237 m/s peak output; tuned and applied travel agreed within floating-point error. No confirmed waist/quiet braking frames occurred in this recording, so it does not independently verify that heuristic. Retest integrated main for device comfort and lifecycle behavior.
 
 The exact tuning is pilot behavior, not a permanent shared invariant. Later strafing, reverse movement, contradictory input policy, sensitivity, gait/head bob and grounded locomotion in [#20](https://github.com/5083-Studios/project-deadworld/issues/20) are backlog only; each needs separate scope/approval. Verify tracking loss, reset, stereo, manual calibration and coexistence with stick input on Quest; #10/#14 report evidence and unresolved limitations. Integrated-main browser/headset validation remains outstanding; see the integration PR for automated verification.
+
+
+### Sandbox input calibration (owner-approved, 2026-12-07; #28)
+
+Input owns the four option definitions and movement effects in `src/input/forward-swing.js`; module authors may register their own definitions in the existing sandbox registry without requesting separate UI permission (owner clarification). Default 100% / 10 m/s preserves the accepted pilot. `createForwardSwing(configuration)` accepts a fixed snapshot or read-only configuration reader; world passes the existing `gate.getConfiguration` reader. Replacement immutable snapshots take effect on the next sample, without clearing tracking/stroke history. Missing fields use defaults for standalone/legacy test consumers; finalized game configuration is validated by the full sandbox schema. Invalid provided values throw RangeError.
+
+| ID | Range / step | Default | Effect |
+|---|---|---|---|
+| input.run_response | 80–120%, 5% | 100% | Multiply measured stroke amplitude in the gain curve by response/100. |
+| input.sprint_speed | 7–12 m/s, 0.5 m/s | 10 m/s | Bound target, internal speed and integrated output immediately. |
+| input.smoothness | 85–140%, 5% | 100% | Scale filter time constants and unconfirmed fade duration; retain existing momentum when edited. |
+| input.stop_response | 75–125%, 5% | 100% | Divide quiet/waist confirmation and braking times by response/100; confirmed stop still overrides smoothness. |
+
+These are provisional input calibration limits, not character capability or height rules. At 140% smoothing the maximum unconfirmed fade is 1.68 s; confirmed-stop braking remains separate. Owner approved live debug edits specifically for these four fields under ADR-004. Runtime owns authorization and finalized snapshot replacement; UI owns in-game editing. At this revision there is no such write operation or editor; #28 tracks both. No production live mutation or save contract introduced.
+
+Verification: existing and added forward-swing regressions passed in a JS isolate against fetched source (including live gain/cap/fade/quiet-braking changes, invalid values, tracking continuity and reset). Native Node, full HTTP browser and Quest tests not run. Scope: input detector, input registry entry, input detector construction, focused regression and this specification; ADR-004, F-01/F-03/F-06, R-02/R-03/R-12. Context: contributor guide, registry/input role, architecture and sandbox/startup/player-input contracts, #28, main, startup gate, detector and relevant world call sites, registry and tests; no unrelated refactoring.
