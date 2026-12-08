@@ -83,7 +83,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
   }
   let xrPerformance=null, desktopPerformance=null, xrSkippedFrames=0;
   const pressed = new Set();
-  const forwardSwing = createForwardSwing();
+  const forwardSwing = createForwardSwing(gate.getConfiguration);
   const eyeCalibration = createEyeHeightCalibration();
   const recenterGesture = createRecenterGesture();
   let referenceSpaceType=null, xrSessionNumber=0, calibrationNumber=0;
