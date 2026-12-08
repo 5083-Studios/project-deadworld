@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import { createForwardSwing } from '../src/input/forward-swing.js';
 
 function runForwardSwingTests(create,assert) {
-  const space = {}, left = {handedness:'left',gripSpace:{},gamepad:{mapping:'xr-standard',buttons:[{},{},{},{touched:true,pressed:false}],axes:[0,0,0,0]}};
-  const right = {handedness:'right',gripSpace:{},gamepad:{mapping:'xr-standard',buttons:[{},{},{},{touched:false,pressed:false}],axes:[0,0,0,0]}};
+  const space = {}, left = {handedness:'left',gripSpace:{},targetRaySpace:{},gamepad:{mapping:'xr-standard',buttons:[{},{},{},{touched:true,pressed:false}],axes:[0,0,0,0]}};
+  const right = {handedness:'right',gripSpace:{},targetRaySpace:{},gamepad:{mapping:'xr-standard',buttons:[{},{},{},{touched:false,pressed:false}],axes:[0,0,0,0]}};
   let headX=0,headZ=0,headYaw=0,l=0,r=0,side=0,missing=false,emulated=false;
   const frame={session:{visibilityState:'visible',inputSources:[left,right]},getPose(grip){
     if(missing&&grip===left.gripSpace)return null;
-    return {emulatedPosition:emulated,transform:{position:{x:headX+side,z:headZ+(grip===left.gripSpace?l:r)}}};
+    return {emulatedPosition:emulated,transform:{matrix:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],position:{x:headX+side,z:headZ+(grip===left.gripSpace?l:r)}}};
   }};
   const detector=create();
   let diag={};
@@ -22,7 +22,7 @@ function runForwardSwingTests(create,assert) {
   right.gamepad.buttons[3].touched=true;sample(150);
   l=.1;r=-.1;sample(200);check(diag.swingDistanceM,.1,'opposite swings not doubled');
   headX=.1;headZ=.1;sample(250);check(diag.swingDistanceM,0,'head translation alone yields no raw travel');
-  side=.1;sample(300);check(diag.swingDistanceM,.1,'lateral movement yields horizontal travel');
+  side=.1;sample(300);check(diag.swingDistanceM,0,'lateral movement yields no raw travel');
   l+=.001;sample(350);check(diag.swingDistanceM,0,'noise rejection');
   left.gamepad.buttons[3].touched=false;right.gamepad.buttons[3].touched=false;l+=.1;r-=.1;
   const released=sample(400);assert(!released.active,'release gate');check(released.distance,0,'release stop');
@@ -49,8 +49,8 @@ console.log('Forward swing checks passed');
 
 function runLiveConfigurationTests(create,assert) {
   let configuration=null, time=0, z=0, y=-.75;
-  const space={}, left={handedness:'left',gripSpace:{},gamepad:{mapping:'xr-standard',buttons:[{},{},{},{touched:true,pressed:false}],axes:[0,0,0,0]}};
-  const frame={session:{visibilityState:'visible',inputSources:[left]},getPose:()=>({transform:{position:{x:0,y,z}}})};
+  const space={}, left={handedness:'left',gripSpace:{},targetRaySpace:{},gamepad:{mapping:'xr-standard',buttons:[{},{},{},{touched:true,pressed:false}],axes:[0,0,0,0]}};
+  const frame={session:{visibilityState:'visible',inputSources:[left]},getPose:()=>({transform:{matrix:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],position:{x:0,y,z}}})};
   const pose={transform:{matrix:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}};
   const detector=create(()=>configuration);
   const diag={};
@@ -89,45 +89,38 @@ function runLiveConfigurationTests(create,assert) {
 
 runLiveConfigurationTests(createForwardSwing,(condition,label)=>assert.ok(condition,label));
 
-function runDirectionalTests(create,assert){
-  const space={}, hand=(handedness,touched)=>({handedness,gripSpace:{},gamepad:{mapping:'xr-standard',buttons:[{},{},{},{touched,pressed:false}],axes:[0,0,0,0]}});
-  const left=hand('left',true),right=hand('right',false);
-  const positions=new Map([[left.gripSpace,{x:0,y:-.75,z:0}],[right.gripSpace,{x:0,y:-.75,z:0}]]);
-  const gripMatrix=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
-  const frame={session:{visibilityState:'visible',inputSources:[left,right]},getPose:g=>({transform:{position:positions.get(g),matrix:gripMatrix}})};
-  const detector=create();let now=0,yaw=0;const diag={};
-  const sample=()=>detector.sample(frame,space,{transform:{matrix:[1,0,0,0,0,1,0,0,Math.sin(yaw),0,Math.cos(yaw),0,0,0,0,1]}},now+=50,true,diag);
-  const change=(hand,x,z)=>{const p=positions.get(hand.gripSpace);p.x+=x;p.z+=z;};
-  const reset=(two=false)=>{detector.reset();right.gamepad.buttons[3].touched=two;sample();};
-  const near=(a,b)=>Math.abs(a-b)<1e-9;
-  sample();change(left,0,-.1);let a=sample();
-  assert(a.dz<0&&near(a.dx,0),'forward stroke');
-  change(left,0,.1);a=sample();assert(a.dz<0&&near(a.dx,0),'return preserves travel');
-  yaw=Math.PI/2;change(left,0,-.1);a=sample();assert(a.dz<0&&near(a.dx,0),'head turn does not redirect');
-  reset();change(left,.1,0);a=sample();assert(a.dx>0&&near(a.dz,0),'right strafe independent of head');
-  change(left,-.1,0);a=sample();assert(a.dx>0&&near(a.dz,0),'sideways return preserves travel');
-  reset();change(left,-.1,0);a=sample();assert(a.dx<0&&near(a.dz,0),'left strafe');
-  reset();change(left,.07,-.07);a=sample();assert(a.dx>0&&near(a.dx,-a.dz),'diagonal equal components');
-  reset(true);change(left,0,-.1);change(right,0,.1);a=sample();
-  assert(a.dz<0&&near(a.dx,0),'alternating fore/aft arms share forward direction');
-  change(left,0,.1);change(right,0,-.1);a=sample();
-  assert(a.dz<0&&near(a.dx,0),'alternating return phase does not cancel');
-  reset(true);change(left,.1,0);change(right,-.1,0);a=sample();
-  assert(near(a.distance,0)&&diag.opposingCancellation,'opposite lateral forward axes cancel');
-  change(left,-.1,0);change(right,.1,0);a=sample();
-  assert(near(a.distance,0),'opposite lateral return strokes cancel');
-  reset(true);change(left,.1,0);change(right,0,-.1);a=sample();
-  assert(a.dx>0&&near(a.dx,-a.dz),'two perpendicular forward commands average diagonally');
-  reset(true);change(left,.1,0);change(right,-.05,0);a=sample();
-  assert(a.dx>0&&near(a.dz,0),'unequal opposition moves along stronger resultant');
-  reset();change(left,0,-.1);sample();
-  for(let i=0;i<10;i++){change(left,.1,0);a=sample();}
-  assert(a.dx>0&&Math.abs(a.dx)>Math.abs(a.dz)*3,'change swing axis while moving');
-  a=sample();assert(a.dx>0&&Math.abs(a.dx)>Math.abs(a.dz)*3,'no-motion tail retains heading');
-  for(let i=0;i<10;i++)a=sample();
-  assert(near(a.distance,0),'quiet braking stops vector');
-  change(left,.1,0);sample();left.gamepad.buttons[3].touched=false;a=sample();
-  assert(!a.active&&near(a.dx,0)&&near(a.dz,0),'release clears both components');
+function runPointingTests(create,assert){
+  const space={}, make=handedness=>({handedness,gripSpace:{},targetRaySpace:{},gamepad:{mapping:'xr-standard',buttons:[{},{},{},{touched:true,pressed:false}],axes:[0,0,0,0]}});
+  const left=make('left'),right=make('right');
+  const hands=[left,right],data=hands.map(()=>({x:0,y:-.3,z:0,yaw:0,pitch:0,lost:false}));
+  let headYaw=0,time=0;
+  const matrix=(yaw,pitch=0)=>[1,0,0,0,0,1,0,0,-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch),0,0,0,0,1];
+  const frame={session:{visibilityState:'visible',inputSources:hands},getPose(g){
+    const i=hands.findIndex(h=>g===h.gripSpace||g===h.targetRaySpace),p=data[i];
+    if(g===hands[i].targetRaySpace)return p.lost?null:{transform:{matrix:matrix(p.yaw,p.pitch)}};
+    return {transform:{position:p}};
+  }};
+  const detector=create();const diag={};
+  const sample=()=>detector.sample(frame,space,{transform:{matrix:matrix(headYaw)}},time+=50,true,diag);
+  const near=(a,b)=>Math.abs(a-b)<1e-8;
+  const reset=(yaw=0,two=true)=>{detector.reset();right.gamepad.buttons[3].touched=two;for(const p of data){p.yaw=yaw;p.pitch=0;p.lost=false;}sample();};
+  const swing=(dx,dz)=>{data[0].x+=dx;data[0].z+=dz;data[1].x-=dx;data[1].z-=dz;return sample();};
+  reset();let a=swing(0,-.1);assert(a.distance>0&&near(a.heading,0),'normal alternating gait');
+  a=swing(0,.1);assert(a.distance>0&&near(a.heading,0),'return stroke maintains aim');
+  headYaw=Math.PI/2;a=swing(0,-.1);assert(a.distance>0&&near(a.heading,0),'head turn does not steer or change pace axis');
+  reset(Math.PI/2);a=swing(.1,0);assert(a.distance>0&&near(a.heading,Math.PI/2),'sideways pointing strafe');
+  a=swing(-.1,0);assert(a.distance>0&&near(a.heading,Math.PI/2),'sideways alternating return');
+  reset(-Math.PI/2);a=swing(-.1,0);assert(a.distance>0&&near(a.heading,-Math.PI/2),'left pointing');
+  reset(Math.PI/4);a=swing(.07,-.07);assert(a.distance>0&&near(a.heading,Math.PI/4),'diagonal pointing');
+  data[0].pitch=data[1].pitch=Math.PI/2;a=swing(-.07,.07);assert(a.distance>0&&near(a.heading,Math.PI/4),'vertical ray retains last reliable yaw');
+  reset(0);data[1].yaw=Math.PI; a=swing(0,-.1);assert(a.distance===0&&a.heading===null,'opposite rays cancel');
+  reset(0);data[0].yaw=data[1].yaw=Math.PI/2;for(let i=0;i<20;i++)a=swing(i%2?.1:-.1,0);
+  assert(a.distance>0&&Math.abs(a.heading-Math.PI/2)<.02,'steers smoothly while swinging');
+  const before=a.heading;data[0].yaw=data[1].yaw=0;a=sample();assert(near(a.heading,before),'stationary fade holds last heading');
+  for(let i=0;i<12;i++)a=sample();assert(a.distance===0,'quiet stop preserved');
+  reset(0,false);a=swing(0,-.1);assert(a.distance>0,'one hand works');
+  data[0].lost=true;a=swing(0,.1);assert(a.distance===0&&a.heading===null,'aim tracking loss cancels');
+  data[0].lost=false;a=sample();assert(a.distance===0,'reacquisition baseline');
 }
-runDirectionalTests(createForwardSwing,(condition,label)=>assert.ok(condition,label));
-console.log('Directional swing checks passed');
+runPointingTests(createForwardSwing,(condition,label)=>assert.ok(condition,label));
+console.log('Controller pointing checks passed');
