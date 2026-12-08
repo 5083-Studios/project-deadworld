@@ -10,7 +10,7 @@ From the repository root, run `python -m http.server 8000` and open http://local
 
 ## Test the verified release launcher (issue #7)
 
-On Windows, double-click `init_server.bat` from a clean committed checkout with Node.js, Git and Python installed. It builds a fresh sibling release directory (keeping previous builds), starts the local server on port 8000, and opens your default browser after the server binds successfully. Close the server window or press Ctrl+C to stop it. Old generated sibling directories may be deleted manually when no longer needed.
+On Windows, double-click `init_server.bat` from a clean committed checkout with Node.js, Git and Python installed. It builds a fresh sibling release directory (keeping previous builds), starts the local server on port 8000, and opens your default browser after the server binds successfully. The launcher opens a dedicated Python console; press Ctrl+C (either Ctrl key) or close that window to stop it without the Windows batch termination confirmation. Old generated sibling directories may be deleted manually when no longer needed.
 
 Both Windows batch files first present four XR performance presets: 1 = full/default resolution (baseline), 2 = 80% resolution, 3 = 70% resolution, 4 = 80% resolution plus maximum supported fixed foveation. All four enable desktop/XR performance logging via `xrPerf=1`. The selected URL is printed and opened automatically. Exiting XR attempts to download a local performance JSON; desktop-only tests can export through the developer console. See [XR performance experiments](docs/systems/xr-performance.md#phase-2-collecting-and-exporting-test-evidence) for the exact export command and owner headset test procedure.
 
