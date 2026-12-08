@@ -156,9 +156,13 @@ console.log('Sandbox reset interactions passed.');
 elements.clear();
 Object.defineProperty(globalThis,'location',{value:{pathname:'/releases/'+'a'.repeat(64)+'/index.html'},configurable:true});
 try {
-  initializeStartupMenu({schema,runtime:{isStarted:()=>false,isDebugEnabled:()=>false}});
+  let releaseStarted=false;
+  elements.set('enter',new Element('button'));elements.get('enter').click=()=>{};
+  initializeStartupMenu({schema,runtime:{startGame(){releaseStarted=true;return {ok:true};},isStarted:()=>releaseStarted,isDebugEnabled:()=>false}});
   assert.equal(elements.get('startup-ready').hidden,true);
   assert.equal(elements.get('startup-menu').hidden,false);
   assert.equal(elements.get('startup-menu').inert,false);
   assert.equal(audioCreated,2);assert.equal(audioPlays,2);
+  for(const id of ['start-game','next-scenario','next-options','play-game'])elements.get(id).onclick();
+  assert.equal(releaseStarted,true);assert.equal(audioStopped,2);
 } finally {delete globalThis.location;}
