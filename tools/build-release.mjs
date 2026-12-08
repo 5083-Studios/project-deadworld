@@ -16,7 +16,8 @@ const requiredAssets=[
   'assets/catalogs/stars.bin','assets/catalogs/catalog-license.txt',
   'assets/soil/soil-global.bin.gz','assets/soil/soil-global.json','assets/soil/LICENSE.md',
   'assets/textures/soil.jpg','assets/terrain/global-v2/index-v1.json',
-  'src/world-data/soil-pilot-LICENSE.md','assets/ui/main-menu.svg'
+  'src/world-data/soil-pilot-LICENSE.md','assets/ui/main-menu.svg',
+  'assets/audio/menu-theme.mp3','assets/audio/LICENSE.md'
 ];
 const tilePrefix='assets/terrain/global-v2/';
 
