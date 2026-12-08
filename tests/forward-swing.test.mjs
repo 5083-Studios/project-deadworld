@@ -46,3 +46,45 @@ function runForwardSwingTests(create,assert) {
 
 runForwardSwingTests(createForwardSwing,(condition,label)=>assert.ok(condition,label));
 console.log('Forward swing checks passed');
+
+function runLiveConfigurationTests(create,assert) {
+  let configuration=null, time=0, z=0, y=-.75;
+  const space={}, left={handedness:'left',gripSpace:{},gamepad:{mapping:'xr-standard',buttons:[{},{},{},{touched:true,pressed:false}],axes:[0,0,0,0]}};
+  const frame={session:{visibilityState:'visible',inputSources:[left]},getPose:()=>({transform:{position:{x:0,y,z}}})};
+  const pose={transform:{matrix:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}};
+  const detector=create(()=>configuration);
+  const diag={};
+  const sample=(delta=0,ms=20)=>{z+=delta;time+=ms;return detector.sample(frame,space,pose,time,true,diag);};
+  const update=patch=>configuration=Object.freeze({...configuration,...patch});
+  sample();
+  for(let i=0;i<12;i++)sample(.04);
+  const oldGain=diag.gain;
+  update({'input.run_response':120});
+  assert(sample(.04).distance>0,'live edit retains tracking history');
+  assert(diag.gain>oldGain,'higher response increases gain');
+  update({'input.sprint_speed':7});
+  for(let i=0;i<30;i++){
+    assert(sample(i%20<10?.06:-.06).distance<=7*.02+1e-9,'live sprint cap');
+    assert(diag.outputSpeedMps<=7+1e-9,'live internal velocity cap');
+  }
+  update({'input.smoothness':140});
+  sample(.06);
+  assert(diag.fadeMs>1000,'upper smoothness increases swing fade');
+  update({'input.smoothness':85});
+  sample(.06);
+  assert(diag.fadeMs<=1020+1e-9,'lower smoothness bounds swing fade');
+  // Quiet hands outside the waist still engage confirmed braking.
+  y=-.3;sample();
+  update({'input.stop_response':125});
+  for(let i=0;i<6;i++)sample();
+  assert(diag.quietBraking,'higher stopping response engages after 112 ms');
+  update({'input.smoothness':80});
+  let rejected=false;
+  try{sample();}catch(error){rejected=error instanceof RangeError;}
+  assert(rejected,'invalid live smoothness rejected');
+  update({'input.smoothness':100});
+  detector.reset();
+  assert(sample().distance===0,'reset clears motion after live edits');
+}
+
+runLiveConfigurationTests(createForwardSwing,(condition,label)=>assert.ok(condition,label));
