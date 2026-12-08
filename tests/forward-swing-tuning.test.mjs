@@ -14,33 +14,57 @@ function runTuningTests(assert,createForwardSwing){
   function begin(){d.reset();z=0;left.gamepad.buttons[3].touched=true;left.gamepad.buttons[3].pressed=false;
     left.gamepad.axes[2]=0;missing=false;emulated=false;frame.session.visibilityState='visible';frame.session.inputSources=[left];sample(0);}
   begin();z=.05;let a=sample(50);
-  close(a.distance,.075,'1.5x normal walk');
   close(a.swingDistanceM,.05,'raw diagnostic stays raw');
-  close(a.gain,1.5,'walking gain');
-  close(a.fadeMs,100,'walking fade');
-  let b=sample(100),c=sample(150);
-  close(b.distance,.05625,'first 50 ms tail');
-  close(c.distance,.01875,'second 50 ms tail');
-  close(sample(200).distance,0,'walk tail ends');
-  close(b.distance+c.distance,.075,'bounded linear tail integral');
-  begin();z=.05;sample(50);let tail=0;
-  for(let t=60;t<=150;t+=10)tail+=sample(t).distance;
-  close(tail,.075,'tail frame-rate independent');
-  begin();for(let i=1;i<=9;i++){z=i*.1;a=sample(i*50);}
+  close(a.gain,2+1.5*(.05/.9)**2,'quadratic gain from first movement');
+  assert.ok(a.distance>0 && a.distance<a.targetSpeedMps*.05,'smooth acceleration');
+  const initial=a.outputSpeedMps, duration=a.fadeMs/1000;
+  let tail=0, last=initial;
+  for(let t=100;t<=550;t+=50){
+    const b=sample(t);tail+=b.distance;
+    assert.ok(b.outputSpeedMps<=last+1e-9,'monotonic stop');last=b.outputSpeedMps;
+  }
+  close(tail,initial*duration/2,'bounded linear stop integral');
+  close(last,0,'exact stop');
+  begin();z=.05;a=sample(50);tail=0;
+  for(let t=60;t<=550;t+=10)tail+=sample(t).distance;
+  close(tail,initial*duration/2,'stop frame-rate independent');
+  // Equal raw speed, three increasing amplitudes; quadratic bonus.
+  begin();let gains=[];
+  for(let i=1;i<=9;i++){z=i*.1;a=sample(i*50);if(i%3===0)gains.push(a.gain);}
+  close(gains[0],2+1.5/9,'short stroke gain');
+  close(gains[1],2+1.5*4/9,'medium stroke gain');
+  close(gains[2],3.5,'max stroke gain');
+  assert.ok(gains[2]-gains[1]>gains[1]-gains[0],'increasing marginal stride gain');
+  close(a.fadeMs,450,'wide stroke longer fade');
   close(a.strokeAmplitudeM,.9,'wide stroke detected');
-  close(a.gain,2.1,'wide stroke run gain');
-  close(a.fadeMs,200,'running fade');
-  close(a.distance,.21,'longer stride at equal instantaneous speed');
-  z=.8;b=sample(500);close(b.gain,2.1,'run persists through reversal');
-  tail=0;for(let t=550;t<=700;t+=50)tail+=sample(t).distance;
-  close(tail,.42,'longer run tail');
-  close(sample(750).distance,0,'run stops');
-  z=.75;a=sample(800);close(a.gain,1.5,'return to walking after idle');
-  begin();for(let i=1;i<=7;i++){z=i*.1;a=sample(i*50);}
-  close(a.gain,1.7,'smooth intermediate stride gain');
-  close(a.fadeMs,100+100/3,'smooth intermediate fade');
-  begin();z=.05;sample(50);z=.1;a=sample(100);
-  close(a.distance,.075,'constant input no extra tail');
+  for(let i=10;i<=14;i++){z=i*.1;a=sample(i*50);}
+  close(a.gain,3.5,'gain capped beyond maximum stroke');
+  close(a.targetSpeedMps,5,'hard speed cap');
+  assert.ok(a.outputSpeedMps<=5,'smoothed speed bounded');
+  z=1.3;a=sample(750);close(a.gain,3.5,'gain retained on reversal');
+  // Sustained rhythmic swing: no stop at reversal and cadence still matters.
+  function rhythm(amplitude,period){
+    begin();let speeds=[],distance=0;
+    for(let t=10;t<=6000;t+=10){
+      z=amplitude/2*(1-Math.cos(2*Math.PI*t/period));
+      const b=sample(t);
+      if(t>2000){speeds.push(b.outputSpeedMps);distance+=b.distance;}
+    }
+    return {min:Math.min(...speeds),max:Math.max(...speeds),distance};
+  }
+  const normal=rhythm(.4,1100),faster=rhythm(.4,700),wider=rhythm(.65,1100);
+  assert.ok(normal.min>.15,'normal swing keeps moving through reversal');
+  assert.ok(faster.distance>normal.distance,'higher cadence increases travel');
+  assert.ok(wider.distance/normal.distance>.65/.4,'wider swing adds nonlinear stride bonus');
+  assert.ok(normal.max<5&&faster.max<=5&&wider.max<=5,'rhythm speed cap');
+  // Independent of sample partition for constant input and fixed gain (at cap).
+  function steady(step){
+    begin();for(let i=1;i<=10;i++){z=i*.1;sample(i*50);}
+    let distance=0;
+    for(let t=500+step;t<=1000;t+=step){z=1+(t-500)*.002;distance+=sample(t).distance;}
+    return distance;
+  }
+  close(steady(10),steady(50),'constant-input integration independent of frame partition');
   for(const [label,interrupt] of [
     ['thumb release',()=>{left.gamepad.buttons[3].touched=false;}],
     ['click',()=>{left.gamepad.buttons[3].pressed=true;}],
