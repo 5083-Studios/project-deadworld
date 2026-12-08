@@ -135,6 +135,37 @@ function runPointingTests(create,assert){
   data[0].pitch=Math.acos(.50);data[0].yaw=-.7;
   data[1].yaw=0;data[1].pitch=0;
   a=swing(0,-.1);assert(diag.hands[0].aimWeight<diag.hands[1].aimWeight,'steeper fresh ray weighted less');
+  // Full-range sprint: one returning wrist stays off-axis longer than the
+  // old persistence threshold, even while its ray remains reasonably flat.
+  for(const side of [0,1]){
+    reset(0);let travel=0;
+    for(let i=0;i<48;i++)a=swing(0,i%16<8?-.1:.1);
+    assert(diag.sprintGuard&&diag.outputSpeedMps>6,'wide sprint guard engaged');
+    data[side].yaw=(side===0?-1:1)*Math.PI/3;
+    data[side].pitch=Math.acos(.8);
+    for(let i=0;i<16;i++){
+      a=swing(0,i%16<8?-.1:.1);travel+=a.distance;
+      assert(Math.abs(a.heading)<.01,'sustained one-wrist deviation cannot steer wide sprint');
+      assert(!diag.sprintTurnSupported,'bilateral evidence absent');
+    }
+    assert(travel>4,'guard does not stop sprint pace');
+    data[side].pitch=Math.acos(.2);data[1-side].yaw=.6;
+    for(let i=0;i<8;i++){
+      a=swing(0,i%16<8?-.1:.1);
+      assert(Math.abs(a.heading)<.01,'one fresh ray cannot redirect two-hand sprint');
+    }
+    // Both hands intentionally turn together. The longer confirmation must
+    // still allow actual changes of direction without releasing the controls.
+    data[0].pitch=data[1].pitch=0;data[0].yaw=data[1].yaw=.65;
+    for(let i=0;i<24;i++)a=swing(0,i%16<8?-.1:.1);
+    assert(a.heading>.35&&a.distance>0,'sustained bilateral sprint turn remains possible');
+  }
+  reset(0,false);
+  for(let i=0;i<48;i++)a=swing(0,i%16<8?-.1:.1);
+  assert(diag.sprintGuard,'one-hand wide sprint guard engaged');
+  data[0].yaw=.65;
+  for(let i=0;i<24;i++)a=swing(0,i%16<8?-.1:.1);
+  assert(a.heading>.35&&a.distance>0,'one-hand sustained sprint turn remains possible');
   // Mirror physical strokes at equal cadence, even if the pointing angle
   // differs from body-side by the same amount in either direction.
   const lateralRun=sign=>{
