@@ -36,8 +36,13 @@ export function createForwardSwing(configuration) {
   let velocity=0, stopRate=0, fadeDuration=minFade;
   // Tracking-space yaw: zero is -Z, positive turns toward +X.
   let heading=null, gaitForward=null, turnSign=0, turnAge=0, turning=false;
+  let sprintGuard=false, turnCandidate=null;
   const aimMinHorizontal=.45, aimMinAgreement=.25, lateralScale=1.5;
-  function clearSteering(){heading=null;gaitForward=null;turnSign=0;turnAge=0;turning=false;}
+  const sprintEnter=6, sprintExit=5.3, sprintStroke=.60, sprintHold=.38;
+  const sprintAgreement=25*Math.PI/180, sprintCandidateTolerance=12*Math.PI/180;
+  const angleDelta=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+  function clearTurn(){turnSign=0;turnAge=0;turning=false;turnCandidate=null;}
+  function clearSteering(){heading=null;gaitForward=null;sprintGuard=false;clearTurn();}
   function refreshConfiguration() {
     const snapshot=readConfiguration();
     if(snapshot===lastConfiguration)return;
@@ -92,7 +97,7 @@ export function createForwardSwing(configuration) {
     const next = new Map();
     let active = false, distance = 0, count = 0, amplitude=0, discontinuity=!continuous;
     let selected=null, restedCount=0, quietCount=0, stoppedCount=0;
-    let aimX=0,aimZ=0,aimWeight=0,aimCount=0,armsMoving=false;
+    let aimX=0,aimZ=0,aimWeight=0,aimCount=0,armsMoving=false,priorAmplitude=0;
     // Read grip position for gait and target ray for pointing; neither uses head yaw.
     if(!continuous)clearSteering();
     for (const source of frame.session.inputSources) {
@@ -126,13 +131,14 @@ export function createForwardSwing(configuration) {
       const ax=horizontalAim>=aimMinHorizontal?-ray[8]/horizontalAim:null;
       const az=horizontalAim>=aimMinHorizontal?-ray[10]/horizontalAim:null;
       const confidence=ax===null?0:horizontalAim**2;
-      const current={x:p.x-hx,y,z:p.z-hz,sign:0,stroke:0,completed:0,idle:0,restIdle:0,quietIdle:0,lateralEnergy:0,foreEnergy:0};
+      const current={x:p.x-hx,y,z:p.z-hz,ax,az,sign:0,stroke:0,completed:0,idle:0,restIdle:0,quietIdle:0,lateralEnergy:0,foreEnergy:0};
       if(hand){hand.status='tracked';hand.ray=[-ray[8],-ray[9],-ray[10]];hand.horizontalAim=horizontalAim;hand.aimHeld=false;hand.aimExcluded=ax===null;hand.aimWeight=confidence;hand.aimHeadingRad=ax===null?null:Math.atan2(ax,-az);}
       if(prior && Math.hypot(current.x-prior.x,current.z-prior.z)>maxSpeed*dt){
         if(hand)hand.status='tracking-jump';
         discontinuity=true;next.set(source,current);continue;
       }
       next.set(source,current);
+      if(prior)priorAmplitude=Math.max(priorAmplitude,prior.stroke,prior.completed);
       if(confidence>0){aimX+=ax*confidence;aimZ+=az*confidence;aimWeight+=confidence;aimCount++;}
       if(prior && Math.hypot(current.x-prior.x,current.z-prior.z)>=noiseSpeed*dt)armsMoving=true;
     }
@@ -140,6 +146,13 @@ export function createForwardSwing(configuration) {
     // suppress locomotion rather than normalize a tiny resultant.
     for(const source of previous.keys())if(!next.has(source))discontinuity=true;
     if(discontinuity)clearSteering();
+    // Hysteresis keeps the safeguard engaged through ordinary sprint reversals.
+    const wasGuarded=sprintGuard;
+    if(!discontinuity){
+      if(sprintGuard && velocity<sprintExit)sprintGuard=false;
+      else if(!sprintGuard && velocity>=sprintEnter && priorAmplitude>=sprintStroke)sprintGuard=true;
+    }
+    if(wasGuarded!==sprintGuard)clearTurn();
     const agreement=aimWeight>0?Math.hypot(aimX,aimZ)/aimWeight:0;
     const freshAim=aimCount>0 && agreement>=aimMinAgreement;
     // While both tracked rays are steep, retain the shared travel heading,
@@ -149,30 +162,51 @@ export function createForwardSwing(configuration) {
     const desired=freshAim?Math.atan2(aimX,-aimZ):null;
     const speedBlend=Math.min(1,velocity/6);
     const deadband=(4+5*speedBlend)*Math.PI/180;
-    const turnHold=.10+.14*speedBlend;
+    const turnHold=sprintGuard?sprintHold:.10+.14*speedBlend;
     const turnSmoothing=.18+.12*speedBlend;
+    // At wide-swing sprint pace, a two-hand turn needs fresh bilateral
+    // evidence; a single yaw outlier or a steep return ray cannot steer.
+    // A true one-hand gait still steers with the longer candidate dwell.
+    let sprintTurnSupported=true;
+    if(sprintGuard&&heading!==null&&next.size>1&&freshAim){
+      const delta=angleDelta(desired,heading);
+      const threshold=turning?2*Math.PI/180:deadband;
+      sprintTurnSupported=aimCount===next.size;
+      for(const hand of next.values()){
+        if(hand.ax===null){sprintTurnSupported=false;break;}
+        const handYaw=Math.atan2(hand.ax,-hand.az);
+        const handDelta=angleDelta(handYaw,heading);
+        if(Math.sign(handDelta)!==Math.sign(delta)||Math.abs(handDelta)<=threshold||
+           Math.abs(angleDelta(handYaw,desired))>sprintAgreement/2){
+          sprintTurnSupported=false;break;
+        }
+      }
+    }
     if(freshAim){
       if(gaitForward===null&&headValid)gaitForward=Math.atan2(fx,-fz);
       if(heading===null)heading=desired;
-      else if(armsMoving){
-        const delta=Math.atan2(Math.sin(desired-heading),Math.cos(desired-heading));
+      else if(armsMoving && sprintTurnSupported){
+        const delta=angleDelta(desired,heading);
         const sign=Math.sign(delta);
         // Fast return-stroke wrist excursions must not change the heading.
         // A deliberate turn persists on one side of the current heading.
-        if(turning && (sign!==turnSign || Math.abs(delta)<2*Math.PI/180)){
-          turning=false;turnSign=0;turnAge=0;
-        }
+        if(turning && (sign!==turnSign || Math.abs(delta)<2*Math.PI/180))clearTurn();
         if(!turning){
-          if(Math.abs(delta)<=deadband){turnSign=0;turnAge=0;}
+          if(Math.abs(delta)<=deadband)clearTurn();
           else{
-            if(sign!==turnSign){turnSign=sign;turnAge=0;}
+            // A candidate must remain near the same absolute pointing yaw,
+            // not merely on the same side, during a high-speed turn dwell.
+            if(sign!==turnSign || (sprintGuard&&turnCandidate!==null&&
+                Math.abs(angleDelta(desired,turnCandidate))>sprintCandidateTolerance)){
+              clearTurn();turnSign=sign;turnCandidate=desired;
+            }
             turnAge+=dt;
             if(turnAge>=turnHold)turning=true;
           }
         }
         if(turning)heading+=delta*(-Math.expm1(-dt/turnSmoothing));
-      }else{turnSign=0;turnAge=0;turning=false;}
-    }else if(heldHeading){turnSign=0;turnAge=0;turning=false;}
+      }else clearTurn();
+    }else if(heldHeading)clearTurn();
     else clearSteering();
     // Classify physical stroke energy, not steering angle, against the initial
     // body-forward proxy. Squared components make left/right mirror symmetric.
@@ -295,7 +329,7 @@ export function createForwardSwing(configuration) {
       diagnostic.restedContributors=restedCount;diagnostic.fadeMs=fadeDuration*1000;
       diagnostic.targetSpeedMps=target;diagnostic.outputSpeedMps=velocity;
       diagnostic.pointingHeadingRad=result.heading;diagnostic.rawPointingHeadingRad=desired;diagnostic.pointingAgreement=agreement;
-      diagnostic.gaitForwardRad=gaitForward;diagnostic.lateralCompensation=selected?.compensation??1;diagnostic.aimWeight=aimWeight;diagnostic.aimCount=aimCount;diagnostic.heldHeading=heldHeading;diagnostic.turnPendingMs=turnAge*1000;diagnostic.turning=turning;
+      diagnostic.gaitForwardRad=gaitForward;diagnostic.lateralCompensation=selected?.compensation??1;diagnostic.aimWeight=aimWeight;diagnostic.aimCount=aimCount;diagnostic.heldHeading=heldHeading;diagnostic.turnPendingMs=turnAge*1000;diagnostic.turning=turning;diagnostic.sprintGuard=sprintGuard;diagnostic.sprintTurnSupported=sprintTurnSupported;diagnostic.sprintPriorStrokeM=priorAmplitude;diagnostic.turnCandidateRad=turnCandidate;
       diagnostic.headHeadingRad=headValid?Math.atan2(fx,-fz):null;diagnostic.tunedDistanceM=tunedDistance;diagnostic.configuration={response,smoothness,stopResponse,maxTravelSpeed};
     }
     return result;
