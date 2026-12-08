@@ -51,7 +51,8 @@ function validRuntimeSnapshot(snapshot) {
 // The composition root injects the full schema's finalized-snapshot validator.
 export function createStartupGate({
   validateFinalizedConfiguration = snapshot => Object.keys(snapshot).length === 1,
-  defaultStartEpoch = null
+  defaultStartEpoch = null,
+  prepareStart = () => true
 } = {}) {
   const defaultSettings = defaultStartEpoch === null ? null : calendarSettings(defaultStartEpoch);
   let configuration = null, character = null, startSettings = null, starting = false;
@@ -71,6 +72,12 @@ export function createStartupGate({
         nextCharacter = createCharacter(characterProperties);
       } catch {
         return {ok:false, reason:'invalid-character'};
+      }
+      // Prepare runtime resources only after every input has passed validation.
+      try {
+        if(prepareStart() !== true) return {ok:false, reason:'renderer-unavailable'};
+      } catch {
+        return {ok:false, reason:'runtime-unavailable'};
       }
       character = nextCharacter;
       startSettings = nextSettings;

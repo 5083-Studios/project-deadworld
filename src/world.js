@@ -7,9 +7,8 @@ import { standingEyeHeightMeters, createEyeHeightCalibration } from './input/eye
 import { createForwardSwing } from './input/forward-swing.js';
 import { createRecenterGesture, confirmRecenter } from './input/recenter-gesture.js';
 export function createWorld({validateFinalizedConfiguration} = {}) {
-  const rad = Math.PI / 180, radius = 6371000;
-  const walk = 1.4, car = 200 / 3.6;
-  let latitude = 45.5017 * rad, longitude = -73.5673 * rad, east = 0, north = 0;
+  const rad = Math.PI / 180;
+  const latitude = 45.5017 * rad, longitude = -73.5673 * rad;
   // The scenario begins on 1989-01-01, shortly before local sunset.
   const midnight = Date.UTC(1989,0,1);
   const ordinal = 1;
@@ -18,24 +17,54 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   const decl = 0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)-0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
   const sunsetHour = Math.acos(-Math.tan(latitude)*Math.tan(decl));
   const epoch = midnight + (720-4*longitude/rad-eq+4*sunsetHour/rad-18)*60000;
-  const gate = createStartupGate({validateFinalizedConfiguration,defaultStartEpoch:epoch});
+  const xrOptions=readXrPerformanceOptions(globalThis.location?.search);
+  document.getElementById('enter').disabled = true;
+  let active = null, activationFailed = false;
+  const gate = createStartupGate({
+    validateFinalizedConfiguration,defaultStartEpoch:epoch,
+    prepareStart() {
+      if(activationFailed) return false;
+      try {
+        active = createActiveWorld(gate,epoch,decl,latitude,longitude,xrOptions);
+        return active !== null;
+      } finally {
+        // A failed resource initialization requires reload; do not retry partial GPU allocations.
+        activationFailed = active === null;
+      }
+    }
+  });
+  function startGame(finalizedConfiguration,characterProperties,startSettings) {
+    const result = gate.startGame(finalizedConfiguration,characterProperties,startSettings);
+    if(result.ok) active.beginGameplay();
+    return result;
+  }
+  return Object.freeze({startGame,isStarted:gate.isStarted,isDebugEnabled:gate.isDebugEnabled,
+    getConfiguration:gate.getConfiguration,getStartSettings:gate.getStartSettings,
+    getDefaultStartSettings:gate.getDefaultStartSettings,
+    debugTeleport:(...args)=>active?.debugTeleport(...args) ?? false,
+    resetCameraCalibration:()=>active?.resetCameraCalibration() ?? false,
+    ...(xrOptions.enabled?{
+      exportPerformance:()=>active?.exportPerformance() ?? false,
+      performanceSnapshot:()=>active?.performanceSnapshot() ?? null
+    }:{})});
+}
+
+function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOptions) {
+  const rad = Math.PI / 180, radius = 6371000;
+  const walk = 1.4, car = 200 / 3.6;
+  let latitude=initialLatitude, longitude=initialLongitude, east=0, north=0;
   const el = id => document.getElementById(id);
   const canvas = el('world'), enter = el('enter'), status = el('status');
   enter.disabled = true;
-  const gl = canvas.getContext('webgl', {alpha:false, antialias:false, depth:true, stencil:false});
+  let gl, render;
   const show = (node, text) => { if (node && node.textContent !== text) node.textContent = text; };
-  if (!gl) {
-    show(status, 'Desktop preview · VR requires WebGL');
-    enter.disabled = true;
-  }
-  let render;
-  try { render = gl ? createRenderer(gl,gate.getConfiguration) : createFallback(canvas,gate.getConfiguration); }
-  catch (error) {
+  try {
+    gl = canvas.getContext('webgl', {alpha:false, antialias:false, depth:true, stencil:false});
+    if(!gl) show(status, 'Desktop preview · VR requires WebGL');
+    render = gl ? createRenderer(gl,gate.getConfiguration) : createFallback(canvas,gate.getConfiguration);
+  } catch (error) {
     show(status, 'World renderer failed: ' + error.message);
-    return Object.freeze({startGame:()=>({ok:false,reason:'renderer-unavailable'}),
-      isStarted:gate.isStarted,isDebugEnabled:gate.isDebugEnabled,getConfiguration:gate.getConfiguration,
-      getStartSettings:gate.getStartSettings,getDefaultStartSettings:gate.getDefaultStartSettings,
-      debugTeleport:()=>false,resetCameraCalibration:()=>false});
+    return null;
   }
 
   const earthTime = createEarthTime(epoch,gate.isDebugEnabled);
@@ -43,7 +72,6 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   let pitch = -0.06, speed = 0, lastTime = null, session = null, space = null;
   let xrYaw = yaw, signedHeading = yaw, displayTick = -Infinity;
   let desktopRequest = 0, hud;
-  const xrOptions=readXrPerformanceOptions(globalThis.location?.search);
   let xrPerformance=null, desktopPerformance=null, xrSkippedFrames=0;
   const pressed = new Set();
   const forwardSwing = createForwardSwing();
@@ -313,7 +341,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   }
 
   function desktop(time) {
-    if(session) return;
+    if(!gate.isStarted() || session) return;
     const monitor=desktopPerformance&&!document.hidden?desktopPerformance:null;
     if(!monitor){runDesktop(time);return;}
     const start=monitor.begin(),stages={};let rendered=false;
@@ -611,21 +639,16 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
       show(status,'VR session could not start. '+error.message);enter.disabled=false;
     }
   }
-  function startGame(finalizedConfiguration, characterProperties, startSettings) {
-    const result = gate.startGame(finalizedConfiguration, characterProperties, startSettings);
-    if(!result.ok) return result;
-    // Begin at the validated scenario instant; menu time never counts.
+  function beginGameplay() {
+    // Publish validated startup state first; menu and renderer initialization time never count.
     earthTime.begin(performance.now(),gate.getStartSettings().epochMs);
     forwardSwing.reset();
     pressed.clear(); drag=null; lastTime=null; displayTick=-Infinity;
     enter.disabled = !gl;
     startDesktopPerformance();
-    return result;
+    desktopRequest=requestAnimationFrame(desktop);
   }
   enter.addEventListener('click',begin);
-  desktopRequest=requestAnimationFrame(desktop);
-  return Object.freeze({startGame,isStarted:gate.isStarted,isDebugEnabled:gate.isDebugEnabled,
-    getConfiguration:gate.getConfiguration,getStartSettings:gate.getStartSettings,
-    getDefaultStartSettings:gate.getDefaultStartSettings,debugTeleport:teleport,resetCameraCalibration,
+  return Object.freeze({beginGameplay,debugTeleport:teleport,resetCameraCalibration,
     ...(performanceHistory?{exportPerformance,performanceSnapshot}:{})});
 }
