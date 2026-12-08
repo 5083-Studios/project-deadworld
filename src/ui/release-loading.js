@@ -3,7 +3,8 @@ const messages={
   checking:'Checking for the latest game version…',
   downloading:'Downloading game files…',
   verifying:'Verifying game files…',
-  ready:'Game files verified. Preparing Continue screen…',
+  'awaiting-continue':'Game files verified. Ready to play.',
+  ready:'Game files verified. Opening main menu…',
   error:'Unable to load the game.',
   'offline-available':'A verified local version is available. It is not confirmed as the latest.'
 };
@@ -36,7 +37,7 @@ export function releasePresentation(snapshot={}) {
   const {phase,bytesDone,bytesTotal,networkBytesDone,networkBytesTotal,downloadBytesPerSecond}=snapshot;
   const active=['checking','downloading','verifying'].includes(phase);
   const known=valid(bytesDone)&&valid(bytesTotal)&&bytesTotal>0;
-  const percent=known?Math.min(100,Math.floor(bytesDone/bytesTotal*100)):phase==='ready'?100:null;
+  const percent=known?Math.min(100,Math.floor(bytesDone/bytesTotal*100)):['ready','awaiting-continue'].includes(phase)?100:null;
   const transfer=phase==='downloading'&&valid(downloadBytesPerSecond)&&downloadBytesPerSecond>0;
   const eta=transfer&&valid(networkBytesDone)&&valid(networkBytesTotal)&&networkBytesDone<=networkBytesTotal?
     (networkBytesTotal-networkBytesDone)/downloadBytesPerSecond:null;
@@ -48,7 +49,7 @@ export function releasePresentation(snapshot={}) {
     release:typeof snapshot.releaseId==='string'?snapshot.releaseId:'',
     detail:typeof snapshot.message==='string'?snapshot.message:'',
     error:snapshot.reason?(reasons[snapshot.reason]||'An unexpected loading error occurred.'):'',
-    retry:phase==='error'||phase==='offline-available',offline:phase==='offline-available'};
+    retry:phase==='error'||phase==='offline-available',offline:phase==='offline-available',canContinue:phase==='awaiting-continue'};
 }
 // createLauncher receives the snapshot callback and returns runtime commands.
 // Optional telemetry fields are proposed in issue #7; absent values remain unknown.
@@ -70,17 +71,18 @@ export function initializeReleaseLoading({root,createLauncher}) {
   const error=make('p','release-loading-error');error.setAttribute('role','alert');
   const actions=make('div','release-loading-actions');
   const retry=make('button','','Retry'),offline=make('button','','Launch verified local version'),cancel=make('button','','Cancel');
-  for(const button of [retry,offline,cancel])button.type='button';
-  actions.append(retry,offline,cancel);
+  const proceed=make('button','release-loading-continue','CONTINUE');
+  for(const button of [retry,offline,cancel,proceed])button.type='button';
+  actions.append(retry,offline,cancel,proceed);
   panel.append(heading,status,bar,count,speed,eta,version,release,detail,error,actions);
   root.replaceChildren(panel);
-  let disposed=false;
+  let disposed=false,continuing=false;
   function render(snapshot) {
     if(disposed)return;
     const view=releasePresentation(snapshot);
     status.textContent=view.status;
     if(view.percent===null)bar.removeAttribute('value');else bar.value=view.percent;
-    bar.hidden=!view.active&&snapshot.phase!=='ready';
+    bar.hidden=!view.active&&!['ready','awaiting-continue'].includes(snapshot.phase);
     count.textContent=view.verified+(view.percent===null?'':' · '+view.percent+'%');
     count.hidden=bar.hidden;
     speed.textContent='Download speed: '+view.speed;
@@ -90,6 +92,8 @@ export function initializeReleaseLoading({root,createLauncher}) {
     detail.textContent=view.detail;error.textContent=view.error;
     for(const e of [version,release,detail,error])e.hidden=!e.textContent;
     retry.hidden=!view.retry;offline.hidden=!view.offline;cancel.hidden=!view.active;
+    proceed.hidden=!view.canContinue;
+    proceed.disabled=continuing;
   }
   render({phase:'checking'});
   const launcher=createLauncher(render);
@@ -98,6 +102,13 @@ export function initializeReleaseLoading({root,createLauncher}) {
   retry.onclick=()=>invoke(()=>launcher.retry());
   offline.onclick=()=>invoke(()=>launcher.launchOffline());
   cancel.onclick=()=>launcher.cancel();
+  proceed.onclick=async()=>{
+    if(disposed||proceed.hidden||continuing)return;
+    continuing=true;proceed.disabled=true;
+    try {await launcher.continueLaunch();}
+    catch {render({phase:'error',reason:'unavailable'});}
+    finally {continuing=false;proceed.disabled=false;}
+  };
   invoke(()=>launcher.check());
-  return {dispose(){if(disposed)return;disposed=true;launcher.cancel();retry.onclick=offline.onclick=cancel.onclick=null;panel.remove();}};
+  return {dispose(){if(disposed)return;disposed=true;launcher.cancel();retry.onclick=offline.onclick=cancel.onclick=proceed.onclick=null;panel.remove();}};
 }
