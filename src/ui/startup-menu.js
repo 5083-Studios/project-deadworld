@@ -5,6 +5,9 @@ const prefix='deadworld.sandbox.preset.v1:';
 const el=id=>document.getElementById(id);
 export function initializeStartupMenu({schema,runtime}) {
   const menu=el('startup-menu'), home=el('startup-home'), options=el('startup-options');
+  const ready=el('startup-ready'), proceed=el('continue-menu');
+  menu.hidden=true;menu.inert=true;ready.hidden=false;
+  let menuAudio=null;
   const fields=el('sandbox-fields'), feedback=el('startup-feedback'), character=el('startup-character');
   const start=el('start-game'), name=el('preset-name'), saved=el('preset-list'), file=el('preset-file');
   const play=el('play-game'), unit=el('height-unit'), cm=el('height-cm'), ft=el('height-ft'), inch=el('height-in');
@@ -174,6 +177,7 @@ export function initializeStartupMenu({schema,runtime}) {
   const action=fn=>()=>{try{fn();}catch(error){report(error.message||'Preset operation failed.');}};
   apply(schema.defaults());
   start.onclick=()=>{
+    if(!menuAudio)return;
     home.hidden=true;scenario.hidden=false;report('');date.focus();
   };
   el('back-scenario').onclick=()=>{
@@ -232,7 +236,7 @@ export function initializeStartupMenu({schema,runtime}) {
     finally{importing=false;buttons.forEach(button=>button.disabled=false);}
   };
   play.onclick=()=>{
-    if(starting || runtime.isStarted())return;
+    if(!menuAudio || starting || runtime.isStarted())return;
     starting=true;
     try {
       const snapshot=schema.finalize(draft());
@@ -245,7 +249,14 @@ export function initializeStartupMenu({schema,runtime}) {
     } catch(error){report(error.message||'Unable to start.');}
     finally{starting=false;}
   };
-  const menuAudio=initializeMenuAudio({audio:new Audio(),mute:el('mute-menu-music'),volume:el('menu-music-volume'),
-    status:el('menu-music-status'),gestures:document,storage:()=>window.localStorage});
-  start.focus();
+  proceed.disabled=false;
+  proceed.onclick=()=>{
+    if(menuAudio)return;
+    // Keep audio.play() inside this trusted click, in the same document.
+    menuAudio=initializeMenuAudio({audio:new Audio(),mute:el('mute-menu-music'),volume:el('menu-music-volume'),
+      status:el('menu-music-status'),gestures:document,storage:()=>window.localStorage});
+    proceed.disabled=true;proceed.onclick=null;
+    ready.hidden=true;menu.hidden=false;menu.inert=false;start.focus();
+  };
+  proceed.focus();
 }

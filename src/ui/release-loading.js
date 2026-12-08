@@ -3,7 +3,7 @@ const messages={
   checking:'Checking for the latest game version…',
   downloading:'Downloading game files…',
   verifying:'Verifying game files…',
-  ready:'Game ready. Launching…',
+  ready:'Game files verified. Preparing Continue screen…',
   error:'Unable to load the game.',
   'offline-available':'A verified local version is available. It is not confirmed as the latest.'
 };

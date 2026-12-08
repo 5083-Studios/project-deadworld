@@ -16,10 +16,18 @@ const elements=new Map();
 globalThis.document={
   getElementById(id) { if(!elements.has(id))elements.set(id,new Element('div'));return elements.get(id); },
   createElement(tag) { return new Element(tag); },
+  addEventListener(){},removeEventListener(){},
   body:{classList:{remove(){},toggle(){}}}
 };
 globalThis.Option=class { constructor(text,value){this.text=text;this.value=value;} };
 globalThis.window={localStorage:{length:0}};
+let audioCreated=0,audioPlays=0,audioStopped=0;
+globalThis.Audio=class {
+  constructor(){audioCreated++;this.paused=true;this.currentTime=0;this.duration=60;}
+  play(){audioPlays++;this.paused=false;return Promise.resolve();}
+  pause(){audioStopped++;this.paused=true;}
+  removeAttribute(){this.src='';}load(){}addEventListener(){}removeEventListener(){}
+};
 const schema=createSchema([
   {id:'sample',label:'Sample',options:[
     {id:'sample.enabled',label:'Enabled',description:'',type:'boolean',default:false},
@@ -34,6 +42,21 @@ initializeStartupMenu({schema,runtime:{
   startGame(values,character,settings){calls++;if(reject)return {ok:false,reason:'test-rejection'};snapshot=values;properties=character;scenario=settings;started=true;return {ok:true};},
   isStarted:()=>started,isDebugEnabled:()=>false
 }});
+assert.equal(elements.get('startup-menu').hidden,true);
+assert.equal(elements.get('startup-menu').inert,true);
+assert.equal(elements.get('startup-ready').hidden,false);
+assert.equal(audioCreated,0);assert.equal(audioPlays,0);
+elements.get('start-game').onclick();elements.get('play-game').onclick();
+assert.equal(calls,0);
+const continueClick=elements.get('continue-menu').onclick;
+continueClick();
+assert.equal(audioCreated,1);assert.equal(audioPlays,1);
+assert.equal(elements.get('startup-ready').hidden,true);
+assert.equal(elements.get('startup-menu').hidden,false);
+assert.equal(elements.get('startup-menu').inert,false);
+assert.equal(elements.get('continue-menu').disabled,true);
+assert.equal(elements.get('continue-menu').onclick,null);
+continueClick();assert.equal(audioCreated,1);assert.equal(audioPlays,1);assert.equal(calls,0);
 const all=node=>[node,...node.children.flatMap(all)];
 const nodes=all(elements.get('sandbox-fields'));
 const samplePanel=nodes.find(node=>node.id==='sandbox-group-sample');
@@ -115,6 +138,7 @@ click('play-game');assert.equal(calls,0);
 inch.value='9';reject=true;click('play-game');assert.equal(calls,1);
 assert.equal(elements.get('startup-character').hidden,false);
 assert.match(elements.get('startup-feedback').textContent,/test-rejection/);
+assert.equal(audioStopped,0);
 reject=false;click('play-game');
 assert.equal(calls,2);
 assert.deepEqual(snapshot,{...schema.defaults(),'other.enabled':false});
@@ -122,5 +146,5 @@ assert.ok(Math.abs(properties.heightMeters-1.7526)<1e-12);
 assert.deepEqual(Object.keys(properties),['heightMeters']);
 assert.deepEqual(scenario,{date:'1991-08-17',time:'09:00'});
 assert.equal(elements.get('startup-menu').hidden,true);
-click('play-game');assert.equal(calls,2);
+click('play-game');assert.equal(calls,2);assert.equal(audioStopped,1);
 console.log('Sandbox reset interactions passed.');

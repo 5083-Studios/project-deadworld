@@ -15,6 +15,7 @@ assert.equal(view.percent,100);
 assert.equal(view.active,true);
 assert.equal(view.eta,'—');
 assert.equal(releasePresentation({phase:'ready'}).active,false);
+assert.match(releasePresentation({phase:'ready'}).status,/Continue/);
 view=releasePresentation({phase:'offline-available',reason:'network'});
 assert.equal(view.offline,true);
 assert.equal(view.retry,true);
