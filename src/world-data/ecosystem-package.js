@@ -47,7 +47,7 @@ export function decodeEcosystemPackage(geometry, catalog) {
       for(let j=0;j<nr;j++){
         const nv=uint();
         if(nv<4 || (vertices+=nv)>MAX_VERTICES || nv>(geometry.length-offset)/2) fail('invalid vertex count');
-        let x=0,y=0,area=0;
+        let x=0,y=0,area=0,originX=0,originY=0;
         const ring=[];
         for(let k=0;k<nv;k++){
           const ax=x,ay=y;
@@ -55,7 +55,8 @@ export function decodeEcosystemPackage(geometry, catalog) {
           if(Math.abs(x)>180*SCALE || Math.abs(y)>90*SCALE) fail('coordinate out of range');
           if(k && Math.abs(x-ax)>180*SCALE && !(y===ay && Math.abs(y)===90*SCALE)) fail('uncut longitude edge');
           if(k && x===ax && y===ay) fail('duplicate adjacent vertex');
-          if(k) area+=ax*y-x*ay;
+          if(k) area+=(ax-originX)*(y-originY)-(x-originX)*(ay-originY);
+          else {originX=x;originY=y;}
           ring.push([x/SCALE,y/SCALE]);
         }
         if(ring[0][0]!==ring.at(-1)[0] || ring[0][1]!==ring.at(-1)[1] || area===0) fail('open or degenerate ring');
@@ -73,6 +74,7 @@ export function decodeEcosystemPackage(geometry, catalog) {
 // Caller supplies raw uncompressed payloads and manifest from the same package.
 // Digest verification precedes JSON parsing and geometry allocation.
 export async function openEcosystemPackage(manifest, geometry, dictionary, subtle=globalThis.crypto?.subtle) {
+  manifest={...manifest};
   if(manifest?.format!=='ECO1' || manifest.status!=='validated' ||
      manifest.coordinate_scale!==SCALE || manifest.coverage_valid!==true ||
      !subtle) fail('unvalidated package or unavailable SHA-256');
