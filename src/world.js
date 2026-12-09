@@ -550,17 +550,18 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
     const editing=gate.isDebugEnabled() && menuInput(active.inputSources,current[0],current[1],earthTime.now(time));
     center=anchored(raw);
     const heading=Math.hypot(center[8],center[10])>.001 ? Math.atan2(-center[8],center[10]) : signedHeading;
-    let right=0,forward=0;
+    let right=0,forward=0,movementHeading=heading;
     // Sample once per frame in tracking space; convert metres to the existing m/s command.
     const swing=forwardSwing.sample(frame,space,pose,time,!editing && !recenter.active);
     if(swing.active){
-      forward=dt>0 ? swing.distance/dt : 0;
+      // Controller azimuth is relative to XR space; stick retains headset heading.
+      if(swing.heading!==null){forward=dt>0?swing.distance/dt:0;movementHeading=xrYaw+swing.heading;}
     }else if(!editing && !recenter.active)for(const input of active.inputSources) {
       if(input.handedness!=='left'&&input.handedness!=='right')continue;
       const [x,y]=stick(input),gain=input.handedness==='left'?walk:car;
       right+=gain*x;forward+=gain*y;
     }
-    move(right,forward,heading,dt);signedHeading=heading;
+    move(right,forward,movementHeading,dt);signedHeading=heading;
     const date=earthTime.now(time), layer=active.renderState.baseLayer;
     if(!layer)return;
     center=anchored(raw);

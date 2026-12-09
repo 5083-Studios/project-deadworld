@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import { createForwardSwing } from '../src/input/forward-swing.js';
 
 function runTuningTests(assert,createForwardSwing){
-  const space={}, left={handedness:'left',gripSpace:{},gamepad:{mapping:'xr-standard',
+  const space={}, left={handedness:'left',gripSpace:{},targetRaySpace:{},gamepad:{mapping:'xr-standard',
     buttons:[{},{},{},{touched:true,pressed:false}],axes:[0,0,0,0]}};
-  const right={...left,handedness:'right',gripSpace:{},gamepad:{mapping:'xr-standard',
+  const right={...left,handedness:'right',gripSpace:{},targetRaySpace:{},gamepad:{mapping:'xr-standard',
     buttons:[{},{},{},{touched:true,pressed:false}],axes:[0,0,0,0]}};
   let z=0,r=0,y=1.3,ry=1.3,missing=false,emulated=false;
   const pose={transform:{matrix:[1,0,0,0,0,1,0,0,0,0,1,0,0,1.65,0,1]}};
   const frame={session:{visibilityState:'visible',inputSources:[left]},
-    getPose:grip=>missing?null:{emulatedPosition:emulated,transform:{position:{x:0,y:grip===left.gripSpace?y:ry,z:grip===left.gripSpace?z:r}}}};
+    getPose:grip=>missing?null:{emulatedPosition:emulated,transform:{matrix:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],position:{x:0,y:grip===left.gripSpace?y:ry,z:grip===left.gripSpace?z:r}}}};
   const d=createForwardSwing();
   const sample=(time,enabled=true,ref=space)=>{const diag={};const result=d.sample(frame,ref,pose,time,enabled,diag);return {...result,...diag};};
   const close=(a,b,label)=>assert.ok(Math.abs(a-b)<1e-8,label);
