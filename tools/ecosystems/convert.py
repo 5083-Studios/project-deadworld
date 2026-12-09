@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import random
+import sys
 from pathlib import Path
 
 import fiona
@@ -67,6 +68,20 @@ def read_features(features):
     return [catalog[i] for i in ids], geometries, dict(invalid_source_features=invalid, subgrid_components_lost=lost)
 
 
+def require_coverage(catalog, groups, stage):
+    flat = [p for g in groups for p in g]
+    if s.coverage_is_valid(flat):
+        return
+    ids = [m["id"] for m, group in zip(catalog, groups) for _ in group]
+    invalid = s.coverage_invalid_edges(flat)
+    affected = [(id_, edge) for id_, edge in zip(ids, invalid) if not edge.is_empty]
+    examples = [(id_, tuple(round(v, 6) for v in edge.bounds))
+                for id_, edge in affected[:12]]
+    raise ValueError(f"{stage} invalid: {len(affected)} affected polygons; "
+                     f"ecosystem IDs and edge bounds: {examples}; "
+                     f"Shapely {s.__version__}, GEOS {s.geos_version_string}")
+
+
 def make_coverage(catalog, geometries):
     # Node all borders once. Polygonized faces have matching shared edges.
     # Uncovered faces (including source holes and oceans) stay uncovered.
@@ -88,17 +103,26 @@ def make_coverage(catalog, geometries):
         # over generic Rock and Ice (0), then the smaller stable source ID.
         winner = min(matches, key=lambda i: (catalog[i]["id"] == 0, catalog[i]["id"]))
         groups[winner].append(face)
-    result = [parts(s.union_all(g, grid_size=GRID)) for g in groups]
-    if any(not g for g in result):
+    if any(not g for g in groups):
         raise ValueError("Coverage repair lost an ecosystem identity")
+    # Polygonized faces already share exactly noded edges. A second
+    # precision-overlay union can disturb them; dissolve as a coverage instead.
+    require_coverage(catalog, groups, "Polygonized source faces")
+    result = [parts(s.coverage_union_all(g)) for g in groups]
     flat = [p for g in result for p in g]
-    if not s.coverage_is_valid(flat):
-        raise ValueError("Noded coverage invalid; inspect source")
+    retained_faces = not s.coverage_is_valid(flat)
+    if retained_faces:
+        # Keep the verified faces rather than introduce a mismatched shared
+        # edge. Same-ID internal boundaries are invisible to the atlas lookup.
+        result = groups
+        flat = [p for g in result for p in g]
+    require_coverage(catalog, result, "Dissolved source coverage")
     source_union = s.union_all(geometries, grid_size=GRID)
     repaired_union = s.union_all(flat, grid_size=GRID)
     if not source_union.equals(repaired_union):
         raise ValueError("Coverage repair changed source footprint")
-    return result, dict(source_overlap_faces=overlap_faces, source_overlap_area_degrees2=overlap_area)
+    return result, dict(source_overlap_faces=overlap_faces, source_overlap_area_degrees2=overlap_area,
+                        retained_undissolved_faces=retained_faces)
 
 
 def simplify_coverage(groups, tolerance):
@@ -116,8 +140,8 @@ def simplify_coverage(groups, tolerance):
             revised.append(new)
         result.append(revised)
         offset += len(group)
-    if not s.coverage_is_valid([p for g in result for p in g]):
-        raise ValueError("Simplification or quantization broke shared borders")
+    require_coverage([{"id": i} for i in range(len(result))], result,
+                     "Simplified coverage (catalog indices)")
     return result
 
 
@@ -200,8 +224,11 @@ def convert(source, output, tolerance):
         catalog, original, stats = read_features(ds)
     if len(catalog)!=847:
         raise ValueError("Expected all 847 source identities")
+    print(f"Normalized {len(catalog)} ecosystem identities; reconstructing coverage", file=sys.stderr, flush=True)
     groups, repairs = make_coverage(catalog,original)
+    print(f"Coverage valid; simplifying (retained faces: {repairs['retained_undissolved_faces']})", file=sys.stderr, flush=True)
     final = simplify_coverage(groups,tolerance)
+    print("Simplified coverage valid; running geographic sample gate", file=sys.stderr, flush=True)
     sample = compare_samples(original,[s.union_all(g,grid_size=GRID) for g in final])
     if sample["sample_equal"] < 19960 or sample["new_sample_overlaps"]:
         raise ValueError(f"Geographic sample gate failed: {sample}")
@@ -239,6 +266,14 @@ def self_test():
     assert stats["source_overlap_faces"]==1
     assert not s.union_all(groups[0]).contains(s.Point(1.5,1.5))
     assert s.union_all(groups[1]).contains(s.Point(1.5,1.5))
+    # Multiple adjacent faces of one identity must dissolve without
+    # deleting a node on the shared border with another identity.
+    c = [{"id": 0}, {"id": 1}, {"id": 2}]
+    source = [box(0,0,2,2), box(1,1,3,3), box(2,0,4,1)]
+    groups, stats = make_coverage(c, source)
+    require_coverage(c, groups, "Regression coverage")
+    assert not stats["retained_undissolved_faces"]
+    assert [sum(p.area for p in g) for g in groups] == [3,4,2]
     # Actual source feature 134 reaches 180.0000000000001 degrees.
     _, edge, _ = read_features([feature(1, box(179.9, -85, 180.0000000000001, -84.9))])
     assert edge[0].bounds[2] == 180
