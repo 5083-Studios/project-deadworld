@@ -100,7 +100,8 @@ function runPointingTests(create,assert){
     if(g===hands[i].targetRaySpace)return p.lost?null:{transform:{matrix:matrix(p.yaw,p.pitch)}};
     return {transform:{position:p}};
   }};
-  const detector=create();const diag={};
+  let configuration=null;
+  const detector=create(()=>configuration);const diag={};
   const sample=()=>detector.sample(frame,space,{transform:{matrix:matrix(headYaw)}},time+=50,true,diag);
   const near=(a,b)=>Math.abs(a-b)<1e-8;
   const reset=(yaw=0,two=true)=>{detector.reset();right.gamepad.buttons[3].touched=two;for(const p of data){p.yaw=yaw;p.pitch=0;p.lost=false;}sample();};
@@ -175,6 +176,20 @@ function runPointingTests(create,assert){
     return distance;
   };
   assert(near(lateralRun(1),lateralRun(-1)),'mirrored lateral gait pace is identical');
+  headYaw=0;reset(Math.PI/2);a=swing(.1,0);
+  assert(near(diag.lateralCompensation,1.5),'accepted default');
+  configuration=Object.freeze({'input.lateral_compensation':100});a=swing(.1,0);
+  assert(a.distance>0&&near(diag.lateralCompensation,1),'live minimum no extra compensation or reset');
+  configuration=Object.freeze({'input.lateral_compensation':200});a=swing(-.1,0);
+  assert(a.distance>0&&near(diag.lateralCompensation,2),'live maximum compensation');
+  reset(0);a=swing(0,-.1);assert(near(diag.lateralCompensation,1),'forward gait unchanged at maximum');
+  configuration=Object.freeze({'input.lateral_compensation':205});let rejected=false;
+  try{sample();}catch(error){rejected=error instanceof RangeError;}
+  assert(rejected,'out-of-range lateral compensation rejected');
+  configuration=Object.freeze({'input.lateral_compensation':152});rejected=false;
+  try{sample();}catch(error){rejected=error instanceof RangeError;}
+  assert(rejected,'off-step lateral compensation rejected');
+  configuration=null;
   reset(0,false);a=swing(0,-.1);assert(a.distance>0,'one hand works');
   data[0].lost=true;a=swing(0,.1);assert(a.distance===0&&a.heading===null,'aim tracking loss cancels');
   data[0].lost=false;a=sample();assert(a.distance===0,'reacquisition baseline');
