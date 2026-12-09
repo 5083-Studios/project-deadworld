@@ -41,3 +41,21 @@ await assert.rejects(openEcosystemPackage({...manifest,status:'experimental'},v,
 await assert.rejects(openEcosystemPackage({...manifest,geometry_sha256:'0'.repeat(64)},v,dictionary,webcrypto.subtle));
 await assert.rejects(openEcosystemPackage({...manifest,vertices:6},v,dictionary,webcrypto.subtle));
 console.log('ECO1 package checks passed');
+
+if(process.argv[2]){
+  const {readFile}=await import('node:fs/promises');
+  const {join}=await import('node:path');
+  const dir=process.argv[2];
+  const manifest=JSON.parse(await readFile(join(dir,'manifest.json'),'utf8'));
+  const geometry=await readFile(join(dir,'ecosystems.bin'));
+  const dictionary=await readFile(join(dir,'catalog.json'));
+  const atlas=await openEcosystemPackage(manifest,geometry,dictionary,webcrypto.subtle);
+  assert.equal(atlas.regionCount,847);
+  assert.equal(atlas.regionById(0).id,0);
+  for(const lat of [-89.95,-60,-20,0,20,60,89.95]){
+    assert.deepEqual(atlas.lookup(lat,-180),atlas.lookup(lat,180));
+  }
+  assert.equal(atlas.lookup(90,0).status,'unresolved-pole');
+  assert.equal(atlas.lookup(-90,0).status,'unresolved-pole');
+  console.log('Global atlas loaded; manifest and binary checks passed. Source-relative geographic acceptance is separate.');
+}
