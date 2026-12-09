@@ -52,7 +52,10 @@ def read_features(features):
             raise ValueError(f"No polygonal source geometry: {id_}")
         for poly in repaired:
             w, south, e, north = poly.bounds
-            if w < -180 or e > 180 or south < -90 or north > 90:
+            # Source coordinates may exceed the legal range by floating-point noise.
+            # The much coarser ECO1 precision grid snaps those values to the edge.
+            epsilon = 1e-9
+            if w < -180-epsilon or e > 180+epsilon or south < -90-epsilon or north > 90+epsilon:
                 raise ValueError(f"Out-of-range source geometry: {id_}")
             rounded = parts(s.set_precision(poly, GRID))
             lost += not rounded
@@ -236,6 +239,15 @@ def self_test():
     assert stats["source_overlap_faces"]==1
     assert not s.union_all(groups[0]).contains(s.Point(1.5,1.5))
     assert s.union_all(groups[1]).contains(s.Point(1.5,1.5))
+    # Actual source feature 134 reaches 180.0000000000001 degrees.
+    _, edge, _ = read_features([feature(1, box(179.9, -85, 180.0000000000001, -84.9))])
+    assert edge[0].bounds[2] == 180
+    try:
+        read_features([feature(1, box(179.9, -85, 180.001, -84.9))])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Materially out-of-range coordinate accepted")
     print("Synthetic topology and ECO1 conversion checks passed")
 
 
