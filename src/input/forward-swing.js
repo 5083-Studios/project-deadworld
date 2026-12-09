@@ -1,10 +1,11 @@
-// Controller-pointing locomotion experiment (#29), based on the accepted forward gait. World scale stays in metres; gain maps arm travel to stride.
+// Controller-directed arm-swing locomotion (#29), based on the accepted forward gait. World scale stays in metres; gain maps arm travel to stride.
 // Sandbox calibration is player comfort/input mapping, not character physiology.
 export const inputOptionGroup = Object.freeze({
   id:'input', label:'Input', options:Object.freeze([
     {id:'input.run_response',label:'Running responsiveness',type:'slider',default:100,min:80,max:120,step:5,units:'%',description:'Higher values reach running speed with shorter arm swings; lower values require longer swings.'},
     {id:'input.sprint_speed',label:'Maximum sprint speed',type:'slider',default:10,min:7,max:12,step:.5,units:'m/s',description:'Maximum forward arm-swing movement speed; an input ceiling, not a character capability.'},
     {id:'input.smoothness',label:'Movement smoothness',type:'slider',default:100,min:85,max:140,step:5,units:'%',description:'Higher values smooth changes in pace and carry movement through swing reversals.'},
+    {id:'input.lateral_compensation',label:'Sideways movement compensation',type:'slider',default:150,min:100,max:200,step:5,units:'%',description:'Higher values achieve the same pace with shorter sideways arm swings; 100% disables the extra compensation.'},
     {id:'input.stop_response',label:'Stopping responsiveness',type:'slider',default:100,min:75,max:125,step:5,units:'%',description:'Higher values stop more quickly once hands are confirmed still, especially near the waist.'}
   ].map(Object.freeze))
 });
@@ -37,7 +38,8 @@ export function createForwardSwing(configuration) {
   // Tracking-space yaw: zero is -Z, positive turns toward +X.
   let heading=null, gaitForward=null, turnSign=0, turnAge=0, turning=false;
   let sprintGuard=false, turnCandidate=null;
-  const aimMinHorizontal=.45, aimMinAgreement=.25, lateralScale=1.5;
+  const aimMinHorizontal=.45, aimMinAgreement=.25;
+  let lateralScale=1.5;
   const sprintEnter=6, sprintExit=5.3, sprintStroke=.60, sprintHold=.38;
   const sprintAgreement=25*Math.PI/180, sprintCandidateTolerance=12*Math.PI/180;
   const angleDelta=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
@@ -51,11 +53,12 @@ export function createForwardSwing(configuration) {
     const nextSmoothness=optionValue(snapshot,'input.smoothness')/100;
     const nextStopResponse=optionValue(snapshot,'input.stop_response')/100;
     const nextCap=optionValue(snapshot,'input.sprint_speed');
+    const nextLateralScale=optionValue(snapshot,'input.lateral_compensation')/100;
     const fadeRatio=nextSmoothness/smoothness;
     fadeDuration*=fadeRatio;
     if(stopRate>0)stopRate/=fadeRatio;
     response=nextResponse;smoothness=nextSmoothness;stopResponse=nextStopResponse;
-    maxTravelSpeed=nextCap;
+    maxTravelSpeed=nextCap;lateralScale=nextLateralScale;
     velocity=Math.min(velocity,maxTravelSpeed);
     minSmoothing=.20*smoothness;maxSmoothing=.28*smoothness;
     minFade=.28*smoothness;maxFade=1.20*smoothness;
@@ -72,7 +75,7 @@ export function createForwardSwing(configuration) {
     lastTime = null;
     lastSpace = null;
   }
-  // Optional synchronous test observation only; no recording.
+  // Optional synchronous regression-test observation; runtime never supplies it.
   function sample(frame, space, viewerPose, time, enabled = true, diagnostic = null) {
     refreshConfiguration();
     const stopped = {active:false, distance:0, heading:null};
@@ -104,14 +107,13 @@ export function createForwardSwing(configuration) {
       if (source.handedness !== 'left' && source.handedness !== 'right') continue;
       const pad = source.gamepad, thumb = pad?.buttons?.[3], axes = pad?.axes;
       // xr-standard: buttons[3] and axes[2:4] identify the thumbstick.
-      const hand=diagnostic?{hand:source.handedness,touched:thumb?.touched===true,pressed:thumb?.pressed===true,axes:axes?[axes[2]??null,axes[3]??null]:null,status:'inactive'}:null;
+      const hand=diagnostic?{hand:source.handedness}:null;
       if(hand)diagnostic.hands.push(hand);
       if (pad?.mapping !== 'xr-standard' || thumb?.touched !== true ||
           thumb.pressed || !axes || axes.length < 4 ||
           !Number.isFinite(axes[2]) || !Number.isFinite(axes[3]) ||
           Math.hypot(axes[2],axes[3]) > neutral) continue;
       active = true;
-      if(hand)hand.status='missing-grip';
       if (!source.gripSpace) continue;
       const pose = frame.getPose(source.gripSpace,space);
       const p = pose?.transform?.position;
@@ -120,7 +122,6 @@ export function createForwardSwing(configuration) {
       }
       const y=Number.isFinite(p.y)&&Number.isFinite(hy)?p.y-hy:null;
       // WebXR targetRaySpace -Z is the actual pointing ray (not the grip axis).
-      if(hand){hand.status='missing-aim';hand.gripRelativeM=[p.x-hx,y,p.z-hz];}
       const aimPose=source.targetRaySpace?frame.getPose(source.targetRaySpace,space):null;
       const ray=aimPose?.transform?.matrix;
       if(!ray || aimPose.emulatedPosition || !Number.isFinite(ray[8]) || !Number.isFinite(ray[10]))continue;
@@ -132,9 +133,8 @@ export function createForwardSwing(configuration) {
       const az=horizontalAim>=aimMinHorizontal?-ray[10]/horizontalAim:null;
       const confidence=ax===null?0:horizontalAim**2;
       const current={x:p.x-hx,y,z:p.z-hz,ax,az,sign:0,stroke:0,completed:0,idle:0,restIdle:0,quietIdle:0,lateralEnergy:0,foreEnergy:0};
-      if(hand){hand.status='tracked';hand.ray=[-ray[8],-ray[9],-ray[10]];hand.horizontalAim=horizontalAim;hand.aimHeld=false;hand.aimExcluded=ax===null;hand.aimWeight=confidence;hand.aimHeadingRad=ax===null?null:Math.atan2(ax,-az);}
+      if(hand){hand.aimExcluded=ax===null;hand.aimWeight=confidence;}
       if(prior && Math.hypot(current.x-prior.x,current.z-prior.z)>maxSpeed*dt){
-        if(hand)hand.status='tracking-jump';
         discontinuity=true;next.set(source,current);continue;
       }
       next.set(source,current);
@@ -236,7 +236,7 @@ export function createForwardSwing(configuration) {
       if(current.quietIdle>=restHold)quietCount++;
       if(current.quietIdle>=quietHold)stoppedCount++;
       const hand=diagnostic?diagnostic.hands.find(h=>h.hand===source.handedness):null;
-      if(hand){hand.rested=rested;hand.deltaM=[dx,y!==null&&prior.y!==null?y-prior.y:null,dz];hand.projectedM=signed;hand.spatialSpeedMps=spatialSpeed;}
+      if(hand)hand.rested=rested;
       const accepted=travel/dt >= noiseSpeed;
       current.lateralEnergy=prior.lateralEnergy;current.foreEnergy=prior.foreEnergy;
       if(gaitForward!==null && horizontal/dt>=noiseSpeed){
@@ -265,7 +265,6 @@ export function createForwardSwing(configuration) {
       const acceptedDistance=accepted?travel:0;
       const handGain=strideGain(handAmplitude);
       const weightedDistance=acceptedDistance*compensation*handGain;
-      if(hand){hand.accepted=accepted;hand.strokeM=current.stroke;hand.completedStrokeM=current.completed;hand.gain=handGain;hand.weightedDistanceM=weightedDistance;hand.lateralCompensation=compensation;hand.lateralEnergy=current.lateralEnergy;hand.foreEnergy=current.foreEnergy;}
       // One hand can represent the complementary leg. Select the stronger
       // per-hand command, without summing or diluting it with a stationary hand.
       if(!selected || weightedDistance>selected.weightedDistance ||
@@ -328,9 +327,8 @@ export function createForwardSwing(configuration) {
       diagnostic.restBraking=restBraking;diagnostic.quietBraking=quietBraking;
       diagnostic.restedContributors=restedCount;diagnostic.fadeMs=fadeDuration*1000;
       diagnostic.targetSpeedMps=target;diagnostic.outputSpeedMps=velocity;
-      diagnostic.pointingHeadingRad=result.heading;diagnostic.rawPointingHeadingRad=desired;diagnostic.pointingAgreement=agreement;
-      diagnostic.gaitForwardRad=gaitForward;diagnostic.lateralCompensation=selected?.compensation??1;diagnostic.aimWeight=aimWeight;diagnostic.aimCount=aimCount;diagnostic.heldHeading=heldHeading;diagnostic.turnPendingMs=turnAge*1000;diagnostic.turning=turning;diagnostic.sprintGuard=sprintGuard;diagnostic.sprintTurnSupported=sprintTurnSupported;diagnostic.sprintPriorStrokeM=priorAmplitude;diagnostic.turnCandidateRad=turnCandidate;
-      diagnostic.headHeadingRad=headValid?Math.atan2(fx,-fz):null;diagnostic.tunedDistanceM=tunedDistance;diagnostic.configuration={response,smoothness,stopResponse,maxTravelSpeed};
+      diagnostic.lateralCompensation=selected?.compensation??1;
+      diagnostic.sprintGuard=sprintGuard;diagnostic.sprintTurnSupported=sprintTurnSupported;
     }
     return result;
   }
