@@ -1,0 +1,89 @@
+// Surface-owned immutable terrestrial ecoregion lookup. Coordinates are degrees.
+const STEP = 5, COLS = 72, ROWS = 36;
+const MAX_VERTICES = 4_000_000, MAX_POLYGONS = 100_000, MAX_REFERENCES = 1_000_000;
+const col = x => Math.min(COLS - 1, Math.floor((x + 180) / STEP));
+const row = y => Math.min(ROWS - 1, Math.floor((y + 90) / STEP));
+
+function ringHit(ring, x, y) {
+  let inside = false;
+  for (let i = 1; i < ring.length; i++) {
+    const [ax, ay] = ring[i - 1], [bx, by] = ring[i];
+    const dx = bx - ax, dy = by - ay;
+    if (x >= Math.min(ax,bx) && x <= Math.max(ax,bx) &&
+        y >= Math.min(ay,by) && y <= Math.max(ay,by) &&
+        Math.abs(dx*(y-ay)-dy*(x-ax)) <= 1e-12 * Math.max(1,Math.abs(dx),Math.abs(dy))) return 2;
+    if ((ay > y) !== (by > y) && x < ax + (y-ay)*dx/dy) inside = !inside;
+  }
+  return inside ? 1 : 0;
+}
+
+function polygonHit(rings, x, y) {
+  const outer = ringHit(rings[0], x, y);
+  if (outer !== 1) return outer;
+  for (let i=1;i<rings.length;i++) {
+    const hit = ringHit(rings[i],x,y);
+    if (hit === 2) return 2;
+    if (hit === 1) return 0;
+  }
+  return 1;
+}
+
+// Caller provides decoded, verified package bytes as data; no network or startup work.
+// Returns all matching identities at shared edges/overlaps; null primary on ambiguity.
+// No match is not proof of water. Exact poles intentionally unresolved.
+export function createEcosystemAtlas(data) {
+  if (data?.format !== 'ecoregions-polygon-v1' || !Array.isArray(data.regions) ||
+      !data.regions.length || data.regions.length > 2048) throw new Error('Invalid ecosystem atlas');
+  const regions = new Map(), bins = Array.from({length:COLS*ROWS},()=>[]);
+  let vertices=0, polygons=0, references=0;
+  for (const region of data.regions) {
+    const {id, name, biomeId, biome, realm, polygons: parts} = region;
+    if (!Number.isSafeInteger(id) || id < 0 || regions.has(id) ||
+        !Number.isSafeInteger(biomeId) || biomeId < 0 || biomeId > 255 ||
+        ![name,biome,realm].every(v=>typeof v==='string' && v.length>0 && v.length<=512) ||
+        !Array.isArray(parts) || !parts.length) throw new Error('Invalid ecosystem region');
+    const meta = Object.freeze({id,name,biomeId,biome,realm});
+    regions.set(id,meta);
+    for (const part of parts) {
+      if (++polygons>MAX_POLYGONS || !Array.isArray(part) || !part.length) throw new Error('Invalid polygon count');
+      let west=180,east=-180,south=90,north=-90;
+      const rings=part.map(ring=>{
+        if (!Array.isArray(ring) || ring.length<4 || (vertices+=ring.length)>MAX_VERTICES) throw new Error('Invalid ring size');
+        const copy=ring.map((p,i)=>{
+          if (!Array.isArray(p) || p.length!==2 || !p.every(Number.isFinite) ||
+              p[0]<-180 || p[0]>180 || p[1]<-90 || p[1]>90) throw new Error('Invalid coordinate');
+          if (i && Math.abs(p[0]-ring[i-1][0])>180 &&
+              !(p[1]===ring[i-1][1] && Math.abs(p[1])===90)) throw new Error('Uncut antimeridian edge');
+          west=Math.min(west,p[0]); east=Math.max(east,p[0]);
+          south=Math.min(south,p[1]); north=Math.max(north,p[1]);
+          return [p[0],p[1]];
+        });
+        if (copy[0][0]!==copy.at(-1)[0] || copy[0][1]!==copy.at(-1)[1]) throw new Error('Open ring');
+        return copy;
+      });
+      const p={meta,rings,west,east,south,north};
+      for(let y=row(south);y<=row(north);y++) for(let x=col(west);x<=col(east);x++){
+        if (++references>MAX_REFERENCES) throw new Error('Ecosystem index limit');
+        bins[y*COLS+x].push(p);
+      }
+    }
+  }
+  function lookup(latitudeDegrees,longitudeDegrees) {
+    if (!Number.isFinite(latitudeDegrees)||!Number.isFinite(longitudeDegrees)||Math.abs(latitudeDegrees)>90) throw new RangeError('Invalid geographic coordinate');
+    const y=latitudeDegrees;
+    if (Math.abs(y)===90) return Object.freeze({status:'unresolved-pole',region:null,matches:Object.freeze([])});
+    const x=((longitudeDegrees%360+540)%360)-180;
+    const found=new Map();
+    for(const lon of x===-180?[-180,180]:[x]){
+      for(const p of bins[row(y)*COLS+col(lon)]){
+        if(lon<p.west||lon>p.east||y<p.south||y>p.north) continue;
+        const hit=polygonHit(p.rings,lon,y);
+        if(hit) found.set(p.meta.id,{meta:p.meta,hit:Math.max(hit,found.get(p.meta.id)?.hit??0)});
+      }
+    }
+    const matches=Object.freeze([...found.values()].map(p=>p.meta).sort((a,b)=>a.id-b.id));
+    return Object.freeze({status:matches.length===0?'unmapped':matches.length>1?'ambiguous':'mapped',
+      region:matches.length===1?matches[0]:null,matches});
+  }
+  return Object.freeze({lookup,regionById:id=>regions.get(id)??null,regionCount:regions.size});
+}
