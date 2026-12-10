@@ -32,9 +32,11 @@ export function grassCandidates(p,season,lat,lon){
   const [e,n]=local(lat,lon),cx=Math.floor(e/STEP),cy=Math.floor(n/STEP);
   if(!grassPilotEligible(lat,lon)||!season.presence)return [];
   const center=[(cx+.5)*STEP,(cy+.5)*STEP],out=[];
+  // Pilot workload cap independent of configurable future profile density.
+  const bounded=p.clumpsPerSquareMeter>32?{...p,clumpsPerSquareMeter:32}:p;
   for(let j=cy-5;j<=cy+5;j++)for(let i=cx-5;i<=cx+5;i++){
     const seed=hash(i,j);
-    for(const c of grassPatch(p,season,STEP,seed)){
+    for(const c of grassPatch(bounded,season,STEP,seed)){
       const x=i*STEP+c.east,y=j*STEP+c.north,d=Math.hypot(x-center[0],y-center[1]);
       if(d>RANGE||Math.hypot(x,y)>SITE.radius)continue;
       const h=hash(Math.floor(x*1000),Math.floor(y*1000));
