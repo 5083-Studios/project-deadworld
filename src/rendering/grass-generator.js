@@ -135,7 +135,7 @@ export function grassPatch(p,season,sizeMeters=2,seed=1){
     const east=(x+r())*cell,north=(z+r())*cell,keep=r(),variant=Math.floor(r()*GRASS_VARIANTS);
     const key=Math.floor(east*2)+','+Math.floor(north*2);
     if(!coverage.has(key))coverage.set(key,r()<p.groundCoverage);
-    if(coverage.get(key)&&keep<season.presence&&keep<p.clumpsPerSquareMeter*cell*cell)
+    if(coverage.get(key)&&keep<season.presence*p.clumpsPerSquareMeter*cell*cell)
       out.push({east,north,variant});
   }
   return out;
