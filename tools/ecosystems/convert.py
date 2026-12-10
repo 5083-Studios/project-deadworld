@@ -69,12 +69,17 @@ def safe_edges(poly):
 def simplify_part(poly, tolerance):
     # Preserve each component and its interior anchor, not a global coverage.
     anchor = poly.representative_point()
-    for tol in dict.fromkeys((tolerance, tolerance/4, 0)):
-        candidate = s.simplify(poly, tol, preserve_topology=True) if tol else poly
+    # Fast simplification first. More expensive local topology preservation
+    # is only needed if this component loses its anchor or becomes invalid.
+    for tol, preserve in dict.fromkeys(((tolerance, False), (tolerance, True),
+                                       (tolerance/4, True), (0, True))):
+        candidate = s.simplify(poly, tol, preserve_topology=preserve) if tol else poly
+        if candidate.is_empty or not candidate.is_valid:
+            continue
         rounded = parts(s.set_precision(candidate, GRID))
-        if (len(rounded) == 1 and rounded[0].is_valid
-                and rounded[0].covers(anchor) and safe_edges(rounded[0])):
-            return rounded, tol != tolerance
+        if (rounded and all(p.is_valid and safe_edges(p) for p in rounded)
+                and any(p.covers(anchor) for p in rounded)):
+            return rounded, (preserve and bool(tol)) or tol != tolerance
     # The fixed ECO1 grid may split a narrow connection or collapse a
     # subgrid island. Keep every representable piece of the original.
     rounded = parts(s.set_precision(poly, GRID))
