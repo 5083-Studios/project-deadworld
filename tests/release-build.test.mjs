@@ -21,12 +21,18 @@ try {
   for(const path of [...launcherFiles,'index.html','styles/world.css','src/main.js',
     'assets/catalogs/stars.bin','assets/catalogs/catalog-license.txt','assets/soil/soil-global.bin.gz',
     'assets/soil/soil-global.json','assets/soil/LICENSE.md','assets/textures/soil.jpg',
-    'src/world-data/soil-pilot-LICENSE.md','assets/ui/main-menu.svg']) await put(path,path);
+    'src/world-data/soil-pilot-LICENSE.md','assets/ui/main-menu.svg','assets/audio/menu-theme.mp3','assets/audio/LICENSE.md',
+    'assets/vegetation/grass-ecoregions.json']) await put(path,path);
   for(let north=-75;north<=90;north+=15)for(let west=-180;west<=165;west+=15)
     await put(tileRoot+'etopo_2022_v1_15s_'+(north<0?'s':'n')+String(Math.abs(north)).padStart(2,'0')+
       (west<0?'w':'e')+String(Math.abs(west)).padStart(3,'0')+'_surface.bin',bytes);
   await put(tileRoot+'index-v1.json',JSON.stringify({layout:'global-block-index-v1',
     payloadBytes:288*bytes.length,tiles:Array.from({length:288},()=>[digest,'fixture'])}));
+  await put('assets/ecosystems/ecosystems.bin',bytes);
+  await put('assets/ecosystems/catalog.json',bytes);
+  await put('assets/ecosystems/manifest.json',JSON.stringify({format:'ECO1',status:'validated',
+    geometry_bytes:bytes.length,geometry_sha256:digest,dictionary_bytes:bytes.length,dictionary_sha256:digest}));
+  await put('assets/ecosystems/deadworld-ecosystems-candidate.zip','source archive only');
   await put(tileRoot+'batch-manifest.json','staging only');
   await put('tests/ignore.js','not game');git('add','.');git('commit','-qm','fixture');
   const manifest=await buildRelease(root,out);
@@ -43,6 +49,13 @@ try {
   }
   assert.equal(await readFile(join(out,'releases',manifest.releaseId,'assets/ui/main-menu.svg'),'utf8'),'assets/ui/main-menu.svg');
   assert(manifest.files.some(f=>f.path==='assets/ui/main-menu.svg'));
+  for(const path of ['assets/ecosystems/manifest.json','assets/ecosystems/ecosystems.bin',
+    'assets/ecosystems/catalog.json','assets/vegetation/grass-ecoregions.json']){
+    assert(manifest.files.some(f=>f.path===path));
+    assert.deepEqual(await readFile(join(out,'releases',manifest.releaseId,path)),await readFile(join(root,path)));
+    assert.throws(()=>releaseInventory(git('ls-files').toString().trim().split('\n').filter(p=>p!==path)),/Missing tracked/);
+  }
+  assert(!manifest.files.some(f=>f.path.endsWith('.zip')));
   assert.equal(manifest.files.filter(f=>f.path.endsWith('_surface.bin')).length,288);
   assert(!manifest.files.some(f=>f.path.includes('batch-manifest')||f.path.startsWith('tests/')||
     f.path==='release-storage-worker.js'||f.path==='src/runtime/release-entry.js'));
@@ -53,5 +66,8 @@ try {
   await put('src/main.js','changed');await assert.rejects(buildRelease(root,join(temp,'dirty')),/clean/);
   git('add','.');git('commit','-qm','change');
   assert.notEqual((await buildRelease(root,join(temp,'next'))).releaseId,manifest.releaseId);
+  await put('assets/ecosystems/ecosystems.bin','corrupted bytes');
+  git('add','.');git('commit','-qm','invalid ecosystem');
+  await assert.rejects(buildRelease(root,join(temp,'bad-ecosystem')),/Ecosystem package does not match/);
   console.log('release-build regression passed');
 } finally {await rm(temp,{recursive:true,force:true});}
