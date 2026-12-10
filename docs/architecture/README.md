@@ -44,3 +44,5 @@ System specifications and contract indexes are added only when a system is intro
 
 - [XR performance experiments](../systems/xr-performance.md): runtime diagnostics, default geometry frame contract and opt-in layer settings (#15).
 - [Terrain geometry](../systems/terrain-mesh-integration.md): current WebGL mesh renderer, bounded fallback and remaining acceptance gates (ADR-008).
+
+- [Procedural grass pilot](../systems/grass-pilot.md): ecosystem-keyed seasonal texture generator and Montréal preview; not live game integration.
