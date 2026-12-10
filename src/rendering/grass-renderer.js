@@ -1,12 +1,13 @@
 // Surface-owned grass pilot. One shared preparation, opaque depth-tested cards per eye.
-import {grassAt,grassSeason,grassPatch,paintGrassAtlas} from './grass-generator.js';
+import {grassAt,grassSeason,paintGrassAtlas} from './grass-generator.js';
+import {getGrassGraphicsSettings,DEFAULT_GRASS_GRAPHICS,grassQuality} from './grass-graphics.js';
 import {FIELD_CELLS} from './terrain-mesh.js';
 import {inverseAxes} from './terrain-mesh-renderer.js';
 import {materialAt} from '../world-data/soil-lookup.js';
 
 export const GRASS_TEST_SITE=Object.freeze({lat:45.56492,lon:-73.56165,radius:35});
 export const MAX_GRASS_CLUMPS=1600;
-const R=6371000,RAD=Math.PI/180,STEP=2,RANGE=10;
+const R=6371000,RAD=Math.PI/180,STEP=2;
 const SITE=GRASS_TEST_SITE,cosLat=Math.cos(SITE.lat*RAD);
 const local=(lat,lon)=>[(lon-SITE.lon)*RAD*R*cosLat,(lat-SITE.lat)*RAD*R];
 const geographic=(e,n)=>[SITE.lat+n/(R*RAD),SITE.lon+e/(R*RAD*cosLat)];
@@ -26,26 +27,65 @@ export function grassCell(field,x,y){
   if(!h.every(Number.isFinite))return null;
   return {origin:[a,b],size:[dx,dy],heights:h,height:u>=v?(1-u)*h[0]+(u-v)*h[1]+v*h[2]:(1-v)*h[0]+(v-u)*h[3]+u*h[2]};
 }
-// Stable park-local cells. Same candidate positions on movement/re-entry; bounded radius,
-// deterministic distance thinning (one cross at distance), closest candidates retained.
-export function grassCandidates(p,season,lat,lon){
+// Avalanche the stable cell/candidate hash before converting to a probability.
+function random01(x){
+  x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);
+  return unit(x^(x>>>16));
+}
+const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/Math.max(.001,b-a)));return t*t*(3-2*t);};
+export function grassLod(settings,d){
+  const far=settings.distanceMeters,near=Math.min(settings.detailMeters,far*.8);
+  const mid=Math.max(near,far*.375);
+  const middle=1-.5*smooth(near,Math.max(near+1,mid),d);
+  const outer=1-.7*smooth(mid,Math.max(mid+1,far*.8),d);
+  return {density:middle*outer*(1-smooth(far*.8,far+2,d)),near,mid};
+}
+// One stable 2m cell lattice, stratified 12x12 candidates with a seeded permutation.
+// Budget shares preserve distant coverage even if near grass would fill the entire cap.
+// At most 37x37 cell visits in the current pilot habitat and <=6400 candidate attempts
+// plus one rounding candidate per eligible cell. No dependence on world size.
+export function grassCandidates(p,season,lat,lon,settings=DEFAULT_GRASS_GRAPHICS){
+  if(!grassPilotEligible(lat,lon)||!season.presence||!p.groundCoverage||settings.quality==='off')return [];
   const [e,n]=local(lat,lon),cx=Math.floor(e/STEP),cy=Math.floor(n/STEP);
-  if(!grassPilotEligible(lat,lon)||!season.presence)return [];
-  const center=[(cx+.5)*STEP,(cy+.5)*STEP],out=[];
-  // Pilot workload cap independent of configurable future profile density.
-  const bounded=p.clumpsPerSquareMeter>32?{...p,clumpsPerSquareMeter:32}:p;
-  for(let j=cy-5;j<=cy+5;j++)for(let i=cx-5;i<=cx+5;i++){
-    const seed=hash(i,j);
-    for(const c of grassPatch(bounded,season,STEP,seed)){
-      const x=i*STEP+c.east,y=j*STEP+c.north,d=Math.hypot(x-center[0],y-center[1]);
-      if(d>RANGE||Math.hypot(x,y)>SITE.radius)continue;
-      const h=hash(Math.floor(x*1000),Math.floor(y*1000));
-      if(d>5&&unit(h)>.48)continue;
-      out.push({e:x,n:y,variant:c.variant,angle:unit(h^0x6b8429ad)*Math.PI,d,cards:d<=5?2:1});
+  const center=[(cx+.5)*STEP,(cy+.5)*STEP],radius=settings.distanceMeters+2;
+  const bound=Math.ceil(SITE.radius/STEP),span=Math.ceil(radius/STEP)+1;
+  const density=Math.min(32,p.clumpsPerSquareMeter)*settings.densityPercent/100;
+  const maxCount=Math.floor(MAX_GRASS_CLUMPS*settings.densityPercent/100);
+  const quota=[Math.floor(maxCount*.5),Math.floor(maxCount*.3),0];
+  quota[2]=maxCount-quota[0]-quota[1];
+  const sums=[0,0,0],cells=[],groups=[[],[],[]];
+  for(let j=Math.max(-bound,cy-span);j<=Math.min(bound-1,cy+span);j++){
+    for(let i=Math.max(-bound,cx-span);i<=Math.min(bound-1,cx+span);i++){
+      const x=(i+.5)*STEP,y=(j+.5)*STEP,d=Math.hypot(x-center[0],y-center[1]);
+      if(d>radius+1.5||Math.hypot(x,y)>SITE.radius+1.5)continue;
+      const lod=grassLod(settings,d),band=d<=lod.near?0:d<=lod.mid?1:2;
+      const want=density*STEP*STEP*lod.density;
+      if(want<=0)continue;
+      sums[band]+=want;cells.push({i,j,band,want});
     }
   }
-  out.sort((a,b)=>a.d-b.d);
-  return out.slice(0,MAX_GRASS_CLUMPS);
+  const expected=Math.max(.25,p.groundCoverage*season.presence);
+  const scales=sums.map((sum,b)=>sum?Math.min(1,quota[b]/(sum*expected)):0);
+  for(const {i,j,band,want} of cells){
+    const seed=hash(i,j),target=want*scales[band];
+    const attempts=Math.min(144,Math.floor(target)+(random01(seed^0x15e92a3d)<target%1?1:0));
+    const offset=Math.floor(random01(seed^0x5d8ac191)*144);
+    for(let k=0;k<attempts;k++){
+      // Prefixes of the same permutation preserve candidate positions between LODs.
+      const slot=(offset+53*k)%144, h=seed^Math.imul(slot+1,0x9e3779b1);
+      const x=(i+(slot%12+random01(h^0x2ad7931))/12)*STEP;
+      const y=(j+(Math.floor(slot/12)+random01(h^0x7ad231c))/12)*STEP;
+      const d=Math.hypot(x-center[0],y-center[1]);
+      if(d>radius||Math.hypot(x,y)>SITE.radius)continue;
+      const coverage=random01(hash(Math.floor(x*2),Math.floor(y*2))^0x1234abcd);
+      if(coverage>=p.groundCoverage||random01(h^0x396ab245)>=season.presence)continue;
+      const near=grassLod(settings,d).near;
+      const crossed=grassQuality[settings.quality].crossed&&random01(h^0x841972c3)>smooth(near*.8,near*1.2,d);
+      groups[band].push({e:x,n:y,variant:Math.floor(random01(h^0x5c9a121)*4),
+        angle:random01(h^0x6b8429ad)*Math.PI,d,cards:crossed?2:1,rank:random01(h^0x55ab12c3)});
+    }
+  }
+  return groups.flatMap((g,b)=>g.sort((a,c)=>a.rank-c.rank).slice(0,quota[b]));
 }
 const vs=`
 precision highp float;
@@ -92,20 +132,21 @@ const fs=`
 precision mediump float;
 uniform sampler2D uGrass;
 uniform vec3 uSun;
-uniform float uMoonlight,uIllumination;
+uniform float uMoonlight,uIllumination,uRange;
 varying mediump vec2 vUV;
 varying mediump float vDistance;
 void main(){
   vec4 c=texture2D(uGrass,vUV);
-  if(c.a<.43 || vDistance>11.)discard;
+  float fade=smoothstep(uRange*.8,uRange,vDistance);
+  if(vDistance>=uRange || c.a<.43+.57*fade)discard;
   float daylight=smoothstep(-.13,.26,uSun.y);
   float light=clamp(.055+.85*daylight+.26*uMoonlight+.12*uIllumination*daylight,.045,1.);
   gl_FragColor=vec4(c.rgb*light,1.);
 }`;
 // CPU card build stores field-space base and offset separately; the vertex shader
 // projects using the current anchor/eye, with no stereo-specific generation.
-export function buildGrassCards(p,season,terrain,region,frame,texture){
-  const f=terrain.field,points=grassCandidates(p,season,frame.lat,frame.lon),out=[];
+export function buildGrassCards(p,season,terrain,region,frame,texture,settings=DEFAULT_GRASS_GRAPHICS){
+  const f=terrain.field,points=grassCandidates(p,season,frame.lat,frame.lon,settings),out=[];
   const scale=texture.scale,tile=texture.tile,inv=inverseAxes(terrain.axes);
   // Tight, fixed horizontal crop and seasonal vertical crop to reduce alpha overdraw.
   const half=Math.min(tile/2-1,Math.ceil((p.clumpWidthMeters*.35+p.heightMeters*p.curvature*.68)*(1+p.variation.size)*scale+3));
@@ -122,7 +163,7 @@ export function buildGrassCards(p,season,terrain,region,frame,texture){
     for(let k=0;k<c.cards;k++){
       const angle=c.angle+k*Math.PI/2,ex=Math.cos(angle)*half/scale,ny=Math.sin(angle)*half/scale;
       const ox=axes[0]*ex+axes[2]*ny,oy=axes[1]*ex+axes[3]*ny;
-      const lo=(c.variant*tile+tile/2-half)/512,hi=(c.variant*tile+tile/2+half)/512;
+      const lo=(c.variant*tile+tile/2-half)/(tile*4),hi=(c.variant*tile+tile/2+half)/(tile*4);
       for(const [side,row] of [[-1,bottom],[1,bottom],[1,top],[-1,bottom],[1,top],[-1,top]]){
         out.push(x,y,cell.height,side*ox,(tile-4-row)/scale-.012,side*oy,side<0?lo:hi,row/tile);
       }
@@ -131,10 +172,10 @@ export function buildGrassCards(p,season,terrain,region,frame,texture){
   }
   return {vertices:new Float32Array(out),clumps};
 }
-export function createGrassRenderer(gl,program,canvasFactory=()=>document.createElement('canvas')){
+export function createGrassRenderer(gl,program,canvasFactory=()=>document.createElement('canvas'),readSettings=getGrassGraphicsSettings){
   let data=null,shader=null,buffer=null,texture=null,canvas=null,ctx=null;
-  let profile=null,seasonKey=null,atlasSize=null,field=null,map=null,cellKey=null,count=0,failed=false;
-  const reset=()=>{count=0;profile=seasonKey=atlasSize=field=map=cellKey=null;};
+  let profile=null,seasonKey=null,atlasSize=null,field=null,map=null,cellKey=null,count=0,failed=false,appliedSettings=null;
+  const reset=()=>{count=0;profile=seasonKey=atlasSize=field=map=cellKey=appliedSettings=null;};
   function release(){
     reset();if(buffer)gl.deleteBuffer(buffer);if(texture)gl.deleteTexture(texture);if(shader)gl.deleteProgram(shader.p);
     buffer=texture=shader=canvas=ctx=null;
@@ -143,7 +184,7 @@ export function createGrassRenderer(gl,program,canvasFactory=()=>document.create
   function init(){
     if(shader)return;
     shader=program(gl,vs,fs);buffer=gl.createBuffer();texture=gl.createTexture();
-    canvas=canvasFactory();canvas.width=512;canvas.height=128;ctx=canvas.getContext('2d');
+    canvas=canvasFactory();ctx=canvas.getContext('2d');
     if(!buffer||!texture||!ctx)throw Error('Grass resources unavailable');
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
@@ -152,6 +193,8 @@ export function createGrassRenderer(gl,program,canvasFactory=()=>document.create
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   }
   function prepare(s){
+    const settings=readSettings();
+    if(settings.quality==='off'){if(shader)release();else reset();return;}
     if(!data||!s.ready||failed||!grassPilotEligible(s.frame.lat,s.frame.lon)){reset();return;}
     try{
       const {frame,terrain,region}=s,[e,n]=local(frame.lat,frame.lon),key=Math.floor(e/STEP)+','+Math.floor(n/STEP);
@@ -159,23 +202,25 @@ export function createGrassRenderer(gl,program,canvasFactory=()=>document.create
       const changed=key!==cellKey||terrain.field!==field||region.map!==map;
       const p=changed?grassAt(data.atlas,data.catalog,frame.lat,frame.lon,true).profile:profile;
       if(!p){reset();return;}
-      const season=grassSeason(p,frame.date);
+      const quality=grassQuality[settings.quality],rawSeason=grassSeason(p,frame.date);
+      const season=quality.seedHeads?rawSeason:{...rawSeason,seedFactor:0};
       if(!season.presence){reset();return;}
-      const nextKey=[p.ecosystemId,season.heightFactor,season.dryness,season.seedFactor,season.presence].join('/');
+      const nextKey=[p.ecosystemId,season.heightFactor,season.dryness,season.seedFactor,season.presence,quality.tile].join('/');
       init();
       const textureChanged=nextKey!==seasonKey||p!==profile;
       if(textureChanged){
-        atlasSize=paintGrassAtlas(ctx,p,season);
+        if(canvas.width!==quality.tile*4||canvas.height!==quality.tile){canvas.width=quality.tile*4;canvas.height=quality.tile;}
+        atlasSize=paintGrassAtlas(ctx,p,season,quality.tile);
         gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
         gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,canvas);
         gl.generateMipmap(gl.TEXTURE_2D);
       }
-      if(changed||textureChanged){
-        const cards=buildGrassCards(p,season,terrain,region,frame,atlasSize);
+      if(changed||textureChanged||settings!==appliedSettings){
+        const cards=buildGrassCards(p,season,terrain,region,frame,atlasSize,settings);
         gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,cards.vertices,gl.DYNAMIC_DRAW);
         count=cards.vertices.length/8;
-        profile=p;seasonKey=nextKey;field=terrain.field;map=region.map;cellKey=key;
+        profile=p;seasonKey=nextKey;field=terrain.field;map=region.map;cellKey=key;appliedSettings=settings;
         if(gl.isContextLost?.()||gl.getError()!==gl.NO_ERROR)throw Error('Grass GPU upload unavailable');
       }
     }catch(e){release();failed=true;console.warn('Grass pilot unavailable:',e);}
@@ -194,6 +239,7 @@ export function createGrassRenderer(gl,program,canvasFactory=()=>document.create
     gl.uniformMatrix4fv(shader.uProjection,false,eye.projection);
     gl.uniform3fv(shader.uSun,sky.sun);gl.uniform1f(shader.uMoonlight,sky.moon.moonlight*lighting.moon);
     gl.uniform1f(shader.uIllumination,lighting.illumination);
+    gl.uniform1f(shader.uRange,appliedSettings.distanceMeters);
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.uniform1i(shader.uGrass,0);
     gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);gl.depthMask(true);
     gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
