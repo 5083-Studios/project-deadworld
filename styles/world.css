@@ -177,3 +177,12 @@ body.debug-enabled .compass strong{font-size:12px}
 body.debug-enabled #guide{right:clamp(10px,2vw,24px);top:65px;padding:14px}
 body.debug-enabled #guide h2{font-size:20px}
 body.debug-enabled #guide dl,body.debug-enabled #guide .hint{font-size:12px}
+
+
+/* Device rendering preferences are independent of sandbox initialization. */
+#open-settings{min-width:min(15rem,100%);font-size:clamp(1.15rem,2vw,1.55rem);padding:14px 30px;text-transform:uppercase;letter-spacing:.075em}
+#confirm-settings{background:var(--brand-ash,#E1E1D7);color:var(--brand-carbon,#101211)}
+#startup-settings .height-fields{grid-template-columns:minmax(0,1fr) 5rem}
+#startup-settings input[type=range]{accent-color:var(--brand-red,#A44739);padding:0;cursor:pointer}
+#startup-settings output{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:480px){#startup-settings .character-heading{grid-template-columns:1fr}#startup-settings .startup-actions{grid-column:1;grid-row:2}}
