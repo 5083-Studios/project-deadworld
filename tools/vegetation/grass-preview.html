@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deadworld — grass pilot</title>
+<style>body{background:#202622;color:#e8eee5;font:16px system-ui;margin:2rem auto;max-width:900px;padding:0 1rem}canvas{display:block;width:100%;height:auto;border:1px solid #627060;margin:1rem 0}label{display:block;margin:.6rem 0}input{font:inherit}button{padding:.5rem 1rem}#status{white-space:pre-wrap}small{color:#b9c3b7}</style>
+<h1>Procedural grass pilot</h1><p>Montréal · 45.5017, −73.5673. Explicit load of the installed ecosystem atlas; no game startup changes.</p>
+<button id="load">Load Montréal ecosystem</button>
+<label>Simulated date <input type="date" id="date" value="2026-07-15"></label>
+<label>Day of year <input type="range" id="day" min="0" max="364" value="195"></label>
+<p id="status" role="status">Not loaded.</p>
+<canvas id="patch" width="900" height="400"></canvas>
+<h2>Reusable texture variants</h2><canvas id="texture" width="512" height="128"></canvas>
+<small>Illustrative local patch, not live game rendering or measured grass distribution. No snow, mowing, buildings or roads simulated.</small>
+<script type="module">
+import {loadLocalEcosystemAtlas} from '../../src/world-data/ecosystem-local.js';
+import {createGrassCatalog,grassAt,grassSeason,grassPatch,paintGrassAtlas} from '../../src/rendering/grass-generator.js';
+const $=id=>document.getElementById(id),date=$('date'),day=$('day'),status=$('status');
+const texture=$('texture'),ctx=$('patch').getContext('2d'),tex=texture.getContext('2d');
+let profile=null;
+function draw(){
+ if(!profile)return;
+ const d=new Date(date.value+'T00:00:00Z');if(!Number.isFinite(+d))return;
+ const s=grassSeason(profile,d),size=paintGrassAtlas(tex,profile,s);
+ status.textContent=profile.name+' (ID '+profile.ecosystemId+') · '+profile.behavior+'\nHeight '+s.heightMeters.toFixed(3)+' m · dryness '+Math.round(s.dryness*100)+'% · target clumps/m² '+s.clumpsPerSquareMeter.toFixed(1)+' · habitat coverage '+Math.round(s.groundCoverage*100)+'%';
+ ctx.fillStyle='#bac5b4';ctx.fillRect(0,0,900,400);
+ ctx.fillStyle='#665744';ctx.fillRect(0,145,900,255);
+ const patch=grassPatch(profile,s,4,334).sort((a,b)=>a.north-b.north);
+ for(const c of patch){
+  const perspective=.45+.55*c.north/4,ppm=160*perspective;
+  const x=450+(c.east-2)*190*perspective,y=160+c.north*55,w=size.widthMeters*ppm,h=size.heightMeters*ppm;
+  ctx.drawImage(texture,c.variant*size.tile,0,size.tile,size.tile,x-w/2,y-h+4*ppm/size.scale,w,h);
+ }
+}
+date.addEventListener('input',()=>{const d=new Date(date.value+'T00:00:00Z');if(Number.isFinite(+d)){day.value=Math.floor((Date.UTC(2001,d.getUTCMonth(),Math.min(d.getUTCDate(),d.getUTCMonth()===1?28:31))-Date.UTC(2001,0,1))/86400000);draw();}});
+day.addEventListener('input',()=>{date.value=new Date(Date.UTC(2026,0,1+Number(day.value))).toISOString().slice(0,10);draw();});
+$('load').addEventListener('click',async()=>{
+ $('load').disabled=true;status.textContent='Loading verified local package…';
+ try{
+  const [atlas,response]=await Promise.all([loadLocalEcosystemAtlas(),fetch('../../assets/vegetation/grass-ecoregions.json')]);
+  if(!response.ok)throw Error('Grass profile unavailable');
+  const hit=grassAt(atlas,createGrassCatalog(await response.json()),45.5017,-73.5673,true);
+  if(!hit.profile)throw Error('No profile: '+hit.status);
+  profile=hit.profile;draw();
+ }catch(e){status.textContent=e.message;$('load').disabled=false;}
+});
+</script></html>
