@@ -95,9 +95,10 @@ export function grassClump(p,season,variant=0){
   return {blades,presence:season.presence};
 }
 // Rasterize one reusable transparent clump atlas into caller-owned Canvas 2D.
-// One 128x128 cell per variant; fixed dimensions in metres across seasons.
-export function paintGrassAtlas(ctx,p,season){
-  const tile=128,extentX=p.clumpWidthMeters*1.5+p.heightMeters*1.6,
+// One power-of-two cell per variant; fixed dimensions in metres across seasons.
+export function paintGrassAtlas(ctx,p,season,tile=128){
+  if(![64,128,256].includes(tile))throw RangeError('Invalid grass texture size');
+  const extentX=p.clumpWidthMeters*1.5+p.heightMeters*1.6,
     extentY=p.heightMeters*p.seedHeads.heightFactor*1.4,
     scale=Math.min((tile-8)/extentX,(tile-8)/extentY);
   ctx.clearRect(0,0,tile*GRASS_VARIANTS,tile);
