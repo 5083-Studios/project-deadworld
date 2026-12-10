@@ -1,5 +1,6 @@
 import { createRenderer } from './rendering/webgl.js';
 import { createFallback } from './rendering/canvas.js';
+import { loadLocalVegetation } from './world-data/vegetation-local.js';
 import { createEarthTime } from './simulation/clock.js';
 import { createStartupGate } from './startup.js';
 import { readXrPerformanceOptions, createXrLayer, createXrPerformanceMonitor, createPerformanceReport, downloadPerformanceReport, geometryDepthRange, geometryProjection, geometryEye, clearGeometryDepth } from './runtime/xr-performance.js';
@@ -661,11 +662,37 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
       show(status,'VR session could not start. '+error.message);enter.disabled=false;
     }
   }
+  // Vegetation belongs to the active world, not an individual desktop/XR session.
+  // Existing geometry frames already supply the same simulated Date to both eyes.
+  let vegetationLoad=null;
+  function startVegetation() {
+    if(!render.setVegetationData || vegetationLoad)return;
+    const controller=new AbortController();
+    vegetationLoad=controller;
+    window.addEventListener('pagehide',disposeVegetation);
+    loadLocalVegetation({signal:controller.signal}).then(data=>{
+      if(vegetationLoad!==controller || controller.signal.aborted)return;
+      render.setVegetationData(data);
+      console.info('[Deadworld vegetation] Local data ready');
+    }).catch(error=>{
+      if(vegetationLoad===controller && !controller.signal.aborted)
+        console.warn('[Deadworld vegetation] Unavailable; continuing without grass',error);
+    });
+  }
+  function disposeVegetation(event) {
+    // A back/forward cached document retains the same active world and resources.
+    if(event.persisted)return;
+    window.removeEventListener('pagehide',disposeVegetation);
+    vegetationLoad?.abort();
+    vegetationLoad=null;
+    render.disposeVegetation?.();
+  }
   function beginGameplay() {
     // Publish validated startup state first; menu and renderer initialization time never count.
     forwardSwing.reset();
     pressed.clear(); drag=null; lastTime=null; displayTick=-Infinity;
     enter.disabled = !gl;
+    startVegetation();
     if(gate.isDebugEnabled()){
       earthTime.begin(performance.now(),gate.getStartSettings().epochMs);
       startDesktopPerformance();
