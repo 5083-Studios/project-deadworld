@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "ecosystems": [
+    {
+      "ecosystemId": 334,
+      "name": "Eastern Great Lakes lowland forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.65,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 22,
+      "naturalColor": "#56813f",
+      "dryColor": "#ae9563",
+      "summerDryness": 0.12,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-25",
+      "autumnEnd": "11-25",
+      "springStart": "03-25",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "06-01",
+        "end": "10-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.12,
+        "color": 0.1
+      },
+      "sources": [
+        "https://research.fs.usda.gov/feis/species-reviews/danspi",
+        "https://www.northernontarioflora.ca/?m=I1&sd=1005275",
+        "https://gobotany.nativeplanttrust.org/species/festuca/subverticillata/",
+        "https://www.burkeherbarium.org/imagecollection/taxon.php?Taxon=Elymus+canadensis",
+        "https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?noTransfer=0&sciname=Elymus+canadensis",
+        "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?climate_id=7025250&dispBack=0&searchMethod=contains&searchType=stnName_1991&txtStationName_1991=montreal",
+        "https://stage.oneearth.org/ecoregions/eastern-great-lakes-lowland-forests/"
+      ],
+      "notes": "Composite visual recipe inspired by native perennial Danthonia spicata, Festuca subverticillata and Elymus canadensis; not a measured species abundance model. Leaf height, width and seed stalk ratio are selected within regional botanical ranges; dates are climate-informed approximations, not observed phenology. Density, coverage within eligible grass habitat, clump dimensions, colors, dryness and variation are provisional artistic estimates. Does not imply grass covers 65% of the ecoregion."
+    }
+  ]
+}
