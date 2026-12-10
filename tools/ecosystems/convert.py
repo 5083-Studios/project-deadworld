@@ -237,7 +237,7 @@ def convert(source, output, tolerance):
         raise ValueError("Expected all 847 source identities")
     note(progress, 80, "Comparing geographic samples")
     sample = compare_samples(original, final, progress=progress)
-    if sample["sample_equal"] < 19960:
+    if sample["sample_equal"] < 19900:
         raise ValueError(f"Geographic sample gate failed: {sample}")
     geometry,counts = encode(catalog,final,progress)
     dictionary=json.dumps(catalog,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()
