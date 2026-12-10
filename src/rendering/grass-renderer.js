@@ -57,8 +57,8 @@ uniform mat2 uInverseAxes;
 uniform vec3 uEye;
 uniform mat3 uView;
 uniform mat4 uProjection;
-varying vec2 vUV;
-varying float vDistance;
+varying mediump vec2 vUV;
+varying mediump float vDistance;
 float baseHeight(){
   vec2 p=(aBase.xy-uPatchOrigin)/uPatchSize;
   if(any(lessThan(p,vec2(0.)))||any(greaterThan(p,vec2(1.))))return aBase.z;
@@ -91,8 +91,8 @@ precision mediump float;
 uniform sampler2D uGrass;
 uniform vec3 uSun;
 uniform float uMoonlight,uIllumination;
-varying vec2 vUV;
-varying float vDistance;
+varying mediump vec2 vUV;
+varying mediump float vDistance;
 void main(){
   vec4 c=texture2D(uGrass,vUV);
   if(c.a<.43 || vDistance>11.)discard;
@@ -104,7 +104,7 @@ void main(){
 // projects using the current anchor/eye, with no stereo-specific generation.
 export function buildGrassCards(p,season,terrain,region,frame,texture){
   const f=terrain.field,points=grassCandidates(p,season,frame.lat,frame.lon),out=[];
-  const scale=texture.scale,tile=texture.tile;
+  const scale=texture.scale,tile=texture.tile,inv=inverseAxes(terrain.axes);
   // Tight, fixed horizontal crop and seasonal vertical crop to reduce alpha overdraw.
   const half=Math.min(tile/2-1,Math.ceil((p.clumpWidthMeters*.35+p.heightMeters*p.curvature*.68)*(1+p.variation.size)*scale+3));
   const bottom=tile-2,top=Math.max(1,Math.floor(tile-4-p.heightMeters*(1+p.variation.size)*season.heightFactor*(season.seedFactor>0?p.seedHeads.heightFactor:1)*scale-4));
@@ -112,7 +112,7 @@ export function buildGrassCards(p,season,terrain,region,frame,texture){
   for(const c of points){
     const [lat,lon]=geographic(c.e,c.n),pos=f.frame.position(lat,lon);
     if(!pos)continue;
-    const [a,b,d,e]=inverseAxes(terrain.axes),dx=pos.x-terrain.x,dy=pos.y-terrain.y;
+    const [a,b,d,e]=inv,dx=pos.x-terrain.x,dy=pos.y-terrain.y;
     const id=materialAt(region,a*dx+d*dy,b*dx+e*dy);
     if(id<1||id>32)continue;
     const cell=grassCell(f,pos.x,pos.y);if(!cell)continue;
@@ -174,8 +174,8 @@ export function createGrassRenderer(gl,program,canvasFactory=()=>document.create
         gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,cards.vertices,gl.DYNAMIC_DRAW);
         count=cards.vertices.length/8;
         profile=p;seasonKey=nextKey;field=terrain.field;map=region.map;cellKey=key;
+        if(gl.isContextLost?.()||gl.getError()!==gl.NO_ERROR)throw Error('Grass GPU upload unavailable');
       }
-      if(gl.isContextLost?.())throw Error('Grass context lost');
     }catch(e){release();failed=true;console.warn('Grass pilot unavailable:',e);}
   }
   function draw(s,eye){
