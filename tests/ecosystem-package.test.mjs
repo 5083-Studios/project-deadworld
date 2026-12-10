@@ -64,4 +64,31 @@ if(process.argv[2]){
   assert.equal(atlas.lookup(90,0).status,'unresolved-pole');
   assert.equal(atlas.lookup(-90,0).status,'unresolved-pole');
   console.log('Global atlas loaded; manifest and binary checks passed. Source-relative geographic acceptance is separate.');
+  const {loadLocalEcosystemAtlas}=await import('../src/world-data/ecosystem-local.js');
+  const root=new URL('https://local.test/assets/ecosystems/');
+  const files=new Map([
+    ['manifest.json',new TextEncoder().encode(JSON.stringify(manifest))],
+    ['ecosystems.bin',geometry],['catalog.json',dictionary]
+  ]);
+  let calls=0, mode='valid';
+  const fetcher=async url=>{
+    calls++;
+    const file=url.pathname.split('/').at(-1);
+    let bytes=files.get(file);
+    if(mode==='missing'||!bytes)return new Response(null,{status:404});
+    if(mode==='oversized'&&file==='catalog.json')bytes=new Uint8Array(bytes.length+1);
+    if(mode==='truncated'&&file==='ecosystems.bin')bytes=bytes.subarray(0,-1);
+    return new Response(bytes);
+  };
+  assert.equal(calls,0);
+  const local=await loadLocalEcosystemAtlas({root,fetcher,subtle:webcrypto.subtle});
+  assert.equal(calls,3);
+  assert.equal(local.regionCount,847);
+  assert.deepEqual(local.lookup(45.5017,-73.5673),atlas.lookup(45.5017,-73.5673));
+  for(const bad of ['missing','oversized','truncated']){
+    mode=bad;
+    await assert.rejects(loadLocalEcosystemAtlas({root,fetcher,subtle:webcrypto.subtle}));
+  }
+  console.log('Explicit local atlas loader checks passed');
+
 }
