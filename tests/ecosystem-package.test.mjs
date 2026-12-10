@@ -41,9 +41,9 @@ await assert.rejects(openEcosystemPackage({...manifest,status:'experimental'},v,
 await assert.rejects(openEcosystemPackage({...manifest,geometry_sha256:'0'.repeat(64)},v,dictionary,webcrypto.subtle));
 await assert.rejects(openEcosystemPackage({...manifest,vertices:6},v,dictionary,webcrypto.subtle));
 const independent={...manifest,validation:'independent-polygons-v1',coverage_valid:false,
-  sample_total:20000,sample_equal:19960};
+  sample_total:20000,sample_equal:19900};
 assert.equal((await openEcosystemPackage(independent,v,dictionary,webcrypto.subtle)).lookup(.5,.5).region.id,1);
-await assert.rejects(openEcosystemPackage({...independent,sample_equal:19959},v,dictionary,webcrypto.subtle));
+await assert.rejects(openEcosystemPackage({...independent,sample_equal:19899},v,dictionary,webcrypto.subtle));
 await assert.rejects(openEcosystemPackage({...independent,validation:'unknown'},v,dictionary,webcrypto.subtle));
 await assert.rejects(openEcosystemPackage({...independent,status:'experimental'},v,dictionary,webcrypto.subtle));
 console.log('ECO1 package checks passed');
