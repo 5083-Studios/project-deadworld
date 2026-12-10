@@ -85,5 +85,44 @@ export function createEcosystemAtlas(data) {
     return Object.freeze({status:matches.length===0?'unmapped':matches.length>1?'ambiguous':'mapped',
       region:matches.length===1?matches[0]:null,matches});
   }
-  return Object.freeze({lookup,regionById:id=>regions.get(id)??null,regionCount:regions.size});
+  // Only call for locations independently confirmed to be land. A small
+  // bounded angular search repairs simplification gaps; never classify water.
+  function lookupLand(latitudeDegrees, longitudeDegrees) {
+    const exact = lookup(latitudeDegrees, longitudeDegrees);
+    if (exact.status === 'mapped' || exact.status === 'unresolved-pole') return exact;
+    const prefer = (a,b) => (a.id===0)-(b.id===0) || a.id-b.id;
+    if (exact.matches.length) {
+      return Object.freeze({status:'resolved-overlap',
+        region:[...exact.matches].sort(prefer)[0],matches:exact.matches});
+    }
+    const y=latitudeDegrees, x=((longitudeDegrees%360+540)%360)-180;
+    const radius=.02, limit=radius*radius;
+    let best=null, bestDistance=limit;
+    // Include adjacent bins and wrap the antimeridian; only scan nearby parts.
+    for (const lon of [x-360,x,x+360]) {
+      if (lon+radius < -180 || lon-radius > 180) continue;
+      const candidates=new Set();
+      for(let by=row(Math.max(-90,y-radius));by<=row(Math.min(90,y+radius));by++) {
+        for(let bx=col(Math.max(-180,lon-radius));bx<=col(Math.min(180,lon+radius));bx++) {
+          for(const p of bins[by*COLS+bx]) candidates.add(p);
+        }
+      }
+      for(const p of candidates) {
+        if(lon+radius<p.west || lon-radius>p.east ||
+           y+radius<p.south || y-radius>p.north) continue;
+        for(const ring of p.rings) for(let i=1;i<ring.length;i++) {
+          const [ax,ay]=ring[i-1], [bx,by]=ring[i];
+          const dx=bx-ax, dy=by-ay, length=dx*dx+dy*dy;
+          const t=length?Math.max(0,Math.min(1,((lon-ax)*dx+(y-ay)*dy)/length)):0;
+          const distance=(lon-ax-t*dx)**2+(y-ay-t*dy)**2;
+          if(distance<bestDistance ||
+             (distance===bestDistance && (!best || prefer(p.meta,best)<0))) {
+            best=p.meta; bestDistance=distance;
+          }
+        }
+      }
+    }
+    return best ? Object.freeze({status:'inferred',region:best,matches:exact.matches}) : exact;
+  }
+  return Object.freeze({lookup,lookupLand,regionById:id=>regions.get(id)??null,regionCount:regions.size});
 }
