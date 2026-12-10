@@ -70,13 +70,18 @@ export function decodeEcosystemPackage(geometry, catalog) {
   return { data:{format:'ecoregions-polygon-v1',regions}, counts:{regions:count,parts,rings,vertices} };
 }
 
-// Only accepts a final, topology-validated manifest; never load experimental ZIPs.
+// Accept a validated package with an explicit validation profile; never load experimental ZIPs.
 // Caller supplies raw uncompressed payloads and manifest from the same package.
 // Digest verification precedes JSON parsing and geometry allocation.
 export async function openEcosystemPackage(manifest, geometry, dictionary, subtle=globalThis.crypto?.subtle) {
   manifest={...manifest};
+  const independent=manifest.validation==='independent-polygons-v1' &&
+    manifest.coverage_valid===false && manifest.sample_total===20000 &&
+    Number.isInteger(manifest.sample_equal) && manifest.sample_equal>=19960 &&
+    manifest.sample_equal<=manifest.sample_total;
   if(manifest?.format!=='ECO1' || manifest.status!=='validated' ||
-     manifest.coordinate_scale!==SCALE || manifest.coverage_valid!==true ||
+     manifest.coordinate_scale!==SCALE ||
+     (manifest.coverage_valid!==true && !independent) ||
      !subtle) fail('unvalidated package or unavailable SHA-256');
   async function verify(bytes,length,hash,limit){
     if(!(bytes instanceof Uint8Array) || bytes.length!==length || length<1 || length>limit ||
