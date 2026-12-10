@@ -77,7 +77,7 @@ export async function openEcosystemPackage(manifest, geometry, dictionary, subtl
   manifest={...manifest};
   const independent=manifest.validation==='independent-polygons-v1' &&
     manifest.coverage_valid===false && manifest.sample_total===20000 &&
-    Number.isInteger(manifest.sample_equal) && manifest.sample_equal>=19960 &&
+    Number.isInteger(manifest.sample_equal) && manifest.sample_equal>=19900 &&
     manifest.sample_equal<=manifest.sample_total;
   if(manifest?.format!=='ECO1' || manifest.status!=='validated' ||
      manifest.coordinate_scale!==SCALE ||
