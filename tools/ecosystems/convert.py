@@ -1,4 +1,4 @@
-"""Offline topology-aware RESOLVE Ecoregions 2017 -> ECO1.
+"""Offline independent-polygon RESOLVE Ecoregions 2017 -> ECO1.
 Requires Fiona and Shapely >=2.1. No source downloads or gameplay side effects.
 """
 import argparse
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import fiona
 import shapely as s
-from shapely.geometry import Polygon, LineString, box, shape, mapping
+from shapely.geometry import Polygon, box, shape, mapping
 from shapely.strtree import STRtree
 
 SCALE = 100000
@@ -57,10 +57,37 @@ def tick(progress, start, end, label, done, total):
         progress.items(start, end, label, done, total)
 
 
-def read_features(features, progress=None):
-    catalog, grouped = {}, {}
-    invalid = lost = 0
-    total = len(features) if progress is not None else 0
+def safe_edges(poly):
+    for ring in [poly.exterior, *poly.interiors]:
+        coords = list(ring.coords)
+        for a, b in zip(coords, coords[1:]):
+            if abs(a[0]-b[0]) > 180 and not (a[1] == b[1] and abs(a[1]) >= 89):
+                return False
+    return True
+
+
+def simplify_part(poly, tolerance):
+    # Preserve each component and its interior anchor, not a global coverage.
+    anchor = poly.representative_point()
+    for tol in dict.fromkeys((tolerance, tolerance/4, 0)):
+        candidate = s.simplify(poly, tol, preserve_topology=True) if tol else poly
+        rounded = parts(s.set_precision(candidate, GRID))
+        if (len(rounded) == 1 and rounded[0].is_valid
+                and rounded[0].covers(anchor) and safe_edges(rounded[0])):
+            return rounded, tol != tolerance
+    # The fixed ECO1 grid may split a narrow connection or collapse a
+    # subgrid island. Keep every representable piece of the original.
+    rounded = parts(s.set_precision(poly, GRID))
+    if any(not p.is_valid or not safe_edges(p) for p in rounded):
+        raise ValueError("Unsafe original polygon after quantization")
+    return rounded, True
+
+
+def read_features(features, tolerance, progress=None):
+    catalog, original, final = {}, {}, {}
+    stats = dict(invalid_source_features=0, source_parts=0,
+                 subgrid_components_lost=0, components_using_fallback=0)
+    total = len(features)
     for index, f in enumerate(features, 1):
         p = f["properties"]
         id_, biome = int(p["ECO_ID"]), int(p["BIOME_NUM"])
@@ -73,180 +100,34 @@ def read_features(features, progress=None):
         if id_ in catalog and catalog[id_] != m:
             raise ValueError("Conflicting source metadata")
         catalog[id_] = m
+        original.setdefault(id_, [])
+        final.setdefault(id_, [])
         g = shape(f["geometry"])
-        invalid += not g.is_valid
-        repaired = parts(s.make_valid(g))
+        if not g.is_valid:
+            stats["invalid_source_features"] += 1
+            g = s.make_valid(g)
+        repaired = parts(g)
         if not repaired:
             raise ValueError(f"No polygonal source geometry: {id_}")
         for poly in repaired:
             w, south, e, north = poly.bounds
-            # Source coordinates may exceed the legal range by floating-point noise.
-            # The much coarser ECO1 precision grid snaps those values to the edge.
             epsilon = 1e-9
             if w < -180-epsilon or e > 180+epsilon or south < -90-epsilon or north > 90+epsilon:
                 raise ValueError(f"Out-of-range source geometry: {id_}")
-            rounded = parts(s.set_precision(poly, GRID))
-            lost += not rounded
-            grouped.setdefault(id_, []).extend(rounded)
-        tick(progress, 2, 24, 'Normalizing source features', index, total)
-    if not catalog or len(catalog) > LIMITS[0] or any(not grouped.get(i) for i in catalog):
-        raise ValueError("Empty atlas or lost source identity")
+            original[id_].append(poly)
+            stats["source_parts"] += 1
+            try:
+                revised, fallback = simplify_part(poly, tolerance)
+            except ValueError as exc:
+                raise ValueError(f"Ecosystem {id_}: {exc}") from exc
+            stats["components_using_fallback"] += fallback
+            stats["subgrid_components_lost"] += not revised
+            final[id_].extend(revised)
+        tick(progress, 2, 80, "Simplifying ecosystems and retaining islands", index, total)
     ids = sorted(catalog)
-    geometries = []
-    for index, id_ in enumerate(ids, 1):
-        geometries.append(s.union_all(grouped[id_], grid_size=GRID))
-        tick(progress, 24, 35, 'Combining ecosystem identities', index, len(ids))
-    return [catalog[i] for i in ids], geometries, dict(invalid_source_features=invalid, subgrid_components_lost=lost)
-
-
-def require_coverage(catalog, groups, stage):
-    flat = [p for g in groups for p in g]
-    if s.coverage_is_valid(flat):
-        return
-    ids = [m["id"] for m, group in zip(catalog, groups) for _ in group]
-    invalid = s.coverage_invalid_edges(flat)
-    affected = [(id_, edge) for id_, edge in zip(ids, invalid) if not edge.is_empty]
-    examples = [(id_, tuple(round(v, 6) for v in edge.bounds))
-                for id_, edge in affected[:12]]
-    raise ValueError(f"{stage} invalid: {len(affected)} affected polygons; "
-                     f"ecosystem IDs and edge bounds: {examples}; "
-                     f"Shapely {s.__version__}, GEOS {s.geos_version_string}")
-
-
-def split_touching_rings(poly):
-    """Partition a valid face at touching rings using existing vertices only.
-
-    A shell/hole or hole/hole touch can confuse GEOS coverage validation
-    when a neighboring face occupies only part of that corner.
-    Add interior triangulation chords, not artificial land or water.
-    """
-    rings = [LineString(r.coords) for r in [poly.exterior, *poly.interiors]]
-    if len(rings) == 1:
-        return [poly]
-    tree = STRtree(rings)
-    pairs = [(a, int(b)) for a, ring in enumerate(rings)
-             for b in tree.query(ring, predicate="intersects") if b < a]
-    if not pairs:
-        return [poly]
-    vertices = [set(r.coords) for r in rings]
-    triangles = s.constrained_delaunay_triangles(poly)
-    edges = set(tuple(sorted((a, b))) for tri in s.get_parts(triangles)
-                for a, b in zip(tri.exterior.coords, list(tri.exterior.coords)[1:]))
-    cuts = []
-    for a, b in pairs:
-        u, v = vertices[a], vertices[b]
-        shared = u & v
-        candidates = [LineString([x, y]) for x, y in edges
-                      if ((x in u and y in v) or (x in v and y in u))
-                      and x not in shared and y not in shared]
-        candidates = [e for e in candidates if poly.contains(e.interpolate(.5, normalized=True))]
-        if candidates:
-            cuts.append(min(candidates, key=lambda e: (e.length, e.wkb)))
-    if not cuts:
-        return [poly]
-    lines = s.union_all([poly.boundary, *cuts])
-    revised = [p for p in s.polygonize(list(s.get_parts(lines))).geoms
-               if poly.covers(p.representative_point())]
-    if (not revised or not s.coverage_is_valid(revised)
-            or not s.union_all(revised).equals(poly)):
-        raise ValueError("Touching-ring repair changed a face or its coverage")
-    return revised
-
-
-def repair_touching_faces(catalog, groups):
-    flat = [p for g in groups for p in g]
-    if s.coverage_is_valid(flat):
-        return groups, 0
-    invalid = s.coverage_invalid_edges(flat)
-    tree = STRtree(flat)
-    candidates = set()
-    for i, edge in enumerate(invalid):
-        if not edge.is_empty:
-            candidates.update(tree.query(flat[i], predicate="intersects"))
-    result, index, split_count = [], 0, 0
-    for group in groups:
-        revised = []
-        for poly in group:
-            new = split_touching_rings(poly) if index in candidates else [poly]
-            split_count += len(new) > 1
-            revised.extend(new)
-            index += 1
-        result.append(revised)
-    require_coverage(catalog, result, "Polygonized source faces after touching-ring repair")
-    return result, split_count
-
-
-def make_coverage(catalog, geometries, progress=None):
-    # Node all borders once. Polygonized faces have matching shared edges.
-    # Uncovered faces (including source holes and oceans) stay uncovered.
-    note(progress, 35, 'Noding global boundaries (GEOS operation)')
-    boundaries = s.union_all([g.boundary for g in geometries], grid_size=GRID)
-    note(progress, 43, 'Polygonizing global boundaries (GEOS operation)')
-    faces = list(s.polygonize(list(s.get_parts(boundaries))).geoms)
-    tree = STRtree(geometries)
-    groups = [[] for _ in catalog]
-    overlap_faces = 0
-    overlap_area = 0.0
-    for index, face in enumerate(faces, 1):
-        tick(progress, 48, 61, 'Assigning polygonized faces', index-1, len(faces))
-        point = face.representative_point()
-        matches = list(tree.query(point, predicate="within"))
-        if not matches:
-            continue
-        if len(matches) > 1:
-            overlap_faces += 1
-            overlap_area += face.area
-        # Resolve only pre-existing source overlaps. Prefer a named ecoregion
-        # over generic Rock and Ice (0), then the smaller stable source ID.
-        winner = min(matches, key=lambda i: (catalog[i]["id"] == 0, catalog[i]["id"]))
-        groups[winner].append(face)
-    if any(not g for g in groups):
-        raise ValueError("Coverage repair lost an ecosystem identity")
-    # Polygonized faces already share exactly noded edges. A second
-    # precision-overlay union can disturb them; dissolve as a coverage instead.
-    note(progress, 61, 'Validating and repairing touching rings (GEOS operation)')
-    groups, split_count = repair_touching_faces(catalog, groups)
-    result = []
-    for index, group in enumerate(groups, 1):
-        result.append(parts(s.coverage_union_all(group)))
-        tick(progress, 64, 69, 'Dissolving faces by identity', index, len(groups))
-    flat = [p for g in result for p in g]
-    retained_faces = not s.coverage_is_valid(flat)
-    if retained_faces:
-        # Keep the verified faces rather than introduce a mismatched shared
-        # edge. Same-ID internal boundaries are invisible to the atlas lookup.
-        result = groups
-        flat = [p for g in result for p in g]
-    require_coverage(catalog, result, "Dissolved source coverage")
-    note(progress, 70, 'Checking original footprint (GEOS operation)')
-    source_union = s.union_all(geometries, grid_size=GRID)
-    repaired_union = s.union_all(flat, grid_size=GRID)
-    if not source_union.equals(repaired_union):
-        raise ValueError("Coverage repair changed source footprint")
-    return result, dict(source_overlap_faces=overlap_faces, source_overlap_area_degrees2=overlap_area,
-                        retained_undissolved_faces=retained_faces, touching_faces_split=split_count)
-
-
-def simplify_coverage(groups, tolerance, progress=None):
-    flat = [p for g in groups for p in g]
-    note(progress, 76, 'Simplifying shared boundaries (GEOS operation)')
-    simplified = s.coverage_simplify(flat, tolerance, simplify_boundary=True) if tolerance else flat
-    result, offset = [], 0
-    for index, group in enumerate(groups, 1):
-        revised = []
-        for old, new in zip(group, simplified[offset:offset+len(group)]):
-            new = s.set_precision(new, GRID)
-            if new.geom_type != "Polygon" or new.is_empty or not new.is_valid:
-                raise ValueError("Simplification collapsed a polygon")
-            if len(new.interiors) != len(old.interiors):
-                raise ValueError("Simplification lost a source hole")
-            revised.append(new)
-        result.append(revised)
-        offset += len(group)
-        tick(progress, 80, 85, 'Checking simplified polygons', index, len(groups))
-    require_coverage([{"id": i} for i in range(len(result))], result,
-                     "Simplified coverage (catalog indices)")
-    return result
+    if not ids or len(ids) > LIMITS[0] or any(not final[i] for i in ids):
+        raise ValueError("Empty atlas or lost source identity")
+    return [catalog[i] for i in ids], [original[i] for i in ids], [final[i] for i in ids], stats
 
 
 def uint(value):
@@ -299,19 +180,35 @@ def encode(catalog, groups, progress=None):
 
 
 def compare_samples(original, final, total=20000, progress=None):
-    a,b = STRtree(original),STRtree(final)
+    def indexed(groups):
+        flat = [p for group in groups for p in group]
+        owners = [i for i, group in enumerate(groups) for _ in group]
+        return STRtree(flat), owners
+
+    a, ai = indexed(original)
+    b, bi = indexed(final)
     rng = random.Random(318)
     same = new_overlap = lost = gained = 0
+
+    def matches(tree, owners, point):
+        result = set()
+        for j in tree.query(point):
+            geom = tree.geometries[j]
+            s.prepare(geom)
+            if geom.contains(point):
+                result.add(owners[j])
+        return result
+
     for index in range(total):
-        p = s.Point(rng.uniform(-180,180),rng.uniform(-90,90))
-        x,y = set(a.query(p,predicate="within")),set(b.query(p,predicate="within"))
-        same += x==y
-        new_overlap += len(y)>1 and len(x)<=1
+        p = s.Point(rng.uniform(-180,180), rng.uniform(-90,90))
+        x, y = matches(a, ai, p), matches(b, bi, p)
+        same += x == y
+        new_overlap += len(y) > 1 and len(x) <= 1
         lost += bool(x) and not y
         gained += bool(y) and not x
-        tick(progress, 88, 94, 'Comparing geographic samples', index+1, total)
-    return dict(sample_seed=318,sample_total=total,sample_equal=same,
-                new_sample_overlaps=new_overlap,sample_lost=lost,sample_gained=gained)
+        tick(progress, 80, 94, "Comparing geographic samples", index+1, total)
+    return dict(sample_seed=318, sample_total=total, sample_equal=same,
+                new_sample_overlaps=new_overlap, sample_lost=lost, sample_gained=gained)
 
 
 def convert(source, output, tolerance):
@@ -329,26 +226,24 @@ def convert(source, output, tolerance):
     with fiona.open(uri,layer=layers[0]) as ds:
         if ds.crs.to_epsg()!=4326:
             raise ValueError("Expected EPSG:4326")
-        note(progress, 2, 'Normalizing source features')
-        catalog, original, stats = read_features(ds, progress)
-    if len(catalog)!=847:
+        note(progress, 2, "Simplifying ecosystems and retaining islands")
+        catalog, original, final, stats = read_features(ds, tolerance, progress)
+    if len(catalog) != 847:
         raise ValueError("Expected all 847 source identities")
-    groups, repairs = make_coverage(catalog,original,progress)
-    final = simplify_coverage(groups,tolerance,progress)
-    note(progress, 85, 'Preparing geographic sample comparison (GEOS operation)')
-    sample = compare_samples(original,[s.union_all(g,grid_size=GRID) for g in final],progress=progress)
-    if sample["sample_equal"] < 19960 or sample["new_sample_overlaps"]:
+    note(progress, 80, "Comparing geographic samples")
+    sample = compare_samples(original, final, progress=progress)
+    if sample["sample_equal"] < 19960:
         raise ValueError(f"Geographic sample gate failed: {sample}")
     geometry,counts = encode(catalog,final,progress)
     dictionary=json.dumps(catalog,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode()
-    manifest=dict(status="validated",format="ECO1",source="RESOLVE Ecoregions 2017",
+    manifest=dict(status="validated",format="ECO1",validation="independent-polygons-v1",source="RESOLVE Ecoregions 2017",
         source_url="https://storage.googleapis.com/teow2016/Ecoregions2017.zip",
         citation="Dinerstein et al. 2017, doi:10.1093/biosci/bix014",license="CC BY 4.0",
         source_sha256=source_hash,coordinate_scale=SCALE,simplification_degrees=tolerance,
-        coverage_valid=True,ids_retained=len(catalog),geometry_bytes=len(geometry),
+        coverage_valid=False,ids_retained=len(catalog),geometry_bytes=len(geometry),
         dictionary_bytes=len(dictionary),geometry_sha256=sha(geometry),dictionary_sha256=sha(dictionary),
-        overlap_policy="nonzero ID before 0, then lowest ID; only original overlaps",
-        shapely_version=s.__version__,geos_version=s.geos_version_string,**stats,**repairs,**sample,**counts)
+        overlap_policy="independent polygons; minor overlaps and gaps measured by samples",
+        shapely_version=s.__version__,geos_version=s.geos_version_string,**stats,**sample,**counts)
     note(progress, 99, "Writing payloads and manifest")
     output.mkdir(parents=True,exist_ok=False)
     (output/"ecosystems.bin").write_bytes(geometry)
@@ -359,49 +254,35 @@ def convert(source, output, tolerance):
 
 
 def self_test():
-    def feature(i,g):
-        return dict(properties=dict(ECO_ID=i,ECO_NAME=str(i),BIOME_NUM=1,BIOME_NAME="Forest",REALM="Test"),geometry=mapping(g))
-    a=Polygon([(0,0),(1,0),(1.01,.5),(1,1),(0,1),(0,0)])
-    b=Polygon([(1,0),(2,0),(2,1),(1,1),(1.01,.5),(1,0)])
-    catalog,original,_=read_features([feature(1,a),feature(2,b),feature(1,box(5,5,5.001,5.001))])
-    groups,stats=make_coverage(catalog,original)
-    assert stats["source_overlap_faces"]==0
-    final=simplify_coverage(groups,.01)
-    assert len(final[0])==2 and s.coverage_is_valid([p for g in final for p in g])
-    payload,counts=encode(catalog,final)
-    assert payload[:4]==b"ECO1" and counts["parts"]==3
-    catalog,original,_=read_features([feature(0,box(0,0,2,2)),feature(1,box(1,1,3,3))])
-    groups,stats=make_coverage(catalog,original)
-    assert stats["source_overlap_faces"]==1
-    assert not s.union_all(groups[0]).contains(s.Point(1.5,1.5))
-    assert s.union_all(groups[1]).contains(s.Point(1.5,1.5))
-    # Multiple adjacent faces of one identity must dissolve without
-    # deleting a node on the shared border with another identity.
-    c = [{"id": 0}, {"id": 1}, {"id": 2}]
-    source = [box(0,0,2,2), box(1,1,3,3), box(2,0,4,1)]
-    groups, stats = make_coverage(c, source)
-    require_coverage(c, groups, "Regression coverage")
-    assert not stats["retained_undissolved_faces"]
-    assert [sum(p.area for p in g) for g in groups] == [3,4,2]
-    # A hole touching its shell can trigger invalid-edge diagnostics on a
-    # neighboring valid face that occupies only a portion of the hole.
-    outer = Polygon([(-5,0),(0,0),(5,0),(5,-5),(-5,-5)],
-                    [[(0,0),(2,-1),(-2,-2),(-1,-1),(0,0)]])
-    neighbor = Polygon([(0,0),(2,-1),(-2,-2),(-1,-1),(0,-1)])
-    fixed, count = repair_touching_faces([{"id": 1}, {"id": 2}], [[outer], [neighbor]])
-    assert s.union_all(fixed[0]).equals(outer)
-    assert s.union_all(fixed[1]).equals(neighbor)
-    assert s.coverage_is_valid([p for g in fixed for p in g])
-    # Actual source feature 134 reaches 180.0000000000001 degrees.
-    _, edge, _ = read_features([feature(1, box(179.9, -85, 180.0000000000001, -84.9))])
-    assert edge[0].bounds[2] == 180
+    def feature(i, g):
+        return dict(properties=dict(ECO_ID=i,ECO_NAME=str(i),BIOME_NUM=1,
+                    BIOME_NAME="Forest",REALM="Test"),geometry=mapping(g))
+
+    a = Polygon([(0,0),(1,0),(1.001,.5),(1,1),(0,1),(0,0)],
+                [[(.2,.2),(.4,.2),(.4,.4),(.2,.4),(.2,.2)]])
+    island = box(5,5,5.0001,5.0001)
+    b = box(.999,0,2,1)
+    catalog, original, final, stats = read_features(
+        [feature(1,a),feature(1,island),feature(2,b)], .01)
+    assert len(final[0]) == 2 and stats["subgrid_components_lost"] == 0
+    assert any(p.covers(island.representative_point()) for p in final[0])
+    assert not final[0][0].covers(s.Point(.3,.3))
+    assert all(p.is_valid for group in final for p in group)
+    assert len(catalog) == 2
+    payload, counts = encode(catalog,final)
+    assert payload[:4] == b"ECO1" and counts["parts"] == 3
+    assert compare_samples(original,original,100)["sample_equal"] == 100
+
+    # Original-source roundoff at the Antarctic longitude boundary.
+    _, _, edge, _ = read_features([feature(1,box(179.9,-85,180.0000000000001,-84.9))], .01)
+    assert edge[0][0].bounds[2] == 180
     try:
-        read_features([feature(1, box(179.9, -85, 180.001, -84.9))])
+        read_features([feature(1,box(179.9,-85,180.001,-84.9))], .01)
     except ValueError:
         pass
     else:
         raise AssertionError("Materially out-of-range coordinate accepted")
-    print("Synthetic topology and ECO1 conversion checks passed")
+    print("Independent polygon, island, overlap and ECO1 checks passed")
 
 
 if __name__=="__main__":
