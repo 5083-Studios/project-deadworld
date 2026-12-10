@@ -17,7 +17,9 @@ const requiredAssets=[
   'assets/soil/soil-global.bin.gz','assets/soil/soil-global.json','assets/soil/LICENSE.md',
   'assets/textures/soil.jpg','assets/terrain/global-v2/index-v1.json',
   'src/world-data/soil-pilot-LICENSE.md','assets/ui/main-menu.svg',
-  'assets/audio/menu-theme.mp3','assets/audio/LICENSE.md'
+  'assets/audio/menu-theme.mp3','assets/audio/LICENSE.md',
+  'assets/ecosystems/manifest.json','assets/ecosystems/ecosystems.bin','assets/ecosystems/catalog.json',
+  'assets/vegetation/grass-ecoregions.json'
 ];
 const tilePrefix='assets/terrain/global-v2/';
 
@@ -87,6 +89,13 @@ export async function buildRelease(root,output) {
         String(Math.abs(west)).padStart(3,'0')+'_surface.bin';
       if(hashes.get(path)!==index.tiles[id][0]) throw Error('Terrain hash mismatch: '+path);
     }
+    // The vegetation loader verifies ECO1 again at Play; reject incomplete release packs here.
+    const ecosystem=JSON.parse(await readFile(join(game,'assets/ecosystems/manifest.json'),'utf8'));
+    const matches=(path,bytes,sha256)=>manifest.files.some(f=>f.path===path&&f.bytes===bytes&&f.sha256===sha256);
+    if(ecosystem.format!=='ECO1'||ecosystem.status!=='validated'||
+      !matches('assets/ecosystems/ecosystems.bin',ecosystem.geometry_bytes,ecosystem.geometry_sha256)||
+      !matches('assets/ecosystems/catalog.json',ecosystem.dictionary_bytes,ecosystem.dictionary_sha256))
+      throw Error('Ecosystem package does not match its manifest');
     await rename(join(site,'launcher.html'),join(site,'index.html'));
     await mkdir(join(site,'releases'));
     await rename(game,join(site,'releases',manifest.releaseId));
