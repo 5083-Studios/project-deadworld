@@ -5,20 +5,23 @@ import {FIELD_CELLS} from './terrain-mesh.js';
 import {inverseAxes} from './terrain-mesh-renderer.js';
 import {materialAt} from '../world-data/soil-lookup.js';
 
-export const GRASS_TEST_SITE=Object.freeze({lat:45.56492,lon:-73.56165,radius:35});
+export const GRASS_TEST_SITE=Object.freeze({id:'maisonneuve',lat:45.56492,lon:-73.56165,radius:35});
+// Owner-requested 1 km² circular test area (area, not a 1 km linear radius).
+export const GRASS_DOWNTOWN_TEST_SITE=Object.freeze({id:'downtown',lat:45.50170,lon:-73.56730,radius:Math.sqrt(1_000_000/Math.PI)});
+export const GRASS_TEST_SITES=Object.freeze([GRASS_TEST_SITE,GRASS_DOWNTOWN_TEST_SITE]);
 export const MAX_GRASS_CLUMPS=1600;
 const R=6371000,RAD=Math.PI/180,STEP=2;
-const SITE=GRASS_TEST_SITE,cosLat=Math.cos(SITE.lat*RAD);
-const local=(lat,lon)=>[(lon-SITE.lon)*RAD*R*cosLat,(lat-SITE.lat)*RAD*R];
-const geographic=(e,n)=>[SITE.lat+n/(R*RAD),SITE.lon+e/(R*RAD*cosLat)];
+const local=(site,lat,lon)=>[(lon-site.lon)*RAD*R*Math.cos(site.lat*RAD),(lat-site.lat)*RAD*R];
+const geographic=(site,e,n)=>[site.lat+n/(R*RAD),site.lon+e/(R*RAD*Math.cos(site.lat*RAD))];
 const hash=(x,y)=>Math.imul(x^334,73856093)^Math.imul(y,19349663);
 const unit=n=>(n>>>0)/4294967296;
-// The independently identified park is a deliberately limited synthetic grass habitat.
+// Owner-authorized synthetic test habitats, not surveyed land-cover masks.
 // Soil's filled global atlas alone cannot prove land; reject unknown/shore IDs too.
-export function grassPilotEligible(lat,lon){
-  const [e,n]=local(lat,lon);
-  return Number.isFinite(e)&&Number.isFinite(n)&&Math.hypot(e,n)<=SITE.radius;
+export function grassTestSiteAt(lat,lon){
+  if(!Number.isFinite(lat)||!Number.isFinite(lon))return null;
+  return GRASS_TEST_SITES.find(site=>Math.hypot(...local(site,lat,lon))<=site.radius)??null;
 }
+export function grassPilotEligible(lat,lon){return grassTestSiteAt(lat,lon)!==null;}
 export function grassCell(field,x,y){
   const dx=field.pack.width/FIELD_CELLS,dy=field.pack.height/FIELD_CELLS;
   if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||y<0||x>=field.pack.width||y>=field.pack.height)return null;
@@ -42,13 +45,14 @@ export function grassLod(settings,d){
 }
 // One stable 2m cell lattice, stratified 12x12 candidates with a seeded permutation.
 // Budget shares preserve distant coverage even if near grass would fill the entire cap.
-// At most 37x37 cell visits in the current pilot habitat and <=6400 candidate attempts
-// plus one rounding candidate per eligible cell. No dependence on world size.
+// At most 105x105 cell visits at the 100m graphics limit, independent of habitat area.
+// <=6400 candidate attempts plus one rounding candidate per eligible cell.
 export function grassCandidates(p,season,lat,lon,settings=DEFAULT_GRASS_GRAPHICS){
-  if(!grassPilotEligible(lat,lon)||!season.presence||!p.groundCoverage||settings.quality==='off')return [];
-  const [e,n]=local(lat,lon),cx=Math.floor(e/STEP),cy=Math.floor(n/STEP);
+  const site=grassTestSiteAt(lat,lon);
+  if(!site||!season.presence||!p.groundCoverage||settings.quality==='off')return [];
+  const [e,n]=local(site,lat,lon),cx=Math.floor(e/STEP),cy=Math.floor(n/STEP);
   const center=[(cx+.5)*STEP,(cy+.5)*STEP],radius=settings.distanceMeters+2;
-  const bound=Math.ceil(SITE.radius/STEP),span=Math.ceil(radius/STEP)+1;
+  const bound=Math.ceil(site.radius/STEP),span=Math.ceil(radius/STEP)+1;
   const density=Math.min(32,p.clumpsPerSquareMeter)*settings.densityPercent/100;
   const maxCount=Math.floor(MAX_GRASS_CLUMPS*settings.densityPercent/100);
   const quota=[Math.floor(maxCount*.5),Math.floor(maxCount*.3),0];
@@ -57,7 +61,7 @@ export function grassCandidates(p,season,lat,lon,settings=DEFAULT_GRASS_GRAPHICS
   for(let j=Math.max(-bound,cy-span);j<=Math.min(bound-1,cy+span);j++){
     for(let i=Math.max(-bound,cx-span);i<=Math.min(bound-1,cx+span);i++){
       const x=(i+.5)*STEP,y=(j+.5)*STEP,d=Math.hypot(x-center[0],y-center[1]);
-      if(d>radius+1.5||Math.hypot(x,y)>SITE.radius+1.5)continue;
+      if(d>radius+1.5||Math.hypot(x,y)>site.radius+1.5)continue;
       const lod=grassLod(settings,d),band=d<=lod.near?0:d<=lod.mid?1:2;
       const want=density*STEP*STEP*lod.density;
       if(want<=0)continue;
@@ -76,7 +80,7 @@ export function grassCandidates(p,season,lat,lon,settings=DEFAULT_GRASS_GRAPHICS
       const x=(i+(slot%12+random01(h^0x2ad7931))/12)*STEP;
       const y=(j+(Math.floor(slot/12)+random01(h^0x7ad231c))/12)*STEP;
       const d=Math.hypot(x-center[0],y-center[1]);
-      if(d>radius||Math.hypot(x,y)>SITE.radius)continue;
+      if(d>radius||Math.hypot(x,y)>site.radius)continue;
       const coverage=random01(hash(Math.floor(x*2),Math.floor(y*2))^0x1234abcd);
       if(coverage>=p.groundCoverage||random01(h^0x396ab245)>=season.presence)continue;
       const near=grassLod(settings,d).near;
@@ -146,6 +150,8 @@ void main(){
 // CPU card build stores field-space base and offset separately; the vertex shader
 // projects using the current anchor/eye, with no stereo-specific generation.
 export function buildGrassCards(p,season,terrain,region,frame,texture,settings=DEFAULT_GRASS_GRAPHICS){
+  const site=grassTestSiteAt(frame.lat,frame.lon);
+  if(!site)return {vertices:new Float32Array(0),clumps:0};
   const f=terrain.field,points=grassCandidates(p,season,frame.lat,frame.lon,settings),out=[];
   const scale=texture.scale,tile=texture.tile,inv=inverseAxes(terrain.axes);
   // Tight, fixed horizontal crop and seasonal vertical crop to reduce alpha overdraw.
@@ -153,7 +159,7 @@ export function buildGrassCards(p,season,terrain,region,frame,texture,settings=D
   const bottom=tile-2,top=Math.max(1,Math.floor(tile-4-p.heightMeters*(1+p.variation.size)*season.heightFactor*(season.seedFactor>0?p.seedHeads.heightFactor:1)*scale-4));
   let clumps=0;
   for(const c of points){
-    const [lat,lon]=geographic(c.e,c.n),pos=f.frame.position(lat,lon);
+    const [lat,lon]=geographic(site,c.e,c.n),pos=f.frame.position(lat,lon);
     if(!pos)continue;
     const [a,b,d,e]=inv,dx=pos.x-terrain.x,dy=pos.y-terrain.y;
     const id=materialAt(region,a*dx+d*dy,b*dx+e*dy);
@@ -195,9 +201,11 @@ export function createGrassRenderer(gl,program,canvasFactory=()=>document.create
   function prepare(s){
     const settings=readSettings();
     if(settings.quality==='off'){if(shader)release();else reset();return;}
-    if(!data||!s.ready||failed||!grassPilotEligible(s.frame.lat,s.frame.lon)){reset();return;}
+    if(!data||!s.ready||failed){reset();return;}
+    const site=grassTestSiteAt(s.frame.lat,s.frame.lon);
+    if(!site){reset();return;}
     try{
-      const {frame,terrain,region}=s,[e,n]=local(frame.lat,frame.lon),key=Math.floor(e/STEP)+','+Math.floor(n/STEP);
+      const {frame,terrain,region}=s,[e,n]=local(site,frame.lat,frame.lon),key=site.id+':'+Math.floor(e/STEP)+','+Math.floor(n/STEP);
       // Only query ecosystem again when the shared local cell changes.
       const changed=key!==cellKey||terrain.field!==field||region.map!==map;
       const p=changed?grassAt(data.atlas,data.catalog,frame.lat,frame.lon,true).profile:profile;
