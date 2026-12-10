@@ -1,5 +1,6 @@
 import { encodePreset, decodePreset } from './sandbox-presets.js';
 import { initializeMenuAudio } from './menu-audio.js';
+import { initializeGraphicsSettings } from './graphics-settings.js';
 
 const prefix='deadworld.sandbox.preset.v1:';
 const el=id=>document.getElementById(id);
@@ -46,6 +47,7 @@ export function initializeStartupMenu({schema,runtime}) {
   }
   let importing=false, starting=false;
   const report=message=>{feedback.textContent=message;};
+  initializeGraphicsSettings({home,report,canOpen:()=>Boolean(menuAudio)&&!starting&&!runtime.isStarted()});
   // UI draft only; Runtime owns the finalized character. Preserve the canonical
   // value when switching presentation units without editing the displayed fields.
   let heightMeters=1.75, heightUnit='metric', displayed=[];
