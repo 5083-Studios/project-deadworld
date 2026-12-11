@@ -31,20 +31,20 @@ def main():
     if preset not in range(1, 5):
         raise RuntimeError("Preset selection failed.")
 
-    buildDirectory = ROOT.parent / "deadworld-release"
-    while buildDirectory.exists():
-        buildDirectory = ROOT.parent / f"deadworld-release-{uuid4().hex}"
+    build_directory = ROOT.parent / "deadworld-release"
+    while build_directory.exists():
+        build_directory = ROOT.parent / f"deadworld-release-{uuid4().hex}"
     node = shutil.which("node")
     if node is None:
         raise RuntimeError("Node.js was not found on PATH.")
-    print(f"Building Project Deadworld in {buildDirectory}...", flush=True)
-    subprocess.run([node, "tools/build-release.mjs", str(buildDirectory)], check=True)
+    print(f"Building Project Deadworld in {build_directory}...", flush=True)
+    subprocess.run([node, "tools/build-release.mjs", str(build_directory)], check=True)
 
     print("Starting the local server on port 8000...")
     print("Close this window or press Ctrl+C to stop the server.", flush=True)
     # Run the server in this Python process so no batch interpreter is waiting.
     server_script = ROOT / "tools" / "serve-release.py"
-    sys.argv = [str(server_script), str(buildDirectory), "--port", "8000",
+    sys.argv = [str(server_script), str(build_directory), "--port", "8000",
                 "--open-browser", "--xr-preset", str(preset)]
     if args.debug:
         sys.argv.append("--debug")
