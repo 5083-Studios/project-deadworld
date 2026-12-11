@@ -134,9 +134,9 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
     publicEntry.username||publicEntry.password||publicEntry.hash ||
     [...publicEntry.searchParams.keys()].some(key=>!['debug','xrPerf','xrScale','xrFoveation'].includes(key)))
     throw fail('routing','Invalid public entry');
-  const modeFields={selectionMode:selection.mode,...(historical?{requestedReleaseId:requested}:{})};
+  const modeFields={selectionMode:selection.mode,latestUrl:forwardDebugStartupQuery(new URL('releases/latest/index.html',base).href,publicEntry.search),...(historical?{requestedReleaseId:requested,releaseId:requested}:{})};
   const status=onlineVerified=>({onlineVerified,latestConfirmed:onlineVerified&&!historical});
-  let current=null,offline=null,activated=false,ready=null;
+  let current=null,offline=null,activated=false,ready=null,cleanup=Promise.resolve();
   let snapshot=Object.freeze({phase:'checking',...modeFields});
   const publish=value=>{
     snapshot=Object.freeze({...modeFields,...value});
@@ -149,13 +149,36 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       handle.bytesTotal>=0 && (id===undefined || handle.releaseId===id) &&
       (total===undefined || handle.bytesTotal===total);
   }
-  async function activate(handle,signal,onlineVerified,versionStatus) {
+  async function abandon(preparationId) {
+    if(preparationId)await storage.abandonPreparation(preparationId).catch(()=>{});
+  }
+  async function prepare(handle,signal,intent,generation) {
     abortCheck(signal);
-    await ensureController(signal,status(onlineVerified));
-    abortCheck(signal);
-    if(historical && handle.releaseId!==requested) throw fail('integrity','Historical selection changed');
-    const reservation=await storage.pin(handle,{publicEntryUrl:publicEntry.href});
+    const {preparationId}=await storage.prepareRelease(handle,{intent,
+      ...(intent==='latest'?{generation}:{}),signal});
+    if(!preparationId)throw fail('routing','Missing release preparation');
+    if(signal.aborted){await abandon(preparationId);abortCheck(signal);}
+    return preparationId;
+  }
+  async function activate(chosen,signal) {
+    const {handle,onlineVerified,versionStatus,intent,generation,recovery}=chosen;
+    let preparationId=chosen.preparationId,reservation;
     try {
+      abortCheck(signal);
+      await ensureController(signal,status(false));
+      abortCheck(signal);
+      if(historical && handle.releaseId!==requested)throw fail('integrity','Historical selection changed');
+      try {reservation=await storage.pin(handle,{publicEntryUrl:publicEntry.href,preparationId});}
+      catch(error) {
+        if(error?.code!=='routing')throw error;
+        // Continue may outlive the temporary hold. Reverify the same selection.
+        await abandon(preparationId);
+        const verified=await storage.getInstalled(handle.releaseId);
+        if(!validHandle(verified,handle.releaseId,handle.bytesTotal))
+          throw fail('integrity','Selected release no longer complete');
+        preparationId=await prepare(verified,signal,intent,generation);
+        reservation=await storage.pin(verified,{publicEntryUrl:publicEntry.href,preparationId});
+      }
       abortCheck(signal);
       const entry=new URL(reservation.entryUrl);
       const tokens=entry.searchParams.getAll('dw-activate');
@@ -163,34 +186,33 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       if(tokens.length!==1 || !/^[a-f0-9-]{36}$/.test(tokens[0]) || entry.href!==publicEntry.href)
         throw fail('routing','Unexpected activation entry URL');
       publish({phase:'ready',releaseId:handle.releaseId,bytesDone:handle.bytesTotal,
-        bytesTotal:handle.bytesTotal,...status(onlineVerified),...(versionStatus?{versionStatus}:{})});
+        bytesTotal:handle.bytesTotal,...status(onlineVerified),...(recovery?{recovery:true}:{}),...(versionStatus?{versionStatus}:{})});
       abortCheck(signal);
       await navigate(reservation.entryUrl);
       activated=true;
       return true;
     } catch(error) {
-      await reservation.release();
+      if(reservation)await reservation.release().catch(()=>{});
+      await abandon(preparationId);
       throw error;
     }
   }
-  async function finishVerification(handle,signal,onlineVerified,versionStatus) {
-    if(!deferNavigation) return activate(handle,signal,onlineVerified,versionStatus);
-    await ensureController(signal,status(onlineVerified));
-    abortCheck(signal);
-    ready={handle,onlineVerified,versionStatus};
+  async function finishVerification(handle,signal,onlineVerified,versionStatus,intent,generation,recovery=false) {
+    const preparationId=await prepare(handle,signal,intent,generation);
+    const chosen={handle,onlineVerified,versionStatus,intent,generation,recovery,preparationId};
+    if(!deferNavigation)return activate(chosen,signal);
+    ready=chosen;
     publish({phase:'awaiting-continue',releaseId:handle.releaseId,bytesDone:handle.bytesTotal,
-      bytesTotal:handle.bytesTotal,...status(onlineVerified),...(versionStatus?{versionStatus}:{})});
+      bytesTotal:handle.bytesTotal,...status(onlineVerified),...(recovery?{recovery:true}:{}),...(versionStatus?{versionStatus}:{})});
     return true;
   }
   async function continueLaunch() {
-    if(current || activated || !ready) return false;
+    if(current || activated || !ready)return false;
     const chosen=ready;ready=null;
     const controller=new AbortController();current=controller;
-    try {
-      // Reserve at click time: an idle verification screen must not age out a pin.
-      return await activate(chosen.handle,controller.signal,chosen.onlineVerified,chosen.versionStatus);
-    } catch(error) {
-      publish({phase:'error',reason:controller.signal.aborted?'cancelled':codeOf(error)});
+    try {return await activate(chosen,controller.signal);}
+    catch(error) {
+      publish({phase:'error',reason:controller.signal.aborted?'cancelled':codeOf(error),...status(false)});
       return false;
     } finally {current=null;}
   }
@@ -208,7 +230,9 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       const validated=await validateReleaseManifest(manifest,cryptoImpl);
       abortCheck(controller.signal);
       if(historical && validated.releaseId!==requested) throw fail('invalid-manifest','Historical manifest identity mismatch');
-      return validated;
+      if(!historical && (!Number.isSafeInteger(manifest.generation)||manifest.generation<=0))
+        throw fail('invalid-manifest','Invalid publication generation');
+      return {manifest:validated,generation:historical?undefined:manifest.generation};
     } catch(error) {
       if(controller.signal.aborted && !signal.aborted) throw fail('network','Manifest check timed out');
       throw error;
@@ -224,14 +248,18 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
     const chosen=offline;
     offline=null;
     try {
+      await cleanup;
+      abortCheck(signal);
       publish({phase:'checking'});
       if(useOffline) {
-        const handle=await storage.getInstalled(chosen.releaseId);
-        if(!validHandle(handle,chosen.releaseId,chosen.bytesTotal))
+        const handle=await storage.getInstalled(chosen.handle.releaseId);
+        if(!validHandle(handle,chosen.handle.releaseId,chosen.handle.bytesTotal))
           throw fail('unavailable','Offline release no longer complete');
-        return await finishVerification(handle,signal,false);
+        await ensureController(signal,status(false));
+        return await finishVerification(handle,signal,false,undefined,historical?'historical':'offline',undefined,chosen.recovery);
       }
-      const manifest=await discover(signal);
+      const {manifest,generation}=await discover(signal);
+      await ensureController(signal,status(true));
       abortCheck(signal);
       // Startup diagnostics: report the verified online manifest, never the pin token.
       const debugValues=new URLSearchParams(globalThis.location?.search).getAll('debug');
@@ -252,7 +280,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       else {
         // A verified fallback identifies an update; absence cannot distinguish repair from first install.
         try {
-          const previous=historical?null:await storage.getLastVerified();
+          const previous=historical?null:(await storage.getLastActivated()||await storage.getLastVerified());
           if(validHandle(previous)) versionStatus=previous.releaseId===manifest.releaseId?'repair':'new-version';
         } catch {}
         abortCheck(signal);
@@ -269,7 +297,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
         });
       }
       if(!validHandle(handle,manifest.releaseId,total)) throw fail('integrity','Unexpected installed release');
-      return await finishVerification(handle,signal,true,versionStatus);
+      return await finishVerification(handle,signal,true,versionStatus,historical?'historical':'latest',generation);
     } catch(error) {
       const reason=signal.aborted?'cancelled':codeOf(error);
       if(!signal.aborted && reason==='unpublished' && historical) {
@@ -282,19 +310,43 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       }
       if(!signal.aborted && !useOffline) {
         try {
-          const fallback=historical?await storage.getInstalled(requested):await storage.getLastVerified();
-          if(!signal.aborted && validHandle(fallback,requested)) offline=fallback;
+          const activatedLatest=historical?null:await storage.getLastActivated();
+          const fallback=historical?await storage.getInstalled(requested):activatedLatest||await storage.getLastVerified();
+          if(!signal.aborted && validHandle(fallback,requested))offline={handle:fallback,recovery:!historical&&!activatedLatest};
         } catch {}
       }
-      publish(offline?{phase:'offline-available',releaseId:offline.releaseId,
-        bytesTotal:offline.bytesTotal,reason,...status(false)}:{phase:'error',reason,...status(false)});
+      publish(offline?{phase:'offline-available',releaseId:offline.handle.releaseId,
+        bytesTotal:offline.handle.bytesTotal,reason,...status(false),...(offline.recovery?{recovery:true}:{})}:{phase:'error',reason,...status(false)});
       return false;
     } finally {current=null;}
   }
   return Object.freeze({
     check:()=>run(false),retry:()=>run(false),launchOffline:()=>run(true),
     continueLaunch,
-    cancel:()=>{if(current)current.abort();else if(ready){ready=null;publish({phase:'error',reason:'cancelled'});}},getSnapshot:()=>snapshot
+    cancel:()=>{if(current)current.abort();else if(ready){
+      const {preparationId}=ready;ready=null;cleanup=abandon(preparationId);
+      publish({phase:'error',reason:'cancelled',...status(false)});
+    }},
+    listRetainedReleases:()=>storage.listRetainedReleases(),
+    async removeHistorical(id) {
+      if(current||activated)return Object.freeze({ok:false,reason:'routing'});
+      const controller=new AbortController();current=controller;
+      try {
+        await cleanup;
+        await ensureController(controller.signal,status(false));
+        if(ready?.intent==='historical'&&ready.handle.releaseId===id){
+          const {preparationId}=ready;ready=null;
+          await abandon(preparationId);
+          publish({phase:'error',reason:'cancelled',...status(false)});
+        }
+        if(historical&&offline?.handle.releaseId===id){
+          offline=null;publish({phase:'error',reason:'cancelled',...status(false)});
+        }
+        return Object.freeze({ok:true,...await storage.removeHistorical(id)});
+      } catch(error){return Object.freeze({ok:false,reason:codeOf(error)});}
+      finally{current=null;}
+    },
+    getSnapshot:()=>snapshot
   });
 }
 
@@ -309,9 +361,9 @@ export async function probeReleaseController(baseUrl,controller,{timeoutMs=1000,
       timer=setTimeout(()=>resolve(false),timeoutMs);
       abort=()=>resolve(false);
       signal?.addEventListener('abort',abort,{once:true});
-      channel.port1.onmessage=event=>resolve(event.data?.type==='deadworld-release-ready-v2' &&
+      channel.port1.onmessage=event=>resolve(event.data?.type==='deadworld-release-ready-v3' &&
         event.data.baseUrl===base.href);
-      try {controller.postMessage({type:'deadworld-release-probe-v2'},[channel.port2]);}
+      try {controller.postMessage({type:'deadworld-release-probe-v3'},[channel.port2]);}
       catch {resolve(false);}
     });
   } finally {
