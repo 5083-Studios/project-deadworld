@@ -5,7 +5,7 @@ Decision: [issue #7 architecture approval and handoff](https://github.com/5083-S
 
 ## Accepted target contract — issue #35 / ADR-009
 
-**Migration pending.** This section supersedes conflicting v1 API/routing details below; existing manifest/install/integrity/telemetry/cache invariants remain. [ADR-009](../architecture/adr/009-stable-release-entry.md) governs. Persistence implements this slice first; Runtime consumes it after fixtures pass.
+**Persistence v2 implementation committed on the pilot branch; Runtime integration and native acceptance pending.** This section supersedes conflicting v1 API/routing details below; existing manifest/install/integrity/telemetry/cache invariants remain. [ADR-009](../architecture/adr/009-stable-release-entry.md) governs. Persistence implements this slice first; Runtime consumes it after fixtures pass.
 
 ### Adapter and worker boundary (v2)
 
@@ -64,3 +64,10 @@ The hash implementation is incremental, with fixed-size SHA-256 state and sequen
 - Owner Windows build exposed a 64-hex Git commit ID. Accept both full Git object ID lengths in the shared storage validator, also used when the worker reads committed manifests. Release identity, file SHA-256 hashes, schemaVersion and cache namespace are unchanged. No migration or runtime/UI edits required.
 - Verification: 17 assertions passed in V8 against the committed validator and SHA source with an injected text encoder: valid 40/64 provenance, identity unchanged, malformed length/case/characters/type rejected, 40-character release/file hashes rejected. Extended browser fixture installs and navigates a 64-character provenance release through the worker, preserves 40-character compatibility, and rejects malformed IDs. Native browser/Quest and Windows rebuild remain unverified in this session.
 - Scope: validator, existing browser regression and contract only; issue #7 runtime handoff, ADR-006, R-08/12/13, F-03/05/08. Context: AGENTS, registry, own role, #7 recent comments, main entry, storage contract, worker and validator, existing regression fixtures; conservative visible-output estimate under 30k tokens for this follow-up, not tokenizer-measured. No new architectural mechanism or policy.
+
+
+## ADR-009 implementation task (#35)
+
+- Scope: storage adapter, root worker, isolated browser fixture. R-08/R-14, F-05/F-10. Preserve the existing namespace, lock, manifest identity and byte checks; one record consumes a reservation and retains the client pin. The 15-minute grace starts when disconnection is first observed. Only canonical launcher clients may bypass immutable downloads; public navigation without activation is network-first. No cold offline shell is introduced; network failure returns 503 with recovery guidance. No change to game startup, Runtime publication, UI or saves.
+- Entry envelope supports the audited explicit doctype/html/head structure, rejects existing base elements, inserts the immutable base and token-removal prelude first. Runtime must audit startup options, CSP and history/BFCache guard. Worker responds only to the v2 probe; old active clients can use existing legacy pins, not legacy activation tokens. Direct public routes under an old v1 controller require root upgrade/recovery.
+- Fixture: `tests/release-storage-browser.html?isolated-test` on a disposable localhost origin. Exercises two release documents, CSS/module/document-relative fetch, stable URLs, token replay, client isolation, reload, retention, integrity, quota and unrelated storage. Plain HTTP fixture does not serve the actual runtime launcher. Native browser, worker restart/upgrade/rollback, worker-created clients, BFCache, offline selection, production headers and Quest acceptance are pending; no deployment authorized. Context: contributor guide, registry/role, baseline and ADR-006/009, #35, launcher/storage contracts, entry HTML, adapter/worker and fixture; no measured context total.

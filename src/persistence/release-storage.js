@@ -115,11 +115,12 @@ export function createReleaseStorage({
   const namespace='deadworld-release-v1:'+base.href;
   const internal=new URL('__deadworld_release_storage_v1__/',base).href;
   const releasePrefix=new URL('releases/',base).href;
+  const contentPrefix=new URL('release-content/',base).href;
   const blobKey=file=>internal+'blob/'+file.sha256+'/'+file.bytes;
   const commitKey=id=>internal+'commit/'+id;
   const pinKey=id=>internal+'pin/'+id;
   const workerUrl=new URL('release-storage-worker.js',base).href;
-  const fileUrl=(id,path)=>releasePrefix+id+'/'+path;
+  const fileUrl=(id,path)=>contentPrefix+id+'/'+path;
 
   async function locked(operation,signal,mode='exclusive') {
     try {
@@ -335,30 +336,44 @@ export function createReleaseStorage({
         const timer=setTimeout(()=>reject(failure('routing','Release worker did not respond')),5000);
         channel.port1.onmessage=event=>{
           clearTimeout(timer);
-          if(event.data?.type==='deadworld-release-ready-v1' && event.data.baseUrl===base.href) resolve();
+          if(event.data?.type==='deadworld-release-ready-v2' && event.data.baseUrl===base.href) resolve();
           else reject(failure('routing','Incompatible release worker'));
         };
-        try {controller.postMessage({type:'deadworld-release-probe-v1'},[channel.port2]);}
+        try {controller.postMessage({type:'deadworld-release-probe-v2'},[channel.port2]);}
         catch(error) {clearTimeout(timer);reject(failure('routing','Release worker probe failed',error));}
       });
     } finally {channel.port1.close();}
     if(serviceWorker.controller!==controller) throw failure('routing','Release worker changed during probe');
   }
-  async function pin(handle) {
+  const optionKeys=new Set(['debug','xrPerf','xrScale','xrFoveation']);
+  function publicEntry(url,id) {
+    const u=new URL(url);
+    if(u.origin!==base.origin || u.username || u.password || u.hash ||
+      ![releasePrefix+'latest/index.html',releasePrefix+id+'/index.html'].includes(u.origin+u.pathname) ||
+      [...u.searchParams.keys()].some(k=>!optionKeys.has(k))) throw failure('routing','Invalid public entry');
+    // Normalize encoding before storing the exact permitted navigation.
+    u.search=u.searchParams.toString();
+    return u;
+  }
+  async function pin(handle,{publicEntryUrl}={}) {
+    const id=handle?.releaseId;
+    if(typeof id!=='string' || !HEX.test(id) || !publicEntryUrl) throw failure('routing','Canonical public entry required');
+    const entry=publicEntry(publicEntryUrl,id);
     try {await ensureRouting();}
     catch(error) {throw error instanceof ReleaseStorageError?error:failure('routing','Release worker unavailable',error);}
-    let token;
-    try {token=randomId();}
-    catch(error) {throw typed(error);}
-    const id=handle?.releaseId;
+    const token=randomId();
+    if(!/^[a-f0-9-]{36}$/.test(token)) throw failure('routing','Invalid reservation identity');
     const result=await locked(async cache=>{
       const item=await record(cache,id);
       if(!item || !await complete(cache,item.manifest)) throw failure('integrity','Cannot pin incomplete release');
-      await putJson(cache,pinKey(token),{releaseId:id,createdAt:now(),clientId:null});
-      const entry=new URL(fileUrl(id,item.manifest.entryPath));
-      entry.searchParams.set('dw-pin',token);
+      if(await cache.match(pinKey(token))) throw failure('routing','Reservation collision');
+      await putJson(cache,pinKey(token),{version:2,releaseId:id,createdAt:now(),clientId:null,entry:entry.href});
+      entry.searchParams.set('dw-activate',token);
       return {entryUrl:entry.href,release:async()=>{
-        await locked(async c=>{await c.delete(pinKey(token));});
+        await locked(async c=>{
+          const reservation=await readJson(c,pinKey(token));
+          if(reservation?.version===2 && !reservation.clientId) await c.delete(pinKey(token));
+        });
         requestPrune();
       }};
     });
@@ -366,56 +381,109 @@ export function createReleaseStorage({
     return Object.freeze(result);
   }
 
-  // Worker-only operations. Never route a missing release file to the network.
+  // Public navigation is distinct from immutable resource URLs.
   function parseReleaseUrl(url) {
     const u=new URL(url);
-    if(!u.href.startsWith(releasePrefix)) return null;
-    const relative=u.pathname.slice(new URL(releasePrefix).pathname.length);
+    const prefix=[contentPrefix,releasePrefix].find(p=>u.href.startsWith(p));
+    if(!prefix) return null;
+    const relative=u.pathname.slice(new URL(prefix).pathname.length);
     const slash=relative.indexOf('/');
-    const id=relative.slice(0,slash), path=relative.slice(slash+1);
+    const id=relative.slice(0,slash),path=relative.slice(slash+1);
     if(slash<0 || !HEX.test(id) || !validPath(path)) return null;
-    return {id,path,token:u.searchParams.get('dw-pin')};
+    return {id,path,legacy:prefix===releasePrefix};
   }
-  async function serve(request,{resultingClientId='',clientReleaseId=null}={}) {
-    const route=parseReleaseUrl(request.url);
-    const unavailable=()=>new Response('Verified release file unavailable',{status:503});
-    if(!route || !['GET','HEAD'].includes(request.method)) return unavailable();
-    if(request.mode!=='navigate' && clientReleaseId && clientReleaseId!==route.id) return unavailable();
+  async function binding(cache,clientId) {
+    if(!clientId) return null;
+    for(const key of await cache.keys()) {
+      if(!key.url.startsWith(internal+'pin/')) continue;
+      const pin=await readJson(cache,key.url);
+      if(pin?.clientId===clientId && HEX.test(pin.releaseId)) return pin;
+    }
+    return null;
+  }
+  async function getBinding(clientId) {
+    return locked(cache=>binding(cache,clientId),undefined,'shared');
+  }
+  const unavailable=()=>new Response('Verified release routing unavailable. Return to the deployment root and retry.',{status:503,headers:{'Cache-Control':'no-store'}});
+  async function activate(request,resultingClientId) {
+    if(request.method!=='GET' || !resultingClientId) return unavailable();
+    const url=new URL(request.url);
+    const token=url.searchParams.get('dw-activate');
+    if(!/^[a-f0-9-]{36}$/.test(token) || url.searchParams.getAll('dw-activate').length!==1) return unavailable();
+    url.searchParams.delete('dw-activate');
     try {
       return await locked(async cache=>{
+        const pin=await readJson(cache,pinKey(token));
+        if(pin?.version!==2 || pin.clientId || now()-pin.createdAt>PIN_GRACE_MS ||
+          pin.entry!==url.href || await binding(cache,resultingClientId)) return unavailable();
+        publicEntry(url.href,pin.releaseId);
+        const item=await record(cache,pin.releaseId);
+        if(!item || !await complete(cache,item.manifest)) return unavailable();
+        const file=item.manifest.files.find(f=>f.path===item.manifest.entryPath);
+        const response=await cache.match(blobKey(file));
+        if(!response) return unavailable();
+        const bytes=await response.arrayBuffer();
+        if(bytes.byteLength!==file.bytes || new Sha256().update(new Uint8Array(bytes)).hex()!==file.sha256) return unavailable();
+        const html=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+        // Only the explicit audited document/head layout is supported. Insert
+        // the base before the parser can encounter any relative resource.
+        const head=/^<!doctype html>\s*<html(?:\s+[\w-]+="[^"<>]*")*\s*>\s*<head\s*>/i.exec(html);
+        if(!head || /<\s*base\b/i.test(html)) return unavailable();
+        const baseHref=contentPrefix+pin.releaseId+'/';
+        const escapeAttr=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+        // Use a validated, encoded absolute public URL, not arbitrary script input.
+        const clean=JSON.stringify(url.href).replaceAll('<','\\u003c');
+        const envelope='<base href="'+escapeAttr(baseHref)+'"><script>history.replaceState(history.state,"",'+clean+');</script>';
+        const body=html.slice(0,head[0].length)+envelope+html.slice(head[0].length);
+        // Single record update both consumes the token and establishes the binding.
+        await putJson(cache,pinKey(token),{...pin,clientId:resultingClientId,createdAt:now()});
+        return new Response(body,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+      });
+    } catch {return unavailable();}
+  }
+  async function serve(request,{resultingClientId='',clientId='',clientUrl=''}={}) {
+    const url=new URL(request.url);
+    if(request.mode==='navigate') {
+      if(url.href.startsWith(releasePrefix) && url.searchParams.has('dw-activate')) return activate(request,resultingClientId);
+      return unavailable();
+    }
+    const route=parseReleaseUrl(request.url);
+    if(!route || !['GET','HEAD'].includes(request.method)) return unavailable();
+    try {
+      return await locked(async cache=>{
+        const pin=await binding(cache,clientId);
+        if(!pin || pin.releaseId!==route.id || route.legacy===(pin.version===2)) return unavailable();
+        if(route.legacy && (!clientUrl || parseReleaseUrl(clientUrl)?.id!==route.id)) return unavailable();
         const item=await record(cache,route.id);
         const file=item?.manifest.files.find(f=>f.path===route.path);
         if(!file || !await verifyResponse(await cache.match(blobKey(file)),file)) return unavailable();
-        if(request.mode==='navigate') {
-          if(route.path!==item.manifest.entryPath || !route.token ||
-            !/^[a-f0-9-]{36}$/.test(route.token) || !resultingClientId) return unavailable();
-          const reservation=await readJson(cache,pinKey(route.token));
-          if(reservation?.releaseId!==route.id) return unavailable();
-          if(!reservation.clientId && now()-reservation.createdAt>PIN_GRACE_MS) return unavailable();
-          // Full release must still be complete at navigation, not merely index.html.
-          if(!await complete(cache,item.manifest)) return unavailable();
-          await putJson(cache,pinKey(route.token),{releaseId:route.id,createdAt:now(),clientId:resultingClientId});
-        }
-        const headers={'Content-Type':mime(file.path),'Content-Length':String(file.bytes),
-          'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
-        if(request.method==='HEAD') return new Response(null,{headers});
         const response=await cache.match(blobKey(file));
         if(!response) return unavailable();
-        // Full response (200) is valid even when Range was requested; no unchecked partial bytes.
-        return new Response(response.body,{headers});
-      },undefined,request.mode==='navigate'?'exclusive':'shared');
+        const headers={'Content-Type':mime(file.path),'Content-Length':String(file.bytes),
+          'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+        return new Response(request.method==='HEAD'?null:response.body,{headers});
+      },undefined,'shared');
     } catch {return unavailable();}
   }
   async function prune(listClients) {
     return locked(async cache=>{
       const clients=await listClients();
       const live=new Set(clients.map(c=>c.id));
-      const keep=new Set(clients.map(c=>parseReleaseUrl(c.url)?.id).filter(Boolean));
+      const keep=new Set();
       for(const key of await cache.keys()) {
         if(!key.url.startsWith(internal+'pin/')) continue;
         const reservation=await readJson(cache,key.url);
-        if(reservation && HEX.test(reservation.releaseId) &&
-          (live.has(reservation.clientId) || now()-reservation.createdAt<=PIN_GRACE_MS)) keep.add(reservation.releaseId);
+        if(!reservation || !HEX.test(reservation.releaseId)) {await cache.delete(key);continue;}
+        if(reservation.clientId && live.has(reservation.clientId)) {
+          keep.add(reservation.releaseId);
+          if(reservation.disconnectedAt!==undefined) {
+            delete reservation.disconnectedAt;
+            await putJson(cache,key.url,reservation);
+          }
+        } else if(reservation.clientId && reservation.disconnectedAt===undefined) {
+          keep.add(reservation.releaseId);
+          await putJson(cache,key.url,{...reservation,disconnectedAt:now()});
+        } else if(now()-(reservation.disconnectedAt??reservation.createdAt)<=PIN_GRACE_MS) keep.add(reservation.releaseId);
         else await cache.delete(key);
       }
       // Retain the most recent and its predecessor, plus all live/pending pins.
@@ -434,5 +502,5 @@ export function createReleaseStorage({
       await removeOrphans(cache);
     });
   }
-  return Object.freeze({getInstalled,getLastVerified,install,pin,serve,prune,parseReleaseUrl,releasePrefix});
+  return Object.freeze({getInstalled,getLastVerified,install,pin,serve,prune,parseReleaseUrl,releasePrefix,contentPrefix,getBinding});
 }

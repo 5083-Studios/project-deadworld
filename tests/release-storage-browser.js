@@ -21,8 +21,10 @@ const baseUrl=new URL('../',location.href).href;
 const namespace='deadworld-release-v1:'+baseUrl;
 const storage=createReleaseStorage({baseUrl});
 const makeData=n=>({
-  'index.html':'<!doctype html><meta charset="utf-8"><p>'+n+'</p><script type="module" src="app.js"></script>',
-  'app.js':'document.body.dataset.loaded="yes";'
+  'index.html':'<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="app.css"><script type="module" src="app.js"></script></head><body><p>'+n+'</p></body></html>',
+  'app.css':'body { --fixture: loaded; }',
+  'app.js':'document.body.dataset.loaded="yes"; document.body.dataset.value=await (await fetch("value.txt")).text();',
+  'value.txt':String(n)
 });
 function fakeFetch(data,calls,override) {
   return async(file,{url,signal,headers})=>{
@@ -72,7 +74,7 @@ async function run() {
     await rejects(()=>validateManifest({...ma,files:[{...ma.files[0],path:'../app.js'},ma.files[1]]}),'invalid-manifest');
     let calls=[],progress=[];
     const ha=await storage.install(ma,{fetchFile:fakeFetch(a,calls),onProgress:p=>progress.push(p)});
-    assert(calls.length===2 && ha.releaseId===ma.releaseId,'First install');
+    assert(calls.length===4 && ha.releaseId===ma.releaseId,'First install');
     assert(progress[0].bytesDone===0 && progress.at(-1).bytesDone===ha.bytesTotal &&
       progress.every((p,i)=>!i||p.bytesDone>=progress[i-1].bytesDone),'Verified progress');
     calls=[];
@@ -80,7 +82,7 @@ async function run() {
     assert(calls.length===0,'Unchanged release redownloaded');
     calls=[];
     await storage.install(mb,{fetchFile:fakeFetch(b,calls)});
-    assert(calls.join()==='index.html','Unchanged asset was not reused');
+    assert(calls.join()==='index.html,value.txt','Unchanged asset was not reused');
     await rejects(()=>storage.install(mc,{fetchFile:fakeFetch(c,[],()=> 'invalid')}),'integrity');
     assert(!(await storage.getInstalled(mc.releaseId)) && (await storage.getLastVerified()).releaseId===mb.releaseId,'Failed update exposed or replaced previous');
     // A malicious size for a digest already used by a valid release must not remove that blob.
@@ -102,30 +104,55 @@ async function run() {
     await navigator.serviceWorker.register(new URL('release-storage-worker.js',baseUrl),{type:'module',scope:baseUrl,updateViaCache:'none'});
     await waitForControl();
     assert((await storage.getInstalled(ma.releaseId))?.releaseId===ma.releaseId,'SHA-256 provenance commit not readable');
-    const pin=await storage.pin(ha);
+    const publicEntryUrl=new URL('releases/latest/index.html',baseUrl).href;
+    const pin=await storage.pin(ha,{publicEntryUrl});
     const iframe=document.createElement('iframe');
     iframe.src=pin.entryUrl;
     document.body.append(iframe);
     await new Promise((resolve,reject)=>{
       const deadline=Date.now()+10000;
       const check=()=>{
-        if(iframe.contentDocument?.body?.dataset.loaded==='yes') resolve();
+        if(iframe.contentDocument?.body?.dataset.value==='1') resolve();
         else if(Date.now()>deadline) reject(Error('Pinned release module did not execute'));
         else setTimeout(check,50);
       };check();
     });
-    const bypassUrl=new URL('releases/'+md.releaseId+'/index.html',baseUrl);
+    assert(iframe.contentWindow.location.href===publicEntryUrl,'Activation token or unstable public URL');
+    assert(iframe.contentDocument.baseURI===new URL('release-content/'+ma.releaseId+'/',baseUrl).href,'Wrong immutable base');
+    assert(iframe.contentWindow.getComputedStyle(iframe.contentDocument.body).getPropertyValue('--fixture').trim()==='loaded','Relative CSS not loaded');
+    const historical=new URL('releases/'+mb.releaseId+'/index.html',baseUrl).href;
+    const hb=await storage.getInstalled(mb.releaseId);
+    const pinB=await storage.pin(hb,{publicEntryUrl:historical});
+    const second=document.createElement('iframe');
+    second.src=pinB.entryUrl;
+    document.body.append(second);
+    await new Promise((resolve,reject)=>{
+      const deadline=Date.now()+10000;
+      const check=()=>{
+        if(second.contentDocument?.body?.dataset.value==='2') resolve();
+        else if(Date.now()>deadline) reject(Error('Historical release did not execute'));
+        else setTimeout(check,50);
+      };check();
+    });
+    assert(second.contentWindow.location.href===historical,'Wrong historical entry');
+    const replay=document.createElement('iframe');
+    await new Promise(resolve=>{replay.onload=resolve;replay.src=pin.entryUrl;document.body.append(replay);});
+    assert(replay.contentDocument.body.dataset.loaded!=='yes','Consumed token replayed');
+    replay.remove();
+    assert((await second.contentWindow.fetch(new URL('release-content/'+ma.releaseId+'/value.txt',baseUrl))).status===503,'Cross-client release access');
+    assert(await (await iframe.contentWindow.fetch('value.txt')).text()==='1','Latest tab changed identity');
+    const bypassUrl=new URL('release-content/'+md.releaseId+'/index.html',baseUrl);
     const blocked=await fetch(bypassUrl);
     assert(blocked.status===503,'Missing release was not fail-closed');
     const bypass=await fetch(bypassUrl,{headers:{'X-Deadworld-Release-Download':'1'},cache:'no-store'});
-    assert(bypass.status===404,'Launcher download did not reach fixture origin');
+    assert(bypass.status===503,'Non-launcher fixture received download bypass');
     assert((await iframe.contentWindow.fetch(bypassUrl,{headers:{'X-Deadworld-Release-Download':'1'}})).status===503,
       'Game client bypassed verified routing');
     calls=[];
     await Promise.all([storage.install(mc,{fetchFile:fakeFetch(c,calls)}),storage.install(mc,{fetchFile:fakeFetch(c,calls)})]);
-    assert(calls.join()==='index.html','Competing installs downloaded duplicate content');
+    assert(calls.join()==='index.html,value.txt','Competing installs downloaded duplicate content');
     await storage.install(md,{fetchFile:fakeFetch(d,[])});
-    await storage.prune(async()=>[{id:'fixture-live',url:pin.entryUrl}]);
+    // The worker's maintenance obtains real client IDs; do not substitute URL-based fake clients.
     assert(await storage.getInstalled(ma.releaseId),'Pinned old release was pruned');
     const cache=await caches.open(namespace);
     const missing=md.files.find(f=>f.path==='index.html');
@@ -139,6 +166,12 @@ async function run() {
     assert((await (await sentinel.match(new URL('fixture-sentinel',baseUrl))).text())==='preserve' &&
       localStorage.getItem('deadworld-fixture-preset')==='preserve','Unrelated storage modified');
     await pin.release();
+    assert(await (await iframe.contentWindow.fetch('value.txt')).text()==='1','release() removed live pin');
+    // Plain HTTP fixture has no launcher at the public route: reload must not
+    // serve game bytes from the consumed activation.
+    await new Promise(resolve=>{second.onload=resolve;second.contentWindow.location.reload();});
+    assert(second.contentDocument.body.dataset.loaded!=='yes','Ordinary reload reused game binding');
+    second.remove();
     iframe.remove();
     output.textContent='PASS: streaming SHA-256, Git SHA-1/SHA-256 provenance and worker navigation, first/repeat/update, integrity, size conflict, cancellation, quota, worker routing, concurrent install, old pin, eviction/recovery, unrelated storage';
     document.title='PASS';
