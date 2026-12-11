@@ -4,7 +4,7 @@ import { initializeGraphicsSettings } from './graphics-settings.js';
 
 const prefix='deadworld.sandbox.preset.v1:';
 const el=id=>document.getElementById(id);
-export function initializeStartupMenu({schema,runtime}) {
+export function initializeStartupMenu({schema,runtime,releaseManagement}) {
   const menu=el('startup-menu'), home=el('startup-home'), options=el('startup-options');
   menu.hidden=true;menu.inert=true;
   let menuAudio=null;
@@ -46,7 +46,16 @@ export function initializeStartupMenu({schema,runtime}) {
   }
   let importing=false, starting=false;
   const report=message=>{feedback.textContent=message;};
-  initializeGraphicsSettings({home,report,canOpen:()=>Boolean(menuAudio)&&!starting&&!runtime.isStarted()});
+  initializeGraphicsSettings({home,report,releaseManagement,canOpen:()=>Boolean(menuAudio)&&!starting&&!runtime.isStarted()});
+  // Keep delivery warnings independent of transient sandbox feedback.
+  const activationWarning=document.createElement('p');
+  activationWarning.setAttribute('role','alert');
+  activationWarning.hidden=true;
+  feedback.after(activationWarning);
+  window.addEventListener('deadworld-release-activation-failed',()=>{
+    activationWarning.textContent='The game opened, but release activation could not be recorded. Previous release retention is not confirmed to have changed. You can still play.';
+    activationWarning.hidden=false;
+  });
   // UI draft only; Runtime owns the finalized character. Preserve the canonical
   // value when switching presentation units without editing the displayed fields.
   let heightMeters=1.75, heightUnit='metric', displayed=[];
