@@ -147,6 +147,19 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
     onSnapshot(snapshot);
   };
   const codeOf=error=>error?.code || 'unavailable';
+  const debugValues=publicEntry.searchParams.getAll('debug');
+  const debugEnabled=debugValues.length===1&&debugValues[0]==='1';
+  function reportFailure(stage,error,publication) {
+    if(!debugEnabled)return;
+    // Only known messages are safe to log: no arbitrary exceptions, URLs,
+    // activation tokens or download permits.
+    const details=new Set(['Invalid release inventory','Invalid publication generation',
+      'Historical manifest identity mismatch','Unreadable manifest','Missing manifest body',
+      'Manifest exceeds size limit','Invalid release manifest or inventory identity',
+      'Invalid release selection intent or generation','Stale or conflicting latest publication generation']);
+    console.warn('[Deadworld release failure]',{stage,reason:codeOf(error),
+      ...(details.has(error?.message)?{detail:error.message}:{}),...publication});
+  }
   function validHandle(handle,id,total) {
     return handle && HEX.test(handle.releaseId) && typeof handle.releaseId==='string' &&
       handle.entryPath==='index.html' && Number.isSafeInteger(handle.bytesTotal) &&
@@ -251,24 +264,27 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
     const signal=controller.signal;
     const chosen=offline;
     offline=null;
+    let stage='checking',publication={};
     try {
       await cleanup;
       abortCheck(signal);
       publish({phase:'checking',...(historical&&useOffline?{latestUrl:''}:{})});
       if(useOffline) {
+        stage='offline-verification';
         const handle=await storage.getInstalled(chosen.handle.releaseId);
         if(!validHandle(handle,chosen.handle.releaseId,chosen.handle.bytesTotal))
           throw fail('unavailable','Offline release no longer complete');
         await ensureController(signal,status(false));
         return await finishVerification(handle,signal,false,undefined,historical?'historical':'offline',undefined,chosen.recovery);
       }
+      stage='manifest-discovery';
       const {manifest,generation}=await discover(signal);
+      publication={releaseId:manifest.releaseId,sourceCommit:manifest.sourceCommit,...(generation!==undefined?{generation}:{})};
+      stage='controller';
       await ensureController(signal,status(true));
       abortCheck(signal);
       // Startup diagnostics: report the verified online manifest, never the pin token.
-      const debugValues=new URLSearchParams(globalThis.location?.search).getAll('debug');
-      if(debugValues.length===1 && debugValues[0]==='1')
-        console.info('[Deadworld release]',{releaseId:manifest.releaseId,sourceCommit:manifest.sourceCommit});
+      if(debugEnabled)console.info('[Deadworld release]',publication);
       const total=manifest.files.reduce((sum,file)=>sum+file.bytes,0);
       let versionStatus;
       const progress=(phase,bytesDone,telemetry={})=>publish({phase,...status(true),releaseId:manifest.releaseId,
@@ -277,6 +293,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
           .filter(key=>Number.isFinite(telemetry[key]) && telemetry[key]>=0 &&
             (key!=='downloadBytesPerSecond' || telemetry[key]>0))
           .map(key=>[key,telemetry[key]]))});
+      stage='installed-verification';
       progress('verifying',0);
       let handle=await storage.getInstalled(manifest.releaseId);
       abortCheck(signal);
@@ -288,6 +305,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
           if(validHandle(previous)) versionStatus=previous.releaseId===manifest.releaseId?'repair':'new-version';
         } catch {}
         abortCheck(signal);
+        stage='installation';
         progress('downloading',0);
         handle=await storage.install(manifest,{
           signal,
@@ -301,9 +319,11 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
         });
       }
       if(!validHandle(handle,manifest.releaseId,total)) throw fail('integrity','Unexpected installed release');
+      stage='preparation-or-navigation';
       return await finishVerification(handle,signal,true,versionStatus,historical?'historical':'latest',generation);
     } catch(error) {
       const reason=signal.aborted?'cancelled':codeOf(error);
+      if(!signal.aborted)reportFailure(stage,error,publication);
       if(!signal.aborted && reason==='unpublished' && historical) {
         if(redirectLatest) {
           await redirectLatest(forwardDebugStartupQuery(new URL('releases/latest/index.html',base).href,publicEntry.search));
