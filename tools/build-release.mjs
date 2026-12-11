@@ -133,16 +133,16 @@ export async function publishLocalRelease(root,output) {
     const staged=join(work,'site');
     const manifest=await buildRelease(root,staged,generation);
     const archive=join(output,'releases',manifest.releaseId);
-    try {
-      await lstat(archive);
+    let archiveExists=true;
+    try {await lstat(archive);}
+    catch(error){if(error.code!=='ENOENT')throw error;archiveExists=false;}
+    if(archiveExists) {
       const existing=JSON.parse(await readFile(join(archive,'release-manifest.json'),'utf8'));
       if(existing.releaseId!==manifest.releaseId || JSON.stringify(existing.files)!==JSON.stringify(manifest.files))
         throw Error('Immutable release archive conflict');
-    } catch(error) {
-      if(error.code!=='ENOENT')throw error;
-      // Do not replace an existing incomplete/corrupt immutable directory.
-      await rename(join(staged,'releases',manifest.releaseId),archive);
-    }
+      const verified=await generateManifest(archive,manifest.files.map(file=>file.path),existing.sourceCommit);
+      if(verified.releaseId!==manifest.releaseId)throw Error('Immutable release archive damaged');
+    } else await rename(join(staged,'releases',manifest.releaseId),archive);
     for(const path of launcherFiles.map(p=>p==='launcher.html'?'index.html':p)) {
       const target=join(output,path);
       await mkdir(dirname(target),{recursive:true});
