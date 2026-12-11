@@ -39,38 +39,49 @@ for(const phase of ['awaiting-continue','ready']){
 }
 assert.match(releasePresentation({...historical,phase:'offline-available',reason:'network'}).offlineLabel,/selected release offline/);
 assert.equal(releasePresentation({phase:'ready',versionStatus:'current'}).version,'');
+assert.equal(releasePresentation({...historical,phase:'checking',latestUrl:'https://example.test/releases/latest/index.html'}).historical,true);
+assert.match(releasePresentation({phase:'awaiting-continue',recovery:true,onlineVerified:false}).detail,/unconfirmed/);
 class Element {
   constructor(tag){this.tag=tag;this.children=[];this.attributes={};}
   append(...children){this.children.push(...children);}
   replaceChildren(...children){this.children=children;}
   setAttribute(k,v){this.attributes[k]=v;}
   removeAttribute(k){delete this.attributes[k];delete this[k];}
+  querySelectorAll(tag){return this.children.flatMap(child=>[...(child.tag===tag?[child]:[]),...child.querySelectorAll(tag)]);}
   remove(){this.removed=true;}
 }
-const root=new Element('main');root.ownerDocument={createElement:tag=>new Element(tag)};
+const root=new Element('main');root.ownerDocument={createElement:tag=>new Element(tag),defaultView:{confirm:()=>accept}};
+let accept=false,records=[{releaseId:historical.requestedReleaseId,historical:true,installed:true,latest:false}],removals=0;
 let emit,checks=0,retries=0,offlines=0,cancels=0,continues=0;
 const ui=initializeReleaseLoading({root,createLauncher:callback=>{
-  emit=callback;return {check(){checks++;},retry(){retries++;},launchOffline(){offlines++;},cancel(){cancels++;},continueLaunch(){continues++;emit({phase:'ready',bytesDone:2,bytesTotal:2});return true;}};
+  emit=callback;return {check(){checks++;},listRetainedReleases(){return records;},removeHistorical(id){removals++;records=records.filter(r=>r.releaseId!==id);emit({phase:'error',reason:'cancelled',...historical});return {ok:true,status:'eligible',releaseId:id};},retry(){retries++;},launchOffline(){offlines++;},cancel(){cancels++;},continueLaunch(){continues++;emit({phase:'ready',bytesDone:2,bytesTotal:2});return true;}};
 }});
 assert.equal(checks,1);
-const panel=root.children[0], actions=panel.children.at(-1);
+const panel=root.children[0], actions=panel.children.at(-2), management=panel.children.at(-1);
 const [retry,offline,cancel,proceed]=actions.children;
 assert.equal(proceed.hidden,true);
 assert.equal(retry.hidden,true);
 assert.equal(cancel.hidden,false);
 emit({phase:'offline-available',reason:'network',releaseId:'abc'});
 assert.equal(offline.hidden,false);
-offline.onclick();retry.onclick();
+await Promise.resolve();await offline.onclick();await retry.onclick();
 assert.equal(offlines,1);assert.equal(retries,1);
 emit({phase:'downloading',bytesDone:1,bytesTotal:2,message:'<script>test</script>'});
-assert.equal(panel.children[2].value,50);
-assert.equal(panel.children[8].textContent,'<script>test</script>');
+assert.equal(panel.children[4].value,50);
+assert.equal(panel.children[10].textContent,'<script>test</script>');
 cancel.onclick();assert.equal(cancels,1);
 emit({phase:'awaiting-continue',bytesDone:2,bytesTotal:2,versionStatus:'current',selectionMode:'latest',onlineVerified:true,latestConfirmed:true});
-assert.equal(proceed.hidden,false);assert.equal(panel.children[2].value,100);
-assert.equal(panel.children[6].textContent,'Your game is up to date.');
+assert.equal(proceed.hidden,false);assert.equal(panel.children[4].value,100);
+assert.equal(panel.children[8].textContent,'Your game is up to date.');
+emit({...historical,phase:'awaiting-continue',latestUrl:'https://example.test/releases/latest/index.html',onlineVerified:true});
+assert.equal(panel.children[1].hidden,false);assert.equal(panel.children[2].href,'https://example.test/releases/latest/index.html');
+const [manage,list,removalStatus]=management.children;
+await manage.onclick();assert.equal(list.children.length,1);
+await list.children[0].children[1].onclick();assert.equal(removals,0);
+accept=true;await list.children[0].children[1].onclick();assert.equal(removals,1);assert.match(removalStatus.textContent,/eligible/);assert.equal(proceed.hidden,true);
+emit({phase:'awaiting-continue',bytesDone:2,bytesTotal:2,selectionMode:'latest',onlineVerified:true,latestConfirmed:true});
 await proceed.onclick();assert.equal(continues,1);assert.equal(proceed.hidden,true);
 await proceed.onclick();assert.equal(continues,1);
 ui.dispose();assert.equal(cancels,2);assert.equal(panel.removed,true);
-emit({phase:'checking'});assert.equal(panel.children[2].value,100);
+emit({phase:'checking'});assert.equal(panel.children[4].value,100);
 console.log('release-loading tests passed');
