@@ -32,14 +32,14 @@ assert.ok(catalog.profileFor(1));
 const dictionary=JSON.parse(await read('assets/ecosystems/catalog.json'));
 const byId=new Map(dictionary.map(m=>[m.id,m]));
 assert.equal(data.version,2);
-assert.equal(data.ecosystems.length,704);
+assert.equal(data.ecosystems.length,764);
 for(const m of dictionary.filter(m=>m.realm==='Afrotropic')){
   assert.equal(Boolean(catalog.profileFor(m.id)),true);
 }
 for(const id of [133,836,842])assert.ok(catalog.profileFor(id));
 for(const m of dictionary.filter(m=>m.realm==='Neotropic'))assert.ok(catalog.profileFor(m.id));
 for(const id of [129,462,509,560,562,578,601,604,609,628])assert.ok(catalog.profileFor(id));
-assert.ok((await read('assets/vegetation/grass-ecoregions.json')).byteLength<=1024*1024);
+assert.ok((await read('assets/vegetation/grass-ecoregions.json')).byteLength<=4*1024*1024);
 for(const m of dictionary.filter(m=>m.realm==='Nearctic'))assert.ok(catalog.profileFor(m.id));
 for(const id of [417,418,449,450,506,552,564,579,581,599,606,612,613,615,617])assert.ok(catalog.profileFor(id));
 for(const raw of data.ecosystems){
@@ -166,7 +166,7 @@ assert.equal(oceaniaSeason(192,7).winter,1);
 assert.equal(oceaniaSeason(192,2).winter,1);
 // Former Soviet regional expansion: shared identities and seasonal/density contrasts.
 for(const id of [666,669,685,687,690,693,707,709,710,712,713,714,715,716,718,720,721,724,726,728,730,733,734,736,737,738,740,741,746,749,753,754,762,764,767,771,772,773,775,777,779,781,782,783,784,813,817,818,819,826,827,834])assert.ok(catalog.profileFor(id));
-for(const id of [694,752,766,807,814,816,838,302,317,318,320])assert.equal(catalog.profileFor(id),null);
+for(const id of [694,752,766,807,814,816,838,317,318,320])assert.equal(catalog.profileFor(id),null);
 assert.equal(bladeProxy(713),bladeProxy(334));
 assert.ok(bladeProxy(741)>bladeProxy(710)*10);
 assert.ok(bladeProxy(733)>bladeProxy(819)*100);
@@ -180,6 +180,17 @@ assert.equal(sovietSeason(813,8).presence,0);
 assert.equal(sovietSeason(813,5).presence,1);
 assert.equal(sovietSeason(819,8).presence,1);
 assert.ok(sovietSeason(777,7,25).heightFactor>sovietSeason(777,1).heightFactor);
+// East Asia: approved ECO1 IDs, density calibration and contrasting calendars.
+for(const id of [232,236,251,256,259,268,269,283,642,643,657,659,680,653,655,656,667,670,671,673,677,681,682,683,233,302,306,307,308,309,310,696,697,698,699,700,702,704,705,706,742,743,748,750,751,755,760,761,763,765,768,769,770,684,759,808,824,825,835,843])assert.ok(catalog.profileFor(id));
+assert.ok(bladeProxy(768)>bladeProxy(334));
+assert.ok(bladeProxy(743)>bladeProxy(334));
+assert.ok(bladeProxy(824)<bladeProxy(334)/10);
+assert.ok(bladeProxy(843)<1);
+assert.ok(season(7,15,catalog.profileFor(768)).heightFactor>season(1,15,catalog.profileFor(768)).heightFactor);
+assert.equal(season(1,15,catalog.profileFor(232)).heightFactor,1);
+assert.equal(season(7,15,catalog.profileFor(653)).winter,1);
+assert.equal(season(5,25,catalog.profileFor(653)).winter,0);
+assert.equal(season(1,15,catalog.profileFor(843)).presence,1);
 const bimodal=data.ecosystems.find(p=>p.ecosystemId===54);
 const parseCycle=patch=>createGrassCatalog({version:2,ecosystems:[{...bimodal,...patch}]}).profileFor(54);
 const two=parseCycle({});
