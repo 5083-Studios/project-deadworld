@@ -20,10 +20,10 @@ export function grassPilotEligible(atlas,lat,lon){
 }
 // The lattice is unchanged in Montréal. Longitude is continuous around the
 // Americas; split a local mask at the antimeridian for Aleutian islands.
-function grassWindowBounds(lat,lon,settings){
+function grassWindowBounds(lat,lon,settings,padding=0){
   if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>=89)return null;
   const [e,n]=local(lat,lon),cx=Math.floor(e/STEP),cy=Math.floor(n/STEP);
-  const center=[(cx+.5)*STEP,(cy+.5)*STEP],radius=settings.distanceMeters+2;
+  const center=[(cx+.5)*STEP,(cy+.5)*STEP],radius=settings.distanceMeters+2+padding;
   const eastScale=Math.cos(geographicRaw(...center)[0]*RAD)/COS0;
   const spanX=Math.ceil(radius/eastScale/STEP)+1,spanY=Math.ceil(radius*eastScale/STEP)+1;
   const [south,rawWest]=geographicRaw((cx-spanX)*STEP,(cy-spanY)*STEP);
@@ -53,6 +53,89 @@ export function grassCell(field,x,y){
 function random01(x){
   x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);
   return unit(x^(x>>>16));
+}
+// Coarse geographic samples: approximately 100m in both directions;
+// longitude wraps per latitude row. No per-clump polygon distance calculation.
+export const GRASS_TRANSITION_HALF_WIDTH_METERS=500;
+const TRANSITION_GRID_METERS=100,MAX_TRANSITION_NODES=2048;
+const latStep=TRANSITION_GRID_METERS/(R*RAD);
+export function createGrassTransition(atlas,catalog){
+  const nodes=new Map();
+  function rowInfo(y){
+    const lat=-90+y*latStep,count=Math.max(1,Math.round(2*Math.PI*R*Math.cos(lat*RAD)/TRANSITION_GRID_METERS));
+    return {lat,count};
+  }
+  function node(y,x,info){
+    x=((x%info.count)+info.count)%info.count;
+    const key=y+','+x;
+    if(nodes.has(key))return nodes.get(key);
+    const near=atlas.regionDistances(info.lat,-180+x*360/info.count,GRASS_TRANSITION_HALF_WIDTH_METERS)
+      .filter(r=>catalog.profileFor(r.id)?.ecosystemId===r.id);
+    const weights=new Map();
+    if(near.length){
+      let rest=0;
+      for(const r of near.slice(1)){
+        const w=.5*Math.max(0,1-(r.distanceMeters-near[0].distanceMeters)/GRASS_TRANSITION_HALF_WIDTH_METERS);
+        weights.set(r.id,w);rest+=w;
+      }
+      weights.set(near[0].id,Math.max(.5,1-rest));
+      // Low-frequency deterministic patchiness; zero weights stay zero.
+      let total=0;
+      for(const [id,w] of weights){
+        const noise=2*random01(hash(x,y)^Math.imul(id+1,0x41c64e6d))-1;
+        const v=w*(1+.35*(1-w)*noise);weights.set(id,v);total+=v;
+      }
+      for(const [id,w] of weights)weights.set(id,w/total);
+    }
+    if(nodes.size>=MAX_TRANSITION_NODES)nodes.delete(nodes.keys().next().value);
+    nodes.set(key,weights);return weights;
+  }
+  function weightsAt(lat,lon){
+    const v=(lat+90)/latStep,y=Math.floor(v),fy=v-y,out=new Map();
+    for(const [r,wy] of [[y,1-fy],[y+1,fy]]){
+      if(!wy)continue;
+      const info=rowInfo(r),u=(wrap(lon)+180)/360*info.count,x=Math.floor(u),fx=u-x;
+      for(const [c,wx] of [[x,1-fx],[x+1,fx]]){
+        if(!wx)continue;
+        for(const [id,w] of node(r,c,info))out.set(id,(out.get(id)||0)+w*wx*wy);
+      }
+    }
+    const total=[...out.values()].reduce((a,b)=>a+b,0);
+    if(total)for(const [id,w] of out)out.set(id,w/total);
+    return out;
+  }
+  return {weightsAt};
+}
+// Exact configured habitat remains the gate; visual identity may cross the seam.
+// A single seeded slot selects one profile even if their densities differ.
+function transitionWindows(lat,lon,settings,atlas,catalog,transition){
+  const bounds=grassWindowBounds(lat,lon,settings);
+  const padded=grassWindowBounds(lat,lon,settings,GRASS_TRANSITION_HALF_WIDTH_METERS+150);
+  if(!bounds||!padded)return [];
+  const ids=[...new Set(padded.bounds.flatMap(b=>atlas.regionIdsInWindow(...b)))].sort((a,b)=>a-b);
+  const profiles=ids.map(id=>{const p=catalog.profileFor(id);return p?.ecosystemId===id?p:null;}).filter(Boolean);
+  const masks=new Map(profiles.map(p=>[p.ecosystemId,maskWindow(bounds,atlas,p.ecosystemId)]));
+  const eligible=[...masks.values()].filter(Boolean);
+  if(!eligible.length)return [];
+  if(profiles.length===1)return eligible.map(window=>({p:profiles[0],window}));
+  const contains=(lat,lon)=>eligible.some(w=>w.contains(lat,lon));
+  const cells=new Map();
+  function intervals(i,j){
+    const key=i+','+j;
+    if(cells.has(key))return cells.get(key);
+    const w=transition.weightsAt(...geographic((i+.5)*STEP,(j+.5)*STEP));
+    let start=0;
+    const ranges=new Map();
+    for(const [id,weight] of [...w].sort((a,b)=>a[0]-b[0])){
+      ranges.set(id,[start,start+weight]);start+=weight;
+    }
+    const result=ranges.size?ranges:null;
+    cells.set(key,result);return result;
+  }
+  return profiles.filter(p=>p.clumpsPerSquareMeter&&p.groundCoverage).map(p=>({
+    p,window:{...bounds,contains,exact:masks.get(p.ecosystemId)?.contains??(()=>false),
+      mix:(i,j)=>{const ranges=intervals(i,j);return ranges?ranges.get(p.ecosystemId)??[0,0]:null;}}
+  }));
 }
 // Quality alone changes at the specified radial boundaries. Density is uniform
 // unless the player explicitly opts into distance thinning.
@@ -86,10 +169,13 @@ function* iterateGrassCandidates(p,season,settings,window){
     for(let i=cx-spanX;i<=cx+spanX;i++){
       const cellX=(i+.5)*STEP,cellY=(j+.5)*STEP,d=distance(cellX,cellY);
       if(d>radius+Math.hypot(eastScale,1/eastScale))continue;
+      const mix=window.mix?.(i,j);
+      if(mix&&mix[0]===mix[1])continue;
       const seed=hash(i,j),attempts=Math.floor(target)+(random01(seed^0x15e92a3d)<target%1?1:0);
       const offset=Math.floor(random01(seed^0x5d8ac191)*144);
       for(let k=0;k<attempts;k++){
         const slot=(offset+53*k)%144,h=seed^Math.imul(slot+1,0x9e3779b1);
+        if(mix){const pick=random01(h^0x4ec5a7d3);if(pick<mix[0]||pick>=mix[1])continue;}
         const x=(i+(slot%12+random01(h^0x2ad7931))/12)*STEP;
         const y=(j+(Math.floor(slot/12)+random01(h^0x7ad231c))/12)*STEP;
         const d=distance(x,y);
@@ -98,7 +184,7 @@ function* iterateGrassCandidates(p,season,settings,window){
         if(coverage>=p.groundCoverage||random01(h^0x396ab245)>=season.presence)continue;
         if(settings.thinningPercent&&random01(h^0x7f4a7c15)>=grassDensityRetention(settings,d))continue;
         const [lat,lon]=geographic(x,y);
-        if(!contains(lat,lon))continue;
+        if(!(window.mix&&!mix?window.exact(lat,lon):contains(lat,lon)))continue;
         const quality=grassLod(settings,d);
         yield {e:x,n:y,lat,lon,variant:Math.floor(random01(h^0x5c9a121)*4),
           angle:random01(h^0x6b8429ad)*Math.PI,d,quality,cards:grassQuality[quality].crossed?2:1};
@@ -107,8 +193,10 @@ function* iterateGrassCandidates(p,season,settings,window){
   }
 }
 // Diagnostic/test helper; runtime consumes the iterator directly.
-export function grassCandidates(p,season,lat,lon,settings,atlas){
-  return Array.from(iterateGrassCandidates(p,season,settings,grassWindow(lat,lon,settings,atlas,p.ecosystemId)));
+export function grassCandidates(p,season,lat,lon,settings,atlas,catalog){
+  const window=catalog?transitionWindows(lat,lon,settings,atlas,catalog,createGrassTransition(atlas,catalog))
+    .find(w=>w.p.ecosystemId===p.ecosystemId)?.window:grassWindow(lat,lon,settings,atlas,p.ecosystemId);
+  return Array.from(iterateGrassCandidates(p,season,settings,window));
 }
 const vs=`
 precision highp float;
@@ -212,7 +300,7 @@ function crop(p,season,texture){
 export function createGrassRenderer(gl,program,canvasFactory=()=>document.createElement('canvas'),readSettings=getGrassGraphicsSettings){
   let data=null,shader=null,cornerBuffer=null,canvas=null,ctx=null,instanced=null;
   let seasonKey=null,field=null,map=null,cellKey=null,failed=false,appliedSettings=null;
-  let windowKey=null,windows=[];
+  let windowKey=null,windows=[],transition=null;
   const batches=new Map();
   const reset=()=>{for(const b of batches.values())b.count=0;seasonKey=field=map=cellKey=appliedSettings=null;};
   function release(){
@@ -220,7 +308,7 @@ export function createGrassRenderer(gl,program,canvasFactory=()=>document.create
     batches.clear();if(cornerBuffer)gl.deleteBuffer(cornerBuffer);if(shader)gl.deleteProgram(shader.p);
     cornerBuffer=shader=canvas=ctx=instanced=null;
   }
-  function setData(value){release();data=value;failed=false;windowKey=null;windows=[];}
+  function setData(value){release();data=value;failed=false;windowKey=null;windows=[];transition=value?createGrassTransition(value.atlas,value.catalog):null;}
   function init(){
     if(shader)return;
     instanced=gl.getExtension('ANGLE_instanced_arrays');
@@ -249,17 +337,7 @@ export function createGrassRenderer(gl,program,canvasFactory=()=>document.create
       const {frame,terrain,region}=s,[e,n]=local(frame.lat,frame.lon),key=Math.floor(e/STEP)+','+Math.floor(n/STEP);
       const nextWindowKey=key+'/'+settings.distanceMeters;
       if(nextWindowKey!==windowKey){
-        const bounds=grassWindowBounds(frame.lat,frame.lon,settings);
-        windows=[];
-        if(bounds){
-          const ids=new Set(bounds.bounds.flatMap(b=>data.atlas.regionIdsInWindow(...b)));
-          for(const id of [...ids].sort((a,b)=>a-b)){
-            const p=data.catalog.profileFor(id);
-            if(!p||p.ecosystemId!==id||!p.clumpsPerSquareMeter||!p.groundCoverage)continue;
-            const window=maskWindow(bounds,data.atlas,id);
-            if(window)windows.push({p,window});
-          }
-        }
+        windows=transitionWindows(frame.lat,frame.lon,settings,data.atlas,data.catalog,transition);
         windowKey=nextWindowKey;
       }
       if(!windows.length){reset();return;}

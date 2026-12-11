@@ -125,6 +125,39 @@ export function createEcosystemAtlas(data) {
     }
     return best ? Object.freeze({status:'inferred',region:best,matches:exact.matches}) : exact;
   }
+  // Metric distances to nearby footprints, for coarse visual samples only.
+  // The exact lookup and land classification are unchanged.
+  function regionDistances(latitudeDegrees,longitudeDegrees,radiusMeters=500){
+    if(!Number.isFinite(latitudeDegrees)||!Number.isFinite(longitudeDegrees)||
+       Math.abs(latitudeDegrees)>=89.5||!Number.isFinite(radiusMeters)||radiusMeters<=0||radiusMeters>1000)
+      throw new RangeError('Invalid ecosystem distance sample');
+    const y=latitudeDegrees,x=((longitudeDegrees%360+540)%360)-180;
+    const sy=6371000*Math.PI/180,sx=sy*Math.cos(y*Math.PI/180);
+    const dy=radiusMeters/sy,dx=radiusMeters/sx,limit=radiusMeters**2;
+    const best=new Map(lookup(y,x).matches.map(m=>[m.id,0]));
+    for(const lon of [x-360,x,x+360]){
+      const west=Math.max(-180,lon-dx),east=Math.min(180,lon+dx);
+      if(west>east)continue;
+      const south=y-dy,north=y+dy,candidates=new Set();
+      for(let by=row(south);by<=row(north);by++)for(let bx=col(west);bx<=col(east);bx++)
+        for(const p of bins[by*COLS+bx])candidates.add(p);
+      for(const p of candidates){
+        const id=p.meta.id;
+        if(best.get(id)===0||p.east<west||p.west>east||p.north<south||p.south>north)continue;
+        let d2=best.get(id)??limit;
+        for(const ring of p.rings)for(let i=1;i<ring.length;i++){
+          const [a,b]=ring[i-1],[c,d]=ring[i];
+          if(Math.max(a,c)<west||Math.min(a,c)>east||Math.max(b,d)<south||Math.min(b,d)>north)continue;
+          const ax=(a-lon)*sx,ay=(b-y)*sy,ex=(c-a)*sx,ey=(d-b)*sy;
+          const l=ex*ex+ey*ey,t=l?Math.max(0,Math.min(1,-(ax*ex+ay*ey)/l)):0;
+          d2=Math.min(d2,(ax+t*ex)**2+(ay+t*ey)**2);
+        }
+        if(d2<limit)best.set(id,d2);
+      }
+    }
+    return [...best].map(([id,d2])=>({id,distanceMeters:Math.sqrt(d2)}))
+      .sort((a,b)=>a.distanceMeters-b.distanceMeters||a.id-b.id);
+  }
   // Bounding-box candidates for a local render window; exact regionMask still
   // decides membership. No new global scan or inferred land.
   function regionIdsInWindow(west,south,east,north){
@@ -180,5 +213,5 @@ export function createEcosystemAtlas(data) {
       return found;
     };
   }
-  return Object.freeze({lookup,lookupLand,regionMask,regionIdsInWindow,regionById:id=>regions.get(id)??null,regionCount:regions.size});
+  return Object.freeze({lookup,lookupLand,regionMask,regionIdsInWindow,regionDistances,regionById:id=>regions.get(id)??null,regionCount:regions.size});
 }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createEcosystemAtlas} from '../src/world-data/ecosystems.js';
 import {createGrassCatalog,grassSeason} from '../src/rendering/grass-generator.js';
-import {GRASS_PILOT_ECOSYSTEM_ID,grassPilotEligible,grassCell,grassLod,grassDensityRetention,grassCandidates,buildGrassCards,createGrassRenderer} from '../src/rendering/grass-renderer.js';
+import {GRASS_PILOT_ECOSYSTEM_ID,grassPilotEligible,grassCell,grassLod,grassDensityRetention,createGrassTransition,grassCandidates,buildGrassCards,createGrassRenderer} from '../src/rendering/grass-renderer.js';
 import {grassGraphicsOptions,grassGraphicsPresets,getGrassGraphicsSettings,setGrassGraphicsSettings,applyGrassGraphicsPreset,resetGrassGraphicsSettings,validateGrassGraphicsSettings} from '../src/rendering/grass-graphics.js';
 assert.equal(grassGraphicsOptions.length,5);
 assert.deepEqual(getGrassGraphicsSettings(),grassGraphicsPresets.balanced);
@@ -228,4 +228,41 @@ const dateline=grassCandidates(aleut,grassSeason(aleut,date),52.5,179.99999,mixe
 assert.ok(dateline.some(c=>c.lon>179)&&dateline.some(c=>c.lon< -179));
 assert.ok(dateline.every(c=>polarAtlas.lookup(c.lat,c.lon).region?.id===406));
 
+// Live ecotone path: approximate 1km blend, exact habitat, exclusive slots.
+const blend=createGrassTransition(atlas,catalog);
+const w=m=>blend.weightsAt(northOf(m),downtown.lon).get(335)??0;
+assert.equal(w(-700),0);assert.equal(w(700),1);
+assert.ok(w(-250)>.1&&w(-250)<.4);
+assert.ok(w(0)>.35&&w(0)<.65);
+assert.ok(w(250)>.6&&w(250)<.9);
+assert.ok(w(-250)<w(0)&&w(0)<w(250));
+for(const m of [-700,-250,0,250,700]){
+  const weights=blend.weightsAt(northOf(m),downtown.lon);
+  assert.ok(Math.abs([...weights.values()].reduce((a,b)=>a+b,0)-1)<1e-10);
+}
+const blendPoints=(profile,when,m,settings=mixedSettings)=>grassCandidates(profile,when,northOf(m),downtown.lon,settings,atlas,catalog);
+const ba=blendPoints(p,season,0),bb=blendPoints(p2,s2,0);
+assert.ok(ba.some(c=>c.lat>edge)&&bb.some(c=>c.lat<edge));
+const positions=ps=>new Set(ps.map(c=>c.e+'/'+c.n));
+const ak=positions(ba);
+assert.ok(bb.every(c=>!ak.has(c.e+'/'+c.n)));
+assert.deepEqual(keys(ba),keys(blendPoints(p,season,0)));
+assert.deepEqual(keys(bb),keys(blendPoints(p2,s2,0,{...mixedSettings,quality:'high'})));
+const movedBlend=positions(blendPoints(p,season,2));
+assert.ok(ba.filter(c=>c.d<7).every(c=>movedBlend.has(c.e+'/'+c.n)));
+assert.deepEqual(keys(blendPoints(p,season,-700)),keys(candidates(p,season,northOf(-700),downtown.lon,mixedSettings)));
+assert.equal(blendPoints(p2,s2,-700).length,0);
+const neighborOnly=blendPoints(p2,s2,-200);
+assert.ok(neighborOnly.length>0&&neighborOnly.every(c=>c.lat<edge));
+const unknownAtlas=createEcosystemAtlas({format:'ecoregions-polygon-v1',regions:[
+  meta(334,[[rectangle(-74,45,-73,edge)]]),meta(999,[[rectangle(-74,edge,-73,46)]])
+]});
+assert.ok(grassCandidates(p,season,edge,downtown.lon,mixedSettings,unknownAtlas,catalog).every(c=>c.lat<edge));
+const nearDistances=atlas.regionDistances(northOf(-250),downtown.lon);
+assert.equal(nearDistances[0].id,334);assert.equal(nearDistances[0].distanceMeters,0);
+assert.ok(Math.abs(nearDistances.find(r=>r.id===335).distanceMeters-250)<.1);
+assert.equal(atlas.regionDistances(northOf(-700),downtown.lon).some(r=>r.id===335),false);
+const dateLineBlend=createGrassTransition(polarAtlas,catalog);
+assert.equal(dateLineBlend.weightsAt(52.5,179.99999).get(406),1);
+assert.equal(dateLineBlend.weightsAt(52.5,-179.99999).get(406),1);
 console.log('Grass renderer checks passed: '+cards.clumps+' clumps.');
