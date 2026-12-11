@@ -6,7 +6,6 @@ import runpy
 import shutil
 import subprocess
 import sys
-from uuid import uuid4
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,14 +30,13 @@ def main():
     if preset not in range(1, 5):
         raise RuntimeError("Preset selection failed.")
 
-    release = ROOT.parent / "deadworld-release"
-    while release.exists():
-        release = ROOT.parent / f"deadworld-release-{uuid4().hex}"
+    # Stable v2 archive and pointer across development publications.
+    release = ROOT.parent / "deadworld-release-v2"
     node = shutil.which("node")
     if node is None:
         raise RuntimeError("Node.js was not found on PATH.")
     print(f"Building Project Deadworld in {release}...", flush=True)
-    subprocess.run([node, "tools/build-release.mjs", str(release)], check=True)
+    subprocess.run([node, "tools/build-release.mjs", str(release), "--publish-local"], check=True)
 
     print("Starting the local server on port 8000...")
     print("Close this window or press Ctrl+C to stop the server.", flush=True)
