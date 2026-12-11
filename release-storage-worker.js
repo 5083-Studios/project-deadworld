@@ -203,7 +203,11 @@ self.addEventListener('message',event=>{
         port.postMessage({type:'deadworld-release-activation-result-v3',ok:true,...result});
       } catch(error) {
         port.postMessage({type:'deadworld-release-activation-result-v3',ok:false,reason:error?.code||'unavailable'});
+        return;
       }
+      // Successful acknowledgement can newly make the prior latest eligible.
+      // Maintenance is best effort and must never change the durable result.
+      try {await storage.prune(()=>self.clients.matchAll({type:'all',includeUncontrolled:true}));} catch {}
     })());
   }
   if(event.data?.type==='deadworld-release-prune-v3') {

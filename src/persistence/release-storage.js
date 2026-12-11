@@ -252,17 +252,38 @@ export function createReleaseStorage({
     });
     requestPrune();
   }
+  // Presence is an advisory atomic metadata snapshot, not a byte check or
+  // authorization to mutate. Do not queue behind a long install/verification.
+  async function hasHistoricalRetention() {
+    try {
+      if(!cacheStorage) throw failure('unavailable','Cache Storage is required');
+      const state=await retention(await cacheStorage.open(namespace));
+      return state.historical.length>0;
+    } catch(error) {throw typed(error);}
+  }
   async function listRetainedReleases() {
     return locked(async cache=>{
       const state=await retention(cache);
-      const items=await records(cache);
-      const ids=new Set([...items.map(r=>r.manifest.releaseId),...state.historical,
+      const items=new Map((await records(cache)).map(r=>[r.manifest.releaseId,r]));
+      const historical=new Set(state.historical);
+      const ids=new Set([...items.keys(),...historical,
         ...(state.latest?[state.latest.releaseId]:[])]);
+      // Within this shared-lock read, verify each unique digest/size once.
+      // No cross-call trust or manifest-only "installed" result.
+      const verified=new Map();
+      const isComplete=async manifest=>{
+        for(const file of manifest.files) {
+          const key=blobKey(file);
+          if(!verified.has(key)) verified.set(key,await verifyResponse(await cache.match(key),file));
+          if(!verified.get(key)) return false;
+        }
+        return true;
+      };
       const result=[];
       for(const releaseId of ids) {
-        const item=items.find(r=>r.manifest.releaseId===releaseId);
-        result.push(Object.freeze({releaseId,historical:state.historical.includes(releaseId),
-          latest:state.latest?.releaseId===releaseId,installed:!!item && await complete(cache,item.manifest),
+        const item=items.get(releaseId);
+        result.push(Object.freeze({releaseId,historical:historical.has(releaseId),
+          latest:state.latest?.releaseId===releaseId,installed:!!item && await isComplete(item.manifest),
           bytesTotal:item?totalBytes(item.manifest.files):null}));
       }
       return Object.freeze(result);
@@ -555,7 +576,11 @@ export function createReleaseStorage({
     for(const key of await cache.keys()) {
       if(!key.url.startsWith(internal+'pin/')) continue;
       const pin=await readJson(cache,key.url);
-      if(pin?.clientId===clientId && validBinding(pin)) return pin;
+      // The reservation token comes from the durable record key, not the
+      // message source URL. No unconsumed or malformed key is authoritative.
+      const reservationToken=key.url.slice((internal+'pin/').length);
+      if(pin?.clientId===clientId && validBinding(pin) && validToken(reservationToken))
+        return {...pin,reservationToken};
     }
     return null;
   }
@@ -648,8 +673,16 @@ export function createReleaseStorage({
     return locked(async cache=>{
       if(!client?.id || !client.url) throw failure('routing','Invalid activation source');
       const pin=await binding(cache,client.id);
-      if(!pin || pin.entry!==client.url) throw failure('routing','Activation does not match a live public-entry binding');
-      const entry=publicEntry(client.url,pin.releaseId);
+      if(!pin) throw failure('routing','Activation does not match a live public-entry binding');
+      const entry=publicEntry(pin.entry,pin.releaseId);
+      // WindowClient.url can be the creation URL even after the trusted
+      // envelope removes dw-activate via history.replaceState. Accept only
+      // the exact cleaned URL or the exact original URL reconstructed from
+      // this already-consumed binding. Never use a URL token to find a pin.
+      const original=new URL(entry.href);
+      original.searchParams.set('dw-activate',pin.reservationToken);
+      if(pin.entry!==entry.href || (client.url!==entry.href && client.url!==original.href))
+        throw failure('routing','Activation does not match the bound public entry');
       if(!matchesIntent(entry,pin.preparation)) throw failure('routing','Activation intent mismatch');
       const item=await record(cache,pin.releaseId);
       if(!item) throw failure('integrity','Activation release missing');
@@ -699,11 +732,16 @@ export function createReleaseStorage({
       for(const id of state.historical) keep.add(id);
       const installed=await records(cache);
       for(const item of installed) if(item.pendingUntil>now()) keep.add(item.manifest.releaseId);
-      const latest=state.latest && await record(cache,state.latest.releaseId);
       if(state.latest) keep.add(state.latest.releaseId);
-      if(!latest || !await complete(cache,latest.manifest)) {
-        for(const item of installed) {
-          if(await complete(cache,item.manifest)) {keep.add(item.manifest.releaseId);break;}
+      // Recovery verification is needed only when a committed release could
+      // actually be deleted. Avoid holding the exclusive lock for a redundant
+      // full latest scan during every prepare/pin maintenance request.
+      if(installed.some(item=>!keep.has(item.manifest.releaseId))) {
+        const latest=state.latest && await record(cache,state.latest.releaseId);
+        if(!latest || !await complete(cache,latest.manifest)) {
+          for(const item of installed) {
+            if(await complete(cache,item.manifest)) {keep.add(item.manifest.releaseId);break;}
+          }
         }
       }
       if(await cache.match(stateKey)) await putJson(cache,stateKey,state);
@@ -713,5 +751,5 @@ export function createReleaseStorage({
       await removeOrphans(cache);
     });
   }
-  return Object.freeze({getInstalled,getLastVerified,getLastActivated,install,prepareRelease,abandonPreparation,listRetainedReleases,removeHistorical,pin,serve,acknowledgeActivation,prune,parseReleaseUrl,releasePrefix,contentPrefix,authorizeDownload});
+  return Object.freeze({getInstalled,getLastVerified,getLastActivated,install,prepareRelease,abandonPreparation,hasHistoricalRetention,listRetainedReleases,removeHistorical,pin,serve,acknowledgeActivation,prune,parseReleaseUrl,releasePrefix,contentPrefix,authorizeDownload});
 }

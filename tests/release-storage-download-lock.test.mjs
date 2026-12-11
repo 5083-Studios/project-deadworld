@@ -91,7 +91,7 @@ const pin=await storage.pin(ha,{publicEntryUrl,...pa});
 const activated=await workerFetch(pin.entryUrl,{mode:'navigate',resultingClientId:'game'});
 assert.equal(activated.status,200);
 assert.match(await activated.text(),/release-content\//);
-clients.set('game',{id:'game',type:'window',url:publicEntryUrl});
+clients.set('game',{id:'game',type:'window',url:pin.entryUrl}); // WindowClient creation URL
 async function ack(source,type='deadworld-release-activated-v3'){
   let result,work;
   handlers.get('message')({data:{type},source,ports:[{postMessage:data=>{result=data;}}],waitUntil:p=>{work=p;}});
@@ -102,6 +102,7 @@ assert.equal(await ack(clients.get('game'),'deadworld-release-activated-v2'),und
 assert.equal((await ack({id:'foreign',type:'window',url:publicEntryUrl})).ok,false);
 assert.equal(await storage.getLastActivated(),null,'Navigation promoted latest');
 assert.equal((await ack(clients.get('game'))).ok,true);
+assert.equal((await ack({...clients.get('game'),url:publicEntryUrl})).ok,true); // cleaned URL retry
 assert.equal((await storage.getLastActivated()).releaseId,a.releaseId);
 assert.equal(await (await workerFetch(contentUrl(a,'data.txt'),{clientId:'game'})).text(),'A');
 let spoofStatus;
