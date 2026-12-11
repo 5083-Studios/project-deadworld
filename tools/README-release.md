@@ -1,5 +1,7 @@
 # Release inventory generator (issue #7)
 
+**Current staged build:** see [v3 publication and retention](#v3-publication-and-retention-issue-37). Older v1/v2 instructions are historical where superseded.
+
 Status: implemented, verification pending. References: R-08/R-09/R-12/R-13, ADR-002/006, architect approval in issue #7.
 
 ## Accepted target (ADR-009 / issue #35) — runtime integration; acceptance pending
@@ -54,3 +56,18 @@ Git sourceCommit is provenance only: preserve the full lowercase 40-hex SHA-1 or
 Build a fresh stage with `node tools/build-release.mjs NEW_OUTPUT_DIRECTORY [--retain-from PREVIOUS_V2_SITE]`. The generated root shell bootstraps the v2 worker, public nested shells use a relative deployment base, and immutable game bytes live under release-content. The local HTTP server serves the launcher for well-formed unpublished historical IDs so the exact manifest endpoint can return 404; it does not substitute a historical manifest. The batch launchers retain all previously published v2 history by copying and verifying the prior bound publication recorded in .deadworld-release-publication beside the repository. V1 staging directories are not automatically published as v2 historical releases. Do not delete the recorded prior stage before its successor is published. Existing historical records keep first-publication sourceCommit; latest pointer reflects the current checkout. Exclusive Windows socket binding rejects a second server, never kills it. Logs identify source commit and served release. No production host is configured; static hosting must implement equivalent public shell fallback and immutable content routing. Cold offline bootstrap, browser migration, BFCache, actual Windows and Quest acceptance remain outstanding.
 
 Regression evidence: `node tests/release-build.test.mjs`, `node tests/release-launcher.test.mjs` and `python tests/release-server.test.py` passed on Node 22.16.0/Python 3.13.5 (exact committed code, Git SHA-256 blob-checked; fixture assets, Linux loopback). Full real-data build and browser/Windows/Quest acceptance remain pending. Retention currently copies and re-verifies prior historical content into the new stage; disk and staging cost grows with published history. No automatic retirement or deletion of user data.
+
+
+## v3 publication and retention (issue #37)
+
+ADR-009 stable routing stays unchanged. Use the usual Windows init_server.bat or init_server_debug.bat after stopping the previous server. They continue to stage fresh directories, carry all previously published historical inventories/content from the recorded successfully bound site, and use the exclusive listener plus expected-previous record check. The v3 builder automatically advances the generation of the prior pointer (including identical republish or intentional rollback); first publication on a new origin or from a pre-v3 stage without a generation starts at 1. A malformed/missing generation on a known v3 prior stage or a non-increasing explicit generation fails. Do not reset or delete .deadworld-release-publication or its referenced stage on the same v3 browser origin. The previous pointer is authoritative, not time, commit order or hash.
+
+Manual staging (new output each time):
+```sh
+node tools/build-release.mjs ../deadworld-v3-A
+node tools/build-release.mjs ../deadworld-v3-B --retain-from ../deadworld-v3-A
+python tools/serve-release.py ../deadworld-v3-B --port 8000
+```
+An external publisher may pass `--generation N` for a positive safe-integer value allocated from its serialized durable latest pointer, greater than any prior publication. Generation exists only on root latest pointer; historical manifest/inventory and SHA-256 release identity unchanged. Stage complete files and immutable historical manifests before compatible shell/worker, advance pointer last. Local bind records successful publication, preventing stale concurrent staged candidates from serving. Logs include generation. No production deployment mechanism added. Old browser namespaces and previously staged directories are untouched; no migration, no automatic deletion. Pre-v3 published historical bytes remain available as archives but are not guaranteed compatible with v3 startup/Settings or activation; do not republish pre-v3 runtime as latest under v3. Use a disposable origin for initial integration tests; confirm any deliberate historical test records in old namespaces with owner before switching the existing origin.
+
+Game inventory includes immutable menu management, activation module, adapter and SHA dependency, retains all current vegetation/terrain assets and integrity checks. Shell closure unchanged except v3 handshake. Browser-local GC is separate from server-side publication history. Native Node fixture passed on verified copies; real full game build, Windows and browser/Quest acceptance outstanding.
