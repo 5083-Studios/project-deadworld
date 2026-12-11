@@ -12,4 +12,5 @@ The three baseline records below were accepted by the project owner on 2026-12-0
 
 - [ADR-008: Geometry-based world rendering](008-geometry-rendering.md) — Accepted
 
-- [ADR-009: Stable public release entry and verified client activation](009-stable-release-entry.md) — Accepted
+- [ADR-009: Stable public release entry and verified client activation](009-stable-release-entry.md) — Accepted; retention/activation provisions amended by ADR-010
+- [ADR-010: User-directed release retention and successful activation](010-release-retention-and-activation.md) — Accepted
