@@ -125,12 +125,25 @@ export function createEcosystemAtlas(data) {
     }
     return best ? Object.freeze({status:'inferred',region:best,matches:exact.matches}) : exact;
   }
+  // Bounding-box candidates for a local render window; exact regionMask still
+  // decides membership. No new global scan or inferred land.
+  function regionIdsInWindow(west,south,east,north){
+    if (![west,south,east,north].every(Number.isFinite) ||
+        west< -180 || east>180 || south<=-90 || north>=90 ||
+        west>=east || south>=north || east-west>1 || north-south>1)
+      throw new RangeError('Invalid local ecosystem window');
+    const ids=new Set();
+    for(let y=row(south);y<=row(north);y++) for(let x=col(west);x<=col(east);x++)
+      for(const p of bins[y*COLS+x])
+        if(p.east>=west&&p.west<=east&&p.north>=south&&p.south<=north)ids.add(p.meta.id);
+    return [...ids].sort((a,b)=>a-b);
+  }
   // Exact, bounded non-wrapping window for dense procedural placement.
   // Null means no target coverage; no inferred land or resolved overlaps.
   // Filter ray-crossing edges once, not once per candidate.
   function regionMask(id, west, south, east, north) {
     if (![west,south,east,north].every(Number.isFinite) ||
-        west<=-180 || east>=180 || south<=-90 || north>=90 ||
+        west< -180 || east>180 || south<=-90 || north>=90 ||
         west>=east || south>=north || east-west>1 || north-south>1)
       throw new RangeError('Invalid local ecosystem mask window');
     const candidates=new Set();
@@ -167,5 +180,5 @@ export function createEcosystemAtlas(data) {
       return found;
     };
   }
-  return Object.freeze({lookup,lookupLand,regionMask,regionById:id=>regions.get(id)??null,regionCount:regions.size});
+  return Object.freeze({lookup,lookupLand,regionMask,regionIdsInWindow,regionById:id=>regions.get(id)??null,regionCount:regions.size});
 }
