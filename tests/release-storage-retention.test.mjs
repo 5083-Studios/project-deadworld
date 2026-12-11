@@ -1,0 +1,132 @@
+import assert from 'node:assert/strict';
+import {createHash,randomUUID} from 'node:crypto';
+import {createReleaseStorage} from '../src/persistence/release-storage.js';
+
+const baseUrl='https://example.test/game/';
+const worker={scriptURL:baseUrl+'release-storage-worker.js',
+  postMessage(message,ports){if(message.type==='deadworld-release-probe-v2')
+    ports[0].postMessage({type:'deadworld-release-ready-v2',baseUrl});}};
+const serviceWorker={controller:worker,getRegistration:async()=>({scope:baseUrl,active:worker})};
+const namespaces=new Map();
+let quota=false;
+const cacheStorage={async open(name){
+  if(!namespaces.has(name)) namespaces.set(name,new Map());
+  const entries=namespaces.get(name);
+  return {async match(key){return entries.get(key)?.clone();},
+    async put(key,response){
+      if(quota && key.includes('/retention')) throw new DOMException('quota','QuotaExceededError');
+      entries.set(key,new Response(await response.arrayBuffer()));
+    },
+    async delete(key){return entries.delete(key);},
+    async keys(){return [...entries.keys()].map(url=>({url}));}};
+}};
+let clock=1000;
+const options={baseUrl,cacheStorage,locks:{request:async(_name,_options,fn)=>fn()},
+  serviceWorker,now:()=>clock,randomId:randomUUID};
+let storage=createReleaseStorage(options);
+const hash=b=>createHash('sha256').update(b).digest('hex');
+function data(label){
+  const content={'index.html':label,'shared.js':'shared'};
+  const files=Object.keys(content).sort().map(path=>({path,bytes:Buffer.byteLength(content[path]),sha256:hash(content[path])}));
+  return {manifest:{schemaVersion:1,releaseId:hash(JSON.stringify(files)),
+    sourceCommit:'a'.repeat(40),entryPath:'index.html',files},content};
+}
+const A=data('a'),B=data('b'),C=data('c'),H=data('historical'),D=data('d');
+let calls=[];
+async function install(d){
+  return storage.install(d.manifest,{fetchFile:async(file,{url})=>{
+    calls.push(file.path);const response=new Response(d.content[file.path]);
+    Object.defineProperty(response,'url',{value:url});return response;
+  }});
+}
+async function prepare(handle,intent,generation){
+  return storage.prepareRelease(handle,{intent,...(generation===undefined?{}:{generation})});
+}
+let clientNumber=0;
+async function navigate(handle,preparation){
+  const pin=await storage.pin(handle,preparation);
+  const client={id:'client-'+ ++clientNumber,url:pin.entryUrl};
+  const response=await storage.serve({url:client.url,method:'GET',mode:'navigate'},{resultingClientId:client.id});
+  assert.equal(response.status,200);
+  return {client,pin};
+}
+const installed=async d=>!!await storage.getInstalled(d.manifest.releaseId);
+const latest=async()=> (await storage.getLastActivated())?.releaseId??null;
+const prune=clients=>storage.prune(async()=>clients??[]);
+const advance=()=>{clock+=16*60*1000;};
+const ha=await install(A);
+assert.equal(await latest(),null,'Install is not activation');
+const pa=await prepare(ha,'latest',1);
+const a=await navigate(ha,pa);
+await assert.rejects(storage.acknowledgeActivation({...a.client,id:'wrong'}),{code:'routing'});
+await storage.acknowledgeActivation(a.client);
+assert.equal(await latest(),ha.releaseId);
+await storage.acknowledgeActivation(a.client); // lost-ack retry
+
+calls=[];
+const hb=await install(B);
+assert.deepEqual(calls,['index.html'],'Shared blob was downloaded again');
+const pb=await prepare(hb,'latest',2);
+const b=await navigate(hb,pb);
+await prune([b.client]);
+assert.equal(await latest(),ha.releaseId);
+assert.ok(await installed(A),'Previous latest lost before activation');
+quota=true;
+await assert.rejects(storage.acknowledgeActivation(b.client),{code:'quota'});
+quota=false;
+assert.equal(await latest(),ha.releaseId,'Failed acknowledgement displaced previous latest');
+await storage.acknowledgeActivation(b.client);
+assert.equal(await latest(),hb.releaseId);
+advance();await prune([b.client]);
+assert.equal(await installed(A),false,'Obsolete latest was not reclaimed');
+assert.ok(await installed(B));
+
+const hh=await install(H);
+const ph=await prepare(hh,'historical');
+await storage.abandonPreparation(ph.preparationId);
+storage=createReleaseStorage(options); // durable restart
+advance();await prune([]);
+assert.ok(await installed(H),'Historical cache hit intent lost after restart');
+assert.equal(await latest(),hb.releaseId);
+
+const hc=await install(C);
+const pc=await prepare(hc,'latest',3);
+const c=await navigate(hc,pc);
+const hd=await install(D);
+const pd=await prepare(hd,'latest',4);
+const d=await navigate(hd,pd);
+await storage.acknowledgeActivation(d.client);
+await assert.rejects(storage.acknowledgeActivation(c.client),{code:'routing'});
+assert.equal(await latest(),hd.releaseId);
+await assert.rejects(prepare(hc,'latest',4),{code:'invalid-manifest'});
+advance();await prune([c.client]);
+assert.ok(await installed(C),'Live older client lost release');
+assert.ok(await installed(H),'Historical release was collected');
+await prune([]);
+assert.equal(await installed(C),false);
+assert.equal(await installed(B),false);
+
+const hLatest=await prepare(hh,'latest',5); // deliberate higher-generation rollback
+const h=await navigate(hh,hLatest);
+await storage.acknowledgeActivation(h.client);
+assert.equal(await latest(),hh.releaseId);
+assert.equal((await storage.listRetainedReleases()).find(x=>x.releaseId===hh.releaseId).historical,true);
+const offline=await prepare(hh,'offline');
+const o=await navigate(hh,offline);
+await storage.acknowledgeActivation(o.client);
+assert.equal(await latest(),hh.releaseId);
+assert.equal((await storage.removeHistorical(hh.releaseId)).status,'retained','Current latest must survive explicit removal');
+advance();await prune([]);
+assert.ok(await installed(H));
+assert.equal((await storage.listRetainedReleases()).find(x=>x.releaseId===hh.releaseId).historical,false);
+
+const historical=await install(A);
+const pHistorical=await prepare(historical,'historical');
+await storage.abandonPreparation(pHistorical.preparationId);
+assert.ok(await installed(A));
+assert.equal((await storage.removeHistorical(historical.releaseId)).status,'eligible');
+await prune([]);
+assert.equal(await installed(A),false);
+assert.ok(await installed(H),'Shared asset GC damaged current release');
+assert.deepEqual([...namespaces.keys()],['deadworld-release-v2:'+baseUrl]);
+console.log('Release retention tests passed');
