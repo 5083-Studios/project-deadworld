@@ -20,8 +20,12 @@ const cache={
   async delete(key){return entries.delete(key);},
   async keys(){return [...entries.keys()].map(url=>({url}));}
 };
+const worker={scriptURL:baseUrl+'release-storage-worker.js',
+  postMessage(message,ports){if(message.type==='deadworld-release-probe-v2')
+    ports[0].postMessage({type:'deadworld-release-ready-v2',baseUrl});}};
+const serviceWorker={controller:worker,getRegistration:async()=>({scope:baseUrl,active:worker})};
 const storage=createReleaseStorage({baseUrl,cacheStorage:{open:async()=>cache},
-  locks:{request:async(_name,_options,fn)=>fn()},serviceWorker:null});
+  locks:{request:async(_name,_options,fn)=>fn()},serviceWorker});
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let calls=[],progress=[];
 function responseFor(body,url) {
