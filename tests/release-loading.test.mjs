@@ -25,6 +25,20 @@ assert.match(view.status,/not confirmed/);
 assert.match(view.error,/Network/);
 assert.equal(releasePresentation({phase:'error',reason:'quota'}).offline,false);
 assert.match(releasePresentation({phase:'error',reason:'unknown'}).error,/unexpected/);
+const historical={selectionMode:'historical',requestedReleaseId:'a'.repeat(64)};
+assert.match(releasePresentation({...historical,phase:'checking'}).status,/selected historical/);
+for(const phase of ['awaiting-continue','ready']){
+  const online=releasePresentation({...historical,phase,onlineVerified:true,latestConfirmed:false,versionStatus:'current'});
+  assert.match(online.status,/historical/);
+  assert.doesNotMatch(online.version,/up to date/);
+  const local=releasePresentation({...historical,phase,onlineVerified:false,latestConfirmed:false});
+  assert.match(local.status,/Offline mode/);
+  assert.equal(local.continueLabel,'CONTINUE OFFLINE');
+  assert.equal(local.requested,historical.requestedReleaseId);
+  assert.match(releasePresentation({selectionMode:'latest',phase,onlineVerified:false}).status,/not confirmed as the latest/);
+}
+assert.match(releasePresentation({...historical,phase:'offline-available',reason:'network'}).offlineLabel,/selected release offline/);
+assert.equal(releasePresentation({phase:'ready',versionStatus:'current'}).version,'');
 class Element {
   constructor(tag){this.tag=tag;this.children=[];this.attributes={};}
   append(...children){this.children.push(...children);}
@@ -52,7 +66,7 @@ emit({phase:'downloading',bytesDone:1,bytesTotal:2,message:'<script>test</script
 assert.equal(panel.children[2].value,50);
 assert.equal(panel.children[8].textContent,'<script>test</script>');
 cancel.onclick();assert.equal(cancels,1);
-emit({phase:'awaiting-continue',bytesDone:2,bytesTotal:2,versionStatus:'current'});
+emit({phase:'awaiting-continue',bytesDone:2,bytesTotal:2,versionStatus:'current',selectionMode:'latest',onlineVerified:true,latestConfirmed:true});
 assert.equal(proceed.hidden,false);assert.equal(panel.children[2].value,100);
 assert.equal(panel.children[6].textContent,'Your game is up to date.');
 await proceed.onclick();assert.equal(continues,1);assert.equal(proceed.hidden,true);
