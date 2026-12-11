@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createGrassCatalog,grassSeason} from '../src/rendering/grass-generator.js';
-import {GRASS_TEST_SITE,GRASS_DOWNTOWN_TEST_SITE,grassTestSiteAt,MAX_GRASS_CLUMPS,grassPilotEligible,grassCell,grassDensityFactor,grassCandidates,buildGrassCards,createGrassRenderer} from '../src/rendering/grass-renderer.js';
+import {GRASS_TEST_SITE,GRASS_DOWNTOWN_TEST_SITE,grassTestSiteAt,grassPilotEligible,grassCell,grassLod,grassCandidates,buildGrassCards,createGrassRenderer} from '../src/rendering/grass-renderer.js';
 import {grassGraphicsOptions,grassGraphicsPresets,getGrassGraphicsSettings,setGrassGraphicsSettings,applyGrassGraphicsPreset,resetGrassGraphicsSettings,validateGrassGraphicsSettings} from '../src/rendering/grass-graphics.js';
 assert.equal(grassGraphicsOptions.length,4);
 assert.deepEqual(getGrassGraphicsSettings(),grassGraphicsPresets.balanced);
@@ -22,7 +22,7 @@ assert.equal(grassPilotEligible(lat,lon),true);
 assert.equal(grassPilotEligible(0,0),false);
 assert.equal(grassPilotEligible(lat+.001,lon),false);
 const points=grassCandidates(p,season,lat,lon);
-assert.ok(points.length>0&&points.length<=MAX_GRASS_CLUMPS);
+assert.ok(points.length>0);
 assert.deepEqual(points,grassCandidates(p,season,lat,lon));
 assert.ok(points.every(c=>c.d<=42&&Math.hypot(c.e,c.n)<=35&&[1,2].includes(c.cards)));
 assert.equal(grassCandidates(p,season,0,0).length,0);
@@ -35,7 +35,7 @@ assert.equal(grassCandidates(p,season,lat,lon,{...grassGraphicsPresets.balanced,
 const low=grassCandidates(p,season,lat,lon,grassGraphicsPresets.performance);
 assert.ok(low.length>0&&low.every(c=>c.cards===1));
 const ultra=grassCandidates(p,season,lat,lon,grassGraphicsPresets.ultra);
-assert.ok(ultra.length<=MAX_GRASS_CLUMPS&&ultra.some(c=>c.d>25));
+assert.ok(ultra.length>0&&ultra.some(c=>c.d>25));
 const R=6371000,rad=Math.PI/180;
 const downtown=GRASS_DOWNTOWN_TEST_SITE;
 assert.ok(Math.abs(Math.PI*downtown.radius**2-1_000_000)<1e-6);
@@ -44,40 +44,42 @@ const northOf=(m)=>downtown.lat+m/(R*rad);
 assert.equal(grassPilotEligible(northOf(550),downtown.lon),true);
 assert.equal(grassPilotEligible(northOf(570),downtown.lon),false);
 const downtownPoints=grassCandidates(p,season,downtown.lat,downtown.lon,grassGraphicsPresets.ultra);
-assert.ok(downtownPoints.length>0&&downtownPoints.length<=MAX_GRASS_CLUMPS);
+assert.ok(downtownPoints.length>0);
 assert.ok(downtownPoints.some(c=>c.d>80&&c.d<100));
 assert.ok(downtownPoints.every(c=>Math.hypot(c.e,c.n)<=downtown.radius&&c.d<=102));
-assert.deepEqual(downtownPoints,grassCandidates(p,season,downtown.lat,downtown.lon,grassGraphicsPresets.ultra));
-// Candidate positions and variants must not depend on range, detail or quality.
+assert.ok(downtownPoints.length>1600);
+// Uniform density and exact owner-specified LOD boundaries.
 const key=c=>[c.e,c.n,c.variant,c.angle].join('/');
 const keys=ps=>ps.map(key).sort();
 const baseSettings={...grassGraphicsPresets.balanced,densityPercent:75};
 const from=settings=>grassCandidates(p,season,downtown.lat,downtown.lon,settings);
-for(const distanceMeters of [10,20,40,60,100]){
-  const shortSettings={...baseSettings,distanceMeters},shortPoints=from(shortSettings);
-  assert.ok(shortPoints.length>0);
-  assert.deepEqual(keys(shortPoints),keys(from({...baseSettings,distanceMeters:100}).filter(c=>c.d<=distanceMeters+2)));
-  for(const quality of ['low','medium','high'])for(const detailMeters of [2,20]){
-    assert.deepEqual(keys(from({...shortSettings,quality,detailMeters})),keys(shortPoints));
-  }
+const baseline=from(baseSettings),moreDetail=from({...baseSettings,detailMeters:20});
+assert.deepEqual(keys(baseline),keys(moreDetail));
+assert.ok(moreDetail.filter(c=>c.quality==='medium').length>baseline.filter(c=>c.quality==='medium').length);
+for(const quality of ['low','medium','high']){
+  assert.deepEqual(keys(from({...baseSettings,quality})),keys(baseline));
 }
-const highDensity=from({...baseSettings,distanceMeters:100,densityPercent:100});
-const lowDensity=from({...baseSettings,distanceMeters:100,densityPercent:25});
+for(const d of [10,20,40]){
+  const short=from({...baseSettings,distanceMeters:d});
+  assert.deepEqual(keys(short),keys(baseline.filter(c=>c.d<=d+2)));
+}
+const highSettings={...baseSettings,quality:'high'};
+assert.deepEqual([0,6,6.01,23,23.01,40].map(d=>grassLod(highSettings,d)),['high','high','medium','medium','low','low']);
+assert.deepEqual([0,20,20.01,30,30.01,40].map(d=>grassLod({...highSettings,detailMeters:20},d)),['high','high','medium','medium','low','low']);
+assert.deepEqual([0,6,6.01,40].map(d=>grassLod(baseSettings,d)),['medium','medium','low','low']);
+assert.equal(grassLod({...baseSettings,quality:'low'},39),'low');
+assert.equal(grassLod({...highSettings,distanceMeters:10,detailMeters:20},10),'high');
+assert.ok(baseline.every(c=>c.quality===grassLod(baseSettings,c.d)&&c.cards===(c.quality==='low'?1:2)));
+assert.ok(moreDetail.every(c=>c.quality===grassLod({...baseSettings,detailMeters:20},c.d)));
+const highDensity=from({...baseSettings,densityPercent:100}),lowDensity=from({...baseSettings,densityPercent:25});
 const highKeys=new Set(keys(highDensity));
 assert.ok(lowDensity.length<highDensity.length&&lowDensity.every(c=>highKeys.has(key(c))));
-assert.ok(from({...baseSettings,distanceMeters:100}).length>from({...baseSettings,distanceMeters:40}).length);
-// Structural bound, not a density-thinning quota.
-const maxRange=grassGraphicsOptions.find(o=>o.id==='distanceMeters').max;
-let worst=0;
-const span=Math.ceil((maxRange+2)/2)+1;
-for(let i=-span;i<=span;i++)for(let j=-span;j<=span;j++){
-  const d=2*Math.hypot(i,j);
-  if(d<=maxRange+3.5)worst+=Math.ceil(32*4*grassDensityFactor(d));
-}
-assert.equal(worst,MAX_GRASS_CLUMPS);
-assert.ok(grassCandidates({...p,clumpsPerSquareMeter:32,groundCoverage:1},season,downtown.lat,downtown.lon,grassGraphicsPresets.ultra).length<=MAX_GRASS_CLUMPS);
+// Equal-area annuli, fully inside the range, have the same statistical density.
+const inner=baseline.filter(c=>c.d<10).length,outer=baseline.filter(c=>c.d>=30&&c.d<Math.sqrt(1000)).length;
+assert.ok(Math.abs(inner-outer)/inner<.18);
+assert.ok(downtownPoints.length>baseline.length);
 const edgePoints=grassCandidates(p,season,northOf(550),downtown.lon,grassGraphicsPresets.ultra);
-assert.ok(edgePoints.length>0&&edgePoints.length<=MAX_GRASS_CLUMPS);
+assert.ok(edgePoints.length>0);
 assert.ok(edgePoints.every(c=>Math.hypot(c.e,c.n)<=downtown.radius));
 assert.equal(grassCandidates(p,season,northOf(570),downtown.lon).length,0);
 const field={pack:{width:32000,height:32000},sample:(x,y)=>100+(x-16000)*.02+(y-16000)*.03,
@@ -87,52 +89,51 @@ const region={map:{sizeX:32000,sizeY:32000,pixels:new Uint8Array(256*256).fill(1
 const downtownField={...field,frame:{position:(a,b)=>({x:16000+(b-downtown.lon)*rad*R*Math.cos(downtown.lat*rad),y:16000+(a-downtown.lat)*rad*R,axes:[1,0,0,1]})}};
 const downtownTerrain={...terrain,field:downtownField};
 const downtownFrame={...frame,lat:downtown.lat,lon:downtown.lon};
-const downtownCards=buildGrassCards(p,season,downtownTerrain,region,downtownFrame,{scale:130,tile:128},grassGraphicsPresets.ultra);
+const downtownCards=buildGrassCards(p,season,downtownTerrain,region,downtownFrame,grassGraphicsPresets.ultra);
 assert.equal(downtownCards.clumps,downtownPoints.length);
-assert.ok(downtownCards.vertices.every(Number.isFinite));
-assert.ok(downtownCards.vertices.length<=MAX_GRASS_CLUMPS*12*8);
+for(const b of Object.values(downtownCards.batches)){assert.equal(b.instances.length,b.count*6);assert.ok(b.instances.every(Number.isFinite));}
+assert.equal(Object.values(downtownCards.batches).reduce((n,b)=>n+b.clumps,0),downtownCards.clumps);
 const h=grassCell(field,16001,16002);
 assert.ok(Math.abs(h.height-100.08)<1e-8);
 assert.equal(grassCell(field,-1,0),null);
-const cards=buildGrassCards(p,season,terrain,region,frame,{scale:130,tile:128});
+const cards=buildGrassCards(p,season,terrain,region,frame);
 assert.equal(cards.clumps,points.length);
-assert.ok(cards.vertices.length<=MAX_GRASS_CLUMPS*12*8);
-assert.ok(cards.vertices.every(Number.isFinite));
-assert.equal(buildGrassCards(p,season,terrain,{...region,map:{...region.map,pixels:new Uint8Array(256*256).fill(33)}},frame,{scale:130,tile:128}).clumps,0);
+for(const b of Object.values(cards.batches)){assert.equal(b.instances.length,b.count*6);assert.ok(b.instances.every(Number.isFinite));}
+assert.equal(buildGrassCards(p,season,terrain,{...region,map:{...region.map,pixels:new Uint8Array(256*256).fill(33)}},frame).clumps,0);
 const calls=[];
-const gl=new Proxy({NO_ERROR:0,getError:()=>0,isContextLost:()=>false,createBuffer:()=>({}),createTexture:()=>({})},{
+const extension={vertexAttribDivisorANGLE:(...a)=>calls.push(['divisor',...a]),drawArraysInstancedANGLE:(...a)=>calls.push(['instancedDraw',...a])};
+const gl=new Proxy({NO_ERROR:0,getError:()=>0,isContextLost:()=>false,createBuffer:()=>({}),createTexture:()=>({}),getExtension:name=>name==='ANGLE_instanced_arrays'?extension:null},{
  get(obj,key){if(key in obj)return obj[key];if(key===key.toUpperCase())return key;return (...args)=>calls.push([key,...args]);}
 });
 const ctx=new Proxy({}, {get:()=>()=>{}});
-const program=()=>({p:{},aBase:0,aOffset:1,aUV:2});
+const program=()=>({p:{},aBase:0,aAxis:1,aVariant:2,aCorner:3});
 const renderer=createGrassRenderer(gl,program,()=>({getContext:()=>ctx}));
 const snapshot={ready:true,frame,terrain,region,sky:{sun:[0,1,0],moon:{moonlight:0}},lighting:{moon:1,illumination:1}};
+const n=name=>calls.filter(c=>c[0]===name).length;
 renderer.prepare(snapshot);assert.equal(calls.length,0);
 renderer.setData({atlas:{lookupLand:()=>({region:{id:334}})},catalog:{profileFor:()=>p}});
 renderer.prepare(snapshot);
-assert.equal(calls.filter(c=>c[0]==='bufferData').length,1);
-assert.equal(calls.filter(c=>c[0]==='texImage2D').length,1);
+assert.equal(n('bufferData'),3); // shared corners, low and medium
+assert.equal(n('texImage2D'),2);
 renderer.prepare({...snapshot,frame:{...frame}});
-assert.equal(calls.filter(c=>c[0]==='bufferData').length,1);
+assert.equal(n('bufferData'),3);
 const eye={transform:[1,0,0,0,0,1,0,0,0,0,1,0,0,1.65,0,1],projection:new Float32Array(16)};
 renderer.draw(snapshot,eye);renderer.draw(snapshot,eye);
-assert.equal(calls.filter(c=>c[0]==='drawArrays').length,2);
-assert.equal(calls.filter(c=>c[0]==='bufferData').length,1);
+assert.equal(n('instancedDraw'),4);assert.equal(n('bufferData'),3);
+assert.deepEqual(calls.filter(c=>c[0]==='instancedDraw').slice(0,2).map(c=>c[4]),['low','medium'].map(q=>cards.batches[q].count));
+assert.deepEqual(calls.filter(c=>c[0]==='divisor').slice(-3).map(c=>c.slice(1)),[[0,0],[1,0],[2,0]]);
 renderer.prepare({...snapshot,frame:{...frame,date:new Date('2026-01-15T00:00:00Z')}});
-assert.equal(calls.filter(c=>c[0]==='texImage2D').length,2);
+assert.equal(n('texImage2D'),4);
 renderer.prepare({...snapshot,frame:{...frame,lat:0,lon:0}});
-renderer.draw(snapshot,eye);
-assert.equal(calls.filter(c=>c[0]==='drawArrays').length,2);
+renderer.draw(snapshot,eye);assert.equal(n('instancedDraw'),4);
 setGrassGraphicsSettings({distanceMeters:20});
-renderer.prepare(snapshot);
-assert.equal(calls.filter(c=>c[0]==='bufferData').length,3);
+renderer.prepare(snapshot);assert.equal(n('bufferData'),7);
 setGrassGraphicsSettings({quality:'high'});
 renderer.prepare(snapshot);
-assert.equal(calls.filter(c=>c[0]==='texImage2D').at(-1)[6].width,1024);
+assert.equal(n('texImage2D'),7);
+renderer.draw(snapshot,eye);assert.equal(n('instancedDraw'),7);
 setGrassGraphicsSettings({quality:'off'});
-renderer.prepare(snapshot);renderer.draw(snapshot,eye);
-assert.equal(calls.filter(c=>c[0]==='drawArrays').length,2);
-resetGrassGraphicsSettings();
-renderer.dispose();
-for(const name of ['deleteBuffer','deleteTexture','deleteProgram'])assert.equal(calls.filter(c=>c[0]===name).length,1);
-console.log('Grass renderer checks passed: '+cards.clumps+' clumps, '+cards.vertices.length/24+' triangles, '+cards.vertices.byteLength+' vertex bytes.');
+renderer.prepare(snapshot);renderer.draw(snapshot,eye);assert.equal(n('instancedDraw'),7);
+resetGrassGraphicsSettings();renderer.dispose();
+assert.equal(n('deleteBuffer'),4);assert.equal(n('deleteTexture'),3);assert.equal(n('deleteProgram'),1);
+console.log('Grass renderer checks passed: '+cards.clumps+' clumps.');
