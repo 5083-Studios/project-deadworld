@@ -28,10 +28,16 @@ assert.deepEqual(grassClump(p,summer,0),grassClump(p,summer,0));
 assert.notDeepEqual(grassClump(p,summer,0),grassClump(p,summer,1));
 assert.deepEqual(grassPatch(p,summer),grassPatch(p,winter));
 assert.ok(grassPatch(p,summer).length>0);
-assert.equal(catalog.profileFor(1),null);
+assert.ok(catalog.profileFor(1));
 const dictionary=JSON.parse(await read('assets/ecosystems/catalog.json'));
 const byId=new Map(dictionary.map(m=>[m.id,m]));
-assert.equal(data.ecosystems.length,296);
+assert.equal(data.version,2);
+assert.equal(data.ecosystems.length,410);
+const arabianMainland=new Set([56,59,107,108,109]);
+for(const m of dictionary.filter(m=>m.realm==='Afrotropic')){
+  assert.equal(Boolean(catalog.profileFor(m.id)),!arabianMainland.has(m.id));
+}
+for(const id of [133,836,842])assert.ok(catalog.profileFor(id));
 for(const m of dictionary.filter(m=>m.realm==='Neotropic'))assert.ok(catalog.profileFor(m.id));
 for(const id of [129,462,509,560,562,578,601,604,609,628])assert.ok(catalog.profileFor(id));
 assert.ok((await read('assets/vegetation/grass-ecoregions.json')).byteLength<=1024*1024);
@@ -64,6 +70,43 @@ assert.ok(season(2,15,catalog.profileFor(572)).dryness>season(8,15,catalog.profi
 assert.ok(season(2,15,catalog.profileFor(596)).dryness>season(8,15,catalog.profileFor(596)).dryness);
 assert.equal(season(8,15,catalog.profileFor(525)).presence,0);
 assert.equal(season(3,15,catalog.profileFor(525)).presence,1);
+// Africa: relative density, two distinct wet seasons, opposite rainfall regimes.
+assert.ok(bladeProxy(81)>bladeProxy(103)*100);
+assert.ok(bladeProxy(54)>bladeProxy(55)*20);
+assert.ok(bladeProxy(74)>bladeProxy(3)*20);
+const africanSeason=(id,m,d)=>season(m,d,catalog.profileFor(id));
+for(const id of [50,51,54,55]){
+  assert.equal(africanSeason(id,2,15).winter,1);
+  assert.equal(africanSeason(id,5,15).winter,0);
+  assert.equal(africanSeason(id,8,15).winter,1);
+  assert.equal(africanSeason(id,12,1).winter,0);
+}
+assert.equal(africanSeason(53,2,15).presence,0);
+assert.equal(africanSeason(53,8,15).presence,1);
+assert.ok(africanSeason(81,1,15).heightFactor>africanSeason(81,7,15).heightFactor);
+assert.ok(africanSeason(89,2,15).dryness>africanSeason(89,8,15).dryness);
+const bimodal=data.ecosystems.find(p=>p.ecosystemId===54);
+const parseCycle=patch=>createGrassCatalog({version:2,ecosystems:[{...bimodal,...patch}]}).profileFor(54);
+const two=parseCycle({});
+assert.ok(Object.isFrozen(two.seasonCycles)&&Object.isFrozen(two.seasonCycles[0]));
+assert.equal(season(6,1,two).winter,0);
+assert.equal(season(7,10,two).winter,1);
+assert.equal(season(10,1,two).winter,1);
+assert.equal(season(11,15,two).winter,0);
+assert.equal(season(1,1,two).winter,0);
+assert.equal(season(2,1,two).winter,1);
+assert.equal(season(3,1,two).winter,1);
+assert.equal(season(4,15,two).winter,0);
+assert.ok(season(5,15,two).seedFactor>0&&season(12,1,two).seedFactor>0);
+assert.equal(season(8,15,two).seedFactor,0);
+assert.deepEqual(season(5,15,parseCycle({seasonCycles:[...bimodal.seasonCycles].reverse()})),season(5,15,two));
+assert.throws(()=>parseCycle({seasonCycles:[]}));
+assert.throws(()=>parseCycle({seasonCycles:[bimodal.seasonCycles[0],bimodal.seasonCycles[0]]}));
+assert.throws(()=>parseCycle({seasonCycles:[...bimodal.seasonCycles,{deathStart:'07-15',deathEnd:'08-01',growStart:'08-15',growEnd:'09-01'}]}));
+assert.throws(()=>parseCycle({autumnStart:'01-01'}));
+assert.throws(()=>parseCycle({seasonCycles:[{deathStart:'12-01',deathEnd:'01-01',growStart:'02-30',growEnd:'03-01'}]}));
+assert.throws(()=>parseCycle({seedHeads:{...bimodal.seedHeads,periods:[{start:'12-01',end:'02-01'},{start:'01-01',end:'03-01'}]}}));
+assert.throws(()=>createGrassCatalog({version:1,ecosystems:[bimodal]}));
 assert.equal(catalog.profileFor(0),null);
 const montrealRaw=data.ecosystems.find(p=>p.ecosystemId===334);
 const modified=patch=>createGrassCatalog({version:1,ecosystems:[{...montrealRaw,...patch}]}).profileFor(334);

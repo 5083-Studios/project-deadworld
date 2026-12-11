@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "ecosystems": [
     {
       "ecosystemId": 324,
@@ -11047,6 +11047,5396 @@
         "https://gov.gs/plants/"
       ],
       "notes": "Scotia Sea islands including South Georgia; conservative tundra/tussac composite, not full-height coastal stands; representative morphology: Poa flabellata (Parodiochloa), Deschampsia, other maritime graminoids. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 1,
+      "name": "Albertine Rift montane forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0044,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.43,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 59,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.12,
+      "winterDryness": 0.55,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.72,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-10",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        },
+        {
+          "deathStart": "01-01",
+          "deathEnd": "02-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-10"
+          },
+          {
+            "start": "11-15",
+            "end": "01-10"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A397953-1/general-information",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "montane community analogue; representative morphology: Oplismenus, Festuca, Deschampsia in openings. bimodal annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 2,
+      "name": "Cameroon Highlands forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0044,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 17,
+      "groundCoverage": 0.46,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 59,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.12,
+      "winterDryness": 0.55,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.72,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A397953-1/general-information"
+      ],
+      "notes": "montane community analogue; representative morphology: Oplismenus, Festuca, Deschampsia in openings. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 3,
+      "name": "Central Congolian lowland forests",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.16,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-01",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "10-15",
+            "end": "12-15"
+          },
+          {
+            "start": "03-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. eq annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 4,
+      "name": "Comoros forests",
+      "heightMeters": 0.33,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.27,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 5,
+      "name": "Congolian coastal forests",
+      "heightMeters": 0.29,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-01",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "10-15",
+            "end": "12-15"
+          },
+          {
+            "start": "03-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. eq annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 6,
+      "name": "Cross-Niger transition forests",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.34,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 7,
+      "name": "Cross-Sanaga-Bioko coastal forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 8,
+      "name": "East African montane forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0044,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.49,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 59,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.12,
+      "winterDryness": 0.55,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.72,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-10",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        },
+        {
+          "deathStart": "01-01",
+          "deathEnd": "02-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-10"
+          },
+          {
+            "start": "11-15",
+            "end": "01-10"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A397953-1/general-information",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "montane community analogue; representative morphology: Oplismenus, Festuca, Deschampsia in openings. bimodal annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 9,
+      "name": "Eastern Arc forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.0044,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 59,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.12,
+      "winterDryness": 0.55,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.72,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-10",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        },
+        {
+          "deathStart": "01-01",
+          "deathEnd": "02-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-10"
+          },
+          {
+            "start": "11-15",
+            "end": "01-10"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A397953-1/general-information",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "montane community analogue; representative morphology: Oplismenus, Festuca, Deschampsia in openings. bimodal annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 10,
+      "name": "Eastern Congolian swamp forests",
+      "heightMeters": 0.55,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.54,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.33,
+      "bladesPerClump": 52,
+      "naturalColor": "#487d3a",
+      "dryColor": "#aa995e",
+      "summerDryness": 0.1,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-01",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "10-15",
+            "end": "12-15"
+          },
+          {
+            "start": "03-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information",
+        "https://www.tandfonline.com/doi/full/10.1080/02626660903525278"
+      ],
+      "notes": "swampforest community analogue; representative morphology: Oplismenus, Leersia, Echinochloa on wet openings. eq annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 11,
+      "name": "Eastern Guinean forests",
+      "heightMeters": 0.33,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 12,
+      "name": "Ethiopian montane forests",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.0044,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.52,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 59,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.12,
+      "winterDryness": 0.55,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.72,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A397953-1/general-information"
+      ],
+      "notes": "montane community analogue; representative morphology: Oplismenus, Festuca, Deschampsia in openings. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 13,
+      "name": "Granitic Seychelles forests",
+      "heightMeters": 0.27,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.2,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 14,
+      "name": "Guinean montane forests",
+      "heightMeters": 0.48,
+      "bladeWidthMeters": 0.0044,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 21,
+      "groundCoverage": 0.59,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 59,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.12,
+      "winterDryness": 0.55,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.72,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A397953-1/general-information"
+      ],
+      "notes": "montane community analogue; representative morphology: Oplismenus, Festuca, Deschampsia in openings. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 15,
+      "name": "Knysna-Amatole montane forests",
+      "heightMeters": 0.29,
+      "bladeWidthMeters": 0.0044,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.31,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 59,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.12,
+      "winterDryness": 0.55,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.72,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A397953-1/general-information"
+      ],
+      "notes": "montane community analogue; representative morphology: Oplismenus, Festuca, Deschampsia in openings. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 16,
+      "name": "Kwazulu Natal-Cape coastal forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.29,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 17,
+      "name": "Madagascar humid forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.19,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. Closed forest is largely grass-poor; this is an eligible ground patch only. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 18,
+      "name": "Madagascar subhumid forests",
+      "heightMeters": 0.54,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.61,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 70,
+      "naturalColor": "#6f9142",
+      "dryColor": "#c4a56e",
+      "summerDryness": 0.15,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.48,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.72
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://journals.sagepub.com/doi/10.1177/194008291500800207"
+      ],
+      "notes": "mad community analogue; representative morphology: Loudetia simplex, Aristida, Urelytrum. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 19,
+      "name": "Maputaland coastal forests and woodlands",
+      "heightMeters": 0.46,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.46,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 52,
+      "naturalColor": "#6e893e",
+      "dryColor": "#c5ab71",
+      "summerDryness": 0.17,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.46,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://idrc-crdi.ca/sites/default/files/openebooks/280-5/index.html"
+      ],
+      "notes": "dryforest community analogue; representative morphology: Heteropogon, Hyparrhenia, Aristida. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 20,
+      "name": "Mascarene forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.26,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 21,
+      "name": "Mount Cameroon and Bioko montane forests",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.0044,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.46,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 59,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.12,
+      "winterDryness": 0.55,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.72,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A397953-1/general-information"
+      ],
+      "notes": "montane community analogue; representative morphology: Oplismenus, Festuca, Deschampsia in openings. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 22,
+      "name": "Niger Delta swamp forests",
+      "heightMeters": 0.58,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.54,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.33,
+      "bladesPerClump": 52,
+      "naturalColor": "#487d3a",
+      "dryColor": "#aa995e",
+      "summerDryness": 0.1,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information",
+        "https://www.tandfonline.com/doi/full/10.1080/02626660903525278"
+      ],
+      "notes": "swampforest community analogue; representative morphology: Oplismenus, Leersia, Echinochloa on wet openings. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 23,
+      "name": "Nigerian lowland forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.29,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 24,
+      "name": "Northeast Congolian lowland forests",
+      "heightMeters": 0.29,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-01",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "10-15",
+            "end": "12-15"
+          },
+          {
+            "start": "03-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. eq annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 25,
+      "name": "Northern Swahili coastal forests",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.36,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 52,
+      "naturalColor": "#6e893e",
+      "dryColor": "#c5ab71",
+      "summerDryness": 0.17,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.46,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-10",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        },
+        {
+          "deathStart": "01-01",
+          "deathEnd": "02-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-10"
+          },
+          {
+            "start": "11-15",
+            "end": "01-10"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://idrc-crdi.ca/sites/default/files/openebooks/280-5/index.html",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "dryforest community analogue; representative morphology: Heteropogon, Hyparrhenia, Aristida. bimodal annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 26,
+      "name": "Northwest Congolian lowland forests",
+      "heightMeters": 0.26,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.17,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-01",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "10-15",
+            "end": "12-15"
+          },
+          {
+            "start": "03-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. eq annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 27,
+      "name": "São Tomé, Príncipe, and Annobón forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-01",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "10-15",
+            "end": "12-15"
+          },
+          {
+            "start": "03-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. eq annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 28,
+      "name": "Southern Swahili coastal forests and woodlands",
+      "heightMeters": 0.51,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.43,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 52,
+      "naturalColor": "#6e893e",
+      "dryColor": "#c5ab71",
+      "summerDryness": 0.17,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.46,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://idrc-crdi.ca/sites/default/files/openebooks/280-5/index.html"
+      ],
+      "notes": "dryforest community analogue; representative morphology: Heteropogon, Hyparrhenia, Aristida. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 29,
+      "name": "Western Congolian swamp forests",
+      "heightMeters": 0.58,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.54,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.33,
+      "bladesPerClump": 52,
+      "naturalColor": "#487d3a",
+      "dryColor": "#aa995e",
+      "summerDryness": 0.1,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-01",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "10-15",
+            "end": "12-15"
+          },
+          {
+            "start": "03-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information",
+        "https://www.tandfonline.com/doi/full/10.1080/02626660903525278"
+      ],
+      "notes": "swampforest community analogue; representative morphology: Oplismenus, Leersia, Echinochloa on wet openings. eq annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 30,
+      "name": "Western Guinean lowland forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 42,
+      "naturalColor": "#426f37",
+      "dryColor": "#a69261",
+      "summerDryness": 0.1,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/oplismenus-hirtellus",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A1004002-1/general-information"
+      ],
+      "notes": "forest community analogue; representative morphology: Oplismenus hirtellus, shade Paniceae. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 31,
+      "name": "Cape Verde Islands dry forests",
+      "heightMeters": 0.31,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.34,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 48,
+      "naturalColor": "#849746",
+      "dryColor": "#c9b37a",
+      "summerDryness": 0.15,
+      "winterDryness": 0.94,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "12-15",
+          "growStart": "07-15",
+          "growEnd": "09-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "09-01",
+            "end": "11-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.mdpi.com/1424-2818/12/2/80"
+      ],
+      "notes": "capeVerde community analogue; representative morphology: Aristida cardosoi, Bothriochloa bladhii, Enneapogon desvauxii. capeVerde annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 32,
+      "name": "Madagascar dry deciduous forests",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.33,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 52,
+      "naturalColor": "#6e893e",
+      "dryColor": "#c5ab71",
+      "summerDryness": 0.17,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.46,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://idrc-crdi.ca/sites/default/files/openebooks/280-5/index.html"
+      ],
+      "notes": "dryforest community analogue; representative morphology: Heteropogon, Hyparrhenia, Aristida. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 33,
+      "name": "Zambezian evergreen dry forests",
+      "heightMeters": 0.5,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.35,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 52,
+      "naturalColor": "#6e893e",
+      "dryColor": "#c5ab71",
+      "summerDryness": 0.17,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.46,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://idrc-crdi.ca/sites/default/files/openebooks/280-5/index.html"
+      ],
+      "notes": "dryforest community analogue; representative morphology: Heteropogon, Hyparrhenia, Aristida. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 34,
+      "name": "Angolan mopane woodlands",
+      "heightMeters": 0.37,
+      "bladeWidthMeters": 0.0037,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 53,
+      "naturalColor": "#829447",
+      "dryColor": "#c6ae76",
+      "summerDryness": 0.22,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.45,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "mopane community analogue; representative morphology: Chloris, Digitaria, Setaria, Aristida (dry woodland analogue). south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 35,
+      "name": "Angolan scarp savanna and woodlands",
+      "heightMeters": 0.74,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.51,
+      "clumpsPerSquareMeter": 21,
+      "groundCoverage": 0.66,
+      "clumpWidthMeters": 0.36,
+      "bladesPerClump": 74,
+      "naturalColor": "#678a3c",
+      "dryColor": "#c3a66a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.59,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/w4442e/w4442e0a.htm",
+        "https://www.fao.org/4/y8344e/y8344e06.htm"
+      ],
+      "notes": "mosaic community analogue; representative morphology: Hyparrhenia, Andropogon, Loudetia. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 36,
+      "name": "Angolan wet miombo woodlands",
+      "heightMeters": 0.98,
+      "bladeWidthMeters": 0.0052,
+      "curvature": 0.51,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.82,
+      "clumpWidthMeters": 0.37,
+      "bladesPerClump": 72,
+      "naturalColor": "#708e40",
+      "dryColor": "#c8a76b",
+      "summerDryness": 0.13,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.56,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.72
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://link.springer.com/chapter/10.1007/978-3-031-18923-4_3",
+        "https://idrc-crdi.ca/sites/default/files/openebooks/280-5/index.html"
+      ],
+      "notes": "wetmiombo community analogue; representative morphology: Hyparrhenia, Loudetia, Andropogon, Tristachya. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 37,
+      "name": "Ascension scrub and grasslands",
+      "heightMeters": 0.23,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 3,
+      "groundCoverage": 0.07,
+      "clumpWidthMeters": 0.18,
+      "bladesPerClump": 37,
+      "naturalColor": "#889654",
+      "dryColor": "#c4b27d",
+      "summerDryness": 0.3,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.4,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-15",
+          "growStart": "02-15",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-01"
+          }
+        ],
+        "heightFactor": 1.62
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://brahmsonline.kew.org/Ascension"
+      ],
+      "notes": "asc community analogue; representative morphology: Aristida ascensionis, Enneapogon cenchroides, Sporobolus; rare rain flushes not modeled. Rain events are irregular and rare; conservative persistent profile, not annual island-wide germination. ascension annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 38,
+      "name": "Central bushveld",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.0037,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 17,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 53,
+      "naturalColor": "#829447",
+      "dryColor": "#c6ae76",
+      "summerDryness": 0.22,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.45,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "mopane community analogue; representative morphology: Chloris, Digitaria, Setaria, Aristida (dry woodland analogue). south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 39,
+      "name": "Central Zambezian wet miombo woodlands",
+      "heightMeters": 0.85,
+      "bladeWidthMeters": 0.0052,
+      "curvature": 0.51,
+      "clumpsPerSquareMeter": 25,
+      "groundCoverage": 0.78,
+      "clumpWidthMeters": 0.37,
+      "bladesPerClump": 72,
+      "naturalColor": "#708e40",
+      "dryColor": "#c8a76b",
+      "summerDryness": 0.13,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.56,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.72
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://link.springer.com/chapter/10.1007/978-3-031-18923-4_3",
+        "https://idrc-crdi.ca/sites/default/files/openebooks/280-5/index.html"
+      ],
+      "notes": "wetmiombo community analogue; representative morphology: Hyparrhenia, Loudetia, Andropogon, Tristachya. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 40,
+      "name": "Drakensberg Escarpment savanna and thicket",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.72,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
+      "naturalColor": "#65863e",
+      "dryColor": "#bda16c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "09-15",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.mdpi.com/1424-2818/18/1/11",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "high community analogue; representative morphology: Themeda triandra, Cymbopogon, Festuca. frost annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 41,
+      "name": "Drakensberg grasslands",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 31,
+      "groundCoverage": 0.91,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
+      "naturalColor": "#65863e",
+      "dryColor": "#bda16c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "09-15",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.mdpi.com/1424-2818/18/1/11",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "high community analogue; representative morphology: Themeda triandra, Cymbopogon, Festuca. frost annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 42,
+      "name": "Dry miombo woodlands",
+      "heightMeters": 0.56,
+      "bladeWidthMeters": 0.0041,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 17,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 61,
+      "naturalColor": "#788d43",
+      "dryColor": "#c1a36b",
+      "summerDryness": 0.19,
+      "winterDryness": 0.87,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://link.springer.com/chapter/10.1007/978-3-031-18923-4_3",
+        "https://idrc-crdi.ca/sites/default/files/openebooks/280-5/index.html"
+      ],
+      "notes": "drymiombo community analogue; representative morphology: Hyparrhenia, Digitaria, Eragrostis, Loudetia. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 43,
+      "name": "East Sudanian savanna",
+      "heightMeters": 1.04,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.43,
+      "clumpsPerSquareMeter": 23,
+      "groundCoverage": 0.79,
+      "clumpWidthMeters": 0.41,
+      "bladesPerClump": 72,
+      "naturalColor": "#759444",
+      "dryColor": "#c8aa70",
+      "summerDryness": 0.15,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.57,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.72
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/w4442e/w4442e0a.htm",
+        "https://onlinelibrary.wiley.com/doi/10.1155/2016/9523685"
+      ],
+      "notes": "sudan community analogue; representative morphology: Andropogon gayanus, Hyparrhenia, Diheteropogon. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 44,
+      "name": "Guinean forest-savanna",
+      "heightMeters": 0.93,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.51,
+      "clumpsPerSquareMeter": 25,
+      "groundCoverage": 0.81,
+      "clumpWidthMeters": 0.36,
+      "bladesPerClump": 74,
+      "naturalColor": "#678a3c",
+      "dryColor": "#c3a66a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.59,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/w4442e/w4442e0a.htm",
+        "https://www.fao.org/4/y8344e/y8344e06.htm"
+      ],
+      "notes": "mosaic community analogue; representative morphology: Hyparrhenia, Andropogon, Loudetia. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 45,
+      "name": "Horn of Africa xeric bushlands",
+      "heightMeters": 0.29,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.23,
+      "clumpWidthMeters": 0.21,
+      "bladesPerClump": 41,
+      "naturalColor": "#899948",
+      "dryColor": "#d0b77d",
+      "summerDryness": 0.23,
+      "winterDryness": 0.95,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "06-25",
+          "growStart": "10-01",
+          "growEnd": "11-01"
+        },
+        {
+          "deathStart": "12-20",
+          "deathEnd": "01-25",
+          "growStart": "03-20",
+          "growEnd": "04-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "05-01",
+            "end": "06-01"
+          },
+          {
+            "start": "11-01",
+            "end": "12-20"
+          }
+        ],
+        "heightFactor": 1.72
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "horn community analogue; representative morphology: Aristida, Cenchrus, Chrysopogon, Sporobolus. horn annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 46,
+      "name": "Itigi-Sumbu thicket",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.19,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 58,
+      "naturalColor": "#809348",
+      "dryColor": "#c5ac73",
+      "summerDryness": 0.19,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://www.nature.com/articles/s43017-023-00397-x"
+      ],
+      "notes": "bush community analogue; representative morphology: Chrysopogon, Cenchrus, Chloris, Themeda. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 47,
+      "name": "Kalahari Acacia woodlands",
+      "heightMeters": 0.46,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 49,
+      "naturalColor": "#8a9751",
+      "dryColor": "#c9b27b",
+      "summerDryness": 0.22,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.47,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/vegetation/desert-biome",
+        "https://pza.sanbi.org/vegetation/nama-karoo-biome"
+      ],
+      "notes": "kalahari community analogue; representative morphology: Stipagrostis, Aristida, Eragrostis. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 48,
+      "name": "Limpopo lowveld",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.0037,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 17,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 53,
+      "naturalColor": "#829447",
+      "dryColor": "#c6ae76",
+      "summerDryness": 0.22,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.45,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "mopane community analogue; representative morphology: Chloris, Digitaria, Setaria, Aristida (dry woodland analogue). south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 49,
+      "name": "Mandara Plateau woodlands",
+      "heightMeters": 0.55,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.51,
+      "clumpsPerSquareMeter": 19,
+      "groundCoverage": 0.58,
+      "clumpWidthMeters": 0.36,
+      "bladesPerClump": 74,
+      "naturalColor": "#678a3c",
+      "dryColor": "#c3a66a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.59,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/w4442e/w4442e0a.htm",
+        "https://www.fao.org/4/y8344e/y8344e06.htm"
+      ],
+      "notes": "mosaic community analogue; representative morphology: Hyparrhenia, Andropogon, Loudetia. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 50,
+      "name": "Masai xeric grasslands and shrublands",
+      "heightMeters": 0.36,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 23,
+      "groundCoverage": 0.69,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 58,
+      "naturalColor": "#809348",
+      "dryColor": "#c5ac73",
+      "summerDryness": 0.19,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-10",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        },
+        {
+          "deathStart": "01-01",
+          "deathEnd": "02-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-10"
+          },
+          {
+            "start": "11-15",
+            "end": "01-10"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "bush community analogue; representative morphology: Chrysopogon, Cenchrus, Chloris, Themeda. bimodal annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 51,
+      "name": "Northern Acacia-Commiphora bushlands and thickets",
+      "heightMeters": 0.43,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.44,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 58,
+      "naturalColor": "#809348",
+      "dryColor": "#c5ac73",
+      "summerDryness": 0.19,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-10",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        },
+        {
+          "deathStart": "01-01",
+          "deathEnd": "02-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-10"
+          },
+          {
+            "start": "11-15",
+            "end": "01-10"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "bush community analogue; representative morphology: Chrysopogon, Cenchrus, Chloris, Themeda. bimodal annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 52,
+      "name": "Northern Congolian Forest-Savanna",
+      "heightMeters": 0.87,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.51,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.76,
+      "clumpWidthMeters": 0.36,
+      "bladesPerClump": 74,
+      "naturalColor": "#678a3c",
+      "dryColor": "#c3a66a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.59,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/w4442e/w4442e0a.htm",
+        "https://www.fao.org/4/y8344e/y8344e06.htm"
+      ],
+      "notes": "mosaic community analogue; representative morphology: Hyparrhenia, Andropogon, Loudetia. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 53,
+      "name": "Sahelian Acacia savanna",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.53,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.39,
+      "clumpWidthMeters": 0.2,
+      "bladesPerClump": 46,
+      "naturalColor": "#829b4e",
+      "dryColor": "#cbb77b",
+      "summerDryness": 0.16,
+      "winterDryness": 0.94,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "seasonCycles": [
+        {
+          "deathStart": "09-20",
+          "deathEnd": "10-25",
+          "growStart": "06-10",
+          "growEnd": "07-20"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "10-01"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/w4442e/w4442e0a.htm",
+        "https://www.oneearth.org/ecoregions/sahelian-acacia-savanna/"
+      ],
+      "notes": "sahel community analogue; representative morphology: Schoenefeldia gracilis, Cenchrus biflorus, Aristida. sahel annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 54,
+      "name": "Serengeti volcanic grasslands",
+      "heightMeters": 0.19,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.92,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 78,
+      "naturalColor": "#7c9946",
+      "dryColor": "#c0ad73",
+      "summerDryness": 0.1,
+      "winterDryness": 0.87,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.28,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-10",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        },
+        {
+          "deathStart": "01-01",
+          "deathEnd": "02-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-10"
+          },
+          {
+            "start": "11-15",
+            "end": "01-10"
+          }
+        ],
+        "heightFactor": 1.63
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4867701/",
+        "https://world-heritage-datasheets.unep-wcmc.org/datasheet/output/site/serengeti-national-park/",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "short community analogue; representative morphology: Sporobolus, Digitaria macroblephara, short-grass community. bimodal annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 55,
+      "name": "Somali Acacia-Commiphora bushlands and thickets",
+      "heightMeters": 0.26,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.21,
+      "clumpWidthMeters": 0.21,
+      "bladesPerClump": 41,
+      "naturalColor": "#899948",
+      "dryColor": "#d0b77d",
+      "summerDryness": 0.23,
+      "winterDryness": 0.95,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "06-25",
+          "growStart": "10-01",
+          "growEnd": "11-01"
+        },
+        {
+          "deathStart": "12-20",
+          "deathEnd": "01-25",
+          "growStart": "03-20",
+          "growEnd": "04-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "05-01",
+            "end": "06-01"
+          },
+          {
+            "start": "11-01",
+            "end": "12-20"
+          }
+        ],
+        "heightFactor": 1.72
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "horn community analogue; representative morphology: Aristida, Cenchrus, Chrysopogon, Sporobolus. horn annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 57,
+      "name": "Southern Acacia-Commiphora bushlands and thickets",
+      "heightMeters": 0.48,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 17,
+      "groundCoverage": 0.51,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 58,
+      "naturalColor": "#809348",
+      "dryColor": "#c5ac73",
+      "summerDryness": 0.19,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-10",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        },
+        {
+          "deathStart": "01-01",
+          "deathEnd": "02-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-10"
+          },
+          {
+            "start": "11-15",
+            "end": "01-10"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "bush community analogue; representative morphology: Chrysopogon, Cenchrus, Chloris, Themeda. bimodal annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 58,
+      "name": "Southern Congolian forest-savanna",
+      "heightMeters": 0.84,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.51,
+      "clumpsPerSquareMeter": 23,
+      "groundCoverage": 0.73,
+      "clumpWidthMeters": 0.36,
+      "bladesPerClump": 74,
+      "naturalColor": "#678a3c",
+      "dryColor": "#c3a66a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.59,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/w4442e/w4442e0a.htm",
+        "https://www.fao.org/4/y8344e/y8344e06.htm"
+      ],
+      "notes": "mosaic community analogue; representative morphology: Hyparrhenia, Andropogon, Loudetia. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 60,
+      "name": "St. Helena scrub and woodlands",
+      "heightMeters": 0.31,
+      "bladeWidthMeters": 0.0031,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.31,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 52,
+      "naturalColor": "#71894a",
+      "dryColor": "#bca979",
+      "summerDryness": 0.16,
+      "winterDryness": 0.69,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A77122420-1/general-information"
+      ],
+      "notes": "hel community analogue; representative morphology: Eragrostis and coastal island grasses; endemic taxon is a morphology reference, not prevalence. Island-wide recipe is a compromise between dry scrub and wetter uplands. ocean annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 61,
+      "name": "Victoria Basin forest-savanna",
+      "heightMeters": 0.76,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.51,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.76,
+      "clumpWidthMeters": 0.36,
+      "bladesPerClump": 74,
+      "naturalColor": "#678a3c",
+      "dryColor": "#c3a66a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.59,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-10",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        },
+        {
+          "deathStart": "01-01",
+          "deathEnd": "02-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-10"
+          },
+          {
+            "start": "11-15",
+            "end": "01-10"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/w4442e/w4442e0a.htm",
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "mosaic community analogue; representative morphology: Hyparrhenia, Andropogon, Loudetia. bimodal annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 62,
+      "name": "West Sudanian savanna",
+      "heightMeters": 1.12,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.43,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.83,
+      "clumpWidthMeters": 0.41,
+      "bladesPerClump": 72,
+      "naturalColor": "#759444",
+      "dryColor": "#c8aa70",
+      "summerDryness": 0.15,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.57,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.72
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/w4442e/w4442e0a.htm",
+        "https://onlinelibrary.wiley.com/doi/10.1155/2016/9523685"
+      ],
+      "notes": "sudan community analogue; representative morphology: Andropogon gayanus, Hyparrhenia, Diheteropogon. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 63,
+      "name": "Western Congolian forest-savanna",
+      "heightMeters": 0.78,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.51,
+      "clumpsPerSquareMeter": 22,
+      "groundCoverage": 0.7,
+      "clumpWidthMeters": 0.36,
+      "bladesPerClump": 74,
+      "naturalColor": "#678a3c",
+      "dryColor": "#c3a66a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.59,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/w4442e/w4442e0a.htm",
+        "https://www.fao.org/4/y8344e/y8344e06.htm"
+      ],
+      "notes": "mosaic community analogue; representative morphology: Hyparrhenia, Andropogon, Loudetia. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 64,
+      "name": "Zambezian Baikiaea woodlands",
+      "heightMeters": 0.52,
+      "bladeWidthMeters": 0.0041,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.43,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 61,
+      "naturalColor": "#788d43",
+      "dryColor": "#c1a36b",
+      "summerDryness": 0.19,
+      "winterDryness": 0.87,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://link.springer.com/chapter/10.1007/978-3-031-18923-4_3",
+        "https://idrc-crdi.ca/sites/default/files/openebooks/280-5/index.html"
+      ],
+      "notes": "drymiombo community analogue; representative morphology: Hyparrhenia, Digitaria, Eragrostis, Loudetia. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 65,
+      "name": "Zambezian mopane woodlands",
+      "heightMeters": 0.36,
+      "bladeWidthMeters": 0.0037,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.33,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 53,
+      "naturalColor": "#829447",
+      "dryColor": "#c6ae76",
+      "summerDryness": 0.22,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.45,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "mopane community analogue; representative morphology: Chloris, Digitaria, Setaria, Aristida (dry woodland analogue). south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 66,
+      "name": "Zambezian-Limpopo mixed woodlands",
+      "heightMeters": 0.55,
+      "bladeWidthMeters": 0.0041,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 17,
+      "groundCoverage": 0.51,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 61,
+      "naturalColor": "#788d43",
+      "dryColor": "#c1a36b",
+      "summerDryness": 0.19,
+      "winterDryness": 0.87,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://link.springer.com/chapter/10.1007/978-3-031-18923-4_3",
+        "https://idrc-crdi.ca/sites/default/files/openebooks/280-5/index.html"
+      ],
+      "notes": "drymiombo community analogue; representative morphology: Hyparrhenia, Digitaria, Eragrostis, Loudetia. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 67,
+      "name": "Amsterdam-Saint Paul Islands temperate grasslands",
+      "heightMeters": 0.64,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 19,
+      "groundCoverage": 0.79,
+      "clumpWidthMeters": 0.44,
+      "bladesPerClump": 75,
+      "naturalColor": "#658547",
+      "dryColor": "#b5a77a",
+      "summerDryness": 0.12,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.spaceclimateobservatory.org/cartovege-2"
+      ],
+      "notes": "amsterdam community analogue; representative morphology: Poa novarae and maritime tussock grass. ocean annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 68,
+      "name": "Tristan Da Cunha-Gough Islands shrub and grasslands",
+      "heightMeters": 1.05,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.77,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.87,
+      "clumpWidthMeters": 0.62,
+      "bladesPerClump": 82,
+      "naturalColor": "#5f8242",
+      "dryColor": "#b5a36c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.4,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://brahmsonline.kew.org/Tristan"
+      ],
+      "notes": "tristan community analogue; representative morphology: Spartina arundinacea (Sporobolus), Poa flabellata; coastal tussock analogue. ocean annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 69,
+      "name": "East African halophytics",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0032,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.29,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 47,
+      "naturalColor": "#798a48",
+      "dryColor": "#bfb27a",
+      "summerDryness": 0.18,
+      "winterDryness": 0.78,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-10",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        },
+        {
+          "deathStart": "01-01",
+          "deathEnd": "02-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-10"
+          },
+          {
+            "start": "11-15",
+            "end": "01-10"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A184742-2/general-information",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "salt community analogue; representative morphology: Salt-tolerant Paspalum, Sporobolus (terrestrial margins). bimodal annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 70,
+      "name": "Etosha Pan halophytics",
+      "heightMeters": 0.19,
+      "bladeWidthMeters": 0.0032,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 3,
+      "groundCoverage": 0.07,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 47,
+      "naturalColor": "#798a48",
+      "dryColor": "#bfb27a",
+      "summerDryness": 0.18,
+      "winterDryness": 0.78,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A184742-2/general-information"
+      ],
+      "notes": "salt community analogue; representative morphology: Salt-tolerant Paspalum, Sporobolus (terrestrial margins). south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 71,
+      "name": "Inner Niger Delta flooded savanna",
+      "heightMeters": 0.89,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.46,
+      "clumpsPerSquareMeter": 27,
+      "groundCoverage": 0.87,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 77,
+      "naturalColor": "#4f873c",
+      "dryColor": "#b3a36b",
+      "summerDryness": 0.1,
+      "winterDryness": 0.7,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "seasonCycles": [
+        {
+          "deathStart": "12-01",
+          "deathEnd": "02-01",
+          "growStart": "05-01",
+          "growEnd": "07-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "12-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.tandfonline.com/doi/full/10.1080/02626660903525278"
+      ],
+      "notes": "flooded community analogue; representative morphology: Echinochloa pyramidalis, E. stagnina, Oryza, Vossia. wetnorth annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 72,
+      "name": "Lake Chad flooded savanna",
+      "heightMeters": 0.76,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.46,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.78,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 77,
+      "naturalColor": "#4f873c",
+      "dryColor": "#b3a36b",
+      "summerDryness": 0.1,
+      "winterDryness": 0.7,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "seasonCycles": [
+        {
+          "deathStart": "12-01",
+          "deathEnd": "02-01",
+          "growStart": "05-01",
+          "growEnd": "07-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "12-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.tandfonline.com/doi/full/10.1080/02626660903525278"
+      ],
+      "notes": "flooded community analogue; representative morphology: Echinochloa pyramidalis, E. stagnina, Oryza, Vossia. wetnorth annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 73,
+      "name": "Makgadikgadi halophytics",
+      "heightMeters": 0.21,
+      "bladeWidthMeters": 0.0032,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 4,
+      "groundCoverage": 0.1,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 47,
+      "naturalColor": "#798a48",
+      "dryColor": "#bfb27a",
+      "summerDryness": 0.18,
+      "winterDryness": 0.78,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A184742-2/general-information"
+      ],
+      "notes": "salt community analogue; representative morphology: Salt-tolerant Paspalum, Sporobolus (terrestrial margins). south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 74,
+      "name": "Sudd flooded grasslands",
+      "heightMeters": 1.22,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.46,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.94,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 77,
+      "naturalColor": "#4f873c",
+      "dryColor": "#b3a36b",
+      "summerDryness": 0.1,
+      "winterDryness": 0.7,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "seasonCycles": [
+        {
+          "deathStart": "12-01",
+          "deathEnd": "02-01",
+          "growStart": "05-01",
+          "growEnd": "07-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "12-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.tandfonline.com/doi/full/10.1080/02626660903525278"
+      ],
+      "notes": "flooded community analogue; representative morphology: Echinochloa pyramidalis, E. stagnina, Oryza, Vossia. wetnorth annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 75,
+      "name": "Zambezian coastal flooded savanna",
+      "heightMeters": 0.95,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.46,
+      "clumpsPerSquareMeter": 25,
+      "groundCoverage": 0.83,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 77,
+      "naturalColor": "#4f873c",
+      "dryColor": "#b3a36b",
+      "summerDryness": 0.1,
+      "winterDryness": 0.7,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "08-01",
+          "growStart": "10-01",
+          "growEnd": "12-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "06-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.tandfonline.com/doi/full/10.1080/02626660903525278"
+      ],
+      "notes": "flooded community analogue; representative morphology: Echinochloa pyramidalis, E. stagnina, Oryza, Vossia. wetsouth annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 76,
+      "name": "Zambezian flooded grasslands",
+      "heightMeters": 0.92,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.46,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.89,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 77,
+      "naturalColor": "#4f873c",
+      "dryColor": "#b3a36b",
+      "summerDryness": 0.1,
+      "winterDryness": 0.7,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "08-01",
+          "growStart": "10-01",
+          "growEnd": "12-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "06-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.tandfonline.com/doi/full/10.1080/02626660903525278"
+      ],
+      "notes": "flooded community analogue; representative morphology: Echinochloa pyramidalis, E. stagnina, Oryza, Vossia. wetsouth annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 77,
+      "name": "Angolan montane forest-grassland",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.81,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
+      "naturalColor": "#65863e",
+      "dryColor": "#bda16c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.mdpi.com/1424-2818/18/1/11",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "high community analogue; representative morphology: Themeda triandra, Cymbopogon, Festuca. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 78,
+      "name": "East African montane moorlands",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.65,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 66,
+      "naturalColor": "#687c42",
+      "dryColor": "#b3a36d",
+      "summerDryness": 0.14,
+      "winterDryness": 0.65,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.57,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-10",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        },
+        {
+          "deathStart": "01-01",
+          "deathEnd": "02-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-10"
+          },
+          {
+            "start": "11-15",
+            "end": "01-10"
+          }
+        ],
+        "heightFactor": 1.62
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A397953-1/general-information",
+        "https://world-heritage-datasheets.unep-wcmc.org/datasheet/output/site/rwenzori-mountains-national-park/",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "alpine community analogue; representative morphology: Festuca, Deschampsia, Poa (montane tussocks). bimodal annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 79,
+      "name": "Ethiopian montane grasslands and woodlands",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.79,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
+      "naturalColor": "#65863e",
+      "dryColor": "#bda16c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.mdpi.com/1424-2818/18/1/11",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "high community analogue; representative morphology: Themeda triandra, Cymbopogon, Festuca. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 80,
+      "name": "Ethiopian montane moorlands",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 25,
+      "groundCoverage": 0.69,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 66,
+      "naturalColor": "#687c42",
+      "dryColor": "#b3a36d",
+      "summerDryness": 0.14,
+      "winterDryness": 0.65,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.57,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.62
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A397953-1/general-information",
+        "https://world-heritage-datasheets.unep-wcmc.org/datasheet/output/site/rwenzori-mountains-national-park/"
+      ],
+      "notes": "alpine community analogue; representative morphology: Festuca, Deschampsia, Poa (montane tussocks). north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 81,
+      "name": "Highveld grasslands",
+      "heightMeters": 0.43,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.94,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
+      "naturalColor": "#65863e",
+      "dryColor": "#bda16c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "09-15",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.mdpi.com/1424-2818/18/1/11",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "high community analogue; representative morphology: Themeda triandra, Cymbopogon, Festuca. frost annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 82,
+      "name": "Jos Plateau forest-grassland",
+      "heightMeters": 0.62,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.51,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.72,
+      "clumpWidthMeters": 0.36,
+      "bladesPerClump": 74,
+      "naturalColor": "#678a3c",
+      "dryColor": "#c3a66a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.59,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/w4442e/w4442e0a.htm",
+        "https://www.fao.org/4/y8344e/y8344e06.htm"
+      ],
+      "notes": "mosaic community analogue; representative morphology: Hyparrhenia, Andropogon, Loudetia. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 83,
+      "name": "Madagascar ericoid thickets",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 17,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 70,
+      "naturalColor": "#6f9142",
+      "dryColor": "#c4a56e",
+      "summerDryness": 0.15,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.48,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.72
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://journals.sagepub.com/doi/10.1177/194008291500800207"
+      ],
+      "notes": "mad community analogue; representative morphology: Loudetia simplex, Aristida, Urelytrum. Heath and ericoid thicket openings, not broad Malagasy grasslands. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 84,
+      "name": "Mulanje Montane forest-grassland",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.83,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
+      "naturalColor": "#65863e",
+      "dryColor": "#bda16c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "09-15",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.mdpi.com/1424-2818/18/1/11",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "high community analogue; representative morphology: Themeda triandra, Cymbopogon, Festuca. frost annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 85,
+      "name": "Nyanga-Chimanimani Montane forest-grassland",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.84,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
+      "naturalColor": "#65863e",
+      "dryColor": "#bda16c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "09-15",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.mdpi.com/1424-2818/18/1/11",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "high community analogue; representative morphology: Themeda triandra, Cymbopogon, Festuca. frost annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 86,
+      "name": "Rwenzori-Virunga montane moorlands",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.49,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 66,
+      "naturalColor": "#687c42",
+      "dryColor": "#b3a36d",
+      "summerDryness": 0.14,
+      "winterDryness": 0.65,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.57,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-10",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        },
+        {
+          "deathStart": "01-01",
+          "deathEnd": "02-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-10"
+          },
+          {
+            "start": "11-15",
+            "end": "01-10"
+          }
+        ],
+        "heightFactor": 1.62
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A397953-1/general-information",
+        "https://world-heritage-datasheets.unep-wcmc.org/datasheet/output/site/rwenzori-mountains-national-park/",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "alpine community analogue; representative morphology: Festuca, Deschampsia, Poa (montane tussocks). bimodal annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 87,
+      "name": "Southern Rift Montane forest-grassland",
+      "heightMeters": 0.49,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 27,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
+      "naturalColor": "#65863e",
+      "dryColor": "#bda16c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "09-15",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.mdpi.com/1424-2818/18/1/11",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "high community analogue; representative morphology: Themeda triandra, Cymbopogon, Festuca. frost annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 88,
+      "name": "Albany thickets",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.23,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 52,
+      "naturalColor": "#6e893e",
+      "dryColor": "#c5ab71",
+      "summerDryness": 0.17,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.46,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://idrc-crdi.ca/sites/default/files/openebooks/280-5/index.html"
+      ],
+      "notes": "dryforest community analogue; representative morphology: Heteropogon, Hyparrhenia, Aristida. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 89,
+      "name": "Fynbos shrubland",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.23,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 50,
+      "naturalColor": "#728447",
+      "dryColor": "#b6a472",
+      "summerDryness": 0.14,
+      "winterDryness": 0.74,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.48,
+      "seasonCycles": [
+        {
+          "deathStart": "11-15",
+          "deathEnd": "01-15",
+          "growStart": "04-15",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "11-15"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html",
+        "https://www.mdpi.com/1424-2818/18/1/11"
+      ],
+      "notes": "fynbos community analogue; representative morphology: Fine-leaved Cape grasses, Pentaschistis, Ehrharta (not restios). cape annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 90,
+      "name": "Renosterveld shrubland",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 22,
+      "groundCoverage": 0.68,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#728d45",
+      "dryColor": "#c2a970",
+      "summerDryness": 0.14,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.41,
+      "seasonCycles": [
+        {
+          "deathStart": "11-15",
+          "deathEnd": "01-15",
+          "growStart": "04-15",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "11-15"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html",
+        "https://www.mdpi.com/1424-2818/18/1/11"
+      ],
+      "notes": "renoster community analogue; representative morphology: Cape grass-rich shrubland, Themeda, Ehrharta (analogue). cape annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 91,
+      "name": "Aldabra Island xeric scrub",
+      "heightMeters": 0.23,
+      "bladeWidthMeters": 0.0032,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.16,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 47,
+      "naturalColor": "#798a48",
+      "dryColor": "#bfb27a",
+      "summerDryness": 0.18,
+      "winterDryness": 0.78,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A184742-2/general-information"
+      ],
+      "notes": "salt community analogue; representative morphology: Salt-tolerant Paspalum, Sporobolus (terrestrial margins). south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 92,
+      "name": "Djibouti xeric shrublands",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.09,
+      "clumpWidthMeters": 0.21,
+      "bladesPerClump": 41,
+      "naturalColor": "#899948",
+      "dryColor": "#d0b77d",
+      "summerDryness": 0.23,
+      "winterDryness": 0.95,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "06-25",
+          "growStart": "10-01",
+          "growEnd": "11-01"
+        },
+        {
+          "deathStart": "12-20",
+          "deathEnd": "01-25",
+          "growStart": "03-20",
+          "growEnd": "04-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "05-01",
+            "end": "06-01"
+          },
+          {
+            "start": "11-01",
+            "end": "12-20"
+          }
+        ],
+        "heightFactor": 1.72
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "horn community analogue; representative morphology: Aristida, Cenchrus, Chrysopogon, Sporobolus. horn annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 93,
+      "name": "Eritrean coastal desert",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0022,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 3,
+      "groundCoverage": 0.045,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 36,
+      "naturalColor": "#9b9c60",
+      "dryColor": "#d0bd8e",
+      "summerDryness": 0.35,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "06-25",
+          "growStart": "10-01",
+          "growEnd": "11-01"
+        },
+        {
+          "deathStart": "12-20",
+          "deathEnd": "01-25",
+          "growStart": "03-20",
+          "growEnd": "04-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "05-01",
+            "end": "06-01"
+          },
+          {
+            "start": "11-01",
+            "end": "12-20"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/vegetation/desert-biome",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "desert community analogue; representative morphology: Stipagrostis, Aristida; sparse perennial dune tussocks. horn annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 94,
+      "name": "Gariep Karoo",
+      "heightMeters": 0.23,
+      "bladeWidthMeters": 0.0027,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.19,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 46,
+      "naturalColor": "#879650",
+      "dryColor": "#c5ad79",
+      "summerDryness": 0.25,
+      "winterDryness": 0.86,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.47,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/vegetation/nama-karoo-biome",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "karoo community analogue; representative morphology: Aristida, Eragrostis, Stipagrostis. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 95,
+      "name": "Hobyo grasslands and shrublands",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.21,
+      "bladesPerClump": 41,
+      "naturalColor": "#899948",
+      "dryColor": "#d0b77d",
+      "summerDryness": 0.23,
+      "winterDryness": 0.95,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "06-25",
+          "growStart": "10-01",
+          "growEnd": "11-01"
+        },
+        {
+          "deathStart": "12-20",
+          "deathEnd": "01-25",
+          "growStart": "03-20",
+          "growEnd": "04-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "05-01",
+            "end": "06-01"
+          },
+          {
+            "start": "11-01",
+            "end": "12-20"
+          }
+        ],
+        "heightFactor": 1.72
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "horn community analogue; representative morphology: Aristida, Cenchrus, Chrysopogon, Sporobolus. horn annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 96,
+      "name": "Ile Europa and Bassas da India xeric scrub",
+      "heightMeters": 0.2,
+      "bladeWidthMeters": 0.0032,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.13,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 47,
+      "naturalColor": "#798a48",
+      "dryColor": "#bfb27a",
+      "summerDryness": 0.18,
+      "winterDryness": 0.78,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A184742-2/general-information"
+      ],
+      "notes": "salt community analogue; representative morphology: Salt-tolerant Paspalum, Sporobolus (terrestrial margins). south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 97,
+      "name": "Kalahari xeric savanna",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.25,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 49,
+      "naturalColor": "#8a9751",
+      "dryColor": "#c9b27b",
+      "summerDryness": 0.22,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.47,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/vegetation/desert-biome",
+        "https://pza.sanbi.org/vegetation/nama-karoo-biome"
+      ],
+      "notes": "kalahari community analogue; representative morphology: Stipagrostis, Aristida, Eragrostis. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 98,
+      "name": "Kaokoveld desert",
+      "heightMeters": 0.26,
+      "bladeWidthMeters": 0.0022,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 4,
+      "groundCoverage": 0.08,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 36,
+      "naturalColor": "#9b9c60",
+      "dryColor": "#d0bd8e",
+      "summerDryness": 0.35,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/vegetation/desert-biome"
+      ],
+      "notes": "desert community analogue; representative morphology: Stipagrostis, Aristida; sparse perennial dune tussocks. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 99,
+      "name": "Madagascar spiny thickets",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.13,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 52,
+      "naturalColor": "#6e893e",
+      "dryColor": "#c5ab71",
+      "summerDryness": 0.17,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.46,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://idrc-crdi.ca/sites/default/files/openebooks/280-5/index.html"
+      ],
+      "notes": "dryforest community analogue; representative morphology: Heteropogon, Hyparrhenia, Aristida. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 100,
+      "name": "Madagascar succulent woodlands",
+      "heightMeters": 0.37,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 52,
+      "naturalColor": "#6e893e",
+      "dryColor": "#c5ab71",
+      "summerDryness": 0.17,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.46,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://idrc-crdi.ca/sites/default/files/openebooks/280-5/index.html"
+      ],
+      "notes": "dryforest community analogue; representative morphology: Heteropogon, Hyparrhenia, Aristida. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 101,
+      "name": "Nama Karoo shrublands",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.0027,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.23,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 46,
+      "naturalColor": "#879650",
+      "dryColor": "#c5ad79",
+      "summerDryness": 0.25,
+      "winterDryness": 0.86,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.47,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/vegetation/nama-karoo-biome",
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html"
+      ],
+      "notes": "karoo community analogue; representative morphology: Aristida, Eragrostis, Stipagrostis. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 102,
+      "name": "Namaqualand-Richtersveld steppe",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.15,
+      "clumpWidthMeters": 0.18,
+      "bladesPerClump": 36,
+      "naturalColor": "#859451",
+      "dryColor": "#c4ae79",
+      "summerDryness": 0.18,
+      "winterDryness": 0.93,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "seasonCycles": [
+        {
+          "deathStart": "11-15",
+          "deathEnd": "01-15",
+          "growStart": "04-15",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "11-15"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html",
+        "https://pza.sanbi.org/vegetation/nama-karoo-biome"
+      ],
+      "notes": "succulent community analogue; representative morphology: Sparse winter-growing grasses; arid shrubland analogue. cape annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 103,
+      "name": "Namib Desert",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.0022,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 3,
+      "groundCoverage": 0.055,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 36,
+      "naturalColor": "#9b9c60",
+      "dryColor": "#d0bd8e",
+      "summerDryness": 0.35,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/vegetation/desert-biome"
+      ],
+      "notes": "desert community analogue; representative morphology: Stipagrostis, Aristida; sparse perennial dune tussocks. Conservative rare dune tussocks; annual rainfall pulses and fog are not modeled. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 104,
+      "name": "Namibian savanna woodlands",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.34,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 49,
+      "naturalColor": "#8a9751",
+      "dryColor": "#c9b27b",
+      "summerDryness": 0.22,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.47,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/vegetation/desert-biome",
+        "https://pza.sanbi.org/vegetation/nama-karoo-biome"
+      ],
+      "notes": "kalahari community analogue; representative morphology: Stipagrostis, Aristida, Eragrostis. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 105,
+      "name": "Socotra Island xeric shrublands",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.17,
+      "clumpWidthMeters": 0.21,
+      "bladesPerClump": 41,
+      "naturalColor": "#899948",
+      "dryColor": "#d0b77d",
+      "summerDryness": 0.23,
+      "winterDryness": 0.95,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "06-25",
+          "growStart": "10-01",
+          "growEnd": "11-01"
+        },
+        {
+          "deathStart": "12-20",
+          "deathEnd": "01-25",
+          "growStart": "03-20",
+          "growEnd": "04-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "05-01",
+            "end": "06-01"
+          },
+          {
+            "start": "11-01",
+            "end": "12-20"
+          }
+        ],
+        "heightFactor": 1.72
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "horn community analogue; representative morphology: Aristida, Cenchrus, Chrysopogon, Sporobolus. Socotra included as an offshore Horn biogeographic analogue; politically Yemen. horn annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 106,
+      "name": "Somali montane xeric woodlands",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.26,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 58,
+      "naturalColor": "#809348",
+      "dryColor": "#c5ac73",
+      "summerDryness": 0.19,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "06-25",
+          "growStart": "10-01",
+          "growEnd": "11-01"
+        },
+        {
+          "deathStart": "12-20",
+          "deathEnd": "01-25",
+          "growStart": "03-20",
+          "growEnd": "04-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "05-01",
+            "end": "06-01"
+          },
+          {
+            "start": "11-01",
+            "end": "12-20"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e06.htm",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "bush community analogue; representative morphology: Chrysopogon, Cenchrus, Chloris, Themeda. horn annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 110,
+      "name": "Succulent Karoo xeric shrublands",
+      "heightMeters": 0.17,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 4,
+      "groundCoverage": 0.09,
+      "clumpWidthMeters": 0.18,
+      "bladesPerClump": 36,
+      "naturalColor": "#859451",
+      "dryColor": "#c4ae79",
+      "summerDryness": 0.18,
+      "winterDryness": 0.93,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "seasonCycles": [
+        {
+          "deathStart": "11-15",
+          "deathEnd": "01-15",
+          "growStart": "04-15",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "11-15"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://nba.sanbi.org.za/content/terrestrial/ter_ecosystems.html",
+        "https://pza.sanbi.org/vegetation/nama-karoo-biome"
+      ],
+      "notes": "succulent community analogue; representative morphology: Sparse winter-growing grasses; arid shrubland analogue. cape annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 111,
+      "name": "Central African mangroves",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.11,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 43,
+      "naturalColor": "#5d8746",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.13,
+      "winterDryness": 0.45,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-01",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "10-15",
+            "end": "12-15"
+          },
+          {
+            "start": "03-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A184742-2/general-information"
+      ],
+      "notes": "mangrove community analogue; representative morphology: Paspalum vaginatum, Sporobolus, grassy upper intertidal margins only. eq annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 112,
+      "name": "East African mangroves",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.13,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 43,
+      "naturalColor": "#5d8746",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.13,
+      "winterDryness": 0.45,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-10",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        },
+        {
+          "deathStart": "01-01",
+          "deathEnd": "02-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-10"
+          },
+          {
+            "start": "11-15",
+            "end": "01-10"
+          }
+        ],
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A184742-2/general-information",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "mangrove community analogue; representative morphology: Paspalum vaginatum, Sporobolus, grassy upper intertidal margins only. bimodal annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 113,
+      "name": "Guinean mangroves",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.15,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 43,
+      "naturalColor": "#5d8746",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.13,
+      "winterDryness": 0.45,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "05-01",
+          "growEnd": "06-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A184742-2/general-information"
+      ],
+      "notes": "mangrove community analogue; representative morphology: Paspalum vaginatum, Sporobolus, grassy upper intertidal margins only. north annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 114,
+      "name": "Madagascar mangroves",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 43,
+      "naturalColor": "#5d8746",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.13,
+      "winterDryness": 0.45,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A184742-2/general-information"
+      ],
+      "notes": "mangrove community analogue; representative morphology: Paspalum vaginatum, Sporobolus, grassy upper intertidal margins only. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 115,
+      "name": "Red Sea mangroves",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 3,
+      "groundCoverage": 0.06,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 43,
+      "naturalColor": "#5d8746",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.13,
+      "winterDryness": 0.45,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "06-25",
+          "growStart": "10-01",
+          "growEnd": "11-01"
+        },
+        {
+          "deathStart": "12-20",
+          "deathEnd": "01-25",
+          "growStart": "03-20",
+          "growEnd": "04-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "05-01",
+            "end": "06-01"
+          },
+          {
+            "start": "11-01",
+            "end": "12-20"
+          }
+        ],
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A184742-2/general-information",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "mangrove community analogue; representative morphology: Paspalum vaginatum, Sporobolus, grassy upper intertidal margins only. Shared Red Sea mangrove ID; only eligible terrestrial margins. horn annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 116,
+      "name": "Southern Africa mangroves",
+      "heightMeters": 0.23,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 43,
+      "naturalColor": "#5d8746",
+      "dryColor": "#b2a16e",
+      "summerDryness": 0.13,
+      "winterDryness": 0.45,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "11-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A184742-2/general-information"
+      ],
+      "notes": "mangrove community analogue; representative morphology: Paspalum vaginatum, Sporobolus, grassy upper intertidal margins only. south annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 133,
+      "name": "Southern Indian Ocean Islands tundra",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.75,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.36,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 62,
+      "naturalColor": "#677b46",
+      "dryColor": "#b0a479",
+      "summerDryness": 0.16,
+      "winterDryness": 0.62,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.55,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://academic.oup.com/ee/article/31/4/612/599949"
+      ],
+      "notes": "marion community analogue; representative morphology: Poa cookii, maritime tussock openings and fellfield mosaic. Shared ECO1 ID includes Marion/Prince Edward, Crozet/Kerguelen and other Southern Indian Ocean islands; no island-specific mask. ocean annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 836,
+      "name": "Red Sea coastal desert",
+      "heightMeters": 0.23,
+      "bladeWidthMeters": 0.0022,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 3,
+      "groundCoverage": 0.04,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 36,
+      "naturalColor": "#9b9c60",
+      "dryColor": "#d0bd8e",
+      "summerDryness": 0.35,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "06-25",
+          "growStart": "10-01",
+          "growEnd": "11-01"
+        },
+        {
+          "deathStart": "12-20",
+          "deathEnd": "01-25",
+          "growStart": "03-20",
+          "growEnd": "04-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "05-01",
+            "end": "06-01"
+          },
+          {
+            "start": "11-01",
+            "end": "12-20"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/vegetation/desert-biome",
+        "https://www.nature.com/articles/s43017-023-00397-x",
+        "https://www.nature.com/articles/s41598-019-53150-0"
+      ],
+      "notes": "desert community analogue; representative morphology: Stipagrostis, Aristida; sparse perennial dune tussocks. Shared Palearctic Red Sea coast including African territory; coarse arid calendar. horn annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 842,
+      "name": "South Sahara desert",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.0022,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 3,
+      "groundCoverage": 0.045,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 36,
+      "naturalColor": "#9b9c60",
+      "dryColor": "#d0bd8e",
+      "summerDryness": 0.35,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "09-20",
+          "deathEnd": "10-25",
+          "growStart": "06-10",
+          "growEnd": "07-20"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "10-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pza.sanbi.org/vegetation/desert-biome",
+        "https://stage.oneearth.org/ecoregions/south-sahara-desert/",
+        "https://www.oneearth.org/ecoregions/sahelian-acacia-savanna/"
+      ],
+      "notes": "desert community analogue; representative morphology: Stipagrostis, Aristida; sparse perennial dune tussocks. Shared southern Sahara fringe; very sparse Panicum turgidum/Stipagrostis type, not an extension of continuous Sahel grass. sahel annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
     }
   ]
 }

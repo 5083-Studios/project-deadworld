@@ -18,7 +18,30 @@ function calendar(date){
   if(m===1&&d===29)return 58.5;
   return (Date.UTC(2001,m,d)-ORIGIN)/DAY;
 }
-function validate(p){
+// All intervals are recurring UTC calendar days. A cycle runs from drying/death
+// onset through complete regrowth; its occupied arc may cross New Year.
+// Validate the circular order once, never in the per-frame season lookup.
+function circularIntervals(arcs){
+  const sorted=arcs.slice().sort((a,b)=>a[0]-b[0]);
+  for(let i=0;i<sorted.length;i++){
+    const current=sorted[i],next=sorted[(i+1)%sorted.length];
+    const gap=sorted.length===1?YEAR:mod(next[0]-current[0],YEAR);
+    if(gap<=0||current[current.length-1]>=gap)throw Error('Overlapping grass calendar intervals');
+  }
+  return Object.freeze(sorted.map(a=>Object.freeze(a)));
+}
+function cycleDates(c){
+  const a=day(c.deathStart),b=mod(day(c.deathEnd)-a,YEAR),
+    d=mod(day(c.growStart)-a,YEAR),e=mod(day(c.growEnd)-a,YEAR);
+  if(!(0<b&&b<d&&d<e&&e<YEAR))throw Error('Invalid grass transition order');
+  return [a,b,d,e];
+}
+function seedDates(period){
+  const a=day(period.start),length=mod(day(period.end)-a,YEAR);
+  if(!length)throw Error('Invalid grass seed period');
+  return [a,length];
+}
+function validate(p,version){
   if(!p||!Number.isSafeInteger(p.ecosystemId)||p.ecosystemId<1||
     typeof p.name!=='string'||!p.name||!['perennial','flatten','remove'].includes(p.behavior)||
     !number(p.heightMeters,.01,3)||!number(p.bladeWidthMeters,.0001,.05)||
@@ -31,19 +54,31 @@ function validate(p){
     !number(p.variation?.size,0,.25)||!number(p.variation?.color,0,.25)||
     typeof p.seedHeads?.enabled!=='boolean'||!number(p.seedHeads.fraction,0,1)||
     !number(p.seedHeads.heightFactor,1,2.5))throw Error('Invalid grass profile');
-  const a=day(p.autumnStart),b=mod(day(p.autumnEnd)-a,YEAR),
-    c=mod(day(p.springStart)-a,YEAR),d=mod(day(p.springEnd)-a,YEAR);
-  if(!(0<b&&b<c&&c<d&&d<YEAR)||day(p.seedHeads.start)===day(p.seedHeads.end))
-    throw Error('Invalid grass transition order');
+  const legacyKeys=['autumnStart','autumnEnd','springStart','springEnd'];
+  const multi=Object.hasOwn(p,'seasonCycles');
+  if(multi&&(version!==2||!Array.isArray(p.seasonCycles)||p.seasonCycles.length<1||
+    p.seasonCycles.length>12||legacyKeys.some(k=>Object.hasOwn(p,k))))
+    throw Error('Invalid grass season cycles');
+  const cycles=multi?p.seasonCycles:[{deathStart:p.autumnStart,deathEnd:p.autumnEnd,
+    growStart:p.springStart,growEnd:p.springEnd}];
+  const seasonDates=circularIntervals(cycles.map(cycleDates));
+  const multiSeed=Object.hasOwn(p.seedHeads,'periods');
+  if(multiSeed&&(version!==2||!Array.isArray(p.seedHeads.periods)||p.seedHeads.periods.length<1||
+    p.seedHeads.periods.length>12||Object.hasOwn(p.seedHeads,'start')||Object.hasOwn(p.seedHeads,'end')))
+    throw Error('Invalid grass seed periods');
+  const periods=multiSeed?p.seedHeads.periods:[p.seedHeads];
+  const seedCalendar=circularIntervals(periods.map(seedDates));
   return Object.freeze({...p,variation:Object.freeze({...p.variation}),
-    seedHeads:Object.freeze({...p.seedHeads}),sources:Object.freeze([...(p.sources??[])]),
-    dates:Object.freeze([a,b,c,d])});
+    ...(multi?{seasonCycles:Object.freeze(cycles.map(c=>Object.freeze({...c})))}:{}),
+    seedHeads:Object.freeze({...p.seedHeads,...(multiSeed?{periods:Object.freeze(periods.map(c=>Object.freeze({...c})))}:{})}),
+    sources:Object.freeze([...(p.sources??[])]),
+    ...(multi?{}:{dates:seasonDates[0]}),seasonDates,seedCalendar});
 }
 export function createGrassCatalog(data){
-  if(data?.version!==1||!Array.isArray(data.ecosystems)||data.ecosystems.length>2048)
+  if(![1,2].includes(data?.version)||!Array.isArray(data.ecosystems)||data.ecosystems.length>2048)
     throw Error('Invalid grass catalog');
   const profiles=new Map();
-  for(const raw of data.ecosystems){const p=validate(raw);
+  for(const raw of data.ecosystems){const p=validate(raw,data.version);
     if(profiles.has(p.ecosystemId))throw Error('Duplicate grass ecosystem');
     profiles.set(p.ecosystemId,p);}
   return Object.freeze({profileFor:id=>profiles.get(id)??null});
@@ -58,15 +93,20 @@ export function grassAt(atlas,catalog,latitudeDegrees,longitudeDegrees,eligibleL
 function rgb(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));}
 const tint=(a,b,t)=>rgb(a).map((v,i)=>Math.round(mix(v,rgb(b)[i],t)));
 export function grassSeason(p,date){
-  const n=calendar(date),[a,b,c,d]=p.dates,x=mod(n-a,YEAR);
-  const winter=x<b?smooth(x/b):x<c?1:x<d?1-smooth((x-c)/(d-c)):0;
+  const n=calendar(date);
+  let winter=0;
+  for(const [a,b,c,d] of p.seasonDates){
+    const x=mod(n-a,YEAR);
+    if(x<d){winter=x<b?smooth(x/b):x<c?1:1-smooth((x-c)/(d-c));break;}
+  }
   const minimum=p.behavior==='perennial'?1:p.behavior==='remove'?0:p.winterHeightFactor;
   const heightFactor=mix(1,minimum,winter),presence=p.behavior==='remove'?1-winter:1;
   const dryness=mix(p.summerDryness,p.winterDryness,winter);
-  const start=day(p.seedHeads.start),length=mod(day(p.seedHeads.end)-start,YEAR),elapsed=mod(n-start,YEAR);
-  const fade=Math.min(14,length/2);
-  const seedFactor=p.seedHeads.enabled&&elapsed<length?
-    smooth(elapsed/fade)*smooth((length-elapsed)/fade)*(1-winter):0;
+  let seedFactor=0;
+  if(p.seedHeads.enabled)for(const [start,length] of p.seedCalendar){
+    const elapsed=mod(n-start,YEAR),fade=Math.min(14,length/2);
+    if(elapsed<length){seedFactor=smooth(elapsed/fade)*smooth((length-elapsed)/fade)*(1-winter);break;}
+  }
   return Object.freeze({winter,heightFactor,presence,dryness,
     color:Object.freeze(tint(p.naturalColor,p.dryColor,dryness)),
     heightMeters:p.heightMeters*heightFactor,

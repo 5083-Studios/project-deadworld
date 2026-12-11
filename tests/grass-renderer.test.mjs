@@ -292,4 +292,23 @@ const rockyAtlas=createEcosystemAtlas({format:'ecoregions-polygon-v1',regions:[m
 const rocky=catalog.profileFor(609);
 assert.equal(grassCandidates(rocky,grassSeason(rocky,southDate),.5,-29.5,southSettings,rockyAtlas,catalog).length,0);
 
+// East African IDs discover the same ecotone and two seasonal regrowth peaks.
+const africaLat=-2,africaLon=35;
+const africaAtlas=createEcosystemAtlas({format:'ecoregions-polygon-v1',regions:[
+  meta(54,[[rectangle(34,-3,36,africaLat)]]),
+  meta(50,[[rectangle(34,africaLat,36,-1)]])
+]});
+const africaMix=createGrassTransition(africaAtlas,catalog);
+const africaNorth=m=>africaLat+m/(R*rad);
+assert.equal(africaMix.weightsAt(africaNorth(-800),africaLon).get(54),1);
+assert.equal(africaMix.weightsAt(africaNorth(800),africaLon).get(50),1);
+const africaWeights=africaMix.weightsAt(africaLat,africaLon);
+assert.ok(africaWeights.get(54)>.3&&africaWeights.get(50)>.3);
+const africaCandidates=(id,m,date)=>grassCandidates(catalog.profileFor(id),grassSeason(catalog.profileFor(id),date),africaNorth(m),africaLon,southSettings,africaAtlas,catalog);
+const may=new Date('2026-05-15T00:00:00Z'),dec=new Date('2026-12-01T00:00:00Z');
+const a54=africaCandidates(54,0,may),a50=africaCandidates(50,0,may);
+assert.ok(a54.some(c=>c.lat>africaLat)&&a50.some(c=>c.lat<africaLat));
+const a54slots=positions(a54);
+assert.ok(a50.every(c=>!a54slots.has(c.e+'/'+c.n)));
+assert.deepEqual(keys(africaCandidates(54,-800,may)),keys(africaCandidates(54,-800,dec)));
 console.log('Grass renderer checks passed: '+cards.clumps+' clumps.');
