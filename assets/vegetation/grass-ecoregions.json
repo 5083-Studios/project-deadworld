@@ -27261,6 +27261,2026 @@
         "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.821129/Hawaii_Lowland_Dry_Grassland"
       ],
       "notes": "Coral island strand, Lepturus repens and Sporobolus virginicus; open coastal patches only. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 666,
+      "name": "Hokkaido deciduous forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 62,
+      "naturalColor": "#64884a",
+      "dryColor": "#b8a174",
+      "summerDryness": 0.16,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.15,
+      "autumnStart": "10-01",
+      "autumnEnd": "12-01",
+      "springStart": "04-15",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-15",
+        "end": "09-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://stage.oneearth.org/ecoregions/hokkaido-deciduous-forests/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "cool maritime woodland openings; dwarf bamboo excluded; representative morphology: Calamagrostis spp., Poa spp., Carex spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 669,
+      "name": "Manchurian mixed forests",
+      "heightMeters": 0.37,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.61,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.33,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 64,
+      "naturalColor": "#6b9048",
+      "dryColor": "#bca16d",
+      "summerDryness": 0.14,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "09-25",
+      "autumnEnd": "11-15",
+      "springStart": "04-01",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-01",
+        "end": "09-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/manchuria-ussuri-mixed-forests-meadow-steppes-pa46/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "mixed-forest understory and glades; representative morphology: Calamagrostis epigejos, Brachypodium spp., Carex spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 685,
+      "name": "Ussuri broadleaf and mixed forests",
+      "heightMeters": 0.43,
+      "bladeWidthMeters": 0.0047,
+      "curvature": 0.66,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.29,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 64,
+      "naturalColor": "#638b42",
+      "dryColor": "#bba26c",
+      "summerDryness": 0.13,
+      "winterDryness": 0.8,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "09-25",
+      "autumnEnd": "11-15",
+      "springStart": "04-01",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-01",
+        "end": "09-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/manchuria-ussuri-mixed-forests-meadow-steppes-pa46/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "humid Ussuri woodland openings; representative morphology: Calamagrostis spp., Agrostis spp., Carex spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 687,
+      "name": "Western Siberian hemiboreal forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.0031,
+      "curvature": 0.57,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 65,
+      "naturalColor": "#728f47",
+      "dryColor": "#bea16b",
+      "summerDryness": 0.18,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-20",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-20",
+        "end": "08-25",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/siberian-boreal-forests-mountain-tundra-pa7/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "hemiboreal birch/aspen glades; representative morphology: Calamagrostis epigejos, Poa pratensis, Festuca ovina. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 690,
+      "name": "Altai montane forest and forest steppe",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 19,
+      "groundCoverage": 0.55,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 66,
+      "naturalColor": "#778f49",
+      "dryColor": "#bda16d",
+      "summerDryness": 0.21,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.14,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-20",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-20",
+        "end": "08-25",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/altai-mountain-forests-grasslands-desert-steppe-pa37/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Altai larch forest and sunny meadow-steppe; representative morphology: Festuca valesiaca, Poa spp., Stipa spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 693,
+      "name": "Da Hinggan-Dzhagdy Mountains conifer forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.54,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.36,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 58,
+      "naturalColor": "#718b46",
+      "dryColor": "#b9a273",
+      "summerDryness": 0.19,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-20",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-20",
+        "end": "08-25",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/siberian-boreal-forests-mountain-tundra-pa7/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "continental conifer glades; representative morphology: Calamagrostis spp., Carex spp., Festuca spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 707,
+      "name": "Sayan montane conifer forests",
+      "heightMeters": 0.33,
+      "bladeWidthMeters": 0.0031,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 65,
+      "naturalColor": "#698c48",
+      "dryColor": "#bea56f",
+      "summerDryness": 0.16,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-20",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-20",
+        "end": "08-25",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/altai-mountain-forests-grasslands-desert-steppe-pa37/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Sayan conifer forest clearings; representative morphology: Calamagrostis spp., Festuca spp., Poa spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 709,
+      "name": "Tian Shan montane conifer forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.0027,
+      "curvature": 0.53,
+      "clumpsPerSquareMeter": 17,
+      "groundCoverage": 0.49,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 65,
+      "naturalColor": "#728f46",
+      "dryColor": "#c2a36b",
+      "summerDryness": 0.2,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.15,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-15",
+      "springEnd": "06-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/realms/central-eurasia/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Tian Shan spruce and meadow mosaics; representative morphology: Festuca spp., Poa spp., Dactylis glomerata. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 710,
+      "name": "East Siberian taiga",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.49,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.21,
+      "bladesPerClump": 60,
+      "naturalColor": "#7e8e48",
+      "dryColor": "#b6a475",
+      "summerDryness": 0.24,
+      "winterDryness": 0.87,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.11,
+      "autumnStart": "08-20",
+      "autumnEnd": "10-01",
+      "springStart": "05-25",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "07-05",
+        "end": "08-20",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/siberian-boreal-forests-mountain-tundra-pa7/",
+        "https://collections.dartmouth.edu/archive/text/arctica/diplomatic/EA06-10-diplomatic.html"
+      ],
+      "notes": "larch taiga grassy openings; moss/lichen not grass; representative morphology: Calamagrostis obtusata, Carex spp., Poa spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 712,
+      "name": "Kamchatka taiga",
+      "heightMeters": 0.54,
+      "bladeWidthMeters": 0.0052,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.44,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 70,
+      "naturalColor": "#618c44",
+      "dryColor": "#b4a06c",
+      "summerDryness": 0.13,
+      "winterDryness": 0.79,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "10-01",
+      "autumnEnd": "12-01",
+      "springStart": "04-15",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-15",
+        "end": "09-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/kamchatka-kurile-meadows-and-sparse-forests/",
+        "https://rsis.ramsar.org/RISapp/files/275/documents/RU694mgt.pdf"
+      ],
+      "notes": "Kamchatka taiga tall grassy glades; representative morphology: Calamagrostis purpurea, C. langsdorffii, Carex spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 713,
+      "name": "Kamchatka-Kurile meadows and sparse forests",
+      "heightMeters": 0.95,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.73,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.95,
+      "clumpWidthMeters": 0.4,
+      "bladesPerClump": 80,
+      "naturalColor": "#5e913f",
+      "dryColor": "#bba06a",
+      "summerDryness": 0.12,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "10-01",
+      "autumnEnd": "12-01",
+      "springStart": "04-15",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-15",
+        "end": "09-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/kamchatka-kurile-meadows-and-sparse-forests/",
+        "https://rsis.ramsar.org/RISapp/files/275/documents/RU694mgt.pdf"
+      ],
+      "notes": "tall maritime meadow; shrub stands excluded conceptually; representative morphology: Calamagrostis langsdorffii, C. purpurea, Agrostis spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 714,
+      "name": "Northeast Siberian taiga",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0022,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 48,
+      "naturalColor": "#7c8c4c",
+      "dryColor": "#b8a77a",
+      "summerDryness": 0.22,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.1,
+      "autumnStart": "08-20",
+      "autumnEnd": "10-01",
+      "springStart": "05-25",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "07-05",
+        "end": "08-20",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/siberian-boreal-forests-mountain-tundra-pa7/",
+        "https://collections.dartmouth.edu/archive/text/arctica/diplomatic/EA06-10-diplomatic.html"
+      ],
+      "notes": "cold open larch forest and bog margins; representative morphology: Calamagrostis spp., Carex spp., Eriophorum spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 715,
+      "name": "Okhotsk-Manchurian taiga",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.37,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#698a47",
+      "dryColor": "#b7a06e",
+      "summerDryness": 0.17,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-20",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-20",
+        "end": "08-25",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/siberian-boreal-forests-mountain-tundra-pa7/",
+        "https://rsis.ramsar.org/RISapp/files/275/documents/RU694mgt.pdf"
+      ],
+      "notes": "Okhotsk conifer understory openings; representative morphology: Calamagrostis spp., Carex spp., Poa spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 716,
+      "name": "Sakhalin Island taiga",
+      "heightMeters": 0.46,
+      "bladeWidthMeters": 0.0046,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.37,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 65,
+      "naturalColor": "#658e46",
+      "dryColor": "#b7a16e",
+      "summerDryness": 0.14,
+      "winterDryness": 0.79,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "10-01",
+      "autumnEnd": "12-01",
+      "springStart": "04-15",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-15",
+        "end": "09-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://stage.oneearth.org/ecoregions/hokkaido-deciduous-forests/",
+        "https://rsis.ramsar.org/RISapp/files/275/documents/RU694mgt.pdf"
+      ],
+      "notes": "Sakhalin maritime taiga openings; representative morphology: Calamagrostis spp., Carex spp., Agrostis spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 718,
+      "name": "Trans-Baikal conifer forests",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.0024,
+      "curvature": 0.52,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.36,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 56,
+      "naturalColor": "#798e49",
+      "dryColor": "#c0a36e",
+      "summerDryness": 0.25,
+      "winterDryness": 0.86,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-20",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-20",
+        "end": "08-25",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/siberian-boreal-forests-mountain-tundra-pa7/",
+        "https://www.oneearth.org/bioregions/mongolian-grasslands-alpine-meadows-forest-steppe-pa44/"
+      ],
+      "notes": "Trans-Baikal dry pine/larch clearings; representative morphology: Festuca spp., Stipa spp., Carex spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 720,
+      "name": "West Siberian taiga",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.5,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 60,
+      "naturalColor": "#708c46",
+      "dryColor": "#b7a36d",
+      "summerDryness": 0.17,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-20",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-20",
+        "end": "08-25",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/siberian-boreal-forests-mountain-tundra-pa7/",
+        "https://collections.dartmouth.edu/archive/text/arctica/diplomatic/EA06-10-diplomatic.html"
+      ],
+      "notes": "West Siberian taiga bog and forest openings; representative morphology: Calamagrostis spp., Carex spp., Eriophorum spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 721,
+      "name": "Alai-Western Tian Shan steppe",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0023,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.76,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 72,
+      "naturalColor": "#839348",
+      "dryColor": "#c6a76a",
+      "summerDryness": 0.22,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.17,
+      "seasonCycles": [
+        {
+          "deathStart": "10-10",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-15",
+          "growStart": "08-20",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "04-20",
+        "end": "06-10",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.oneearth.org/realms/central-eurasia/"
+      ],
+      "notes": "spring-rich mountain foothill steppe; representative morphology: Stipa capillata, Festuca valesiaca, Poa bulbosa. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 724,
+      "name": "Altai steppe and semi-desert",
+      "heightMeters": 0.23,
+      "bladeWidthMeters": 0.0018,
+      "curvature": 0.46,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 52,
+      "naturalColor": "#8c9650",
+      "dryColor": "#c8ae76",
+      "summerDryness": 0.29,
+      "winterDryness": 0.89,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "seasonCycles": [
+        {
+          "deathStart": "10-10",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-15",
+          "growStart": "08-20",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "04-20",
+        "end": "06-10",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/altai-mountain-forests-grasslands-desert-steppe-pa37/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Altai dry steppe and semi-desert mosaic; representative morphology: Stipa spp., Festuca valesiaca, Cleistogenes spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 726,
+      "name": "Daurian forest steppe",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.54,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 75,
+      "naturalColor": "#80964a",
+      "dryColor": "#c4a36a",
+      "summerDryness": 0.2,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.15,
+      "autumnStart": "09-20",
+      "autumnEnd": "11-10",
+      "springStart": "03-25",
+      "springEnd": "05-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "05-20",
+        "end": "08-30",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/mongolian-grasslands-alpine-meadows-forest-steppe-pa44/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Daurian forest-steppe openings; representative morphology: Stipa baicalensis, Leymus chinensis, Festuca spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 728,
+      "name": "Emin Valley steppe",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0021000000000000003,
+      "curvature": 0.51,
+      "clumpsPerSquareMeter": 21,
+      "groundCoverage": 0.65,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 66,
+      "naturalColor": "#86954b",
+      "dryColor": "#c5a86c",
+      "summerDryness": 0.25,
+      "winterDryness": 0.86,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.17,
+      "seasonCycles": [
+        {
+          "deathStart": "10-10",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-15",
+          "growStart": "08-20",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "04-20",
+        "end": "06-10",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/altai-mountain-forests-grasslands-desert-steppe-pa37/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "dry intermontane steppe; representative morphology: Stipa spp., Festuca spp., Agropyron cristatum. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 730,
+      "name": "Gissaro-Alai open woodlands",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.56,
+      "clumpsPerSquareMeter": 19,
+      "groundCoverage": 0.6,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 64,
+      "naturalColor": "#7e9147",
+      "dryColor": "#c5a367",
+      "summerDryness": 0.21,
+      "winterDryness": 0.87,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.16,
+      "seasonCycles": [
+        {
+          "deathStart": "10-10",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-15",
+          "growStart": "08-20",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "04-20",
+        "end": "06-10",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/realms/central-eurasia/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "open juniper/woodland grassy slopes; representative morphology: Poa bulbosa, Festuca spp., Stipa spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 733,
+      "name": "Kazakh upland steppe",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.95,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
+      "naturalColor": "#819647",
+      "dryColor": "#c4a56a",
+      "summerDryness": 0.2,
+      "winterDryness": 0.86,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.16,
+      "seasonCycles": [
+        {
+          "deathStart": "10-10",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-15",
+          "growStart": "08-20",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "04-20",
+        "end": "06-10",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.oneearth.org/realms/central-eurasia/"
+      ],
+      "notes": "Kazakh upland meadow-steppe; representative morphology: Stipa capillata, Festuca valesiaca, Agropyron cristatum. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 734,
+      "name": "Mongolian-Manchurian grassland",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.0023,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.85,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 76,
+      "naturalColor": "#7c9745",
+      "dryColor": "#c2a46a",
+      "summerDryness": 0.2,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.14,
+      "autumnStart": "09-20",
+      "autumnEnd": "11-10",
+      "springStart": "03-25",
+      "springEnd": "05-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "05-20",
+        "end": "08-30",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/mongolian-grasslands-alpine-meadows-forest-steppe-pa44/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "continental bunchgrass and rhizomatous steppe; representative morphology: Leymus chinensis, Stipa grandis, S. krylovii. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 736,
+      "name": "Sayan Intermontane steppe",
+      "heightMeters": 0.26,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.66,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 64,
+      "naturalColor": "#8b984d",
+      "dryColor": "#c6a871",
+      "summerDryness": 0.25,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.16,
+      "seasonCycles": [
+        {
+          "deathStart": "10-10",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-15",
+          "growStart": "08-20",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "04-20",
+        "end": "06-10",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/altai-mountain-forests-grasslands-desert-steppe-pa37/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "rain-shadow basin steppe; representative morphology: Stipa krylovii, Festuca valesiaca, Agropyron spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 737,
+      "name": "Selenge-Orkhon forest steppe",
+      "heightMeters": 0.36,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.72,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 74,
+      "naturalColor": "#809348",
+      "dryColor": "#c1a36a",
+      "summerDryness": 0.2,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.14,
+      "autumnStart": "09-20",
+      "autumnEnd": "11-10",
+      "springStart": "03-25",
+      "springEnd": "05-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "05-20",
+        "end": "08-30",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/mongolian-grasslands-alpine-meadows-forest-steppe-pa44/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Selenge forest-steppe; representative morphology: Stipa baicalensis, Festuca spp., Leymus chinensis. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 738,
+      "name": "South Siberian forest steppe",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 76,
+      "naturalColor": "#76964a",
+      "dryColor": "#bfa36a",
+      "summerDryness": 0.17,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "09-20",
+      "autumnEnd": "11-10",
+      "springStart": "03-25",
+      "springEnd": "05-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "05-20",
+        "end": "08-30",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/realms/central-eurasia/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "South Siberian mesic grassland patches; representative morphology: Festuca valesiaca, Poa pratensis, Stipa spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 740,
+      "name": "Tian Shan foothill arid steppe",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.0018,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.64,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 50,
+      "naturalColor": "#92974c",
+      "dryColor": "#c6ab70",
+      "summerDryness": 0.28,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.2,
+      "seasonCycles": [
+        {
+          "deathStart": "10-10",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-15",
+          "growStart": "08-20",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "04-20",
+        "end": "06-10",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/realms/central-eurasia/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "arid foothill bunchgrass; representative morphology: Stipa spp., Poa bulbosa, Festuca spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 741,
+      "name": "Amur meadow steppe",
+      "heightMeters": 0.85,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.92,
+      "clumpWidthMeters": 0.39,
+      "bladesPerClump": 80,
+      "naturalColor": "#609343",
+      "dryColor": "#bca16a",
+      "summerDryness": 0.12,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.14,
+      "autumnStart": "09-25",
+      "autumnEnd": "11-15",
+      "springStart": "04-01",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-01",
+        "end": "09-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/manchuria-ussuri-mixed-forests-meadow-steppes-pa46/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Amur floodplain tall grass and sedge meadow; representative morphology: Calamagrostis epigejos, Deyeuxia angustifolia, Leymus chinensis. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 746,
+      "name": "Suiphun-Khanka meadows and forest meadows",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.9,
+      "clumpWidthMeters": 0.35,
+      "bladesPerClump": 82,
+      "naturalColor": "#659747",
+      "dryColor": "#bba46c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.14,
+      "autumnStart": "09-25",
+      "autumnEnd": "11-15",
+      "springStart": "04-01",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "06-01",
+        "end": "09-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/manchuria-ussuri-mixed-forests-meadow-steppes-pa46/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Khanka floodplain and forest meadows; representative morphology: Deyeuxia angustifolia, Agrostis gigantea, Carex spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 749,
+      "name": "Altai alpine meadow and tundra",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0021000000000000003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.21,
+      "bladesPerClump": 72,
+      "naturalColor": "#7b984e",
+      "dryColor": "#bfa775",
+      "summerDryness": 0.17,
+      "winterDryness": 0.81,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-15",
+      "springEnd": "06-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/altai-mountain-forests-grasslands-desert-steppe-pa37/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Altai short alpine grass/sedge lawns; representative morphology: Festuca spp., Poa spp., Carex spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 753,
+      "name": "Hindu Kush alpine meadow",
+      "heightMeters": 0.19,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.46,
+      "clumpsPerSquareMeter": 22,
+      "groundCoverage": 0.6,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 64,
+      "naturalColor": "#82954b",
+      "dryColor": "#c2a871",
+      "summerDryness": 0.22,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-15",
+      "springEnd": "06-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.cbd.int/pa/doc/dossiers/tajikistan-abt11-country-dossier2021.pdf",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Hindu Kush alpine meadow; tiny documented Tajik overlap; representative morphology: Festuca spp., Poa spp., Kobresia spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 754,
+      "name": "Karakoram-West Tibetan Plateau alpine steppe",
+      "heightMeters": 0.1,
+      "bladeWidthMeters": 0.0014,
+      "curvature": 0.4,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.15,
+      "bladesPerClump": 40,
+      "naturalColor": "#90974e",
+      "dryColor": "#c4af80",
+      "summerDryness": 0.3,
+      "winterDryness": 0.89,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.15,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-15",
+      "springEnd": "06-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.cbd.int/pa/doc/dossiers/tajikistan-abt11-country-dossier2021.pdf",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "dry high alpine steppe; documented Tajik overlap; representative morphology: Stipa spp., Festuca spp., Carex spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 762,
+      "name": "Pamir alpine desert and tundra",
+      "heightMeters": 0.08,
+      "bladeWidthMeters": 0.0012,
+      "curvature": 0.36,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.15,
+      "clumpWidthMeters": 0.13,
+      "bladesPerClump": 32,
+      "naturalColor": "#92964e",
+      "dryColor": "#c5b182",
+      "summerDryness": 0.32,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.15,
+      "autumnStart": "08-15",
+      "autumnEnd": "09-20",
+      "springStart": "06-01",
+      "springEnd": "07-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-10",
+        "end": "08-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.cbd.int/pa/doc/dossiers/tajikistan-abt11-country-dossier2021.pdf",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Pamir stony high plateau and sparse short bunches; representative morphology: Stipa spp., Festuca alaica, Carex spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 764,
+      "name": "Sayan alpine meadows and tundra",
+      "heightMeters": 0.19,
+      "bladeWidthMeters": 0.0023,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.72,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 70,
+      "naturalColor": "#7d984e",
+      "dryColor": "#bea775",
+      "summerDryness": 0.17,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-15",
+      "springEnd": "06-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/altai-mountain-forests-grasslands-desert-steppe-pa37/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Sayan alpine meadow/tundra mosaic; representative morphology: Festuca spp., Poa spp., Carex spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 767,
+      "name": "Tian Shan montane steppe and meadows",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.47,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.85,
+      "clumpWidthMeters": 0.21,
+      "bladesPerClump": 64,
+      "naturalColor": "#79974b",
+      "dryColor": "#c0a56e",
+      "summerDryness": 0.16,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-15",
+      "springEnd": "06-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/realms/central-eurasia/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Tian Shan dense short mountain lawns; representative morphology: Festuca spp., Poa spp., Kobresia spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 771,
+      "name": "Cherskii-Kolyma mountain tundra",
+      "heightMeters": 0.12,
+      "bladeWidthMeters": 0.0016,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.17,
+      "bladesPerClump": 46,
+      "naturalColor": "#8b954f",
+      "dryColor": "#b9a77a",
+      "summerDryness": 0.24,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "08-15",
+      "autumnEnd": "09-20",
+      "springStart": "06-01",
+      "springEnd": "07-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-10",
+        "end": "08-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/siberian-boreal-forests-mountain-tundra-pa7/",
+        "https://collections.dartmouth.edu/archive/text/arctica/diplomatic/EA06-10-diplomatic.html"
+      ],
+      "notes": "rocky mountain tundra grassy patches; representative morphology: Poa spp., Festuca spp., Carex spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 772,
+      "name": "Chukchi Peninsula tundra",
+      "heightMeters": 0.17,
+      "bladeWidthMeters": 0.0021000000000000003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.5,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 60,
+      "naturalColor": "#84974f",
+      "dryColor": "#b8a477",
+      "summerDryness": 0.21,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "08-15",
+      "autumnEnd": "09-20",
+      "springStart": "06-01",
+      "springEnd": "07-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-10",
+        "end": "08-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.dartmouth.edu/archive/text/arctica/diplomatic/EA06-10-diplomatic.html",
+        "https://rsis.ramsar.org/RISapp/files/275/documents/RU694mgt.pdf"
+      ],
+      "notes": "coastal moist graminoid tundra; representative morphology: Eriophorum vaginatum, Carex spp., Arctagrostis latifolia. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 773,
+      "name": "Kamchatka tundra",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0027,
+      "curvature": 0.53,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.55,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 62,
+      "naturalColor": "#7e974e",
+      "dryColor": "#b8a575",
+      "summerDryness": 0.19,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "08-15",
+      "autumnEnd": "09-20",
+      "springStart": "06-01",
+      "springEnd": "07-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-10",
+        "end": "08-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://rsis.ramsar.org/RISapp/files/275/documents/RU694mgt.pdf",
+        "https://collections.dartmouth.edu/archive/text/arctica/diplomatic/EA06-10-diplomatic.html"
+      ],
+      "notes": "Kamchatka mountain tundra and grassy slopes; representative morphology: Calamagrostis spp., Carex spp., Poa spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 775,
+      "name": "Northeast Siberian coastal tundra",
+      "heightMeters": 0.17,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.46,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.5,
+      "clumpWidthMeters": 0.2,
+      "bladesPerClump": 60,
+      "naturalColor": "#85964c",
+      "dryColor": "#b8a577",
+      "summerDryness": 0.22,
+      "winterDryness": 0.86,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "08-15",
+      "autumnEnd": "09-20",
+      "springStart": "06-01",
+      "springEnd": "07-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-10",
+        "end": "08-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.dartmouth.edu/archive/text/arctica/diplomatic/EA06-10-diplomatic.html",
+        "https://rsis.ramsar.org/RISapp/files/275/documents/RU694mgt.pdf"
+      ],
+      "notes": "wet coastal Siberian graminoid tundra; representative morphology: Eriophorum vaginatum, Carex aquatilis, Arctagrostis latifolia. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 777,
+      "name": "Novosibirsk Islands Arctic desert",
+      "heightMeters": 0.05,
+      "bladeWidthMeters": 0.001,
+      "curvature": 0.32,
+      "clumpsPerSquareMeter": 1,
+      "groundCoverage": 0.04,
+      "clumpWidthMeters": 0.1,
+      "bladesPerClump": 20,
+      "naturalColor": "#939a63",
+      "dryColor": "#b5aa8c",
+      "summerDryness": 0.27,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "08-05",
+      "autumnEnd": "09-05",
+      "springStart": "06-20",
+      "springEnd": "07-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "start": "07-20",
+        "end": "08-05",
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.dartmouth.edu/archive/text/arctica/diplomatic/EA06-10-diplomatic.html"
+      ],
+      "notes": "high-Arctic island desert; rare tufts; representative morphology: Poa spp., Alopecurus spp., Puccinellia spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 779,
+      "name": "Russian Bering tundra",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.5,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.55,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 64,
+      "naturalColor": "#81964d",
+      "dryColor": "#baa474",
+      "summerDryness": 0.18,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "08-15",
+      "autumnEnd": "09-20",
+      "springStart": "06-01",
+      "springEnd": "07-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-10",
+        "end": "08-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.dartmouth.edu/archive/text/arctica/diplomatic/EA06-10-diplomatic.html",
+        "https://rsis.ramsar.org/RISapp/files/275/documents/RU694mgt.pdf"
+      ],
+      "notes": "Bering maritime tundra grass and sedge patches; representative morphology: Calamagrostis spp., Eriophorum spp., Carex spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 781,
+      "name": "Taimyr-Central Siberian tundra",
+      "heightMeters": 0.14,
+      "bladeWidthMeters": 0.0018,
+      "curvature": 0.43,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 55,
+      "naturalColor": "#89954e",
+      "dryColor": "#b9a679",
+      "summerDryness": 0.23,
+      "winterDryness": 0.87,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "08-15",
+      "autumnEnd": "09-20",
+      "springStart": "06-01",
+      "springEnd": "07-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-10",
+        "end": "08-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.dartmouth.edu/archive/text/arctica/diplomatic/EA06-10-diplomatic.html"
+      ],
+      "notes": "Taimyr tundra mosaic; representative morphology: Carex spp., Eriophorum spp., Arctagrostis latifolia. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 782,
+      "name": "Trans-Baikal Bald Mountain tundra",
+      "heightMeters": 0.12,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.43,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.35,
+      "clumpWidthMeters": 0.17,
+      "bladesPerClump": 48,
+      "naturalColor": "#89954f",
+      "dryColor": "#bca77a",
+      "summerDryness": 0.24,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "08-15",
+      "autumnEnd": "09-20",
+      "springStart": "06-01",
+      "springEnd": "07-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-10",
+        "end": "08-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/siberian-boreal-forests-mountain-tundra-pa7/",
+        "https://collections.dartmouth.edu/archive/text/arctica/diplomatic/EA06-10-diplomatic.html"
+      ],
+      "notes": "Trans-Baikal rocky mountain tundra; representative morphology: Festuca spp., Poa spp., Carex spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 783,
+      "name": "Wrangel Island Arctic desert",
+      "heightMeters": 0.08,
+      "bladeWidthMeters": 0.0013,
+      "curvature": 0.4,
+      "clumpsPerSquareMeter": 4,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.13,
+      "bladesPerClump": 32,
+      "naturalColor": "#909957",
+      "dryColor": "#b8ab82",
+      "summerDryness": 0.25,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "08-05",
+      "autumnEnd": "09-05",
+      "springStart": "06-20",
+      "springEnd": "07-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "start": "07-20",
+        "end": "08-05",
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.dartmouth.edu/archive/text/arctica/diplomatic/EA06-10-diplomatic.html"
+      ],
+      "notes": "Wrangel polar desert with sheltered grassy pockets; representative morphology: Poa spp., Alopecurus spp., Puccinellia spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 784,
+      "name": "Yamal-Gydan tundra",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0021000000000000003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.55,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 60,
+      "naturalColor": "#82964d",
+      "dryColor": "#b9a573",
+      "summerDryness": 0.2,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.13,
+      "autumnStart": "08-15",
+      "autumnEnd": "09-20",
+      "springStart": "06-01",
+      "springEnd": "07-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-10",
+        "end": "08-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.dartmouth.edu/archive/text/arctica/diplomatic/EA06-10-diplomatic.html"
+      ],
+      "notes": "Yamal-Gydan wet sedge tundra; representative morphology: Eriophorum vaginatum, Carex spp., Arctagrostis latifolia. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 813,
+      "name": "Badghyz and Karabil semi-desert",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0019,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.35,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 45,
+      "naturalColor": "#949b4c",
+      "dryColor": "#c9ae77",
+      "summerDryness": 0.24,
+      "winterDryness": 0.94,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "autumnStart": "05-25",
+      "autumnEnd": "07-01",
+      "springStart": "03-01",
+      "springEnd": "04-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "04-15",
+        "end": "06-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://stage.oneearth.org/ecoregions/badghyz-and-karabil-semi-desert/"
+      ],
+      "notes": "Badghyz spring ephemeral carpets between shrubs; representative morphology: Poa bulbosa, Bromus spp., Eremopyrum spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 817,
+      "name": "Central Asian northern desert",
+      "heightMeters": 0.19,
+      "bladeWidthMeters": 0.0016,
+      "curvature": 0.44,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.15,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 40,
+      "naturalColor": "#969951",
+      "dryColor": "#c6ad78",
+      "summerDryness": 0.32,
+      "winterDryness": 0.91,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "seasonCycles": [
+        {
+          "deathStart": "10-10",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-15",
+          "growStart": "08-20",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "04-20",
+        "end": "06-10",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.oneearth.org/realms/central-eurasia/"
+      ],
+      "notes": "northern cold desert scattered bunchgrass; representative morphology: Stipa spp., Agropyron spp., Poa bulbosa. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 818,
+      "name": "Central Asian riparian woodlands",
+      "heightMeters": 0.7,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.69,
+      "clumpsPerSquareMeter": 23,
+      "groundCoverage": 0.72,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 76,
+      "naturalColor": "#6f9844",
+      "dryColor": "#c2aa70",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.16,
+      "autumnStart": "10-15",
+      "autumnEnd": "12-01",
+      "springStart": "03-15",
+      "springEnd": "05-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.oneearth.org/realms/central-eurasia/"
+      ],
+      "notes": "Tugai riparian grassy/reed openings; no actual flood mask; representative morphology: Phragmites australis, Achnatherum splendens, Calamagrostis spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 819,
+      "name": "Central Asian southern desert",
+      "heightMeters": 0.16,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.44,
+      "clumpsPerSquareMeter": 2,
+      "groundCoverage": 0.08,
+      "clumpWidthMeters": 0.17,
+      "bladesPerClump": 30,
+      "naturalColor": "#979a52",
+      "dryColor": "#cbb37d",
+      "summerDryness": 0.32,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "05-25",
+      "autumnEnd": "07-01",
+      "springStart": "03-01",
+      "springEnd": "04-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "04-15",
+        "end": "06-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://stage.oneearth.org/ecoregions/central-asian-southern-desert/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "southern sand desert; persistent sparse tufts dominate proxy; representative morphology: Carex physodes, Stipagrostis spp., Poa bulbosa. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 826,
+      "name": "Great Lakes Basin desert steppe",
+      "heightMeters": 0.19,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.43,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.2,
+      "bladesPerClump": 44,
+      "naturalColor": "#90994f",
+      "dryColor": "#c6ab76",
+      "summerDryness": 0.29,
+      "winterDryness": 0.91,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "seasonCycles": [
+        {
+          "deathStart": "10-10",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-15",
+          "growStart": "08-20",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "04-20",
+        "end": "06-10",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://stage.oneearth.org/ecoregions/great-lakes-basin-desert-steppe/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "dry basin steppe; lake margins not separately modeled; representative morphology: Stipa spp., Cleistogenes spp., Achnatherum splendens. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 827,
+      "name": "Junggar Basin semi-desert",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0016,
+      "curvature": 0.44,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.2,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 42,
+      "naturalColor": "#93994e",
+      "dryColor": "#c6ae78",
+      "summerDryness": 0.3,
+      "winterDryness": 0.91,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "seasonCycles": [
+        {
+          "deathStart": "10-10",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-15",
+          "growStart": "08-20",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "04-20",
+        "end": "06-10",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/junggar-basin-semi-desert/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Junggar sparse semi-desert grasses; representative morphology: Stipa spp., Festuca spp., Agropyron spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 834,
+      "name": "Paropamisus xeric woodlands",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0023,
+      "curvature": 0.53,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.55,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 60,
+      "naturalColor": "#89984a",
+      "dryColor": "#c7a86c",
+      "summerDryness": 0.23,
+      "winterDryness": 0.9,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "05-25",
+      "autumnEnd": "07-01",
+      "springStart": "03-01",
+      "springEnd": "04-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "04-15",
+        "end": "06-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.cbd.int/pa/doc/dossiers/tajikistan-abt11-country-dossier2021.pdf",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Paropamisus open dry woodland and grassland; Tajik overlap; representative morphology: Poa bulbosa, Stipa spp., Bromus spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
     }
   ]
 }
