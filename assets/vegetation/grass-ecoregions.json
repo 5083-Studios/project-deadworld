@@ -20851,6 +20851,2850 @@
         "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:413428-1/general-information"
       ],
       "notes": "Representative grass/graminoid morphology: Lasiurus scindicus, Cymbopogon jwarancusa, Stipagrostis multinerva. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Irregular rain is represented by a cool-season proxy; dry perennial tussocks persist."
+    },
+    {
+      "ecosystemId": 135,
+      "name": "Admiralty Islands lowland rain forests",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 48,
+      "naturalColor": "#426b30",
+      "dryColor": "#819653",
+      "summerDryness": 0.08,
+      "winterDryness": 0.2,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "eq community analogue; representative morphology: Oplismenus compositus, Cyrtococcum accrescens. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 136,
+      "name": "Banda Sea Islands moist deciduous forests",
+      "heightMeters": 0.48,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.65,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 68,
+      "naturalColor": "#71953f",
+      "dryColor": "#c4a46b",
+      "summerDryness": 0.15,
+      "winterDryness": 0.75,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-15",
+          "deathEnd": "12-15",
+          "growStart": "03-15",
+          "growEnd": "05-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "periods": [
+          {
+            "start": "06-01",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://www.frontiersin.org/journals/remote-sensing/articles/10.3389/frsen.2024.1280712/full",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "monsoon community analogue; representative morphology: Imperata cylindrica, Themeda and Heteropogon analogues. maluku regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 137,
+      "name": "Biak-Numfoor rain forests",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.32,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 45,
+      "naturalColor": "#82985c",
+      "dryColor": "#c2b186",
+      "summerDryness": 0.15,
+      "winterDryness": 0.48,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/422515-1",
+        "https://plantuse.plantnet.org/en/Ischaemum_muticum_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "coast community analogue; representative morphology: Spinifex littoreus and Ischaemum muticum coastal analogues. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 138,
+      "name": "Buru rain forests",
+      "heightMeters": 0.27,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.32,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 50,
+      "naturalColor": "#50743a",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-15",
+          "deathEnd": "12-15",
+          "growStart": "03-15",
+          "growEnd": "05-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "06-01",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "moist community analogue; representative morphology: Oplismenus, Cyrtococcum and Imperata in openings. maluku regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 139,
+      "name": "Central Range Papuan montane rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 55,
+      "naturalColor": "#587941",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mont community analogue; representative morphology: Cyrtococcum spp., Oplismenus spp., montane Paniceae. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 140,
+      "name": "Halmahera rain forests",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 48,
+      "naturalColor": "#426b30",
+      "dryColor": "#819653",
+      "summerDryness": 0.08,
+      "winterDryness": 0.2,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "eq community analogue; representative morphology: Oplismenus compositus, Cyrtococcum accrescens. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 141,
+      "name": "Huon Peninsula montane rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 55,
+      "naturalColor": "#587941",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mont community analogue; representative morphology: Cyrtococcum spp., Oplismenus spp., montane Paniceae. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 143,
+      "name": "Louisiade Archipelago rain forests",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.32,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 45,
+      "naturalColor": "#82985c",
+      "dryColor": "#c2b186",
+      "summerDryness": 0.15,
+      "winterDryness": 0.48,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/422515-1",
+        "https://plantuse.plantnet.org/en/Ischaemum_muticum_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "coast community analogue; representative morphology: Spinifex littoreus and Ischaemum muticum coastal analogues. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 144,
+      "name": "New Britain-New Ireland lowland rain forests",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 48,
+      "naturalColor": "#426b30",
+      "dryColor": "#819653",
+      "summerDryness": 0.08,
+      "winterDryness": 0.2,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "eq community analogue; representative morphology: Oplismenus compositus, Cyrtococcum accrescens. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 145,
+      "name": "New Britain-New Ireland montane rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 55,
+      "naturalColor": "#587941",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mont community analogue; representative morphology: Cyrtococcum spp., Oplismenus spp., montane Paniceae. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 148,
+      "name": "Northern New Guinea lowland rain and freshwater swamp forests",
+      "heightMeters": 0.48,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.52,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.33,
+      "bladesPerClump": 55,
+      "naturalColor": "#55793a",
+      "dryColor": "#ae9d62",
+      "summerDryness": 0.1,
+      "winterDryness": 0.34,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://plantuse.plantnet.org/en/Ischaemum_rugosum_%28PROSEA%29",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mixed community analogue; representative morphology: shade Paniceae and wet-site Ischaemum community analogues. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 149,
+      "name": "Northern New Guinea montane rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 55,
+      "naturalColor": "#587941",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mont community analogue; representative morphology: Cyrtococcum spp., Oplismenus spp., montane Paniceae. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 151,
+      "name": "Seram rain forests",
+      "heightMeters": 0.27,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.32,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 50,
+      "naturalColor": "#50743a",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-15",
+          "deathEnd": "12-15",
+          "growStart": "03-15",
+          "growEnd": "05-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "06-01",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "moist community analogue; representative morphology: Oplismenus, Cyrtococcum and Imperata in openings. maluku regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 153,
+      "name": "Southeast Papuan rain forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.43,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 56,
+      "naturalColor": "#60803d",
+      "dryColor": "#bfa46a",
+      "summerDryness": 0.12,
+      "winterDryness": 0.62,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-01",
+          "deathEnd": "07-01",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "02-01",
+            "end": "05-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "seasonal community analogue; representative morphology: Oplismenus in shade; Imperata and Themeda in seasonal openings. trans regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 154,
+      "name": "Southern New Guinea freshwater swamp forests",
+      "heightMeters": 0.85,
+      "bladeWidthMeters": 0.012,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.7,
+      "clumpWidthMeters": 0.4,
+      "bladesPerClump": 64,
+      "naturalColor": "#638d39",
+      "dryColor": "#b8a16a",
+      "summerDryness": 0.1,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-01",
+          "deathEnd": "07-01",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "02-01",
+            "end": "05-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://plantuse.plantnet.org/en/Ischaemum_rugosum_%28PROSEA%29",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "wet community analogue; representative morphology: Ischaemum, Echinochloa and tall wetland grasses. trans regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 155,
+      "name": "Southern New Guinea lowland rain forests",
+      "heightMeters": 0.27,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.32,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 50,
+      "naturalColor": "#50743a",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-01",
+          "deathEnd": "07-01",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "02-01",
+            "end": "05-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "moist community analogue; representative morphology: Oplismenus, Cyrtococcum and Imperata in openings. trans regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 156,
+      "name": "Sulawesi lowland rain forests",
+      "heightMeters": 0.27,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.32,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 50,
+      "naturalColor": "#50743a",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-01",
+          "deathEnd": "07-01",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "05-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "moist community analogue; representative morphology: Oplismenus, Cyrtococcum and Imperata in openings. java regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 157,
+      "name": "Sulawesi montane rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 55,
+      "naturalColor": "#587941",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mont community analogue; representative morphology: Cyrtococcum spp., Oplismenus spp., montane Paniceae. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 158,
+      "name": "Trobriand Islands rain forests",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.32,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 45,
+      "naturalColor": "#82985c",
+      "dryColor": "#c2b186",
+      "summerDryness": 0.15,
+      "winterDryness": 0.48,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/422515-1",
+        "https://plantuse.plantnet.org/en/Ischaemum_muticum_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "coast community analogue; representative morphology: Spinifex littoreus and Ischaemum muticum coastal analogues. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 160,
+      "name": "Vogelkop montane rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 55,
+      "naturalColor": "#587941",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mont community analogue; representative morphology: Cyrtococcum spp., Oplismenus spp., montane Paniceae. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 161,
+      "name": "Vogelkop-Aru lowland rain forests",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 48,
+      "naturalColor": "#426b30",
+      "dryColor": "#819653",
+      "summerDryness": 0.08,
+      "winterDryness": 0.2,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "eq community analogue; representative morphology: Oplismenus compositus, Cyrtococcum accrescens. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 162,
+      "name": "Yapen rain forests",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 48,
+      "naturalColor": "#426b30",
+      "dryColor": "#819653",
+      "summerDryness": 0.08,
+      "winterDryness": 0.2,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "eq community analogue; representative morphology: Oplismenus compositus, Cyrtococcum accrescens. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 163,
+      "name": "Lesser Sundas deciduous forests",
+      "heightMeters": 0.52,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.75,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 72,
+      "naturalColor": "#819544",
+      "dryColor": "#c7ac70",
+      "summerDryness": 0.16,
+      "winterDryness": 0.86,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "02-01",
+            "end": "04-15"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/remote-sensing/articles/10.3389/frsen.2024.1280712/full",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "drywood community analogue; representative morphology: Themeda, Heteropogon and Imperata in dry woodland openings. sunda regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 165,
+      "name": "Sumba deciduous forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.93,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#849a45",
+      "dryColor": "#c7ac70",
+      "summerDryness": 0.17,
+      "winterDryness": 0.9,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "02-01",
+            "end": "04-15"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/remote-sensing/articles/10.3389/frsen.2024.1280712/full",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "sumba community analogue; representative morphology: Imperata cylindrica, Themeda triandra, Heteropogon contortus. sunda regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 166,
+      "name": "Timor and Wetar deciduous forests",
+      "heightMeters": 0.55,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.88,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#849a45",
+      "dryColor": "#c7ac70",
+      "summerDryness": 0.18,
+      "winterDryness": 0.92,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "02-01",
+            "end": "04-15"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/remote-sensing/articles/10.3389/frsen.2024.1280712/full",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "timor community analogue; representative morphology: Themeda, Heteropogon and Imperata dry savanna analogues. sunda regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 188,
+      "name": "Trans Fly savanna and grasslands",
+      "heightMeters": 0.75,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.9,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#849a45",
+      "dryColor": "#c7ac70",
+      "summerDryness": 0.13,
+      "winterDryness": 0.86,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-01",
+          "deathEnd": "07-01",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "periods": [
+          {
+            "start": "02-01",
+            "end": "05-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/trans-fly-savanna-and-grasslands/",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "trans community analogue; representative morphology: Themeda, Ischaemum and tall monsoonal savanna grass analogues. trans regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 195,
+      "name": "Papuan Central Range sub-alpine grasslands",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.95,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 88,
+      "naturalColor": "#6e8246",
+      "dryColor": "#aea278",
+      "summerDryness": 0.19,
+      "winterDryness": 0.39,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "10-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "11-01",
+            "end": "05-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.tandfonline.com/doi/full/10.1657/1938-4246-46.4.777",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "alpine community analogue; representative morphology: Poa, Danthonia, Deschampsia klossii and Anthoxanthum tussocks. alpine regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 217,
+      "name": "New Guinea mangroves",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 4,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 40,
+      "naturalColor": "#5a793d",
+      "dryColor": "#a99b63",
+      "summerDryness": 0.12,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.05,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://plantuse.plantnet.org/en/Ischaemum_muticum_%28PROSEA%29",
+        "https://powo.science.kew.org/taxon/422515-1",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mang community analogue; representative morphology: salt-tolerant coastal grass analogues on eligible terrestrial margins only. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 219,
+      "name": "Borneo lowland rain forests",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 48,
+      "naturalColor": "#426b30",
+      "dryColor": "#819653",
+      "summerDryness": 0.08,
+      "winterDryness": 0.2,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "eq community analogue; representative morphology: Oplismenus compositus, Cyrtococcum accrescens. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 220,
+      "name": "Borneo montane rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 55,
+      "naturalColor": "#587941",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mont community analogue; representative morphology: Cyrtococcum spp., Oplismenus spp., montane Paniceae. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 221,
+      "name": "Borneo peat swamp forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.57,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 42,
+      "naturalColor": "#536d36",
+      "dryColor": "#a49a64",
+      "summerDryness": 0.12,
+      "winterDryness": 0.25,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.06,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/Ischaemum_rugosum_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "peat community analogue; representative morphology: shade Paniceae and wet-site Ischaemum analogues. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 227,
+      "name": "Christmas and Cocos Islands tropical forests",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.32,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 45,
+      "naturalColor": "#82985c",
+      "dryColor": "#c2b186",
+      "summerDryness": 0.15,
+      "winterDryness": 0.48,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/422515-1",
+        "https://plantuse.plantnet.org/en/Ischaemum_muticum_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "coast community analogue; representative morphology: Spinifex littoreus and Ischaemum muticum coastal analogues. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 229,
+      "name": "Eastern Java-Bali montane rain forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.44,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 56,
+      "naturalColor": "#587941",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.12,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-01",
+          "deathEnd": "07-01",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "05-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "smont community analogue; representative morphology: montane Paniceae and fine grass openings. java regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 230,
+      "name": "Eastern Java-Bali rain forests",
+      "heightMeters": 0.48,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.65,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 68,
+      "naturalColor": "#71953f",
+      "dryColor": "#c4a46b",
+      "summerDryness": 0.15,
+      "winterDryness": 0.75,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-01",
+          "deathEnd": "07-01",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "05-01"
+          }
+        ],
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://www.frontiersin.org/journals/remote-sensing/articles/10.3389/frsen.2024.1280712/full",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "monsoon community analogue; representative morphology: Imperata cylindrica, Themeda and Heteropogon analogues. java regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 231,
+      "name": "Greater Negros-Panay rain forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.43,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 56,
+      "naturalColor": "#60803d",
+      "dryColor": "#bfa46a",
+      "summerDryness": 0.12,
+      "winterDryness": 0.62,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "12-01",
+          "deathEnd": "02-01",
+          "growStart": "05-01",
+          "growEnd": "07-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "12-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "seasonal community analogue; representative morphology: Oplismenus in shade; Imperata and Themeda in seasonal openings. ph regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 240,
+      "name": "Luzon montane rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 55,
+      "naturalColor": "#587941",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "12-01",
+          "deathEnd": "02-01",
+          "growStart": "05-01",
+          "growEnd": "07-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "12-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mont community analogue; representative morphology: Cyrtococcum spp., Oplismenus spp., montane Paniceae. ph regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 241,
+      "name": "Luzon rain forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.43,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 56,
+      "naturalColor": "#60803d",
+      "dryColor": "#bfa46a",
+      "summerDryness": 0.12,
+      "winterDryness": 0.62,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "12-01",
+          "deathEnd": "02-01",
+          "growStart": "05-01",
+          "growEnd": "07-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "12-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "seasonal community analogue; representative morphology: Oplismenus in shade; Imperata and Themeda in seasonal openings. ph regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 245,
+      "name": "Mentawai Islands rain forests",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 48,
+      "naturalColor": "#426b30",
+      "dryColor": "#819653",
+      "summerDryness": 0.08,
+      "winterDryness": 0.2,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "eq community analogue; representative morphology: Oplismenus compositus, Cyrtococcum accrescens. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 246,
+      "name": "Mindanao montane rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 55,
+      "naturalColor": "#587941",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mont community analogue; representative morphology: Cyrtococcum spp., Oplismenus spp., montane Paniceae. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 247,
+      "name": "Mindanao-Eastern Visayas rain forests",
+      "heightMeters": 0.27,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.32,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 50,
+      "naturalColor": "#50743a",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "moist community analogue; representative morphology: Oplismenus, Cyrtococcum and Imperata in openings. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 248,
+      "name": "Mindoro rain forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.43,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 56,
+      "naturalColor": "#60803d",
+      "dryColor": "#bfa46a",
+      "summerDryness": 0.12,
+      "winterDryness": 0.62,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "12-01",
+          "deathEnd": "02-01",
+          "growStart": "05-01",
+          "growEnd": "07-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "12-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "seasonal community analogue; representative morphology: Oplismenus in shade; Imperata and Themeda in seasonal openings. ph regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 262,
+      "name": "Palawan rain forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.43,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 56,
+      "naturalColor": "#60803d",
+      "dryColor": "#bfa46a",
+      "summerDryness": 0.12,
+      "winterDryness": 0.62,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "12-01",
+          "deathEnd": "02-01",
+          "growStart": "05-01",
+          "growEnd": "07-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "12-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "seasonal community analogue; representative morphology: Oplismenus in shade; Imperata and Themeda in seasonal openings. ph regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 263,
+      "name": "Peninsular Malaysian montane rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 55,
+      "naturalColor": "#587941",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mont community analogue; representative morphology: Cyrtococcum spp., Oplismenus spp., montane Paniceae. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 264,
+      "name": "Peninsular Malaysian peat swamp forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.57,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 42,
+      "naturalColor": "#536d36",
+      "dryColor": "#a49a64",
+      "summerDryness": 0.12,
+      "winterDryness": 0.25,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.06,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/Ischaemum_rugosum_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "peat community analogue; representative morphology: shade Paniceae and wet-site Ischaemum analogues. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 265,
+      "name": "Peninsular Malaysian rain forests",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 48,
+      "naturalColor": "#426b30",
+      "dryColor": "#819653",
+      "summerDryness": 0.08,
+      "winterDryness": 0.2,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "eq community analogue; representative morphology: Oplismenus compositus, Cyrtococcum accrescens. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 267,
+      "name": "South China Sea Islands",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.32,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 45,
+      "naturalColor": "#82985c",
+      "dryColor": "#c2b186",
+      "summerDryness": 0.15,
+      "winterDryness": 0.48,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/422515-1",
+        "https://plantuse.plantnet.org/en/Ischaemum_muticum_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "coast community analogue; representative morphology: Spinifex littoreus and Ischaemum muticum coastal analogues. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 273,
+      "name": "Southwest Borneo freshwater swamp forests",
+      "heightMeters": 0.85,
+      "bladeWidthMeters": 0.012,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.7,
+      "clumpWidthMeters": 0.4,
+      "bladesPerClump": 64,
+      "naturalColor": "#638d39",
+      "dryColor": "#b8a16a",
+      "summerDryness": 0.1,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://plantuse.plantnet.org/en/Ischaemum_rugosum_%28PROSEA%29",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "wet community analogue; representative morphology: Ischaemum, Echinochloa and tall wetland grasses. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 276,
+      "name": "Sulu Archipelago rain forests",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.32,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 45,
+      "naturalColor": "#82985c",
+      "dryColor": "#c2b186",
+      "summerDryness": 0.15,
+      "winterDryness": 0.48,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/422515-1",
+        "https://plantuse.plantnet.org/en/Ischaemum_muticum_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "coast community analogue; representative morphology: Spinifex littoreus and Ischaemum muticum coastal analogues. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 277,
+      "name": "Sumatran freshwater swamp forests",
+      "heightMeters": 0.85,
+      "bladeWidthMeters": 0.012,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.7,
+      "clumpWidthMeters": 0.4,
+      "bladesPerClump": 64,
+      "naturalColor": "#638d39",
+      "dryColor": "#b8a16a",
+      "summerDryness": 0.1,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://plantuse.plantnet.org/en/Ischaemum_rugosum_%28PROSEA%29",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "wet community analogue; representative morphology: Ischaemum, Echinochloa and tall wetland grasses. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 278,
+      "name": "Sumatran lowland rain forests",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 48,
+      "naturalColor": "#426b30",
+      "dryColor": "#819653",
+      "summerDryness": 0.08,
+      "winterDryness": 0.2,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "eq community analogue; representative morphology: Oplismenus compositus, Cyrtococcum accrescens. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 279,
+      "name": "Sumatran montane rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 55,
+      "naturalColor": "#587941",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mont community analogue; representative morphology: Cyrtococcum spp., Oplismenus spp., montane Paniceae. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 280,
+      "name": "Sumatran peat swamp forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.57,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 42,
+      "naturalColor": "#536d36",
+      "dryColor": "#a49a64",
+      "summerDryness": 0.12,
+      "winterDryness": 0.25,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.06,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/Ischaemum_rugosum_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "peat community analogue; representative morphology: shade Paniceae and wet-site Ischaemum analogues. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 281,
+      "name": "Sundaland heath forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.38,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 50,
+      "naturalColor": "#6b813d",
+      "dryColor": "#b1a36d",
+      "summerDryness": 0.14,
+      "winterDryness": 0.43,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "heath community analogue; representative morphology: fine-leaved grass openings; Cyrtococcum and Imperata analogues. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 284,
+      "name": "Tenasserim-South Thailand semi-evergreen rain forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.43,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 56,
+      "naturalColor": "#60803d",
+      "dryColor": "#bfa46a",
+      "summerDryness": 0.12,
+      "winterDryness": 0.62,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "12-01",
+          "deathEnd": "02-01",
+          "growStart": "05-01",
+          "growEnd": "07-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "12-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "seasonal community analogue; representative morphology: Oplismenus in shade; Imperata and Themeda in seasonal openings. ph regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 288,
+      "name": "Western Java montane rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 55,
+      "naturalColor": "#587941",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mont community analogue; representative morphology: Cyrtococcum spp., Oplismenus spp., montane Paniceae. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 289,
+      "name": "Western Java rain forests",
+      "heightMeters": 0.27,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.32,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 50,
+      "naturalColor": "#50743a",
+      "dryColor": "#a69c60",
+      "summerDryness": 0.1,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-01",
+          "deathEnd": "07-01",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "05-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1",
+        "https://prosea.prota4u.org/view.aspx?id=3099",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "moist community analogue; representative morphology: Oplismenus, Cyrtococcum and Imperata in openings. java regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 303,
+      "name": "Luzon tropical pine forests",
+      "heightMeters": 0.48,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.33,
+      "bladesPerClump": 76,
+      "naturalColor": "#66863d",
+      "dryColor": "#baa06b",
+      "summerDryness": 0.13,
+      "winterDryness": 0.72,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "12-01",
+          "deathEnd": "02-01",
+          "growStart": "05-01",
+          "growEnd": "07-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "periods": [
+          {
+            "start": "08-01",
+            "end": "12-01"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.bgci.org/files/Plants2020/national_responses/philippine_plant_conservation_strategy__action_plan2.pdf",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "pine community analogue; representative morphology: Themeda and Miscanthus; Imperata in disturbed openings. ph regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 305,
+      "name": "Sumatran tropical pine forests",
+      "heightMeters": 0.48,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.33,
+      "bladesPerClump": 76,
+      "naturalColor": "#66863d",
+      "dryColor": "#baa06b",
+      "summerDryness": 0.13,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.bgci.org/files/Plants2020/national_responses/philippine_plant_conservation_strategy__action_plan2.pdf",
+        "https://plantuse.plantnet.org/en/Imperata_cylindrica_%28PROSEA%29",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "pine community analogue; representative morphology: Themeda and Miscanthus; Imperata in disturbed openings. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 313,
+      "name": "Kinabalu montane alpine meadows",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.4,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.2,
+      "bladesPerClump": 60,
+      "naturalColor": "#657a42",
+      "dryColor": "#a89e70",
+      "summerDryness": 0.15,
+      "winterDryness": 0.34,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://sabahparks.org.my/index.php/kinabalu-park/vegetation-profile",
+        "https://plantuse.plantnet.org/en/PROSEA%2C_Introduction_to_Forages",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "kin community analogue; representative morphology: short high-altitude C3 grass analogue in sheltered hollows. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 322,
+      "name": "Sunda Shelf mangroves",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 4,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 40,
+      "naturalColor": "#5a793d",
+      "dryColor": "#a99b63",
+      "summerDryness": 0.12,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "09-15",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.05,
+        "periods": [
+          {
+            "start": "11-15",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://plantuse.plantnet.org/en/Ischaemum_muticum_%28PROSEA%29",
+        "https://powo.science.kew.org/taxon/422515-1",
+        "https://www.ecmwf.int/en/about/media-centre/science-blog/2025/forecasting-convective-weather-indonesia",
+        "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
+      ],
+      "notes": "mang community analogue; representative morphology: salt-tolerant coastal grass analogues on eligible terrestrial margins only. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
     }
   ]
 }
