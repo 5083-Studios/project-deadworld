@@ -129,7 +129,7 @@ export function createEcosystemAtlas(data) {
   // The exact lookup and land classification are unchanged.
   function regionDistances(latitudeDegrees,longitudeDegrees,radiusMeters=500){
     if(!Number.isFinite(latitudeDegrees)||!Number.isFinite(longitudeDegrees)||
-       Math.abs(latitudeDegrees)>=89.5||!Number.isFinite(radiusMeters)||radiusMeters<=0||radiusMeters>1000)
+       Math.abs(latitudeDegrees)>=89.5||!Number.isFinite(radiusMeters)||radiusMeters<=0||radiusMeters>5000)
       throw new RangeError('Invalid ecosystem distance sample');
     const y=latitudeDegrees,x=((longitudeDegrees%360+540)%360)-180;
     const sy=6371000*Math.PI/180,sx=sy*Math.cos(y*Math.PI/180);
