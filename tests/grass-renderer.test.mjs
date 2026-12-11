@@ -301,6 +301,25 @@ const rockyAtlas=createEcosystemAtlas({format:'ecoregions-polygon-v1',regions:[m
 const rocky=catalog.profileFor(609);
 assert.equal(grassCandidates(rocky,grassSeason(rocky,southDate),.5,-29.5,southSettings,rockyAtlas,catalog).length,0);
 
+// Rock and Ice is an explicit zero-density identity, not an absent profile.
+const barrenEdge=45.6,barrenLon=-73.5;
+const barrenAtlas=createEcosystemAtlas({format:'ecoregions-polygon-v1',regions:[
+  meta(334,[[rectangle(-74,45,-73,barrenEdge)]]),
+  meta(0,[[rectangle(-74,barrenEdge,-73,46)]])
+]});
+const barrenNorth=m=>barrenEdge+m/(R*rad);
+const barrenMix=createGrassTransition(barrenAtlas,catalog);
+const emptyProfile=catalog.profileFor(0),emptySeason=grassSeason(emptyProfile,date);
+assert.equal(barrenMix.weightsAt(barrenNorth(800),barrenLon).get(0),1);
+assert.equal(barrenMix.weightsAt(barrenNorth(-800),barrenLon).get(334),1);
+const barrenWeights=barrenMix.weightsAt(barrenEdge,barrenLon);
+assert.ok(barrenWeights.get(0)>.3&&barrenWeights.get(334)>.3);
+assert.ok(Math.abs([...barrenWeights.values()].reduce((a,b)=>a+b,0)-1)<1e-10);
+assert.equal(grassCandidates(emptyProfile,emptySeason,barrenEdge,barrenLon,mixedSettings,barrenAtlas,catalog).length,0);
+assert.equal(grassCandidates(p,season,barrenNorth(800),barrenLon,mixedSettings,barrenAtlas,catalog).length,0);
+assert.ok(grassCandidates(p,season,barrenEdge,barrenLon,mixedSettings,barrenAtlas,catalog).some(c=>c.lat>barrenEdge));
+assert.equal(grassCandidates(p,season,barrenNorth(100),barrenLon,{...mixedSettings,transitionWidthMeters:0},barrenAtlas,catalog).length,0);
+
 // East African IDs discover the same ecotone and two seasonal regrowth peaks.
 const africaLat=-2,africaLon=35;
 const africaAtlas=createEcosystemAtlas({format:'ecoregions-polygon-v1',regions:[
