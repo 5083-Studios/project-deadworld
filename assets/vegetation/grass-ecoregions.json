@@ -4557,6 +4557,45 @@
       "notes": "humid tropical forest floor / openings; representative morphology: Oplismenus spp., Lasiacis spp., Paspalum spp.; shade grasses and gap flora. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
     },
     {
+      "ecosystemId": 456,
+      "name": "Cordillera La Costa montane forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 48,
+      "naturalColor": "#508747",
+      "dryColor": "#aa9e72",
+      "summerDryness": 0.09,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "start": "07-01",
+        "end": "11-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/1298927",
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/881435",
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/1285584",
+        "https://stage.oneearth.org/ecoregions/araya-and-paria-xeric-scrub/"
+      ],
+      "notes": "tropical montane forest openings; representative morphology: Chusquea spp. (low foliage analogue), Festuca spp., Paspalum spp., Calamagrostis spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover. Included conservatively for Caribbean island / adjacent shared regional coverage; entire ECO1 identity uses this recipe."
+    },
+    {
       "ecosystemId": 458,
       "name": "Costa Rican seasonal moist forests",
       "heightMeters": 0.28,
@@ -6529,6 +6568,45 @@
       "notes": "freshwater wetland graminoid mosaic; representative morphology: Panicum hemitomon, Muhlenbergia spp., Cladium jamaicense (sedge analogue). Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
     },
     {
+      "ecosystemId": 597,
+      "name": "Araya and Paria xeric scrub",
+      "heightMeters": 0.21,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.25,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 38,
+      "naturalColor": "#86984d",
+      "dryColor": "#c1a873",
+      "summerDryness": 0.28,
+      "winterDryness": 0.88,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "11-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/860832",
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/860335",
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/860312",
+        "https://stage.oneearth.org/ecoregions/araya-and-paria-xeric-scrub/"
+      ],
+      "notes": "tropical xeric coastal scrub / island grass patches; representative morphology: Sporobolus spp., Aristida spp., Bouteloua spp., Paspalum spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover. Included conservatively for Caribbean island / adjacent shared regional coverage; entire ECO1 identity uses this recipe."
+    },
+    {
       "ecosystemId": 599,
       "name": "Caribbean shrublands",
       "heightMeters": 0.21,
@@ -6605,6 +6683,84 @@
       "notes": "tropical xeric coastal scrub / island grass patches; representative morphology: Sporobolus spp., Aristida spp., Bouteloua spp., Paspalum spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
     },
     {
+      "ecosystemId": 602,
+      "name": "Guajira-Barranquilla xeric scrub",
+      "heightMeters": 0.21,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.25,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 38,
+      "naturalColor": "#86984d",
+      "dryColor": "#c1a873",
+      "summerDryness": 0.28,
+      "winterDryness": 0.88,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "11-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/860832",
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/860335",
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/860312",
+        "https://www.oneearth.org/ecoregions/guajira-barranquilla-xeric-scrub/"
+      ],
+      "notes": "tropical xeric coastal scrub / island grass patches; representative morphology: Sporobolus spp., Aristida spp., Bouteloua spp., Paspalum spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover. Included conservatively for Caribbean island / adjacent shared regional coverage; entire ECO1 identity uses this recipe."
+    },
+    {
+      "ecosystemId": 603,
+      "name": "La Costa xeric shrublands",
+      "heightMeters": 0.21,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.25,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 38,
+      "naturalColor": "#86984d",
+      "dryColor": "#c1a873",
+      "summerDryness": 0.28,
+      "winterDryness": 0.88,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "11-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/860832",
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/860335",
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/860312",
+        "https://stage.oneearth.org/ecoregions/la-costa-xeric-shrublands/"
+      ],
+      "notes": "tropical xeric coastal scrub / island grass patches; representative morphology: Sporobolus spp., Aristida spp., Bouteloua spp., Paspalum spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover. Included conservatively for Caribbean island / adjacent shared regional coverage; entire ECO1 identity uses this recipe."
+    },
+    {
       "ecosystemId": 605,
       "name": "Motagua Valley thornscrub",
       "heightMeters": 0.21,
@@ -6641,6 +6797,45 @@
         "https://data.usgs.gov/usnvc-explorer/unitDetails/860312"
       ],
       "notes": "tropical xeric coastal scrub / island grass patches; representative morphology: Sporobolus spp., Aristida spp., Bouteloua spp., Paspalum spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 606,
+      "name": "Paraguaná xeric scrub",
+      "heightMeters": 0.21,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.25,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 38,
+      "naturalColor": "#86984d",
+      "dryColor": "#c1a873",
+      "summerDryness": 0.28,
+      "winterDryness": 0.88,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "11-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/860832",
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/860335",
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/860312",
+        "https://www.ecotenet.org/ecoregions/593"
+      ],
+      "notes": "tropical xeric coastal scrub / island grass patches; representative morphology: Sporobolus spp., Aristida spp., Bouteloua spp., Paspalum spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover. Included conservatively for Caribbean island / adjacent shared regional coverage; entire ECO1 identity uses this recipe."
     },
     {
       "ecosystemId": 607,
@@ -6863,6 +7058,44 @@
         "https://www.fpl.com/environment/wildlife/vegetative-zones.html"
       ],
       "notes": "mangrove margins only; representative morphology: Distichlis spicata, Sporobolus virginicus, Paspalum vaginatum; salt-marsh fringe analogues. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 615,
+      "name": "South American Pacific mangroves",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.0037,
+      "curvature": 0.57,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.06,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 38,
+      "naturalColor": "#718b47",
+      "dryColor": "#b4a16e",
+      "summerDryness": 0.13,
+      "winterDryness": 0.54,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "07-01",
+        "end": "11-15",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://data.usgs.gov/usnvc-explorer/unitDetails/860312",
+        "https://www.fpl.com/environment/wildlife/vegetative-zones.html",
+        "https://stage.oneearth.org/ecoregions/south-american-pacific-mangroves/"
+      ],
+      "notes": "mangrove margins only; representative morphology: Distichlis spicata, Sporobolus virginicus, Paspalum vaginatum; salt-marsh fringe analogues. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover. Included conservatively for Caribbean island / adjacent shared regional coverage; entire ECO1 identity uses this recipe."
     },
     {
       "ecosystemId": 617,
