@@ -23,7 +23,8 @@ assert.equal(getGrassGraphicsSettings(),before);
 assert.equal(setGrassGraphicsSettings({distanceMeters:40}),before);
 for(const name of Object.keys(grassGraphicsPresets))assert.deepEqual(applyGrassGraphicsPreset(name),grassGraphicsPresets[name]);
 assert.equal(resetGrassGraphicsSettings().thinningPercent,95);
-const p=createGrassCatalog(JSON.parse(await readFile(new URL('../assets/vegetation/grass-ecoregions.json',import.meta.url)))).profileFor(334);
+const catalog=createGrassCatalog(JSON.parse(await readFile(new URL('../assets/vegetation/grass-ecoregions.json',import.meta.url))));
+const p=catalog.profileFor(334);
 const date=new Date('2026-07-15T00:00:00Z'),season=grassSeason(p,date),lat=45.56492,lon=-73.56165;
 const R=6371000,rad=Math.PI/180;
 const rectangle=(w,s,e,n)=>[[w,s],[e,s],[e,n],[w,n],[w,s]];
@@ -192,4 +193,39 @@ setGrassGraphicsSettings({quality:'off'});
 renderer.prepare(snapshot);renderer.draw(snapshot,eye);assert.equal(n('instancedDraw'),7);
 resetGrassGraphicsSettings();renderer.dispose();
 assert.equal(n('deleteBuffer'),4);assert.equal(n('deleteTexture'),3);assert.equal(n('deleteProgram'),1);
+
+// Two distinct local profiles at one shared-frame boundary; each exact mask
+// excludes the other, and both textures are uploaded/drawn in the same frame.
+const mixedSettings={...grassGraphicsPresets.balanced,distanceMeters:10,densityPercent:25,thinningPercent:0};
+const p2=catalog.profileFor(335),s2=grassSeason(p2,date);
+assert.deepEqual(atlas.regionIdsInWindow(-73.58,edge-.001,-73.56,edge+.001),[334,335]);
+const left=grassCandidates(p,season,edge,downtown.lon,mixedSettings,atlas);
+const right=grassCandidates(p2,s2,edge,downtown.lon,mixedSettings,atlas);
+assert.ok(left.length>0&&right.length>0);
+assert.ok(left.every(c=>c.lat<edge)&&right.every(c=>c.lat>edge));
+const mixedRenderer=createGrassRenderer(gl,program,()=>({getContext:()=>ctx}),()=>mixedSettings);
+mixedRenderer.setData({atlas,catalog});
+const mixedSnapshot={...snapshot,frame:{...frame,lat:edge,lon:downtown.lon},terrain:downtownTerrain};
+// Center the mock terrain at the boundary so its local soil lookup is valid.
+const mixedField={...field,frame:{position:(a,b)=>({x:16000+(b-downtown.lon)*rad*R*Math.cos(edge*rad),y:16000+(a-edge)*rad*R,axes:[1,0,0,1]})}};
+mixedSnapshot.terrain={...terrain,field:mixedField};
+const texturesBefore=n('texImage2D'),drawsBefore=n('instancedDraw');
+mixedRenderer.prepare(mixedSnapshot);mixedRenderer.draw(mixedSnapshot,eye);
+assert.equal(n('texImage2D')-texturesBefore,2);
+assert.equal(n('instancedDraw')-drawsBefore,2);
+mixedRenderer.prepare(mixedSnapshot);
+assert.equal(n('texImage2D')-texturesBefore,2);
+mixedRenderer.dispose();
+// Arctic and date-line windows must work without the old Montréal limits.
+const polarAtlas=createEcosystemAtlas({format:'ecoregions-polygon-v1',regions:[
+  meta(418,[[rectangle(-40.1,81.9,-39.9,82.1)]]),
+  meta(406,[[rectangle(179.9,52,180,53)],[rectangle(-180,52,-179.9,53)]])
+]});
+const polar=catalog.profileFor(418),aleut=catalog.profileFor(406);
+const polarPoints=grassCandidates(polar,grassSeason(polar,date),82,-40,{...mixedSettings,distanceMeters:40,densityPercent:100},polarAtlas);
+assert.ok(polarPoints.length>0&&polarPoints.every(c=>polarAtlas.lookup(c.lat,c.lon).region?.id===418));
+const dateline=grassCandidates(aleut,grassSeason(aleut,date),52.5,179.99999,mixedSettings,polarAtlas);
+assert.ok(dateline.some(c=>c.lon>179)&&dateline.some(c=>c.lon< -179));
+assert.ok(dateline.every(c=>polarAtlas.lookup(c.lat,c.lon).region?.id===406));
+
 console.log('Grass renderer checks passed: '+cards.clumps+' clumps.');
