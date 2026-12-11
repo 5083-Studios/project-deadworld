@@ -17,13 +17,13 @@ const entry=h=>base+'releases/latest/index.html?dw-activate='+token;
 const response=(url,body,redirected=false)=>Object.assign({url,status:200,redirected},{body:new Response(body).body});
 
 function fixture({installed=null,networkError=false,badManifest=false,redirected=false,installError=false,
-  pinError=false,wrongHandle=false,wrongEntry=false,oldHandle=old,deferNavigation=false,selection={mode:'latest'},missing=false,generation=3,expireOnce=false,activatedHandle=oldHandle}={}) {
+  pinError=false,wrongHandle=false,wrongEntry=false,oldHandle=old,deferNavigation=false,selection={mode:'latest'},missing=false,generation=3,expireOnce=false,activatedHandle=oldHandle,debug=false,prepareError=false}={}) {
   const calls=[],snapshots=[];let pinAttempts=0;
   const storage={
     async getInstalled(id){calls.push(['get',id]);return id===old.releaseId?oldHandle:installed;},
     async getLastVerified(){calls.push(['fallback']);return oldHandle;},
     async getLastActivated(){calls.push(['activated']);return activatedHandle;},
-    async prepareRelease(h,options){calls.push(['prepare',h.releaseId,options.intent,options.generation]);return {preparationId:'fixture'};},
+    async prepareRelease(h,options){calls.push(['prepare',h.releaseId,options.intent,options.generation]);if(prepareError)throw Object.assign(Error('Stale or conflicting latest publication generation'),{code:'invalid-manifest'});return {preparationId:'fixture'};},
     async abandonPreparation(id){calls.push(['abandon',id]);},
     async listRetainedReleases(){return [];},
     async removeHistorical(id){calls.push(['remove',id]);return {releaseId:id,status:'eligible'};},
@@ -44,7 +44,7 @@ function fixture({installed=null,networkError=false,badManifest=false,redirected
       return {entryUrl:wrongEntry?base+'releases/'+old.releaseId+'/index.html?dw-activate='+token:publicEntryUrl+'?dw-activate='+token,release:async()=>{calls.push(['release']);}};
     }
   };
-  const launcher=createReleaseLauncher({baseUrl:base,storage,cryptoImpl:webcrypto,deferNavigation,selection,
+  const launcher=createReleaseLauncher({baseUrl:base,storage,cryptoImpl:webcrypto,deferNavigation,selection,...(debug?{publicEntryUrl:base+'releases/latest/index.html?debug=1'}:{}),
     redirectLatest:async url=>{calls.push(['redirect',url]);},
     onSnapshot:s=>snapshots.push(s),ensureController:async()=>{calls.push(['control']);},
     navigate:async url=>{calls.push(['navigate',url]);},
@@ -235,5 +235,26 @@ for(const generation of [0,-1,1.5,Number.MAX_SAFE_INTEGER+1,null,undefined]){
   assert.equal(f.launcher.getSnapshot().latestUrl,'');
   assert.equal(await f.launcher.continueLaunch(),true);
   assert.equal(f.launcher.getSnapshot().latestUrl,'');
+}
+{
+  const warnings=[],infos=[],warn=console.warn,info=console.info;
+  console.warn=(...args)=>warnings.push(args);console.info=(...args)=>infos.push(args);
+  try {
+    const f=fixture({debug:true,installed:handle,prepareError:true,activatedHandle:null});
+    assert.equal(await f.launcher.check(),false);
+    assert.equal(f.launcher.getSnapshot().reason,'invalid-manifest');
+    assert.equal(f.launcher.getSnapshot().recovery,true);
+    assert.deepEqual(warnings[0],['[Deadworld release failure]',{
+      stage:'preparation-or-navigation',reason:'invalid-manifest',detail:'Stale or conflicting latest publication generation',
+      releaseId:manifest.releaseId,sourceCommit:manifest.sourceCommit,generation:3}]);
+    assert.equal(infos[0][1].generation,3);
+    const bad=fixture({debug:true,badManifest:true});
+    assert.equal(await bad.launcher.check(),false);
+    assert.equal(warnings[1][1].stage,'manifest-discovery');
+    assert.equal(warnings[1][1].detail,'Invalid release inventory');
+    assert.equal(warnings[1][1].releaseId,undefined);
+    const normal=fixture({prepareError:true,installed:handle});
+    await normal.launcher.check();assert.equal(warnings.length,2);
+  }finally{console.warn=warn;console.info=info;}
 }
 console.log('Release launcher fixtures passed');
