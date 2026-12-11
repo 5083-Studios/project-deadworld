@@ -13,6 +13,9 @@ assert.throws(()=>setGrassGraphicsSettings({densityPercent:'75'}));
 assert.throws(()=>setGrassGraphicsSettings({thinningPercent:100}));
 assert.throws(()=>setGrassGraphicsSettings({thinningPercent:3}));
 assert.equal(before.thinningPercent,0);
+assert.equal(before.densityPercent,40);
+assert.equal(before.quality,'low');
+for(const option of grassGraphicsOptions)assert.equal(option.defaultValue,before[option.id]);
 assert.throws(()=>setGrassGraphicsSettings({unknown:1}));
 assert.throws(()=>applyGrassGraphicsPreset('toString'));
 assert.throws(()=>validateGrassGraphicsSettings({quality:'high'}));
@@ -71,7 +74,7 @@ assert.ok(downtownPoints.length>1600);
 // Uniform density and exact owner-specified LOD boundaries.
 const key=c=>[c.e,c.n,c.variant,c.angle].join('/');
 const keys=ps=>ps.map(key).sort();
-const baseSettings={...grassGraphicsPresets.balanced,densityPercent:75};
+const baseSettings={...grassGraphicsPresets.balanced,densityPercent:75,quality:'medium'};
 const from=settings=>candidates(p,season,downtown.lat,downtown.lon,settings);
 const baseline=from(baseSettings),moreDetail=from({...baseSettings,detailMeters:20});
 assert.deepEqual(keys(baseline),keys(moreDetail));
@@ -93,6 +96,11 @@ assert.ok(baseline.every(c=>c.quality===grassLod(baseSettings,c.d)&&c.cards===(c
 assert.ok(moreDetail.every(c=>c.quality===grassLod({...baseSettings,detailMeters:20},c.d)));
 const highDensity=from({...baseSettings,densityPercent:100}),lowDensity=from({...baseSettings,densityPercent:25});
 const highKeys=new Set(keys(highDensity));
+assert.equal(p.clumpsPerSquareMeter,32);
+assert.equal(p.groundCoverage,.95);
+assert.equal(p.bladesPerClump,80);
+assert.ok(Math.abs(highDensity.length/(Math.PI*42**2)-32*.95)<1);
+assert.ok(points.every(c=>c.cards===1));
 assert.ok(lowDensity.length<highDensity.length&&lowDensity.every(c=>highKeys.has(key(c))));
 // Equal-area annuli, fully inside the range, have the same statistical density.
 const inner=baseline.filter(c=>c.d<10).length,outer=baseline.filter(c=>c.d>=30&&c.d<Math.sqrt(1000)).length;
@@ -122,7 +130,7 @@ assert.ok(edgePoints.every(c=>c.lat<edge));
 const fromOutside=candidates(p,season,northOf(10),downtown.lon);
 assert.ok(fromOutside.length>0&&fromOutside.every(c=>c.lat<edge));
 assert.equal(candidates(p,season,northOf(100),downtown.lon).length,0);
-const moved=candidates(p,season,downtown.lat+.00004,downtown.lon);
+const moved=candidates(p,season,downtown.lat+.00004,downtown.lon,baseSettings);
 const movedKeys=new Set(keys(moved));
 assert.ok(baseline.filter(c=>c.d<30).every(c=>movedKeys.has(key(c))));
 const field={pack:{width:32000,height:32000},sample:(x,y)=>100+(x-16000)*.02+(y-16000)*.03,
@@ -139,7 +147,11 @@ assert.equal(Object.values(downtownCards.batches).reduce((n,b)=>n+b.clumps,0),do
 const h=grassCell(field,16001,16002);
 assert.ok(Math.abs(h.height-100.08)<1e-8);
 assert.equal(grassCell(field,-1,0),null);
-const cards=buildGrassCards(p,season,terrain,region,frame,grassGraphicsPresets.balanced,atlas);
+const defaultCards=buildGrassCards(p,season,terrain,region,frame,grassGraphicsPresets.balanced,atlas);
+assert.equal(defaultCards.batches.medium.count,0);
+assert.equal(defaultCards.batches.high.count,0);
+assert.equal(defaultCards.batches.low.count,points.length);
+const cards=buildGrassCards(p,season,terrain,region,frame,{...grassGraphicsPresets.balanced,quality:'medium'},atlas);
 assert.equal(cards.clumps,points.length);
 for(const b of Object.values(cards.batches)){assert.equal(b.instances.length,b.count*6);assert.ok(b.instances.every(Number.isFinite));}
 assert.equal(buildGrassCards(p,season,terrain,{...region,map:{...region.map,pixels:new Uint8Array(256*256).fill(33)}},frame,grassGraphicsPresets.balanced,atlas).clumps,0);
@@ -155,6 +167,7 @@ const snapshot={ready:true,frame,terrain,region,sky:{sun:[0,1,0],moon:{moonlight
 const n=name=>calls.filter(c=>c[0]===name).length;
 renderer.prepare(snapshot);assert.equal(calls.length,0);
 renderer.setData({atlas,catalog:{profileFor:()=>p}});
+setGrassGraphicsSettings({quality:'medium'});
 renderer.prepare(snapshot);
 assert.equal(n('bufferData'),3); // shared corners, low and medium
 assert.equal(n('texImage2D'),2);

@@ -11,7 +11,7 @@ Status: isolated preview and live WebGL Surface pass implemented on surface/vege
 - grassPatch(profile,season,sizeMeters,seed): isolated preview placement (0.5–8m square, <=16,384 candidates), stable jittered lattice; coverage is probability of eligible half-metre cells, density per eligible square metre. Removal thins stable candidates; preview patch is not a global coordinate or live placement contract.
 
 ## Montréal calibration
-ECO1 catalog ID 334 Eastern Great Lakes lowland forests. Composite morphology inspired by native poverty oatgrass (fine 1–2 mm leaves, 10–15 cm basal foliage, taller culms), nodding fescue (woodland perennial, wider leaves), Canada wildrye (tall, broad-leaved perennial). 32 cm foliage and 4.5 mm blade width are artistic representative values, not measured abundance-weighted means; seeds extend up to 1.65 times leaf height. Native perennial roots survive cold season; 12% winter visual height models lodged foliage, not universal biological death. Climate normals inform approximate Sep 25–Nov 25 and Mar 25–May 25 transitions. Coverage 65%, 24 clumps/m², color, dryness, clump geometry and dates are unmeasured visual calibration, not actual ecoregion-wide grass coverage. Snow cover, pavement, crops, canopy, mowing and weather variability not modeled.
+ECO1 catalog ID 334 Eastern Great Lakes lowland forests. Composite morphology inspired by native poverty oatgrass (fine 1–2 mm leaves, 10–15 cm basal foliage, taller culms), nodding fescue (woodland perennial, wider leaves), Canada wildrye (tall, broad-leaved perennial). 32 cm foliage and 4.5 mm blade width are artistic representative values, not measured abundance-weighted means; seeds extend up to 1.65 times leaf height. Native perennial roots survive cold season; 12% winter visual height models lodged foliage, not universal biological death. Climate normals inform approximate Sep 25–Nov 25 and Mar 25–May 25 transitions. Dense summer patch: 95% eligible half-metre cell mask, 32 rendered clumps/m² in those cells, 80 painted blade shapes per clump and 30 cm nominal width. These are visual calibration values, not local field measurements or ecoregion-wide grass coverage. Snow cover, pavement, crops, canopy, mowing and weather variability not modeled.
 
 ## Run and verify
 Serve repo root via existing local server or `python -m http.server 8000`, open http://localhost:8000/tools/vegetation/grass-preview.html, click Load Montréal ecosystem; adjust simulated date. Requires the installed three-file ecosystem package and secure context for Web Crypto. This independent Canvas preview is not the game renderer.
@@ -44,15 +44,15 @@ UI should use a draft if presenting Apply/Cancel, convert slider strings to numb
 | Setting ID | Range/choices | Default |
 |---|---|---|
 | distanceMeters | 10–100, step 5m | 40 |
-| densityPercent | 25–100, step 5% | 75 |
+| densityPercent | 25–100, step 5% | 40 |
 | thinningPercent | 0–95, step 5% | 0 |
 | detailMeters | 2–20, step 1m | 6 |
-| quality | off, low, medium, high | medium |
+| quality | off, low, medium, high | low |
 
 | Preset | Distance | Density | Detail | Quality |
 |---|---:|---:|---:|---|
-| performance | 20m | 50% | 3m | low |
-| balanced | 40m | 75% | 6m | medium |
+| performance | 20m | 25% | 3m | low |
+| balanced | 40m | 40% | 6m | low |
 | high | 60m | 90% | 10m | high |
 | ultra | 100m | 100% | 20m | high |
 
@@ -77,3 +77,6 @@ Added thinningPercent 0–95 in 5-point increments, all presets default 0. Linea
 
 ### Ecoregion-wide habitat (owner requested)
 Exact ECO1 ID 334 candidate membership replaces the old plots. Surface-owned atlas adds a bounded local region mask: nearby ring edges are filtered once per snapped window/range, uniform interiors use constant membership, boundaries and holes use exact point-in-polygon and reject overlaps. A fixed equal-area regional lattice preserves physical density and placement stability across former plot boundaries (previous plot-local positions may change); local metric scales and existing shader clipping retain the draw range. No global raster, new package, Runtime/UI/save or main changes. All graphics settings and soil exclusions unchanged. 138 regression assertions passed in JavaScript isolate with actual modified modules/profile, synthetic atlas/terrain and mock GL/Canvas; includes boundary/hole/overlap, visibility from just outside, stable movement, density/LOD/thinning and resource lifecycle. Native checkout blocked by DNS; actual ECO1 package, HTTP/browser/physical headset and 1ms stereo budget unverified. Context: AGENTS, registry/Surface, #33/#34, world-data/development/performance, renderer/atlas/generator/graphics/loader/test and this spec.
+
+### Dense grass calibration (owner requested)
+100% now uses 32 clumps/m² × 95% eligible cell coverage × 80 painted blade shapes = ~2432 nominal blade shapes/m² versus ~343 before (7.1× proxy; not unique botanical leaves or measured ground cover). Nominal clump width 24→30 cm. Temperate grass research reports thousands of tillers per m² in dense swards (https://pmc.ncbi.nlm.nih.gov/articles/PMC8635016/; https://onlinelibrary.wiley.com/doi/10.1111/gfs.12481); tillers are shoots, not blades, and cultivated swards are not local native field measurements. Visual starting calibration, not demonstrated realism. Increased texture content rather than exceed the existing live 32 clumps/m² lattice limit; no extra card per painted blade. Default balanced density 75→40%, texture quality medium→low; performance preset density 50→25%, high/ultra unchanged. Range, thinning default, seasonal height/color, LOD logic, UI API and renderer unchanged. Matched synthetic downtown 40m: previous full 86633, new full 168840 clumps; old default 65017 clumps/66359 cards, new default 67556 clumps/67556 cards. Ultra fixture 994198 clumps/1338252 cards (32118048 logical instance bytes). More opaque coverage and larger cards may increase fragment work despite comparable default card counts. 153 renderer and 33 non-package generator assertions passed in JS isolate, actual profile/modules and synthetic atlas/terrain/mock GL/Canvas. Actual alpha coverage, native Node/package, browser/VR visual and performance acceptance pending. No GPU budget change or main merge. Context: AGENTS, registry/Surface, #33/#34, performance, profile, generator/renderer/graphics and tests.

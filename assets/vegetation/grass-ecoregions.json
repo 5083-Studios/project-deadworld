@@ -7,10 +7,10 @@
       "heightMeters": 0.32,
       "bladeWidthMeters": 0.0045,
       "curvature": 0.58,
-      "clumpsPerSquareMeter": 24,
-      "groundCoverage": 0.65,
-      "clumpWidthMeters": 0.24,
-      "bladesPerClump": 22,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.95,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
       "naturalColor": "#56813f",
       "dryColor": "#ae9563",
       "summerDryness": 0.12,
@@ -39,9 +39,11 @@
         "https://www.burkeherbarium.org/imagecollection/taxon.php?Taxon=Elymus+canadensis",
         "https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?noTransfer=0&sciname=Elymus+canadensis",
         "https://climate.weather.gc.ca/climate_normals/results_1991_2020_e.html?climate_id=7025250&dispBack=0&searchMethod=contains&searchType=stnName_1991&txtStationName_1991=montreal",
-        "https://stage.oneearth.org/ecoregions/eastern-great-lakes-lowland-forests/"
+        "https://stage.oneearth.org/ecoregions/eastern-great-lakes-lowland-forests/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8635016/",
+        "https://onlinelibrary.wiley.com/doi/10.1111/gfs.12481"
       ],
-      "notes": "Composite visual recipe inspired by native perennial Danthonia spicata, Festuca subverticillata and Elymus canadensis; not a measured species abundance model. Leaf height, width and seed stalk ratio are selected within regional botanical ranges; dates are climate-informed approximations, not observed phenology. Density, coverage within eligible grass habitat, clump dimensions, colors, dryness and variation are provisional artistic estimates. Does not imply grass covers 65% of the ecoregion."
+      "notes": "Composite visual recipe inspired by native perennial Danthonia spicata, Festuca subverticillata and Elymus canadensis; not a measured species abundance model. Leaf dimensions and seasonal transitions unchanged. Dense summer patch: 32 rendered clumps/m² in eligible cells, 95% cell coverage, 80 painted blade shapes per clump, 30 cm nominal clump width. Temperate sward studies provide shoot-density context, not local field measurements or one-to-one blade/tiller conversion. Visual calibration requires in-game acceptance. Does not imply grass covers 95% of the ecoregion."
     }
   ]
 }
