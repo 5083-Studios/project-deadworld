@@ -64,4 +64,23 @@ assert.deepEqual(await management.removeHistorical(c),{ok:false,reason:'routing'
 const incompatible=createGameReleaseManagement({documentBaseUrl:stable,locationUrl:latest,createStorage:()=>({})});
 await assert.rejects(incompatible.listRetainedReleases(),e=>e.code==='incompatible');
 assert.deepEqual(await incompatible.removeHistorical(a),{ok:false,reason:'incompatible'});
+// A presence query must not trigger the expensive detailed verification.
+let present=true,presenceCalls=0;
+const fast=createGameReleaseManagement({documentBaseUrl:stable,locationUrl:latest,createStorage:()=>({
+  async hasHistoricalRetention(){presenceCalls++;return present;},
+  async listRetainedReleases(){throw Error('Detailed read must not run');},
+  async removeHistorical(){throw Error('Read must not mutate');}
+})});
+assert.equal(await fast.hasHistoricalRetention(),true);
+present=false;
+assert.equal(await fast.hasHistoricalRetention(),false);
+present=null;
+await assert.rejects(fast.hasHistoricalRetention(),e=>e.code==='integrity');
+assert.equal(presenceCalls,3);
+const fallback=createGameReleaseManagement({documentBaseUrl:stable,locationUrl:latest,createStorage:()=>({
+  async listRetainedReleases(){return [{historical:true}];},
+  async removeHistorical(){throw Error('Read must not mutate');}
+})});
+assert.equal(await fallback.hasHistoricalRetention(),true);
+await assert.rejects(incompatible.hasHistoricalRetention(),e=>e.code==='incompatible');
 console.log('Game release management fixtures passed');
