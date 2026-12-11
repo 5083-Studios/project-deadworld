@@ -18,8 +18,10 @@ initializeReleaseLoading({
         navigate:entryUrl=>window.location.replace(forwardDebugStartupQuery(entryUrl,window.location.search))
       });
     } catch(error) {
-      const check=()=>onSnapshot({phase:'error',reason:error.code||'unavailable'});
-      return {check,retry:()=>window.location.reload(),launchOffline:()=>false,cancel:()=>{}};
+      const reason=error.code||'unavailable';
+      const check=()=>onSnapshot({phase:'error',reason,latestUrl:new URL('latest/',baseUrl).href});
+      return {check,retry:()=>window.location.reload(),launchOffline:()=>false,continueLaunch:()=>false,cancel:()=>{},
+        listRetainedReleases:async()=>[],removeHistorical:async()=>Object.freeze({ok:false,reason})};
     }
   }
 });
