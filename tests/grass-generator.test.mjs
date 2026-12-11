@@ -32,7 +32,7 @@ assert.ok(catalog.profileFor(1));
 const dictionary=JSON.parse(await read('assets/ecosystems/catalog.json'));
 const byId=new Map(dictionary.map(m=>[m.id,m]));
 assert.equal(data.version,2);
-assert.equal(data.ecosystems.length,514);
+assert.equal(data.ecosystems.length,574);
 for(const m of dictionary.filter(m=>m.realm==='Afrotropic')){
   assert.equal(Boolean(catalog.profileFor(m.id)),true);
 }
@@ -135,6 +135,18 @@ assert.equal(middleEastSeason(739,8,15).presence,0);
 assert.equal(middleEastSeason(739,2,15).presence,1);
 assert.equal(middleEastSeason(810,7,15).presence,1);
 assert.ok(middleEastSeason(810,7,15).dryness>middleEastSeason(810,3,15).dryness);
+// Malay Archipelago: approved identities, Montreal-relative density and rainfall contrasts.
+for(const id of [135,136,137,138,139,140,141,143,144,145,148,149,151,153,154,155,156,157,158,160,161,162,163,165,166,188,195,217,219,220,221,227,229,230,231,240,241,245,246,247,248,262,263,264,265,267,273,276,277,278,279,280,281,284,288,289,303,305,313,322])assert.ok(catalog.profileFor(id));
+assert.ok(bladeProxy(195)>bladeProxy(334));
+assert.ok(bladeProxy(165)>bladeProxy(219)*20);
+assert.ok(bladeProxy(188)>bladeProxy(217)*100);
+assert.ok(bladeProxy(313)<bladeProxy(195)/4);
+const malaySeason=(id,m)=>season(m,15,catalog.profileFor(id));
+assert.ok(malaySeason(165,8).dryness>malaySeason(165,2).dryness);
+assert.ok(malaySeason(303,2).dryness>malaySeason(303,8).dryness);
+assert.ok(malaySeason(151,2).dryness>malaySeason(151,8).dryness);
+assert.equal(malaySeason(166,8).presence,1);
+assert.equal(malaySeason(166,8).heightFactor,1);
 const bimodal=data.ecosystems.find(p=>p.ecosystemId===54);
 const parseCycle=patch=>createGrassCatalog({version:2,ecosystems:[{...bimodal,...patch}]}).profileFor(54);
 const two=parseCycle({});
