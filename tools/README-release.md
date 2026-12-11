@@ -37,3 +37,27 @@ Task: integrate the approved runtime/storage/UI APIs and stage a testable releas
 ## Source commit compatibility correction
 
 Git sourceCommit is provenance only: preserve the full lowercase 40-hex SHA-1 or 64-hex SHA-256 Git object ID, never truncate or substitute it. Release IDs and file digests remain 64-hex SHA-256 with unchanged canonical encoding. This addresses the owner's Windows build failure in issue #7. Generator and runtime validation corrected, and regression fixtures extended (including SHA-256 Git checkout); persistence adapter and worker validation corrected as well. Owner reports local release flow working after these corrections; full browser, Windows and deployment acceptance remains pending. See [ADR-007](../docs/architecture/adr/007-verified-release-delivery.md).
+
+
+## Issue 37 publication
+
+The v2 staged release keeps the same immutable inventory identity. The root release-manifest.json adds a positive safe-integer generation; releases/<id>/release-manifest.json is the immutable inventory only, outside the inventory itself. The latest/ and history/<id>/ directory index shells use relative base elements to import the common mutable launcher and worker from the canonical deployment base; root is still a latest alias. Never use direct releases/<id>/index.html as a player selection URL; navigation there is storage-pin controlled.
+
+For the normal local Windows workflow, stop the previous server and run init_server.bat or init_server_debug.bat as usual. They now publish into the stable sibling directory deadworld-release-v2 and open http://127.0.0.1:8000/latest/. The old development output folders and browser v1 release cache are untouched. Equivalent commands:
+
+```sh
+node tools/build-release.mjs ../deadworld-release-v2 --publish-local
+python tools/serve-release.py ../deadworld-release-v2 --port 8000
+```
+
+The local publisher increments generation from the existing durable pointer, including repeat publication and intentional rollback. It locks the output, stages a clean Git snapshot, archives each distinct immutable release, verifies an already existing matching archive rather than overwriting it, refreshes shared shell and all historical index shells, and atomically replaces the latest pointer last. Keep the archive/pointer between runs: resetting it at the same browser origin can conflict with stored observed generations. Do not publish while another server serves this directory; this is a local single-publisher tool, not a live production deployer. A leftover .publication-lock after abrupt termination requires operator inspection before removal. Local server archives intentionally accumulate distinct published versions so historical URLs remain available; browser-side retention is separate and reference-aware.
+
+To stage for a different origin or a deployment process, use a new staging directory and an explicitly allocated generation:
+
+```sh
+node tools/build-release.mjs ../deadworld-staging --generation 42
+```
+
+Omitting --generation uses 1 only for a new deployment. A production publisher must serialize allocation against the durable current pointer, retain all historical manifests/assets and compatible entry shells, publish immutable files first, shell/worker next, then replace the pointer atomically; generation must strictly increase even for rollback. The local publisher is not a production hosting configuration. All mutable routes/module paths need no-store and CDN bypass.
+
+Acceptance: publish A, launch via latest and reach menu; publish B with the same port and archive, verify A remains until B menu acknowledgement; historical URL for A should still resolve and sticky-retain A even when another latest is published. Test cancellation, failed activation, exact historical offline fallback, generation ordering and explicit removal through the UI, plus storage pins and saves/presets. For testing use a disposable origin and the v2 branch. No v1 migration required.
