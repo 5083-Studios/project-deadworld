@@ -28,8 +28,30 @@ assert.deepEqual(grassClump(p,summer,0),grassClump(p,summer,0));
 assert.notDeepEqual(grassClump(p,summer,0),grassClump(p,summer,1));
 assert.deepEqual(grassPatch(p,summer),grassPatch(p,winter));
 assert.ok(grassPatch(p,summer).length>0);
-assert.equal(catalog.profileFor(335),null);
-const modified=patch=>createGrassCatalog({version:1,ecosystems:[{...data.ecosystems[0],...patch}]}).profileFor(334);
+assert.equal(catalog.profileFor(1),null);
+const dictionary=JSON.parse(await read('assets/ecosystems/catalog.json'));
+const byId=new Map(dictionary.map(m=>[m.id,m]));
+assert.equal(data.ecosystems.length,190);
+for(const m of dictionary.filter(m=>m.realm==='Nearctic'))assert.ok(catalog.profileFor(m.id));
+for(const id of [417,418,449,450,506,552,564,579,581,599,606,612,613,615,617])assert.ok(catalog.profileFor(id));
+for(const raw of data.ecosystems){
+  assert.equal(raw.name,byId.get(raw.ecosystemId).name);
+  assert.ok(raw.clumpsPerSquareMeter<=32&&raw.sources.length);
+  const p=catalog.profileFor(raw.ecosystemId);
+  for(let m=1;m<=12;m++){
+    const s=season(m,15,p);
+    assert.ok(Number.isFinite(s.heightMeters)&&s.presence>=0&&s.presence<=1);
+    assert.ok(grassClump(p,s,0).blades.every(b=>Number.isFinite(b.height)));
+  }
+}
+const bladeProxy=id=>{const p=catalog.profileFor(id);return p.clumpsPerSquareMeter*p.groundCoverage*p.bladesPerClump;};
+assert.ok(bladeProxy(388)>bladeProxy(433)*100);
+assert.ok(bladeProxy(418)<bladeProxy(417));
+assert.ok(catalog.profileFor(388).heightMeters>catalog.profileFor(396).heightMeters);
+assert.ok(season(3,15,catalog.profileFor(385)).dryness<season(8,15,catalog.profileFor(385)).dryness);
+assert.equal(catalog.profileFor(0),null);
+const montrealRaw=data.ecosystems.find(p=>p.ecosystemId===334);
+const modified=patch=>createGrassCatalog({version:1,ecosystems:[{...montrealRaw,...patch}]}).profileFor(334);
 assert.equal(season(1,15,modified({behavior:'perennial'})).heightFactor,1);
 const remove=modified({behavior:'remove'});
 assert.equal(season(1,15,remove).presence,0);
@@ -40,7 +62,7 @@ assert.ok(partial.length>0&&partial.length<full.length);
 assert.throws(()=>modified({springEnd:'02-30'}));
 assert.throws(()=>modified({springEnd:'03-01'}));
 assert.throws(()=>modified({groundCoverage:1.2}));
-assert.throws(()=>createGrassCatalog({version:1,ecosystems:[data.ecosystems[0],data.ecosystems[0]]}));
+assert.throws(()=>createGrassCatalog({version:1,ecosystems:[montrealRaw,montrealRaw]}));
 const calls=[];const ctx=new Proxy({}, {get:(_,key)=> (...args)=>calls.push([key,...args])});
 paintGrassAtlas(ctx,p,summer);
 assert.ok(calls.some(c=>c[0]==='fill'));
