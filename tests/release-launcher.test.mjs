@@ -59,8 +59,6 @@ const kinds=f=>f.calls.map(c=>c[0]);
   assert.equal(f.calls.at(-1)[1],entry(handle));
   assert.deepEqual(f.snapshots.map(s=>s.phase),['checking','verifying','downloading','downloading','verifying','ready']);
   assert.equal(f.launcher.getSnapshot().latestConfirmed,true);
-  for(const snapshot of f.snapshots.filter(s=>s.releaseId!==undefined))
-    assert.equal(snapshot.buildId,snapshot.releaseId);
   assert.equal(f.snapshots[3].downloadBytesPerSecond,2);
   assert.equal(f.snapshots[3].networkBytesTotal,4);
   assert.equal(f.snapshots[4].downloadBytesPerSecond,undefined);
@@ -79,7 +77,6 @@ for(const options of [{networkError:true},{badManifest:true},{redirected:true},{
   const f=fixture(options);
   assert.equal(await f.launcher.check(),false);
   assert.equal(f.launcher.getSnapshot().phase,'offline-available');
-  assert.equal(f.launcher.getSnapshot().buildId,old.releaseId);
   assert.equal(f.launcher.getSnapshot().latestConfirmed,false);
   assert.ok(!kinds(f).includes('navigate'));
   if(options.wrongEntry) assert.ok(kinds(f).includes('release'));

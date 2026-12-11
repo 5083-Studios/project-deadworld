@@ -73,7 +73,6 @@ export async function buildRelease(root,output) {
     if(git(root,['rev-parse','HEAD'],{encoding:'utf8'}).trim()!==commit)
       throw Error('Source commit changed during build');
     const manifest=await generateManifest(game,inventory,commit);
-    const {releaseId:buildId}=manifest;
     // Guard against accidentally staging terrain pointer files or an incomplete pack.
     const index=JSON.parse(await readFile(join(game,tilePrefix,'index-v1.json'),'utf8'));
     const tileFiles=manifest.files.filter(f=>f.path.startsWith(tilePrefix)&&f.path.endsWith('.bin'));
@@ -90,7 +89,7 @@ export async function buildRelease(root,output) {
     }
     await rename(join(site,'launcher.html'),join(site,'index.html'));
     await mkdir(join(site,'releases'));
-    await rename(game,join(site,'releases',buildId));
+    await rename(game,join(site,'releases',manifest.releaseId));
     // The pointer is written only after the entire runnable release is staged.
     await writeFile(join(site,'release-manifest.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
     await rename(site,output);
@@ -102,5 +101,5 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   if(process.argv.length!==3) throw Error('Usage: node tools/build-release.mjs NEW_OUTPUT_DIRECTORY');
   const root=fileURLToPath(new URL('../',import.meta.url));
   const manifest=await buildRelease(root,process.argv[2]);
-  console.log('Staged build '+manifest.releaseId+' ('+manifest.files.length+' verified inventory files)');
+  console.log('Staged release '+manifest.releaseId+' ('+manifest.files.length+' verified inventory files)');
 }

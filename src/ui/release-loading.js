@@ -10,12 +10,12 @@ const messages={
 };
 const reasons={
   network:'Network request failed. Check your connection and retry.',
-  'invalid-manifest':'The build information is invalid.',
+  'invalid-manifest':'The release information is invalid.',
   integrity:'Game files failed integrity verification.',
   quota:'Not enough browser storage is available.',
   cancelled:'Download cancelled.',
   unavailable:'Required browser features or game files are unavailable.',
-  incompatible:'This build is incompatible.',
+  incompatible:'This release is incompatible.',
   routing:'The verified game could not be opened.'
 };
 const versions={'current':'Your game is up to date.','new-version':'New game version detected.',
@@ -46,8 +46,7 @@ export function releasePresentation(snapshot={}) {
     speed:transfer?bytes(downloadBytesPerSecond)+'/s':'—',
     eta:phase==='downloading'?duration(eta===null?NaN:eta):'—',
     version:versions[snapshot.versionStatus]||'',
-    buildId:typeof snapshot.buildId==='string'?snapshot.buildId:
-      typeof snapshot.releaseId==='string'?snapshot.releaseId:'',
+    release:typeof snapshot.releaseId==='string'?snapshot.releaseId:'',
     detail:typeof snapshot.message==='string'?snapshot.message:'',
     error:snapshot.reason?(reasons[snapshot.reason]||'An unexpected loading error occurred.'):'',
     retry:phase==='error'||phase==='offline-available',offline:phase==='offline-available',canContinue:phase==='awaiting-continue'};
@@ -67,7 +66,7 @@ export function initializeReleaseLoading({root,createLauncher}) {
   const speed=make('p','release-loading-speed');
   const eta=make('p','release-loading-eta');
   const version=make('p','release-loading-version');
-  const build=make('p','release-loading-id');
+  const release=make('p','release-loading-id');
   const detail=make('p','release-loading-detail');
   const error=make('p','release-loading-error');error.setAttribute('role','alert');
   const actions=make('div','release-loading-actions');
@@ -75,7 +74,7 @@ export function initializeReleaseLoading({root,createLauncher}) {
   const proceed=make('button','release-loading-continue','CONTINUE');
   for(const button of [retry,offline,cancel,proceed])button.type='button';
   actions.append(retry,offline,cancel,proceed);
-  panel.append(heading,status,bar,count,speed,eta,version,build,detail,error,actions);
+  panel.append(heading,status,bar,count,speed,eta,version,release,detail,error,actions);
   root.replaceChildren(panel);
   let disposed=false,continuing=false;
   function render(snapshot) {
@@ -89,9 +88,9 @@ export function initializeReleaseLoading({root,createLauncher}) {
     speed.textContent='Download speed: '+view.speed;
     eta.textContent='Estimated download time remaining: '+view.eta;
     speed.hidden=eta.hidden=snapshot.phase!=='downloading';
-    version.textContent=view.version;build.textContent=view.buildId?'Build: '+view.buildId:'';
+    version.textContent=view.version;release.textContent=view.release?'Release: '+view.release:'';
     detail.textContent=view.detail;error.textContent=view.error;
-    for(const e of [version,build,detail,error])e.hidden=!e.textContent;
+    for(const e of [version,release,detail,error])e.hidden=!e.textContent;
     retry.hidden=!view.retry;offline.hidden=!view.offline;cancel.hidden=!view.active;
     proceed.hidden=!view.canContinue;
     proceed.disabled=continuing;

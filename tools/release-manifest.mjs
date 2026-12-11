@@ -38,8 +38,8 @@ export async function generateManifest(root, paths, sourceCommit) {
     }
     files.push({path, bytes, sha256: hash.digest('hex')});
   }
-  const buildId = createHash('sha256').update(JSON.stringify(files), 'utf8').digest('hex');
-  return {schemaVersion: 1, releaseId: buildId, sourceCommit, entryPath: 'index.html', files};
+  const releaseId = createHash('sha256').update(JSON.stringify(files), 'utf8').digest('hex');
+  return {schemaVersion: 1, releaseId, sourceCommit, entryPath: 'index.html', files};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

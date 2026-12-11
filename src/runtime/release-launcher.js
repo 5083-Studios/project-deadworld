@@ -52,9 +52,9 @@ export async function validateReleaseManifest(input,cryptoImpl=globalThis.crypto
   const encoded=new TextEncoder().encode(JSON.stringify(files));
   if(encoded.byteLength>MAX_MANIFEST_BYTES) bad();
   const digest=await cryptoImpl.subtle.digest('SHA-256',encoded);
-  const buildId=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
-  if(buildId!==input.releaseId) bad();
-  return Object.freeze({schemaVersion:1,releaseId:buildId,sourceCommit:input.sourceCommit,
+  const id=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+  if(id!==input.releaseId) bad();
+  return Object.freeze({schemaVersion:1,releaseId:id,sourceCommit:input.sourceCommit,
     entryPath:'index.html',files:Object.freeze(files)});
 }
 
@@ -110,16 +110,14 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
   let current=null,offline=null,activated=false,ready=null;
   let snapshot=Object.freeze({phase:'checking'});
   const publish=value=>{
-    // buildId is the existing content identity, not a second identifier.
-    // Keep the v1 snapshot field until the UI consumer migrates (#36).
-    snapshot=Object.freeze(value.releaseId===undefined?value:{...value,buildId:value.releaseId});
+    snapshot=Object.freeze(value);
     onSnapshot(snapshot);
   };
   const codeOf=error=>error?.code || 'unavailable';
-  function validHandle(handle,buildId,total) {
+  function validHandle(handle,id,total) {
     return handle && HEX.test(handle.releaseId) && typeof handle.releaseId==='string' &&
       handle.entryPath==='index.html' && Number.isSafeInteger(handle.bytesTotal) &&
-      handle.bytesTotal>=0 && (buildId===undefined || handle.releaseId===buildId) &&
+      handle.bytesTotal>=0 && (id===undefined || handle.releaseId===id) &&
       (total===undefined || handle.bytesTotal===total);
   }
   async function activate(handle,signal,latestConfirmed,versionStatus) {
@@ -203,36 +201,35 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
         return await finishVerification(handle,signal,false);
       }
       const manifest=await discover(signal);
-      const {releaseId:buildId}=manifest;
       abortCheck(signal);
       // Startup diagnostics: report the verified online manifest, never the pin token.
       const debugValues=new URLSearchParams(globalThis.location?.search).getAll('debug');
       if(debugValues.length===1 && debugValues[0]==='1')
-        console.info('[Deadworld build]',{buildId,sourceCommit:manifest.sourceCommit});
+        console.info('[Deadworld release]',{releaseId:manifest.releaseId,sourceCommit:manifest.sourceCommit});
       const total=manifest.files.reduce((sum,file)=>sum+file.bytes,0);
       let versionStatus;
-      const progress=(phase,bytesDone,telemetry={})=>publish({phase,releaseId:buildId,
+      const progress=(phase,bytesDone,telemetry={})=>publish({phase,releaseId:manifest.releaseId,
         bytesDone,bytesTotal:total,...(versionStatus?{versionStatus}:{}),
         ...Object.fromEntries(['networkBytesDone','networkBytesTotal','downloadBytesPerSecond']
           .filter(key=>Number.isFinite(telemetry[key]) && telemetry[key]>=0 &&
             (key!=='downloadBytesPerSecond' || telemetry[key]>0))
           .map(key=>[key,telemetry[key]]))});
       progress('verifying',0);
-      let handle=await storage.getInstalled(buildId);
+      let handle=await storage.getInstalled(manifest.releaseId);
       abortCheck(signal);
       if(handle) versionStatus='current';
       else {
         // A verified fallback identifies an update; absence cannot distinguish repair from first install.
         try {
           const previous=await storage.getLastVerified();
-          if(validHandle(previous)) versionStatus=previous.releaseId===buildId?'repair':'new-version';
+          if(validHandle(previous)) versionStatus=previous.releaseId===manifest.releaseId?'repair':'new-version';
         } catch {}
         abortCheck(signal);
         progress('downloading',0);
         handle=await storage.install(manifest,{
           signal,
           fetchFile:(file,{url,signal:downloadSignal,headers})=>{
-            const expected=new URL('releases/'+buildId+'/'+file.path,base).href;
+            const expected=new URL('releases/'+manifest.releaseId+'/'+file.path,base).href;
             if(url!==expected) throw fail('routing','Unexpected download URL');
             return networkResponse(fetchImpl,url,{signal:downloadSignal,headers,
               redirect:'error',cache:'no-store'});
@@ -240,7 +237,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
           onProgress:telemetry=>progress(telemetry.bytesDone===total?'verifying':'downloading',telemetry.bytesDone,telemetry)
         });
       }
-      if(!validHandle(handle,buildId,total)) throw fail('integrity','Unexpected installed release');
+      if(!validHandle(handle,manifest.releaseId,total)) throw fail('integrity','Unexpected installed release');
       return await finishVerification(handle,signal,true,versionStatus);
     } catch(error) {
       const reason=signal.aborted?'cancelled':codeOf(error);

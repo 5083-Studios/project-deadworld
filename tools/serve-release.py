@@ -1,4 +1,4 @@
-"""Local build acceptance origin; no production hosting configuration."""
+"""Local release acceptance origin; no production hosting configuration."""
 import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -55,11 +55,11 @@ if __name__ == "__main__":
     parser.add_argument("--xr-preset", type=int, choices=tuple(XR_PRESETS), help="Select one of four XR performance presets")
     args = parser.parse_args()
     if not (args.directory / "release-manifest.json").is_file():
-        parser.error("Expected a generated build directory")
+        parser.error("Expected a generated release directory")
     handler = partial(FreshHandler, directory=str(args.directory.resolve()))
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
         url = launcher_url(server.server_address[1], args.debug, args.xr_preset)
-        print(f"Build test origin: {url}", flush=True)
+        print(f"Release test origin: {url}", flush=True)
         # Construction binds and starts listening; a failed bind never opens the browser.
         if args.open_browser:
             Thread(target=open_browser, args=(url,), daemon=True).start()
