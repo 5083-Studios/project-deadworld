@@ -1,26 +1,33 @@
 // Surface-owned grass pilot. One shared preparation, opaque depth-tested cards per eye.
-import {grassAt,grassSeason,paintGrassAtlas} from './grass-generator.js';
-import {getGrassGraphicsSettings,DEFAULT_GRASS_GRAPHICS,grassQuality} from './grass-graphics.js';
+import {grassSeason,paintGrassAtlas} from './grass-generator.js';
+import {getGrassGraphicsSettings,grassQuality} from './grass-graphics.js';
 import {FIELD_CELLS} from './terrain-mesh.js';
 import {inverseAxes} from './terrain-mesh-renderer.js';
 import {materialAt} from '../world-data/soil-lookup.js';
 
-export const GRASS_TEST_SITE=Object.freeze({id:'maisonneuve',lat:45.56492,lon:-73.56165,radius:35});
-// Owner-requested 1 km² circular test area (area, not a 1 km linear radius).
-export const GRASS_DOWNTOWN_TEST_SITE=Object.freeze({id:'downtown',lat:45.50170,lon:-73.56730,radius:Math.sqrt(1_000_000/Math.PI)});
-export const GRASS_TEST_SITES=Object.freeze([GRASS_TEST_SITE,GRASS_DOWNTOWN_TEST_SITE]);
+export const GRASS_PILOT_ECOSYSTEM_ID=334;
 const R=6371000,RAD=Math.PI/180,STEP=2;
-const local=(site,lat,lon)=>[(lon-site.lon)*RAD*R*Math.cos(site.lat*RAD),(lat-site.lat)*RAD*R];
-const geographic=(site,e,n)=>[site.lat+n/(R*RAD),site.lon+e/(R*RAD*Math.cos(site.lat*RAD))];
+// Fixed regional equal-area lattice; local metric scales correct range/LOD.
+const LAT0=45.50170,LON0=-73.56730,COS0=Math.cos(LAT0*RAD),SIN0=Math.sin(LAT0*RAD);
+const local=(lat,lon)=>[(lon-LON0)*RAD*R*COS0,R*(Math.sin(lat*RAD)-SIN0)/COS0];
+const geographic=(e,n)=>[Math.asin(SIN0+n*COS0/R)/RAD,LON0+e/(R*RAD*COS0)];
 const hash=(x,y)=>Math.imul(x^334,73856093)^Math.imul(y,19349663);
 const unit=n=>(n>>>0)/4294967296;
-// Owner-authorized synthetic test habitats, not surveyed land-cover masks.
-// Soil's filled global atlas alone cannot prove land; reject unknown/shore IDs too.
-export function grassTestSiteAt(lat,lon){
-  if(!Number.isFinite(lat)||!Number.isFinite(lon))return null;
-  return GRASS_TEST_SITES.find(site=>Math.hypot(...local(site,lat,lon))<=site.radius)??null;
+export function grassPilotEligible(atlas,lat,lon){
+  return Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<90&&atlas.lookup(lat,lon).region?.id===GRASS_PILOT_ECOSYSTEM_ID;
 }
-export function grassPilotEligible(lat,lon){return grassTestSiteAt(lat,lon)!==null;}
+function grassWindow(lat,lon,settings,atlas){
+  // Only the regional pilot is configured; no polar/dateline placement.
+  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>=80||Math.abs(lon)>=179)return null;
+  const [e,n]=local(lat,lon),cx=Math.floor(e/STEP),cy=Math.floor(n/STEP);
+  const center=[(cx+.5)*STEP,(cy+.5)*STEP],radius=settings.distanceMeters+2;
+  const eastScale=Math.cos(geographic(...center)[0]*RAD)/COS0;
+  const spanX=Math.ceil(radius/eastScale/STEP)+1,spanY=Math.ceil(radius*eastScale/STEP)+1;
+  const [south,west]=geographic((cx-spanX)*STEP,(cy-spanY)*STEP);
+  const [north,east]=geographic((cx+spanX+1)*STEP,(cy+spanY+1)*STEP);
+  const contains=atlas.regionMask(GRASS_PILOT_ECOSYSTEM_ID,west,south,east,north);
+  return contains?{cx,cy,center,radius,eastScale,spanX,spanY,contains}:null;
+}
 export function grassCell(field,x,y){
   const dx=field.pack.width/FIELD_CELLS,dy=field.pack.height/FIELD_CELLS;
   if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||y<0||x>=field.pack.width||y>=field.pack.height)return null;
@@ -55,40 +62,40 @@ export function grassDensityRetention(settings,d){
 // Streaming iteration avoids an object array of every clump during GPU builds.
 // Stable seeded prefix in each 2m cell; no total clump cap; optional stable distance thinning.
 // Live pilot's existing <=32 clumps/m² support is independent of all settings.
-// 105x105 cells at maximum range; <=128 attempts/cell for supported profiles.
-function* iterateGrassCandidates(p,season,lat,lon,settings){
-  const site=grassTestSiteAt(lat,lon);
-  if(!site||!season.presence||!p.groundCoverage||settings.quality==='off')return;
-  const [e,n]=local(site,lat,lon),cx=Math.floor(e/STEP),cy=Math.floor(n/STEP);
-  const center=[(cx+.5)*STEP,(cy+.5)*STEP],radius=settings.distanceMeters+2;
-  const bound=Math.ceil(site.radius/STEP),span=Math.ceil(radius/STEP)+1;
+// Work scales with the local draw range, not the total ecoregion area.
+function* iterateGrassCandidates(p,season,settings,window){
+  if(!window||p.ecosystemId!==GRASS_PILOT_ECOSYSTEM_ID||!season.presence||!p.groundCoverage||settings.quality==='off')return;
+  const {cx,cy,center,radius,eastScale,spanX,spanY,contains}=window;
+  const distance=(x,y)=>Math.hypot((x-center[0])*eastScale,(y-center[1])/eastScale);
   const target=Math.min(32,p.clumpsPerSquareMeter)*settings.densityPercent/100*STEP*STEP;
   if(!target)return;
-  for(let j=Math.max(-bound,cy-span);j<=Math.min(bound-1,cy+span);j++){
-    for(let i=Math.max(-bound,cx-span);i<=Math.min(bound-1,cx+span);i++){
-      const cellX=(i+.5)*STEP,cellY=(j+.5)*STEP,d=Math.hypot(cellX-center[0],cellY-center[1]);
-      if(d>radius+1.5||Math.hypot(cellX,cellY)>site.radius+1.5)continue;
+  for(let j=cy-spanY;j<=cy+spanY;j++){
+    for(let i=cx-spanX;i<=cx+spanX;i++){
+      const cellX=(i+.5)*STEP,cellY=(j+.5)*STEP,d=distance(cellX,cellY);
+      if(d>radius+Math.hypot(eastScale,1/eastScale))continue;
       const seed=hash(i,j),attempts=Math.floor(target)+(random01(seed^0x15e92a3d)<target%1?1:0);
       const offset=Math.floor(random01(seed^0x5d8ac191)*144);
       for(let k=0;k<attempts;k++){
         const slot=(offset+53*k)%144,h=seed^Math.imul(slot+1,0x9e3779b1);
         const x=(i+(slot%12+random01(h^0x2ad7931))/12)*STEP;
         const y=(j+(Math.floor(slot/12)+random01(h^0x7ad231c))/12)*STEP;
-        const d=Math.hypot(x-center[0],y-center[1]);
-        if(d>radius||Math.hypot(x,y)>site.radius)continue;
+        const d=distance(x,y);
+        if(d>radius)continue;
         const coverage=random01(hash(Math.floor(x*2),Math.floor(y*2))^0x1234abcd);
         if(coverage>=p.groundCoverage||random01(h^0x396ab245)>=season.presence)continue;
         if(settings.thinningPercent&&random01(h^0x7f4a7c15)>=grassDensityRetention(settings,d))continue;
+        const [lat,lon]=geographic(x,y);
+        if(!contains(lat,lon))continue;
         const quality=grassLod(settings,d);
-        yield {e:x,n:y,variant:Math.floor(random01(h^0x5c9a121)*4),
+        yield {e:x,n:y,lat,lon,variant:Math.floor(random01(h^0x5c9a121)*4),
           angle:random01(h^0x6b8429ad)*Math.PI,d,quality,cards:grassQuality[quality].crossed?2:1};
       }
     }
   }
 }
 // Diagnostic/test helper; runtime consumes the iterator directly.
-export function grassCandidates(p,season,lat,lon,settings=DEFAULT_GRASS_GRAPHICS){
-  return Array.from(iterateGrassCandidates(p,season,lat,lon,settings));
+export function grassCandidates(p,season,lat,lon,settings,atlas){
+  return Array.from(iterateGrassCandidates(p,season,settings,grassWindow(lat,lon,settings,atlas)));
 }
 const vs=`
 precision highp float;
@@ -154,14 +161,13 @@ const CORNERS=new Float32Array([-1,0,1,0,1,1,-1,0,1,1,-1,1]);
 // Compact per-card instances: field x/y/height, field-space unit axis, variant.
 // Six shared corner vertices, 24 bytes/card rather than 192 expanded bytes.
 // Grow geometrically, never truncate; the search radius and cell size bound work.
-export function buildGrassCards(p,season,terrain,region,frame,settings=DEFAULT_GRASS_GRAPHICS){
-  const site=grassTestSiteAt(frame.lat,frame.lon);
+export function buildGrassCards(p,season,terrain,region,frame,settings,atlas,window=grassWindow(frame.lat,frame.lon,settings,atlas)){
   const batches=Object.fromEntries(TIERS.map(q=>[q,{data:new Float32Array(0),count:0,clumps:0}]));
   let clumps=0;
-  if(site){
+  if(window){
     const f=terrain.field,inv=inverseAxes(terrain.axes);
-    for(const c of iterateGrassCandidates(p,season,frame.lat,frame.lon,settings)){
-      const [lat,lon]=geographic(site,c.e,c.n),pos=f.frame.position(lat,lon);
+    for(const c of iterateGrassCandidates(p,season,settings,window)){
+      const pos=f.frame.position(c.lat,c.lon);
       if(!pos)continue;
       const [a,b,d,e]=inv,dx=pos.x-terrain.x,dy=pos.y-terrain.y;
       const id=materialAt(region,a*dx+d*dy,b*dx+e*dy);
@@ -193,6 +199,7 @@ function crop(p,season,texture){
 export function createGrassRenderer(gl,program,canvasFactory=()=>document.createElement('canvas'),readSettings=getGrassGraphicsSettings){
   let data=null,shader=null,cornerBuffer=null,canvas=null,ctx=null,instanced=null;
   let profile=null,seasonKey=null,field=null,map=null,cellKey=null,failed=false,appliedSettings=null;
+  let windowKey=null,window=null;
   const batches=new Map();
   const reset=()=>{for(const b of batches.values())b.count=0;profile=seasonKey=field=map=cellKey=appliedSettings=null;};
   function release(){
@@ -200,7 +207,7 @@ export function createGrassRenderer(gl,program,canvasFactory=()=>document.create
     batches.clear();if(cornerBuffer)gl.deleteBuffer(cornerBuffer);if(shader)gl.deleteProgram(shader.p);
     cornerBuffer=shader=canvas=ctx=instanced=null;
   }
-  function setData(value){release();data=value;failed=false;}
+  function setData(value){release();data=value;failed=false;windowKey=window=null;}
   function init(){
     if(shader)return;
     instanced=gl.getExtension('ANGLE_instanced_arrays');
@@ -225,13 +232,15 @@ export function createGrassRenderer(gl,program,canvasFactory=()=>document.create
     const settings=readSettings();
     if(settings.quality==='off'){if(shader)release();else reset();return;}
     if(!data||!s.ready||failed){reset();return;}
-    const site=grassTestSiteAt(s.frame.lat,s.frame.lon);
-    if(!site){reset();return;}
     try{
-      const {frame,terrain,region}=s,[e,n]=local(site,frame.lat,frame.lon),key=site.id+':'+Math.floor(e/STEP)+','+Math.floor(n/STEP);
-      // Only query ecosystem again when the shared local cell changes.
+      const {frame,terrain,region}=s,[e,n]=local(frame.lat,frame.lon),key=Math.floor(e/STEP)+','+Math.floor(n/STEP);
+      const nextWindowKey=key+'/'+settings.distanceMeters;
+      if(nextWindowKey!==windowKey){
+        window=grassWindow(frame.lat,frame.lon,settings,data.atlas);windowKey=nextWindowKey;
+      }
+      if(!window){reset();return;}
       const changed=key!==cellKey||terrain.field!==field||region.map!==map;
-      const p=changed?grassAt(data.atlas,data.catalog,frame.lat,frame.lon,true).profile:profile;
+      const p=data.catalog.profileFor(GRASS_PILOT_ECOSYSTEM_ID);
       if(!p){reset();return;}
       const season=grassSeason(p,frame.date);
       if(!season.presence){reset();return;}
@@ -239,7 +248,7 @@ export function createGrassRenderer(gl,program,canvasFactory=()=>document.create
       init();
       const textureChanged=nextKey!==seasonKey||p!==profile;
       if(changed||textureChanged||settings!==appliedSettings){
-        const cards=buildGrassCards(p,season,terrain,region,frame,settings);
+        const cards=buildGrassCards(p,season,terrain,region,frame,settings,data.atlas,window);
         for(const q of TIERS){
           const group=cards.batches[q];
           if(!group.count){
@@ -304,6 +313,6 @@ export function createGrassRenderer(gl,program,canvasFactory=()=>document.create
       gl.disable(gl.DEPTH_TEST);gl.depthMask(true);
     }
   }
-  function dispose(){release();data=null;failed=false;}
+  function dispose(){setData(null);}
   return {setData,prepare,draw,dispose};
 }

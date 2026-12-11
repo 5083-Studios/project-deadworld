@@ -4,9 +4,10 @@ const MAX_VERTICES = 4_000_000, MAX_POLYGONS = 100_000, MAX_REFERENCES = 1_000_0
 const col = x => Math.min(COLS - 1, Math.floor((x + 180) / STEP));
 const row = y => Math.min(ROWS - 1, Math.floor((y + 90) / STEP));
 
-function ringHit(ring, x, y) {
+function ringHit(ring, x, y, edges) {
   let inside = false;
-  for (let i = 1; i < ring.length; i++) {
+  for (let k=0;k<(edges?edges.length:ring.length-1);k++) {
+    const i=edges?edges[k]:k+1;
     const [ax, ay] = ring[i - 1], [bx, by] = ring[i];
     const dx = bx - ax, dy = by - ay;
     if (x >= Math.min(ax,bx) && x <= Math.max(ax,bx) &&
@@ -17,11 +18,11 @@ function ringHit(ring, x, y) {
   return inside ? 1 : 0;
 }
 
-function polygonHit(rings, x, y) {
-  const outer = ringHit(rings[0], x, y);
+function polygonHit(rings, x, y, edges) {
+  const outer = ringHit(rings[0], x, y, edges?.[0]);
   if (outer !== 1) return outer;
   for (let i=1;i<rings.length;i++) {
-    const hit = ringHit(rings[i],x,y);
+    const hit = ringHit(rings[i],x,y,edges?.[i]);
     if (hit === 2) return 2;
     if (hit === 1) return 0;
   }
@@ -124,5 +125,47 @@ export function createEcosystemAtlas(data) {
     }
     return best ? Object.freeze({status:'inferred',region:best,matches:exact.matches}) : exact;
   }
-  return Object.freeze({lookup,lookupLand,regionById:id=>regions.get(id)??null,regionCount:regions.size});
+  // Exact, bounded non-wrapping window for dense procedural placement.
+  // Null means no target coverage; no inferred land or resolved overlaps.
+  // Filter ray-crossing edges once, not once per candidate.
+  function regionMask(id, west, south, east, north) {
+    if (![west,south,east,north].every(Number.isFinite) ||
+        west<=-180 || east>=180 || south<=-90 || north>=90 ||
+        west>=east || south>=north || east-west>1 || north-south>1)
+      throw new RangeError('Invalid local ecosystem mask window');
+    const candidates=new Set();
+    for(let y=row(south);y<=row(north);y++) for(let x=col(west);x<=col(east);x++)
+      for(const p of bins[y*COLS+x])
+        if(p.east>=west && p.west<=east && p.north>=south && p.south<=north) candidates.add(p);
+    if(![...candidates].some(p=>p.meta.id===id)) return null;
+    let boundary=false;
+    const parts=[];
+    for(const p of candidates){
+      const edges=p.rings.map(ring=>{
+        const indices=[];
+        for(let i=1;i<ring.length;i++){
+          const [ax,ay]=ring[i-1],[bx,by]=ring[i];
+          if(Math.max(ax,bx)<west || Math.max(ay,by)<south || Math.min(ay,by)>north)continue;
+          indices.push(i);
+          if(Math.min(ax,bx)<=east)boundary=true;
+        }
+        return indices;
+      });
+      parts.push({p,edges});
+    }
+    const inWindow=(lat,lon)=>lat>=south&&lat<=north&&lon>=west&&lon<=east;
+    if(!boundary)return lookup((south+north)/2,(west+east)/2).region?.id===id?inWindow:null;
+    return (lat,lon)=>{
+      if(!inWindow(lat,lon))return false;
+      let found=false;
+      for(const {p,edges} of parts){
+        if(lon<p.west||lon>p.east||lat<p.south||lat>p.north)continue;
+        if(!polygonHit(p.rings,lon,lat,edges))continue;
+        if(p.meta.id!==id)return false;
+        found=true;
+      }
+      return found;
+    };
+  }
+  return Object.freeze({lookup,lookupLand,regionMask,regionById:id=>regions.get(id)??null,regionCount:regions.size});
 }
