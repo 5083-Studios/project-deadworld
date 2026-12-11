@@ -88,13 +88,13 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
   const recenterGesture = createRecenterGesture();
   let referenceSpaceType=null, xrSessionNumber=0, calibrationNumber=0;
   let calibrationStartedAt=null, firstAcceptedAt=null, settledLogged=false;
-  const releaseId=globalThis.location?.pathname.match(/\/releases\/([a-f0-9]{64})\/index\.html$/)?.[1] ?? null;
+  const buildId=globalThis.location?.pathname.match(/\/releases\/([a-f0-9]{64})\/index\.html$/)?.[1] ?? null;
   const performanceHistory=xrOptions.enabled?createPerformanceReport({
-    releaseId,requestedScale:xrOptions.scale??null,requestedFoveation:xrOptions.foveation??null,
+    buildId,requestedScale:xrOptions.scale??null,requestedFoveation:xrOptions.foveation??null,
     renderer:gl?'webgl1':'canvas2d',userAgent:navigator.userAgent,terrainPipeline:gl?'mesh':'canvas-preview'
   }):null;
   function recordPerformance(mode,metrics,details={}) {
-    const entry={mode,releaseId,debug:gate.isDebugEnabled(),...details,...metrics};
+    const entry={mode,buildId,debug:gate.isDebugEnabled(),...details,...metrics};
     performanceHistory.record(entry);
     const {intervalSamplesMs,cpuSamplesMs,gpuSamplesMs,...summary}=entry;
     console.info(mode==='xr'?'[Deadworld XR performance]':'[Deadworld desktop performance]',summary);
@@ -136,7 +136,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
     return performanceHistory.snapshot();
   }
   function xrDiagnostic(event,details={}) {
-    if(gate.isDebugEnabled()) console.info('[Deadworld XR]',{event,releaseId,
+    if(gate.isDebugEnabled()) console.info('[Deadworld XR]',{event,buildId,
       session:xrSessionNumber,calibration:calibrationNumber,referenceSpaceType,...details});
   }
   function resetReferenceCalibration(reason) {
