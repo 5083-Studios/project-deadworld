@@ -19275,6 +19275,1582 @@
         "https://iprdatabase.eu/db/recent/sites/m21-north-caspian-halophytic-desert-steppes-artemisia-pauciflora-artemisia-lerchiana-leymus-ramosus-agropyron-desertorum-stipa-sareptana-festuca-valesiaca-in-combination-with-artemisia-pauciflora-and-atriplex-cana-communities-east-of-the-volga-with-anabasis-salsa-communities-on-solontchak-solonetz-soils"
       ],
       "notes": "Caspian desert-steppe sparse grasses; representative graminoid morphology: Stipa sareptana, Festuca valesiaca, Leymus ramosus, Agropyron desertorum. Community analogue for Kazakh semi-desert; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability. Two visual stress phases share one configured amplitude; winter cold and summer drought are approximate."
+    },
+    {
+      "ecosystemId": 649,
+      "name": "Caspian Hyrcanian mixed forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.4,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 60,
+      "naturalColor": "#4d793e",
+      "dryColor": "#a79d70",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.24,
+      "summerDryness": 0.12,
+      "winterDryness": 0.69,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "12-15",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "05-01",
+            "end": "08-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://iprdatabase.eu/db/recent/sites/h3-hyrcanian-colline-to-montane-oak-forests-quercus-castaneifolia-partly-with-parrotia-persica-zelkova-carpinifolia-acer-velutinum-gleditsia-caspia"
+      ],
+      "notes": "Representative grass/graminoid morphology: Brachypodium sylvaticum, Poa masenderana, Festuca drymeja, Dactylis glomerata. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 652,
+      "name": "Central Anatolian steppe and woodlands",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.52,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.55,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 56,
+      "naturalColor": "#859849",
+      "dryColor": "#c4ac77",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "summerDryness": 0.19,
+      "winterDryness": 0.89,
+      "seasonCycles": [
+        {
+          "deathStart": "11-10",
+          "deathEnd": "12-20",
+          "growStart": "02-20",
+          "growEnd": "04-01"
+        },
+        {
+          "deathStart": "06-05",
+          "deathEnd": "07-10",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-15"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://doi.org/10.1007/s10531-016-1214-7"
+      ],
+      "notes": "Representative grass/graminoid morphology: Bromus tomentellus, Festuca spp., Stipa spp.. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Two visual stress cycles share one amplitude."
+    },
+    {
+      "ecosystemId": 662,
+      "name": "Eastern Anatolian deciduous forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.0032,
+      "curvature": 0.52,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.45,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 60,
+      "naturalColor": "#859849",
+      "dryColor": "#c4ac77",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "summerDryness": 0.19,
+      "winterDryness": 0.89,
+      "seasonCycles": [
+        {
+          "deathStart": "11-10",
+          "deathEnd": "12-20",
+          "growStart": "02-20",
+          "growEnd": "04-01"
+        },
+        {
+          "deathStart": "06-05",
+          "deathEnd": "07-10",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-15"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://doi.org/10.1007/s10531-016-1214-7",
+        "https://www.cambridge.org/core/journals/edinburgh-journal-of-botany/article/floras-of-the-middle-east-a-quantitative-analysis-and-biogeography-of-the-flora-of-iraq/54D591ACEF330A17870003E16E147421"
+      ],
+      "notes": "Representative grass/graminoid morphology: Festuca spp., Bromus spp., Poa bulbosa. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Two visual stress cycles share one amplitude."
+    },
+    {
+      "ecosystemId": 688,
+      "name": "Zagros Mountains forest steppe",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 56,
+      "naturalColor": "#87944d",
+      "dryColor": "#bfa476",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "summerDryness": 0.19,
+      "winterDryness": 0.89,
+      "seasonCycles": [
+        {
+          "deathStart": "11-10",
+          "deathEnd": "12-20",
+          "growStart": "02-20",
+          "growEnd": "04-01"
+        },
+        {
+          "deathStart": "06-05",
+          "deathEnd": "07-10",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-15"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://doi.org/10.1007/s10531-016-1214-7",
+        "https://www.cambridge.org/core/journals/edinburgh-journal-of-botany/article/floras-of-the-middle-east-a-quantitative-analysis-and-biogeography-of-the-flora-of-iraq/54D591ACEF330A17870003E16E147421"
+      ],
+      "notes": "Representative grass/graminoid morphology: Bromus tomentellus, Stipa spp., Festuca spp., Poa bulbosa. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Two visual stress cycles share one amplitude."
+    },
+    {
+      "ecosystemId": 695,
+      "name": "Elburz Range forest steppe",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.0024,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.55,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 60,
+      "naturalColor": "#87944d",
+      "dryColor": "#bfa476",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "summerDryness": 0.19,
+      "winterDryness": 0.89,
+      "seasonCycles": [
+        {
+          "deathStart": "11-10",
+          "deathEnd": "12-20",
+          "growStart": "02-20",
+          "growEnd": "04-01"
+        },
+        {
+          "deathStart": "06-05",
+          "deathEnd": "07-10",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-15"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7165600/",
+        "https://doi.org/10.1007/s10531-016-1214-7"
+      ],
+      "notes": "Representative grass/graminoid morphology: Stipa barbata, Festuca ovina, Bromus tectorum. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Two visual stress cycles share one amplitude."
+    },
+    {
+      "ecosystemId": 703,
+      "name": "Northern Anatolian conifer and deciduous forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 64,
+      "naturalColor": "#4d793e",
+      "dryColor": "#a79d70",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.24,
+      "summerDryness": 0.12,
+      "winterDryness": 0.69,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "12-15",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "05-01",
+            "end": "08-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://iprdatabase.eu/db/recent/sites/h3-hyrcanian-colline-to-montane-oak-forests-quercus-castaneifolia-partly-with-parrotia-persica-zelkova-carpinifolia-acer-velutinum-gleditsia-caspia",
+        "https://doi.org/10.1007/s10531-016-1214-7"
+      ],
+      "notes": "Representative grass/graminoid morphology: Brachypodium sylvaticum, Festuca spp., Poa spp. (regional woodland analogue). Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 725,
+      "name": "Central Anatolian steppe",
+      "heightMeters": 0.26,
+      "bladeWidthMeters": 0.0022,
+      "curvature": 0.52,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.65,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 64,
+      "naturalColor": "#859849",
+      "dryColor": "#c4ac77",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "summerDryness": 0.19,
+      "winterDryness": 0.89,
+      "seasonCycles": [
+        {
+          "deathStart": "11-10",
+          "deathEnd": "12-20",
+          "growStart": "02-20",
+          "growEnd": "04-01"
+        },
+        {
+          "deathStart": "06-05",
+          "deathEnd": "07-10",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-15"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://doi.org/10.1007/s10531-016-1214-7"
+      ],
+      "notes": "Representative grass/graminoid morphology: Stipa spp., Festuca valesiaca, Bromus tomentellus. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Two visual stress cycles share one amplitude."
+    },
+    {
+      "ecosystemId": 727,
+      "name": "Eastern Anatolian montane steppe",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.52,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 72,
+      "naturalColor": "#859849",
+      "dryColor": "#c4ac77",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.16,
+      "summerDryness": 0.15,
+      "winterDryness": 0.79,
+      "seasonCycles": [
+        {
+          "deathStart": "10-10",
+          "deathEnd": "11-25",
+          "growStart": "03-20",
+          "growEnd": "05-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "06-01",
+            "end": "09-01"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://doi.org/10.1007/s10531-016-1214-7",
+        "https://www.cambridge.org/core/journals/edinburgh-journal-of-botany/article/floras-of-the-middle-east-a-quantitative-analysis-and-biogeography-of-the-flora-of-iraq/54D591ACEF330A17870003E16E147421"
+      ],
+      "notes": "Representative grass/graminoid morphology: Festuca spp., Stipa spp., Poa bulbosa. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 739,
+      "name": "Syrian xeric grasslands and shrublands",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0018,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.18,
+      "bladesPerClump": 40,
+      "naturalColor": "#87944d",
+      "dryColor": "#bfa476",
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "summerDryness": 0.16,
+      "winterDryness": 0.95,
+      "seasonCycles": [
+        {
+          "deathStart": "04-20",
+          "deathEnd": "05-25",
+          "growStart": "10-15",
+          "growEnd": "11-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "02-01",
+            "end": "05-10"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.cambridge.org/core/journals/edinburgh-journal-of-botany/article/floras-of-the-middle-east-a-quantitative-analysis-and-biogeography-of-the-flora-of-iraq/54D591ACEF330A17870003E16E147421",
+        "https://doi.org/10.1007/s10531-016-1214-7"
+      ],
+      "notes": "Representative grass/graminoid morphology: Poa bulbosa, Bromus tectorum, Stipa capensis (annual-rich dry-steppe analogue). Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 756,
+      "name": "Kopet Dag woodlands and forest steppe",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.5,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 56,
+      "naturalColor": "#87944d",
+      "dryColor": "#bfa476",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "summerDryness": 0.19,
+      "winterDryness": 0.89,
+      "seasonCycles": [
+        {
+          "deathStart": "11-10",
+          "deathEnd": "12-20",
+          "growStart": "02-20",
+          "growEnd": "04-01"
+        },
+        {
+          "deathStart": "06-05",
+          "deathEnd": "07-10",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-15"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.academia.edu/116960369/A_review_of_plant_diversity_vegetation_and_phytogeography_of_the_Khorassan_Kopet_Dagh_floristic_province_in_the_Irano_Turanian_region_northeastern_Iran_southern_Turkmenistan_",
+        "https://doi.org/10.1007/s10531-016-1214-7"
+      ],
+      "notes": "Representative grass/graminoid morphology: Festuca valesiaca, Stipa spp., Elymus hispidus. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Two visual stress cycles share one amplitude."
+    },
+    {
+      "ecosystemId": 757,
+      "name": "Kuh Rud and Eastern Iran montane woodlands",
+      "heightMeters": 0.23,
+      "bladeWidthMeters": 0.0018,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.25,
+      "clumpWidthMeters": 0.18,
+      "bladesPerClump": 40,
+      "naturalColor": "#87944d",
+      "dryColor": "#bfa476",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "summerDryness": 0.19,
+      "winterDryness": 0.89,
+      "seasonCycles": [
+        {
+          "deathStart": "11-10",
+          "deathEnd": "12-20",
+          "growStart": "02-20",
+          "growEnd": "04-01"
+        },
+        {
+          "deathStart": "06-05",
+          "deathEnd": "07-10",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-15"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://doi.org/10.1007/s10531-016-1214-7",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694577/"
+      ],
+      "notes": "Representative grass/graminoid morphology: Stipa spp., Festuca spp., Bromus spp. (xeric woodland analogue). Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Two visual stress cycles share one amplitude."
+    },
+    {
+      "ecosystemId": 786,
+      "name": "Anatolian conifer and deciduous mixed forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.45,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 60,
+      "naturalColor": "#4d793e",
+      "dryColor": "#a79d70",
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "summerDryness": 0.15,
+      "winterDryness": 0.94,
+      "seasonCycles": [
+        {
+          "deathStart": "05-20",
+          "deathEnd": "07-01",
+          "growStart": "09-25",
+          "growEnd": "11-10"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "03-01",
+            "end": "06-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://doi.org/10.1007/s10531-016-1214-7",
+        "https://iprdatabase.eu/db/recent/sites/h3-hyrcanian-colline-to-montane-oak-forests-quercus-castaneifolia-partly-with-parrotia-persica-zelkova-carpinifolia-acer-velutinum-gleditsia-caspia"
+      ],
+      "notes": "Representative grass/graminoid morphology: Brachypodium spp., Bromus spp., Festuca spp.. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 804,
+      "name": "Southern Anatolian montane conifer and deciduous forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.52,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 56,
+      "naturalColor": "#859849",
+      "dryColor": "#c4ac77",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "summerDryness": 0.19,
+      "winterDryness": 0.89,
+      "seasonCycles": [
+        {
+          "deathStart": "11-10",
+          "deathEnd": "12-20",
+          "growStart": "02-20",
+          "growEnd": "04-01"
+        },
+        {
+          "deathStart": "06-05",
+          "deathEnd": "07-10",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-15"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://doi.org/10.1007/s10531-016-1214-7"
+      ],
+      "notes": "Representative grass/graminoid morphology: Bromus spp., Festuca spp., Stipa spp. (montane woodland analogue). Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Two visual stress cycles share one amplitude."
+    },
+    {
+      "ecosystemId": 812,
+      "name": "Azerbaijan shrub desert and steppe",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.35,
+      "clumpWidthMeters": 0.2,
+      "bladesPerClump": 48,
+      "naturalColor": "#87944d",
+      "dryColor": "#bfa476",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "summerDryness": 0.19,
+      "winterDryness": 0.89,
+      "seasonCycles": [
+        {
+          "deathStart": "11-10",
+          "deathEnd": "12-20",
+          "growStart": "02-20",
+          "growEnd": "04-01"
+        },
+        {
+          "deathStart": "06-05",
+          "deathEnd": "07-10",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-15"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://doi.org/10.1007/s10531-016-1214-7",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694577/"
+      ],
+      "notes": "Representative grass/graminoid morphology: Stipa spp., Poa bulbosa, Festuca spp. (Caspian dry-steppe analogue). Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Two visual stress cycles share one amplitude."
+    },
+    {
+      "ecosystemId": 829,
+      "name": "Kopet Dag semi-desert",
+      "heightMeters": 0.2,
+      "bladeWidthMeters": 0.0016,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.15,
+      "clumpWidthMeters": 0.16,
+      "bladesPerClump": 32,
+      "naturalColor": "#87944d",
+      "dryColor": "#bfa476",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "summerDryness": 0.19,
+      "winterDryness": 0.89,
+      "seasonCycles": [
+        {
+          "deathStart": "11-10",
+          "deathEnd": "12-20",
+          "growStart": "02-20",
+          "growEnd": "04-01"
+        },
+        {
+          "deathStart": "06-05",
+          "deathEnd": "07-10",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "06-15"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.academia.edu/116960369/A_review_of_plant_diversity_vegetation_and_phytogeography_of_the_Khorassan_Kopet_Dagh_floristic_province_in_the_Irano_Turanian_region_northeastern_Iran_southern_Turkmenistan_",
+        "https://doi.org/10.1007/s10531-016-1214-7"
+      ],
+      "notes": "Representative grass/graminoid morphology: Stipa spp., Bromus spp., Festuca valesiaca (sparse foothill analogue). Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Two visual stress cycles share one amplitude."
+    },
+    {
+      "ecosystemId": 56,
+      "name": "South Arabian fog woodlands, shrublands, and dune",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.75,
+      "clumpWidthMeters": 0.38,
+      "bladesPerClump": 68,
+      "naturalColor": "#608b39",
+      "dryColor": "#bd9a59",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.28,
+      "summerDryness": 0.13,
+      "winterDryness": 0.9,
+      "seasonCycles": [
+        {
+          "deathStart": "10-05",
+          "deathEnd": "11-15",
+          "growStart": "06-01",
+          "growEnd": "07-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-10"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00037587/Patzelt-Flora_Vegetation_Oman.pdf",
+        "https://www.fao.org/fileadmin/templates/agphome/documents/PGR/SoW1/east/OMAN.pdf"
+      ],
+      "notes": "Representative grass/graminoid morphology: Themeda quadrivalvis, Setaria pumila, Cenchrus spp.. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 59,
+      "name": "Southwest Arabian montane woodlands and grasslands",
+      "heightMeters": 0.55,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 72,
+      "naturalColor": "#608b39",
+      "dryColor": "#bd9a59",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.28,
+      "summerDryness": 0.15,
+      "winterDryness": 0.86,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "03-10",
+          "growEnd": "04-15"
+        },
+        {
+          "deathStart": "05-25",
+          "deathEnd": "06-10",
+          "growStart": "07-01",
+          "growEnd": "08-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "05-25"
+          },
+          {
+            "start": "08-01",
+            "end": "10-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://journals.uair.arizona.edu/index.php/rangelands/article/viewFile/11024/10297",
+        "https://link.springer.com/article/10.1007/s40808-023-01811-5",
+        "https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00037587/Patzelt-Flora_Vegetation_Oman.pdf"
+      ],
+      "notes": "Representative grass/graminoid morphology: Themeda triandra, Heteropogon contortus, Andropogon spp.. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Two visual stress cycles share one amplitude."
+    },
+    {
+      "ecosystemId": 107,
+      "name": "Southwest Arabian coastal xeric shrublands",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.1,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 32,
+      "naturalColor": "#8b995d",
+      "dryColor": "#ccb68a",
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "summerDryness": 0.48,
+      "winterDryness": 0.98,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-01",
+          "growStart": "12-01",
+          "growEnd": "02-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "02-15",
+            "end": "04-20"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00037587/Patzelt-Flora_Vegetation_Oman.pdf",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:413428-1/general-information"
+      ],
+      "notes": "Representative grass/graminoid morphology: Eremopogon spp., Cenchrus spp., Panicum turgidum. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Irregular rain is represented by a cool-season proxy; dry perennial tussocks persist."
+    },
+    {
+      "ecosystemId": 108,
+      "name": "Southwest Arabian Escarpment shrublands and woodlands",
+      "heightMeters": 0.48,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 17,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 56,
+      "naturalColor": "#608b39",
+      "dryColor": "#bd9a59",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.28,
+      "summerDryness": 0.15,
+      "winterDryness": 0.86,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "03-10",
+          "growEnd": "04-15"
+        },
+        {
+          "deathStart": "05-25",
+          "deathEnd": "06-10",
+          "growStart": "07-01",
+          "growEnd": "08-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "05-25"
+          },
+          {
+            "start": "08-01",
+            "end": "10-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://journals.uair.arizona.edu/index.php/rangelands/article/viewFile/11024/10297",
+        "https://link.springer.com/article/10.1007/s40808-023-01811-5"
+      ],
+      "notes": "Representative grass/graminoid morphology: Themeda triandra, Heteropogon contortus, Cenchrus spp.. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Two visual stress cycles share one amplitude."
+    },
+    {
+      "ecosystemId": 109,
+      "name": "Southwest Arabian highland xeric scrub",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.0024,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.35,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 48,
+      "naturalColor": "#87944d",
+      "dryColor": "#bfa476",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.28,
+      "summerDryness": 0.15,
+      "winterDryness": 0.86,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "03-10",
+          "growEnd": "04-15"
+        },
+        {
+          "deathStart": "05-25",
+          "deathEnd": "06-10",
+          "growStart": "07-01",
+          "growEnd": "08-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "04-15",
+            "end": "05-25"
+          },
+          {
+            "start": "08-01",
+            "end": "10-01"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://journals.uair.arizona.edu/index.php/rangelands/article/viewFile/11024/10297",
+        "https://link.springer.com/article/10.1007/s40808-023-01811-5",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694577/"
+      ],
+      "notes": "Representative grass/graminoid morphology: Heteropogon contortus, Themeda spp., Aristida spp. (highland dry analogue). Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Two visual stress cycles share one amplitude."
+    },
+    {
+      "ecosystemId": 722,
+      "name": "Al-Hajar foothill xeric woodlands and shrublands",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 36,
+      "naturalColor": "#8b995d",
+      "dryColor": "#ccb68a",
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "summerDryness": 0.27,
+      "winterDryness": 0.94,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-01",
+          "growStart": "11-20",
+          "growEnd": "02-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "02-01",
+            "end": "04-20"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00037587/Patzelt-Flora_Vegetation_Oman.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694577/"
+      ],
+      "notes": "Representative grass/graminoid morphology: Cymbopogon spp., Aristida spp., Cenchrus spp.. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 723,
+      "name": "Al-Hajar montane woodlands and shrublands",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 48,
+      "naturalColor": "#87944d",
+      "dryColor": "#bfa476",
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "summerDryness": 0.27,
+      "winterDryness": 0.94,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-01",
+          "growStart": "11-20",
+          "growEnd": "02-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "02-01",
+            "end": "04-20"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00037587/Patzelt-Flora_Vegetation_Oman.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694577/"
+      ],
+      "notes": "Representative grass/graminoid morphology: Cymbopogon spp., Aristida spp., Cenchrus spp.. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 809,
+      "name": "Arabian desert",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.0018,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 1.5,
+      "groundCoverage": 0.025,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 22,
+      "naturalColor": "#8b995d",
+      "dryColor": "#ccb68a",
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "summerDryness": 0.48,
+      "winterDryness": 0.98,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-01",
+          "growStart": "12-01",
+          "growEnd": "02-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "02-15",
+            "end": "04-20"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://scialert.net/fulltext/?doi=ijb.2008.196.204",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694577/",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:413428-1/general-information"
+      ],
+      "notes": "Representative grass/graminoid morphology: Stipagrostis plumosa, Lasiurus scindicus, Panicum turgidum. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Irregular rain is represented by a cool-season proxy; dry perennial tussocks persist."
+    },
+    {
+      "ecosystemId": 810,
+      "name": "Arabian sand desert",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 0.25,
+      "groundCoverage": 0.005,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 24,
+      "naturalColor": "#8b995d",
+      "dryColor": "#ccb68a",
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "summerDryness": 0.48,
+      "winterDryness": 0.98,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-01",
+          "growStart": "12-01",
+          "growEnd": "02-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "02-15",
+            "end": "04-20"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694577/",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:413428-1/general-information",
+        "https://scialert.net/fulltext/?doi=ijb.2008.196.204"
+      ],
+      "notes": "Representative grass/graminoid morphology: Stipagrostis spp., Panicum turgidum, Lasiurus scindicus. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Irregular rain is represented by a cool-season proxy; dry perennial tussocks persist."
+    },
+    {
+      "ecosystemId": 811,
+      "name": "Arabian-Persian Gulf coastal plain desert",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.38,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 40,
+      "naturalColor": "#82966c",
+      "dryColor": "#b6a78c",
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "summerDryness": 0.24,
+      "winterDryness": 0.85,
+      "seasonCycles": [
+        {
+          "deathStart": "05-01",
+          "deathEnd": "06-20",
+          "growStart": "10-01",
+          "growEnd": "11-20"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "02-01",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://scialert.net/fulltext/?doi=ijb.2008.196.204",
+        "https://pure.ku.edu.kw/en/publications/vegetation-analysis-of-failaka-island-kuwait/",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:413428-1/general-information"
+      ],
+      "notes": "Representative grass/graminoid morphology: Aeluropus lagopoides, Panicum turgidum, Stipa capensis. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 821,
+      "name": "East Arabian fog shrublands and sand desert",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.0022,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.1,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 36,
+      "naturalColor": "#8b995d",
+      "dryColor": "#ccb68a",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.28,
+      "summerDryness": 0.13,
+      "winterDryness": 0.9,
+      "seasonCycles": [
+        {
+          "deathStart": "10-05",
+          "deathEnd": "11-15",
+          "growStart": "06-01",
+          "growEnd": "07-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "07-15",
+            "end": "10-10"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://leopard.tu-braunschweig.de/servlets/MCRFileNodeServlet/dbbs_derivate_00037587/Patzelt-Flora_Vegetation_Oman.pdf",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:413428-1/general-information"
+      ],
+      "notes": "Representative grass/graminoid morphology: Panicum turgidum, Stipagrostis spp., Cenchrus spp. (fog-coast analogue). Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 831,
+      "name": "North Arabian desert",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 2,
+      "groundCoverage": 0.04,
+      "clumpWidthMeters": 0.16,
+      "bladesPerClump": 24,
+      "naturalColor": "#8b995d",
+      "dryColor": "#ccb68a",
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "summerDryness": 0.48,
+      "winterDryness": 0.98,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-01",
+          "growStart": "12-01",
+          "growEnd": "02-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "02-15",
+            "end": "04-20"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://scialert.net/fulltext/?doi=ijb.2008.196.204",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694577/"
+      ],
+      "notes": "Representative grass/graminoid morphology: Stipa capensis, Stipagrostis spp., Panicum turgidum. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Irregular rain is represented by a cool-season proxy; dry perennial tussocks persist."
+    },
+    {
+      "ecosystemId": 832,
+      "name": "North Arabian highland shrublands",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.2,
+      "bladesPerClump": 40,
+      "naturalColor": "#87944d",
+      "dryColor": "#bfa476",
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "summerDryness": 0.27,
+      "winterDryness": 0.94,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-01",
+          "growStart": "11-20",
+          "growEnd": "02-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "02-01",
+            "end": "04-20"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694577/",
+        "https://doi.org/10.1007/s10531-016-1214-7"
+      ],
+      "notes": "Representative grass/graminoid morphology: Stipa spp., Aristida spp., Cymbopogon spp. (arid highland analogue). Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 840,
+      "name": "South Arabian plains and plateau desert",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.0018,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 1.5,
+      "groundCoverage": 0.03,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 24,
+      "naturalColor": "#8b995d",
+      "dryColor": "#ccb68a",
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "summerDryness": 0.48,
+      "winterDryness": 0.98,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-01",
+          "growStart": "12-01",
+          "growEnd": "02-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "02-15",
+            "end": "04-20"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694577/",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:413428-1/general-information"
+      ],
+      "notes": "Representative grass/graminoid morphology: Panicum turgidum, Lasiurus scindicus, Stipagrostis spp.. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Irregular rain is represented by a cool-season proxy; dry perennial tussocks persist."
+    },
+    {
+      "ecosystemId": 747,
+      "name": "Tigris-Euphrates alluvial salt marsh",
+      "heightMeters": 0.95,
+      "bladeWidthMeters": 0.009,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.85,
+      "clumpWidthMeters": 0.48,
+      "bladesPerClump": 72,
+      "naturalColor": "#487d38",
+      "dryColor": "#c0a46c",
+      "behavior": "flatten",
+      "winterHeightFactor": 0.38,
+      "summerDryness": 0.12,
+      "winterDryness": 0.81,
+      "seasonCycles": [
+        {
+          "deathStart": "11-10",
+          "deathEnd": "12-25",
+          "growStart": "02-15",
+          "growEnd": "04-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.22,
+        "periods": [
+          {
+            "start": "06-15",
+            "end": "10-15"
+          }
+        ],
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.feow.org/ecoregions/details/441",
+        "https://medomed.org/featured_item/the-marshlands-of-mesopotamia-cultural-landscape-irak/",
+        "https://scialert.net/fulltext/?doi=ijb.2008.196.204"
+      ],
+      "notes": "Representative grass/graminoid morphology: Phragmites australis, Aeluropus spp., Cyperus spp. (eligible terrestrial margin analogue). Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Only eligible land margins; no aquatic reed placement or flood model."
+    },
+    {
+      "ecosystemId": 820,
+      "name": "Central Persian desert basins",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0016,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 0.8,
+      "groundCoverage": 0.015,
+      "clumpWidthMeters": 0.17,
+      "bladesPerClump": 20,
+      "naturalColor": "#8b995d",
+      "dryColor": "#ccb68a",
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "summerDryness": 0.48,
+      "winterDryness": 0.98,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-01",
+          "growStart": "12-01",
+          "growEnd": "02-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "02-15",
+            "end": "04-20"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694577/"
+      ],
+      "notes": "Representative grass/graminoid morphology: Stipagrostis spp., Aristida spp., Centropodia spp.. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Irregular rain is represented by a cool-season proxy; dry perennial tussocks persist."
+    },
+    {
+      "ecosystemId": 830,
+      "name": "Mesopotamian shrub desert",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0018,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 32,
+      "naturalColor": "#87944d",
+      "dryColor": "#bfa476",
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "summerDryness": 0.16,
+      "winterDryness": 0.95,
+      "seasonCycles": [
+        {
+          "deathStart": "04-20",
+          "deathEnd": "05-25",
+          "growStart": "10-15",
+          "growEnd": "11-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "02-01",
+            "end": "05-10"
+          }
+        ],
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.cambridge.org/core/journals/edinburgh-journal-of-botany/article/floras-of-the-middle-east-a-quantitative-analysis-and-biogeography-of-the-flora-of-iraq/54D591ACEF330A17870003E16E147421",
+        "https://doi.org/10.1007/s10531-016-1214-7"
+      ],
+      "notes": "Representative grass/graminoid morphology: Poa bulbosa, Stipa capensis, Bromus spp. (dry steppe annual-rich analogue). Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 841,
+      "name": "South Iran Nubo-Sindian desert and semi-desert",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.0022,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 3,
+      "groundCoverage": 0.06,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 32,
+      "naturalColor": "#8b995d",
+      "dryColor": "#ccb68a",
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "summerDryness": 0.48,
+      "winterDryness": 0.98,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-01",
+          "growStart": "12-01",
+          "growEnd": "02-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "periods": [
+          {
+            "start": "02-15",
+            "end": "04-20"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7694577/",
+        "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:413428-1/general-information"
+      ],
+      "notes": "Representative grass/graminoid morphology: Lasiurus scindicus, Cymbopogon jwarancusa, Stipagrostis multinerva. Community analogue, not a plot-specific inventory. Density, coverage, dimensions, colors and calendar are Montreal-calibrated artistic estimates; coverage is eligible-cell probability, not surveyed land cover. Irregular rain is represented by a cool-season proxy; dry perennial tussocks persist."
     }
   ]
 }
