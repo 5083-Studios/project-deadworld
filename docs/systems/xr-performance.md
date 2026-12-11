@@ -13,7 +13,7 @@ Append to the normal generated release launcher URL (or raw development index):
 
 On Windows, `init_server.bat` and `init_server_debug.bat` offer these four presets as options 1–4 in the order shown above. The debug wrapper adds `debug=1`. Direct Python server invocation accepts `--xr-preset 1` through `--xr-preset 4`; omitting it preserves the original URL behavior. Run `python tests/serve-release.test.py` to check the preset URL mapping.
 
-Scale accepts 0.5–1, foveation 0–1. Missing, malformed or duplicate values preserve defaults; no forced refresh change. The launcher forwards only these options and the existing debug flag, preserving its verified release pin. Settings are page-local, not persisted. xrPerf=1 explicitly opts into diagnostics and local report export without requiring the debug HUD; optional &debug=1 remains the existing sandbox default.
+Scale accepts 0.5–1, foveation 0–1. Missing, malformed or duplicate values preserve defaults; no forced refresh change. The launcher forwards only these options and the existing debug flag, preserving its verified release pin. Settings are page-local, not persisted. In a verified ADR-009 game, the document base identifies the exact immutable release; the public location does not. Use document.baseURI for diagnostic imports. xrPerf=1 explicitly opts into diagnostics and local report export without requiring the debug HUD; optional &debug=1 remains the existing sandbox default.
 
 Enter immersive VR, allow terrain to load, and compare the same location, direction/head motion, time of day, browser, headset and debug setting for at least 30 seconds per configuration. Repeat walking and teleporting. Inspect remote browser console for [Deadworld XR performance]: session-start framebuffer dimensions, reported refresh, foveation support/value, callback FPS, interval/CPU/GPU mean/p95/max, and long intervals. Repeat on the actual headset when the owner can test; distinguish native Quest Browser from PC VR/Virtual Desktop. Scale/foveation are requests; actual browser behavior may differ.
 
@@ -32,13 +32,13 @@ After pulling main, rebuild with the existing batch file. All four presets enabl
 If the automatic download is blocked (browser policy varies), remain on the activated game page rather than refreshing. On PC open Developer Tools (F12), Console, and execute:
 
 ```js
-(await import(new URL('src/main.js', location.href).href)).runtime.exportPerformance()
+(await import(new URL('src/main.js', document.baseURI).href)).runtime.exportPerformance()
 ```
 
 Use the same command after a desktop-only test. If downloads are blocked, inspect or copy the JSON from the console instead:
 
 ```js
-JSON.stringify((await import(new URL('src/main.js', location.href).href)).runtime.performanceSnapshot())
+JSON.stringify((await import(new URL('src/main.js', document.baseURI).href)).runtime.performanceSnapshot())
 ```
 
 These are owner/developer diagnostics of the existing runtime module, not a domain instrumentation API. They only exist on an opted-in, successfully initialized game page, and flush any partial window before exporting. A return of true indicates the download was requested, not that the browser saved it. Browser/standalone Quest download behavior is not yet verified; a visible export control belongs to UI and requires coordination. Closing or reloading the page loses the in-memory report. Export before refreshing, and do not assume that PC browser downloads are on the physical headset.
@@ -73,7 +73,7 @@ Frame contract: geometryFrame shares lat/lon degrees, date, east/north metres at
 Performance reports are retained for future gameplay profiling: opt in with xrPerf=1, or use the existing four batch presets. WebGL metadata terrainPipeline identifies the normal geometry pipeline; terrain-mode events record actual mode/reason and monotonic timeMs at transition, including desktop/XR changes. Windows include raw cpuSamplesMs, gpuSamplesMs and intervalSamplesMs (up to 240 each); empty GPU samples mean unavailable, not zero. Use raw samples for pooled percentiles, exclude transitions, do not interpret requested pipeline as proof of mesh readiness. Console summaries omit raw arrays. Exit VR for automatic download, or on the activated game page use F12 Console:
 
 ```js
-(await import(new URL('src/main.js', location.href).href)).runtime.exportPerformance()
+(await import(new URL('src/main.js', document.baseURI).href)).runtime.exportPerformance()
 ```
 
-If blocked, copy JSON.stringify((await import(new URL('src/main.js', location.href).href)).runtime.performanceSnapshot()) before refreshing. Production play does not need xrPerf. Historical A/B evidence remains in #15 and Git history. Existing quality and performance tests remain useful regressions; native browser/Canvas, post-default headset test, depth/proxy, horizon and standalone hardware budgets still need evidence. Owner's corrected VR report is qualitative; no fresh measured speedup claimed.
+If blocked, copy JSON.stringify((await import(new URL('src/main.js', document.baseURI).href)).runtime.performanceSnapshot()) before refreshing. Production play does not need xrPerf. Historical A/B evidence remains in #15 and Git history. Existing quality and performance tests remain useful regressions; native browser/Canvas, post-default headset test, depth/proxy, horizon and standalone hardware budgets still need evidence. Owner's corrected VR report is qualitative; no fresh measured speedup claimed.
