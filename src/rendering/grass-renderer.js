@@ -34,8 +34,8 @@ function random01(x){
   x=Math.imul(x^(x>>>16),0x7feb352d);x=Math.imul(x^(x>>>15),0x846ca68b);
   return unit(x^(x>>>16));
 }
-// Density is independent of range, detail and quality. Quality alone changes
-// at the owner-specified radial boundaries. Clamp detail only to draw range.
+// Quality alone changes at the specified radial boundaries. Density is uniform
+// unless the player explicitly opts into distance thinning.
 export function grassLod(settings,d){
   const near=Math.min(settings.detailMeters,settings.distanceMeters);
   if(settings.quality==='high'){
@@ -45,8 +45,15 @@ export function grassLod(settings,d){
   if(settings.quality==='medium')return d<=near?'medium':'low';
   return settings.quality;
 }
+// Fraction of base density retained; linear ramp beyond the detail radius.
+// A zero-width outer band (detail >= range) never thins.
+export function grassDensityRetention(settings,d){
+  const near=Math.min(settings.detailMeters,settings.distanceMeters),span=settings.distanceMeters-near;
+  if(span<=0||d<=near)return 1;
+  return 1-settings.thinningPercent/100*Math.min(1,(d-near)/span);
+}
 // Streaming iteration avoids an object array of every clump during GPU builds.
-// Stable seeded prefix in each 2m cell; no total clump cap, no distance thinning.
+// Stable seeded prefix in each 2m cell; no total clump cap; optional stable distance thinning.
 // Live pilot's existing <=32 clumps/m² support is independent of all settings.
 // 105x105 cells at maximum range; <=128 attempts/cell for supported profiles.
 function* iterateGrassCandidates(p,season,lat,lon,settings){
@@ -71,6 +78,7 @@ function* iterateGrassCandidates(p,season,lat,lon,settings){
         if(d>radius||Math.hypot(x,y)>site.radius)continue;
         const coverage=random01(hash(Math.floor(x*2),Math.floor(y*2))^0x1234abcd);
         if(coverage>=p.groundCoverage||random01(h^0x396ab245)>=season.presence)continue;
+        if(settings.thinningPercent&&random01(h^0x7f4a7c15)>=grassDensityRetention(settings,d))continue;
         const quality=grassLod(settings,d);
         yield {e:x,n:y,variant:Math.floor(random01(h^0x5c9a121)*4),
           angle:random01(h^0x6b8429ad)*Math.PI,d,quality,cards:grassQuality[quality].crossed?2:1};
