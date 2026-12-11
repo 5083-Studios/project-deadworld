@@ -59,15 +59,14 @@ export function releasePresentation(snapshot={}) {
     snapshot.latestConfirmed===true&&snapshot.onlineVerified===true?versions.current:'';
   if(historical&&snapshot.versionStatus==='new-version')version='';
   if(offline)version='';
-  return {status,percent,active,historical,latestUrl:snapshot.latestUrl||'',
-    requested:historical&&typeof snapshot.requestedReleaseId==='string'?snapshot.requestedReleaseId:'',
+  return {status,percent,active,historical,latestUrl:historical&&(offline||snapshot.onlineVerified===false)?'':snapshot.latestUrl||'',
     offlineLabel:historical?'Launch selected release offline':'Launch verified local version offline',
     continueLabel:offlineReady?'CONTINUE OFFLINE':'CONTINUE',
     verified:known?bytes(Math.min(bytesDone,bytesTotal))+' / '+bytes(bytesTotal)+' verified':'',
     speed:transfer?bytes(downloadBytesPerSecond)+'/s':'—',
     eta:phase==='downloading'?duration(eta===null?NaN:eta):'—',
     version,
-    release:typeof snapshot.releaseId==='string'?snapshot.releaseId:'',
+    release:typeof snapshot.releaseId==='string'&&snapshot.releaseId?snapshot.releaseId:historical&&typeof snapshot.requestedReleaseId==='string'?snapshot.requestedReleaseId:'',
     detail:[snapshot.recovery?'Recovery version: successful activation is unconfirmed.':'',typeof snapshot.message==='string'?snapshot.message:''].filter(Boolean).join(' '),
     error:snapshot.reason?(reasons[snapshot.reason]||'An unexpected loading error occurred.'):'',
     retry:phase==='error'||phase==='offline-available',offline:phase==='offline-available',canContinue:phase==='awaiting-continue'};
@@ -92,30 +91,21 @@ export function initializeReleaseLoading({root,createLauncher}) {
   const error=make('p','release-loading-error');error.setAttribute('role','alert');
   const historical=make('p','release-loading-historical','HISTORICAL VERSION');
   const latest=make('a','release-loading-latest','Go to latest version');
-  const management=make('section','release-loading-management');
-  const manage=make('button','','Manage retained historical versions');manage.type='button';
-  const list=make('div','release-loading-list');
-  const removalStatus=make('p','release-loading-detail');removalStatus.setAttribute('role','status');
-  management.append(manage,list,removalStatus);
-  const requested=make('p','release-loading-id');
   const actions=make('div','release-loading-actions');
   const retry=make('button','','Retry'),offline=make('button','','Launch verified local version'),cancel=make('button','','Cancel');
   const proceed=make('button','release-loading-continue','CONTINUE');
   for(const button of [retry,offline,cancel,proceed])button.type='button';
   actions.append(retry,offline,cancel,proceed);
-  panel.append(heading,historical,latest,status,bar,count,speed,eta,version,release,detail,error,requested,actions,management);
+  panel.append(heading,historical,latest,status,bar,count,speed,eta,version,release,detail,error,actions);
   root.replaceChildren(panel);
-  let disposed=false,continuing=false,managing=false,commandBusy=false,lastSnapshot={phase:'checking'};
+  let disposed=false,continuing=false,commandBusy=false,lastSnapshot={phase:'checking'};
   function render(snapshot) {
     if(disposed)return;
     lastSnapshot=snapshot;
     const view=releasePresentation(snapshot);
     historical.hidden=!view.historical;
-    latest.hidden=!view.latestUrl||(!view.historical&&snapshot.phase!=='error')||managing||commandBusy||continuing;
+    latest.hidden=!view.latestUrl||(!view.historical&&snapshot.phase!=='error')||commandBusy||continuing;
     if(view.latestUrl)latest.href=view.latestUrl;
-    management.hidden=view.active||snapshot.phase==='ready';
-    manage.disabled=managing||commandBusy||continuing;
-    for(const button of list.querySelectorAll('button'))button.disabled=managing||commandBusy||continuing||view.active;
     status.textContent=view.status;
     if(view.percent===null)bar.removeAttribute('value');else bar.value=view.percent;
     bar.hidden=!view.active&&!['ready','awaiting-continue'].includes(snapshot.phase);
@@ -126,71 +116,33 @@ export function initializeReleaseLoading({root,createLauncher}) {
     speed.hidden=eta.hidden=snapshot.phase!=='downloading';
     version.textContent=view.version;release.textContent=view.release?'Release: '+view.release:'';
     detail.textContent=view.detail;error.textContent=view.error;
-    requested.textContent=view.requested?'Selected historical release: '+view.requested:'';
     offline.textContent=view.offlineLabel;proceed.textContent=view.continueLabel;
-    for(const e of [version,release,detail,error,requested])e.hidden=!e.textContent;
+    for(const e of [version,release,detail,error])e.hidden=!e.textContent;
     retry.hidden=!view.retry;offline.hidden=!view.offline;cancel.hidden=!view.active;
     proceed.hidden=!view.canContinue;
-    proceed.disabled=continuing||managing||commandBusy;
-    retry.disabled=offline.disabled=managing||commandBusy||continuing;
+    proceed.disabled=continuing||commandBusy;
+    retry.disabled=offline.disabled=commandBusy||continuing;
   }
   render({phase:'checking'});
   const launcher=createLauncher(render);
   const fail=()=>render({...lastSnapshot,phase:'error',reason:'unavailable'});
   const invoke=async command=>{
-    if(managing||commandBusy||continuing||disposed)return;
-    commandBusy=true;list.replaceChildren();removalStatus.textContent='';render(lastSnapshot);
+    if(commandBusy||continuing||disposed)return;
+    commandBusy=true;render(lastSnapshot);
     try {await command();}
     catch{fail();}
     finally{commandBusy=false;render(lastSnapshot);}
   };
-  async function refreshList() {
-    list.replaceChildren();
-    const records=await launcher.listRetainedReleases();
-    if(disposed)return;
-    const retained=records.filter(record=>record.historical);
-    if(!retained.length)list.append(make('p','','No retained historical versions.'));
-    for(const record of retained) {
-      const row=make('div','release-loading-retained');
-      const label=make('p','release-loading-id',record.releaseId+(record.latest?' (also latest)':'')+(record.installed?'':' (files unavailable)'));
-      const remove=make('button','','Remove historical retention');remove.type='button';
-      remove.setAttribute('aria-label','Remove historical retention for '+record.releaseId);
-      remove.onclick=async()=>{
-        if(disposed||managing||commandBusy||continuing||management.hidden)return;
-        if(!doc.defaultView.confirm('Remove historical retention for '+record.releaseId+'? Files still needed by the game may remain. Saves and presets are not affected.'))return;
-        managing=true;render(lastSnapshot);
-        try {
-          const result=await launcher.removeHistorical(record.releaseId);
-          if(disposed)return;
-          removalStatus.textContent=result.ok?({
-            removed:'Historical retention removed; no committed installation remains.',
-            eligible:'Historical retention removed. Unneeded files are eligible for cleanup.',
-            retained:'Historical retention removed. Files are still needed and will be kept for now.'
-          }[result.status]||'Historical retention removed.'):reasons[result.reason]||'Unable to remove historical retention.';
-          await refreshList();
-        } catch {removalStatus.textContent='Unable to update historical versions.';}
-        finally{managing=false;render(lastSnapshot);}
-      };
-      row.append(label,remove);list.append(row);
-    }
-  }
-  manage.onclick=async()=>{
-    if(disposed||managing||commandBusy||continuing||management.hidden)return;
-    managing=true;render(lastSnapshot);removalStatus.textContent='';
-    try {await refreshList();}
-    catch {removalStatus.textContent='Unable to list historical versions.';}
-    finally{managing=false;render(lastSnapshot);}
-  };
   retry.onclick=()=>invoke(()=>launcher.retry());
   offline.onclick=()=>invoke(()=>launcher.launchOffline());
-  cancel.onclick=()=>{if(!managing&&!continuing&&!disposed)launcher.cancel();};
+  cancel.onclick=()=>{if(!continuing&&!disposed)launcher.cancel();};
   proceed.onclick=async()=>{
-    if(disposed||proceed.hidden||continuing||managing||commandBusy)return;
+    if(disposed||proceed.hidden||continuing||commandBusy)return;
     continuing=true;render(lastSnapshot);
     try {await launcher.continueLaunch();}
     catch {fail();}
     finally {continuing=false;render(lastSnapshot);}
   };
   invoke(()=>launcher.check());
-  return {dispose(){if(disposed)return;disposed=true;launcher.cancel();retry.onclick=offline.onclick=cancel.onclick=proceed.onclick=manage.onclick=null;panel.remove();}};
+  return {dispose(){if(disposed)return;disposed=true;launcher.cancel();retry.onclick=offline.onclick=cancel.onclick=proceed.onclick=null;panel.remove();}};
 }
