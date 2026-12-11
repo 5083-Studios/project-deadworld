@@ -6,8 +6,7 @@ const prefix='deadworld.sandbox.preset.v1:';
 const el=id=>document.getElementById(id);
 export function initializeStartupMenu({schema,runtime}) {
   const menu=el('startup-menu'), home=el('startup-home'), options=el('startup-options');
-  const ready=el('startup-ready'), proceed=el('continue-menu');
-  menu.hidden=true;menu.inert=true;ready.hidden=true;
+  menu.hidden=true;menu.inert=true;
   let menuAudio=null;
   const fields=el('sandbox-fields'), feedback=el('startup-feedback'), character=el('startup-character');
   const start=el('start-game'), name=el('preset-name'), saved=el('preset-list'), file=el('preset-file');
@@ -277,22 +276,10 @@ export function initializeStartupMenu({schema,runtime}) {
     } catch(error){report(error.message||'Unable to start.');}
     finally{starting=false;}
   };
-  function openMainMenu() {
-    if(menuAudio)return;
-    // Try autoplay on verified release entry; the audio controller retries on a real gesture.
-    menuAudio=initializeMenuAudio({audio:new Audio(),mute:el('mute-menu-music'),volume:el('menu-music-volume'),
-      status:el('menu-music-status'),gestures:document,storage:()=>window.localStorage});
-    proceed.disabled=true;proceed.onclick=null;
-    ready.hidden=true;menu.hidden=false;menu.inert=false;start.focus();
-  }
-  // The release launcher already presented Continue. This path check is only
-  // presentation, not a release verification or authorization decision.
-  if(/\/releases\/[a-f0-9]{64}\/index\.html$/.test(globalThis.location?.pathname??'')) {
-    openMainMenu();
-  } else {
-    ready.hidden=false;
-    proceed.disabled=false;
-    proceed.onclick=openMainMenu;
-    proceed.focus();
-  }
+  // The launcher owns release validation and Continue. Once the game document
+  // initializes, open the main menu directly, including raw-source development.
+  // Browsers that deny autoplay can retry on the next ordinary user gesture.
+  menuAudio=initializeMenuAudio({audio:new Audio(),mute:el('mute-menu-music'),volume:el('menu-music-volume'),
+    status:el('menu-music-status'),gestures:document,storage:()=>window.localStorage});
+  menu.hidden=false;menu.inert=false;start.focus();
 }
