@@ -32,7 +32,8 @@ assert.ok(catalog.profileFor(1));
 const dictionary=JSON.parse(await read('assets/ecosystems/catalog.json'));
 const byId=new Map(dictionary.map(m=>[m.id,m]));
 assert.equal(data.version,2);
-assert.equal(data.ecosystems.length,764);
+assert.equal(data.ecosystems.length,dictionary.length);
+for(const m of dictionary)assert.ok(catalog.profileFor(m.id));
 for(const m of dictionary.filter(m=>m.realm==='Afrotropic')){
   assert.equal(Boolean(catalog.profileFor(m.id)),true);
 }
@@ -166,7 +167,7 @@ assert.equal(oceaniaSeason(192,7).winter,1);
 assert.equal(oceaniaSeason(192,2).winter,1);
 // Former Soviet regional expansion: shared identities and seasonal/density contrasts.
 for(const id of [666,669,685,687,690,693,707,709,710,712,713,714,715,716,718,720,721,724,726,728,730,733,734,736,737,738,740,741,746,749,753,754,762,764,767,771,772,773,775,777,779,781,782,783,784,813,817,818,819,826,827,834])assert.ok(catalog.profileFor(id));
-for(const id of [694,752,766,807,814,816,838,317,318,320])assert.equal(catalog.profileFor(id),null);
+for(const id of [694,752,766,807,814,816,838,317,318,320])assert.ok(catalog.profileFor(id));
 assert.equal(bladeProxy(713),bladeProxy(334));
 assert.ok(bladeProxy(741)>bladeProxy(710)*10);
 assert.ok(bladeProxy(733)>bladeProxy(819)*100);
@@ -213,7 +214,34 @@ assert.throws(()=>parseCycle({autumnStart:'01-01'}));
 assert.throws(()=>parseCycle({seasonCycles:[{deathStart:'12-01',deathEnd:'01-01',growStart:'02-30',growEnd:'03-01'}]}));
 assert.throws(()=>parseCycle({seedHeads:{...bimodal.seedHeads,periods:[{start:'12-01',end:'02-01'},{start:'01-01',end:'03-01'}]}}));
 assert.throws(()=>createGrassCatalog({version:1,ecosystems:[bimodal]}));
-assert.equal(catalog.profileFor(0),null);
+// Explicit grass-free profiles are configured, not missing, and have no geometry.
+for(const id of [0,117,118,119,120,121,122,123,124,125,126,128,132,134,609]){
+  const barren=catalog.profileFor(id);
+  assert.equal(barren.heightMeters,0);
+  assert.equal(barren.bladeWidthMeters,0);
+  assert.equal(barren.bladesPerClump,0);
+  assert.equal(barren.clumpsPerSquareMeter,0);
+  assert.equal(barren.groundCoverage,0);
+  for(let d=0;d<366;d++){
+    const s=grassSeason(barren,new Date(Date.UTC(2024,0,1+d)));
+    assert.equal(s.heightMeters,0);
+    assert.equal(s.heightFactor,0);
+    assert.equal(s.presence,0);
+    assert.equal(s.seedFactor,0);
+    assert.deepEqual(grassPatch(barren,s),[]);
+    assert.deepEqual(grassClump(barren,s).blades,[]);
+  }
+  const calls=[];
+  const result=paintGrassAtlas({clearRect:(...args)=>calls.push(args)},barren,season(7,15,barren));
+  assert.deepEqual(calls,[[0,0,512,128]]);
+  assert.deepEqual(result,{tile:128,scale:1,widthMeters:0,heightMeters:0});
+}
+assert.throws(()=>createGrassCatalog({version:2,ecosystems:[{...data.ecosystems.find(p=>p.ecosystemId===0),clumpsPerSquareMeter:1}]}));
+assert.ok(bladeProxy(311)>bladeProxy(218)*20);
+assert.ok(bladeProxy(271)>bladeProxy(318)*50);
+assert.ok(bladeProxy(752)>bladeProxy(838)*100);
+assert.ok(bladeProxy(131)>0);
+assert.ok(season(1,15,catalog.profileFor(131)).heightFactor>season(7,15,catalog.profileFor(131)).heightFactor);
 const montrealRaw=data.ecosystems.find(p=>p.ecosystemId===334);
 const modified=patch=>createGrassCatalog({version:1,ecosystems:[{...montrealRaw,...patch}]}).profileFor(334);
 assert.equal(season(1,15,modified({behavior:'perennial'})).heightFactor,1);

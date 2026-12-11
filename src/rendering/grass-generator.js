@@ -42,12 +42,16 @@ function seedDates(period){
   return [a,length];
 }
 function validate(p,version){
-  if(!p||!Number.isSafeInteger(p.ecosystemId)||p.ecosystemId<1||
+  // Zero geometry is valid only for an explicitly empty version 2 recipe.
+  const empty=version===2&&p?.heightMeters===0&&p.bladeWidthMeters===0&&p.clumpWidthMeters===0&&
+    p.bladesPerClump===0&&p.clumpsPerSquareMeter===0&&p.groundCoverage===0&&
+    p.seedHeads?.enabled===false&&p.seedHeads.fraction===0;
+  if(!p||!Number.isSafeInteger(p.ecosystemId)||p.ecosystemId<(empty?0:1)||
     typeof p.name!=='string'||!p.name||!['perennial','flatten','remove'].includes(p.behavior)||
-    !number(p.heightMeters,.01,3)||!number(p.bladeWidthMeters,.0001,.05)||
+    !number(p.heightMeters,empty?0:.01,3)||!number(p.bladeWidthMeters,empty?0:.0001,.05)||
     !number(p.curvature,0,1)||!number(p.clumpsPerSquareMeter,0,256)||
-    !number(p.groundCoverage,0,1)||!number(p.clumpWidthMeters,.03,2)||
-    !Number.isInteger(p.bladesPerClump)||!number(p.bladesPerClump,1,96)||
+    !number(p.groundCoverage,0,1)||!number(p.clumpWidthMeters,empty?0:.03,2)||
+    !Number.isInteger(p.bladesPerClump)||!number(p.bladesPerClump,empty?0:1,96)||
     !hex(p.naturalColor)||!hex(p.dryColor)||!number(p.summerDryness,0,1)||
     !number(p.winterDryness,0,1)||!number(p.winterHeightFactor,0,1)||
     (p.behavior==='flatten'&&!(p.winterHeightFactor>0&&p.winterHeightFactor<1))||
@@ -94,6 +98,8 @@ function rgb(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));}
 const tint=(a,b,t)=>rgb(a).map((v,i)=>Math.round(mix(v,rgb(b)[i],t)));
 export function grassSeason(p,date){
   const n=calendar(date);
+  if(p.heightMeters===0)return Object.freeze({winter:0,heightFactor:0,presence:0,dryness:0,
+    color:Object.freeze(rgb(p.naturalColor)),heightMeters:0,clumpsPerSquareMeter:0,groundCoverage:0,seedFactor:0});
   let winter=0;
   for(const [a,b,c,d] of p.seasonDates){
     const x=mod(n-a,YEAR);
@@ -138,6 +144,7 @@ export function grassClump(p,season,variant=0){
 // One power-of-two cell per variant; fixed dimensions in metres across seasons.
 export function paintGrassAtlas(ctx,p,season,tile=128){
   if(![64,128,256].includes(tile))throw RangeError('Invalid grass texture size');
+  if(p.heightMeters===0){ctx.clearRect(0,0,tile*GRASS_VARIANTS,tile);return {tile,scale:1,widthMeters:0,heightMeters:0};}
   const extentX=p.clumpWidthMeters*1.5+p.heightMeters*1.6,
     extentY=p.heightMeters*p.seedHeads.heightFactor*1.4,
     scale=Math.min((tile-8)/extentX,(tile-8)/extentY);

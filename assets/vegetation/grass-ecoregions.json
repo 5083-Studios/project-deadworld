@@ -10906,38 +10906,38 @@
     {
       "ecosystemId": 609,
       "name": "St. Peter and St. Paul Rocks",
-      "heightMeters": 0.08,
-      "bladeWidthMeters": 0.002,
-      "curvature": 0.45,
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
       "clumpsPerSquareMeter": 0,
       "groundCoverage": 0,
-      "clumpWidthMeters": 0.12,
-      "bladesPerClump": 16,
-      "naturalColor": "#74864b",
-      "dryColor": "#b3a278",
-      "summerDryness": 0.25,
-      "winterDryness": 0.8,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
       "behavior": "perennial",
-      "winterHeightFactor": 1,
-      "autumnStart": "07-01",
-      "autumnEnd": "08-15",
-      "springStart": "10-01",
-      "springEnd": "11-15",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
       "seedHeads": {
         "enabled": false,
         "fraction": 0,
-        "start": "12-01",
-        "end": "06-01",
-        "heightFactor": 1.4
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
       },
       "variation": {
-        "size": 0.2,
-        "color": 0.13
+        "size": 0,
+        "color": 0
       },
       "sources": [
         "https://www.oneearth.org/ecoregions/st-peter-and-st-paul-rocks/"
       ],
-      "notes": "St Peter and St Paul Rocks intentionally grass-free; representative morphology: No representative grass assumed. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+      "notes": "St Peter and St Paul Rocks intentionally grass-free; representative morphology: No representative grass assumed. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover. Explicit grass-free configuration normalized to zero geometry and density."
     },
     {
       "ecosystemId": 616,
@@ -31544,6 +31544,3094 @@
         "https://www.mdpi.com/2072-4292/17/18/3229"
       ],
       "notes": "Taklimakan sand desert; rare grass tufts near suitable moisture, not dune-wide grass. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 218,
+      "name": "Andaman Islands rain forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.11,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Andaman Islands rain forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 223,
+      "name": "Cardamom Mountains rain forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.1,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Cardamom Mountains rain forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 226,
+      "name": "Chin Hills-Arakan Yoma montane forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.27,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Chin Hills-Arakan Yoma montane forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 237,
+      "name": "Kayah-Karen montane rain forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Kayah-Karen montane rain forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 239,
+      "name": "Luang Prabang montane rain forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Luang Prabang montane rain forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 242,
+      "name": "Malabar Coast moist forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Malabar Coast moist forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 244,
+      "name": "Meghalaya subtropical forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Meghalaya subtropical forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 249,
+      "name": "Mizoram-Manipur-Kachin rain forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.19,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Mizoram-Manipur-Kachin rain forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 250,
+      "name": "Myanmar coastal rain forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Myanmar coastal rain forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 252,
+      "name": "Nicobar Islands rain forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.1,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Nicobar Islands rain forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 255,
+      "name": "Northern Annamites rain forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.14,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Northern Annamites rain forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 260,
+      "name": "Northern Vietnam lowland rain forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Northern Vietnam lowland rain forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 261,
+      "name": "Orissa semi-evergreen forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Orissa semi-evergreen forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 272,
+      "name": "Southern Annamites montane rain forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.19,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Southern Annamites montane rain forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 274,
+      "name": "Sri Lanka lowland rain forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 36,
+      "naturalColor": "#527a3c",
+      "dryColor": "#b6a36c",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Sri Lanka lowland rain forests: Oplismenus, Cyrtococcum, and shade-tolerant Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 243,
+      "name": "Maldives-Lakshadweep-Chagos Archipelago tropical moist forests",
+      "heightMeters": 0.2,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.2,
+      "bladesPerClump": 45,
+      "naturalColor": "#648b47",
+      "dryColor": "#c0a772",
+      "summerDryness": 0.1,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "01-10",
+      "autumnEnd": "03-01",
+      "springStart": "04-01",
+      "springEnd": "05-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "06-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Maldives-Lakshadweep-Chagos Archipelago tropical moist forests: coastal grasses including Sporobolus and Ischaemum; forest-edge Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 254,
+      "name": "North Western Ghats montane rain forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.45,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 55,
+      "naturalColor": "#5d843d",
+      "dryColor": "#bca46f",
+      "summerDryness": 0.08,
+      "winterDryness": 0.56,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://world-heritage-datasheets.unep-wcmc.org/datasheet/output/site/western-ghats/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "North Western Ghats montane rain forests: Arundinella, Themeda, Chrysopogon, forest-edge grasses. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 271,
+      "name": "South Western Ghats montane rain forests",
+      "heightMeters": 0.55,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.72,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 90,
+      "naturalColor": "#678b43",
+      "dryColor": "#c3ab70",
+      "summerDryness": 0.12,
+      "winterDryness": 0.66,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "02-01",
+      "autumnEnd": "03-15",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "01-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://world-heritage-datasheets.unep-wcmc.org/datasheet/output/site/western-ghats/",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "South Western Ghats montane rain forests: Chrysopogon, Arundinella, Eulalia, Heteropogon; shola grass openings. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 228,
+      "name": "East Deccan moist deciduous forests",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.6,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 65,
+      "naturalColor": "#719342",
+      "dryColor": "#c5a36b",
+      "summerDryness": 0.15,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.55,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "East Deccan moist deciduous forests: Sehima, Dichanthium, Heteropogon and Themeda. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 253,
+      "name": "North Western Ghats moist deciduous forests",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.58,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 65,
+      "naturalColor": "#719342",
+      "dryColor": "#c5a36b",
+      "summerDryness": 0.15,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.55,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "North Western Ghats moist deciduous forests: Sehima, Dichanthium, Heteropogon and Themeda. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 270,
+      "name": "South Western Ghats moist deciduous forests",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.5,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 65,
+      "naturalColor": "#719342",
+      "dryColor": "#c5a36b",
+      "summerDryness": 0.15,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.55,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "South Western Ghats moist deciduous forests: Sehima, Dichanthium, Heteropogon and Themeda. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 290,
+      "name": "Central Deccan Plateau dry deciduous forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.85,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#82983f",
+      "dryColor": "#c8aa70",
+      "summerDryness": 0.19,
+      "winterDryness": 0.93,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.62,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Central Deccan Plateau dry deciduous forests: Sehima nervosum, Dichanthium annulatum, Heteropogon contortus. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 292,
+      "name": "Chhota-Nagpur dry deciduous forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.73,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#82983f",
+      "dryColor": "#c8aa70",
+      "summerDryness": 0.19,
+      "winterDryness": 0.93,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.62,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Chhota-Nagpur dry deciduous forests: Sehima nervosum, Dichanthium annulatum, Heteropogon contortus. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 293,
+      "name": "East Deccan dry-evergreen forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.4,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#82983f",
+      "dryColor": "#c8aa70",
+      "summerDryness": 0.19,
+      "winterDryness": 0.93,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.62,
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "East Deccan dry-evergreen forests: Sehima nervosum, Dichanthium annulatum, Heteropogon contortus. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation.",
+      "seasonCycles": [
+        {
+          "deathStart": "01-20",
+          "deathEnd": "03-01",
+          "growStart": "04-01",
+          "growEnd": "05-15"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "10-15"
+        }
+      ]
+    },
+    {
+      "ecosystemId": 295,
+      "name": "Khathiar-Gir dry deciduous forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.62,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#82983f",
+      "dryColor": "#c8aa70",
+      "summerDryness": 0.19,
+      "winterDryness": 0.93,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.62,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Khathiar-Gir dry deciduous forests: Sehima nervosum, Dichanthium annulatum, Heteropogon contortus. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 296,
+      "name": "Narmada Valley dry deciduous forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.67,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#82983f",
+      "dryColor": "#c8aa70",
+      "summerDryness": 0.19,
+      "winterDryness": 0.93,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.62,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Narmada Valley dry deciduous forests: Sehima nervosum, Dichanthium annulatum, Heteropogon contortus. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 297,
+      "name": "North Deccan dry deciduous forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.72,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#82983f",
+      "dryColor": "#c8aa70",
+      "summerDryness": 0.19,
+      "winterDryness": 0.93,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.62,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "North Deccan dry deciduous forests: Sehima nervosum, Dichanthium annulatum, Heteropogon contortus. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 298,
+      "name": "South Deccan Plateau dry deciduous forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.7,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#82983f",
+      "dryColor": "#c8aa70",
+      "summerDryness": 0.19,
+      "winterDryness": 0.93,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.62,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "South Deccan Plateau dry deciduous forests: Sehima nervosum, Dichanthium annulatum, Heteropogon contortus. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 291,
+      "name": "Central Indochina dry forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#79953f",
+      "dryColor": "#c7a96d",
+      "summerDryness": 0.16,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.55,
+      "autumnStart": "11-01",
+      "autumnEnd": "12-20",
+      "springStart": "04-20",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-15",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/btp.70166",
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000"
+      ],
+      "notes": "Central Indochina dry forests: Themeda triandra, Heteropogon triticeus, Schizachyrium brevifolium. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 294,
+      "name": "Irrawaddy dry forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.58,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#79953f",
+      "dryColor": "#c7a96d",
+      "summerDryness": 0.16,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.55,
+      "autumnStart": "11-01",
+      "autumnEnd": "12-20",
+      "springStart": "04-20",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-15",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/btp.70166",
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000"
+      ],
+      "notes": "Irrawaddy dry forests: Themeda triandra, Heteropogon triticeus, Schizachyrium brevifolium. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 299,
+      "name": "Southeast Indochina dry evergreen forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.44,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#79953f",
+      "dryColor": "#c7a96d",
+      "summerDryness": 0.16,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.55,
+      "autumnStart": "03-01",
+      "autumnEnd": "05-01",
+      "springStart": "08-01",
+      "springEnd": "10-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "10-15",
+        "end": "02-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/btp.70166",
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000"
+      ],
+      "notes": "Southeast Indochina dry evergreen forests: Themeda triandra, Heteropogon triticeus, Schizachyrium brevifolium. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 300,
+      "name": "Southern Vietnam lowland dry forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.59,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#79953f",
+      "dryColor": "#c7a96d",
+      "summerDryness": 0.16,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.55,
+      "autumnStart": "03-01",
+      "autumnEnd": "05-01",
+      "springStart": "08-01",
+      "springEnd": "10-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "10-15",
+        "end": "02-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/btp.70166",
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000"
+      ],
+      "notes": "Southern Vietnam lowland dry forests: Themeda triandra, Heteropogon triticeus, Schizachyrium brevifolium. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 225,
+      "name": "Chao Phraya lowland moist deciduous forests",
+      "heightMeters": 0.43,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.45,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#63883f",
+      "dryColor": "#bfa36d",
+      "summerDryness": 0.12,
+      "winterDryness": 0.78,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "12-20",
+      "springStart": "04-20",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-15",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/btp.70166",
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000"
+      ],
+      "notes": "Chao Phraya lowland moist deciduous forests: Apocopis, Heteropogon and Themeda in seasonal forest openings. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 235,
+      "name": "Irrawaddy moist deciduous forests",
+      "heightMeters": 0.43,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.56,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#63883f",
+      "dryColor": "#bfa36d",
+      "summerDryness": 0.12,
+      "winterDryness": 0.78,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "12-20",
+      "springStart": "04-20",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-15",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/btp.70166",
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000"
+      ],
+      "notes": "Irrawaddy moist deciduous forests: Apocopis, Heteropogon and Themeda in seasonal forest openings. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 257,
+      "name": "Northern Khorat Plateau moist deciduous forests",
+      "heightMeters": 0.43,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.6,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#63883f",
+      "dryColor": "#bfa36d",
+      "summerDryness": 0.12,
+      "winterDryness": 0.78,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "12-20",
+      "springStart": "04-20",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-15",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/btp.70166",
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000"
+      ],
+      "notes": "Northern Khorat Plateau moist deciduous forests: Apocopis, Heteropogon and Themeda in seasonal forest openings. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 258,
+      "name": "Northern Thailand-Laos moist deciduous forests",
+      "heightMeters": 0.43,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.5,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#63883f",
+      "dryColor": "#bfa36d",
+      "summerDryness": 0.12,
+      "winterDryness": 0.78,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "12-20",
+      "springStart": "04-20",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-15",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/btp.70166",
+        "https://onlinelibrary.wiley.com/doi/10.1111/btp.70000"
+      ],
+      "notes": "Northern Thailand-Laos moist deciduous forests: Apocopis, Heteropogon and Themeda in seasonal forest openings. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 224,
+      "name": "Chao Phraya freshwater swamp forests",
+      "heightMeters": 1,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.77,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 80,
+      "naturalColor": "#6b943d",
+      "dryColor": "#c3ab71",
+      "summerDryness": 0.1,
+      "winterDryness": 0.72,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Chao Phraya freshwater swamp forests: Saccharum spontaneum, Imperata cylindrica and wetland Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 234,
+      "name": "Irrawaddy freshwater swamp forests",
+      "heightMeters": 1,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.82,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 80,
+      "naturalColor": "#6b943d",
+      "dryColor": "#c3ab71",
+      "summerDryness": 0.1,
+      "winterDryness": 0.72,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Irrawaddy freshwater swamp forests: Saccharum spontaneum, Imperata cylindrica and wetland Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 266,
+      "name": "Red River freshwater swamp forests",
+      "heightMeters": 1,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.76,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 80,
+      "naturalColor": "#6b943d",
+      "dryColor": "#c3ab71",
+      "summerDryness": 0.1,
+      "winterDryness": 0.72,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Red River freshwater swamp forests: Saccharum spontaneum, Imperata cylindrica and wetland Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 282,
+      "name": "Sundarbans freshwater swamp forests",
+      "heightMeters": 1,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.55,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 80,
+      "naturalColor": "#6b943d",
+      "dryColor": "#c3ab71",
+      "summerDryness": 0.1,
+      "winterDryness": 0.72,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Sundarbans freshwater swamp forests: Saccharum spontaneum, Imperata cylindrica and wetland Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 285,
+      "name": "Tonle Sap freshwater swamp forests",
+      "heightMeters": 1,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.87,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 80,
+      "naturalColor": "#6b943d",
+      "dryColor": "#c3ab71",
+      "summerDryness": 0.1,
+      "winterDryness": 0.72,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "12-20",
+      "springStart": "04-20",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-15",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Tonle Sap freshwater swamp forests: Saccharum spontaneum, Imperata cylindrica and wetland Paniceae. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 286,
+      "name": "Tonle Sap-Mekong peat swamp forests",
+      "heightMeters": 0.82,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.37,
+      "bladesPerClump": 70,
+      "naturalColor": "#568c3d",
+      "dryColor": "#bca36b",
+      "summerDryness": 0.09,
+      "winterDryness": 0.59,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "12-20",
+      "springStart": "04-20",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-15",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Tonle Sap-Mekong peat swamp forests: wetland grasses including Leersia, Panicum and Ischaemum (regional analogues). Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 222,
+      "name": "Brahmaputra Valley semi-evergreen forests",
+      "heightMeters": 0.95,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.7,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 78,
+      "naturalColor": "#759544",
+      "dryColor": "#c6a76f",
+      "summerDryness": 0.12,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Brahmaputra Valley semi-evergreen forests: Saccharum, Imperata and Phragmites floodplain grass analogues. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 238,
+      "name": "Lower Gangetic Plains moist deciduous forests",
+      "heightMeters": 0.95,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 78,
+      "naturalColor": "#759544",
+      "dryColor": "#c6a76f",
+      "summerDryness": 0.12,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Lower Gangetic Plains moist deciduous forests: Saccharum, Imperata and Phragmites floodplain grass analogues. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 287,
+      "name": "Upper Gangetic Plains moist deciduous forests",
+      "heightMeters": 0.95,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.71,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 78,
+      "naturalColor": "#759544",
+      "dryColor": "#c6a76f",
+      "summerDryness": 0.12,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Upper Gangetic Plains moist deciduous forests: Saccharum, Imperata and Phragmites floodplain grass analogues. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 311,
+      "name": "Terai-Duar savanna and grasslands",
+      "heightMeters": 1.4,
+      "bladeWidthMeters": 0.012,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.95,
+      "clumpWidthMeters": 0.55,
+      "bladesPerClump": 80,
+      "naturalColor": "#759a43",
+      "dryColor": "#c5aa70",
+      "summerDryness": 0.1,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Terai-Duar savanna and grasslands: Saccharum spontaneum, Imperata cylindrica, Phragmites karka. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 275,
+      "name": "Sri Lanka montane rain forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.95,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 88,
+      "naturalColor": "#698d42",
+      "dryColor": "#c0aa72",
+      "summerDryness": 0.1,
+      "winterDryness": 0.65,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "02-01",
+      "autumnEnd": "03-15",
+      "springStart": "05-15",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "01-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://lk.chm-cbd.net/en/ecosystems/grasslands-wet-pathana-dry-pathana-savannah-etc"
+      ],
+      "notes": "Sri Lanka montane rain forests: Chrysopogon nodulibarbis, Arundinella villosa, wet patana openings. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 301,
+      "name": "Sri Lanka dry-zone dry evergreen forests",
+      "heightMeters": 0.7,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 23,
+      "groundCoverage": 0.7,
+      "clumpWidthMeters": 0.38,
+      "bladesPerClump": 72,
+      "naturalColor": "#79933f",
+      "dryColor": "#c8a76c",
+      "summerDryness": 0.14,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "10-15",
+        "end": "02-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://lk.chm-cbd.net/en/ecosystems/grasslands-wet-pathana-dry-pathana-savannah-etc"
+      ],
+      "notes": "Sri Lanka dry-zone dry evergreen forests: Cymbopogon nardus, Themeda tremula, Arundinella villosa. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation.",
+      "seasonCycles": [
+        {
+          "deathStart": "01-20",
+          "deathEnd": "03-01",
+          "growStart": "04-01",
+          "growEnd": "05-15"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "10-15"
+        }
+      ]
+    },
+    {
+      "ecosystemId": 304,
+      "name": "Northeast India-Myanmar pine forests",
+      "heightMeters": 0.5,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.66,
+      "clumpsPerSquareMeter": 23,
+      "groundCoverage": 0.7,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 72,
+      "naturalColor": "#799145",
+      "dryColor": "#c5ac73",
+      "summerDryness": 0.15,
+      "winterDryness": 0.81,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "autumnStart": "11-01",
+      "autumnEnd": "12-20",
+      "springStart": "04-20",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-15",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/btp.70166"
+      ],
+      "notes": "Northeast India-Myanmar pine forests: Themeda, Heteropogon and Arundinella in pine savanna openings. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 312,
+      "name": "Rann of Kutch seasonal salt marsh",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.55,
+      "clumpWidthMeters": 0.2,
+      "bladesPerClump": 70,
+      "naturalColor": "#858d4d",
+      "dryColor": "#c4b184",
+      "summerDryness": 0.2,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.4,
+      "autumnStart": "10-01",
+      "autumnEnd": "12-01",
+      "springStart": "06-15",
+      "springEnd": "08-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-15",
+        "end": "10-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Rann of Kutch seasonal salt marsh: Dichanthium, Cenchrus and halophytic grass analogues; no salinity simulation. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 314,
+      "name": "Aravalli west thorn scrub forests",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.5,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.35,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 50,
+      "naturalColor": "#92984b",
+      "dryColor": "#c6aa77",
+      "summerDryness": 0.24,
+      "winterDryness": 0.94,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "10-01",
+      "autumnEnd": "12-01",
+      "springStart": "06-15",
+      "springEnd": "08-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-15",
+        "end": "10-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Aravalli west thorn scrub forests: Dichanthium, Cenchrus, Lasiurus. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 315,
+      "name": "Deccan thorn scrub forests",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.5,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 50,
+      "naturalColor": "#92984b",
+      "dryColor": "#c6aa77",
+      "summerDryness": 0.24,
+      "winterDryness": 0.94,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "10-01",
+      "autumnEnd": "12-01",
+      "springStart": "06-15",
+      "springEnd": "08-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-15",
+        "end": "10-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Deccan thorn scrub forests: Dichanthium, Cenchrus, Lasiurus. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 317,
+      "name": "Indus Valley desert",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.07,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 40,
+      "naturalColor": "#92994f",
+      "dryColor": "#cbb583",
+      "summerDryness": 0.28,
+      "winterDryness": 0.97,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "autumnStart": "10-01",
+      "autumnEnd": "12-01",
+      "springStart": "06-15",
+      "springEnd": "08-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-15",
+        "end": "10-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Indus Valley desert: Lasiurus sindicus, Cenchrus ciliaris and Dichanthium. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 318,
+      "name": "Thar desert",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 40,
+      "naturalColor": "#92994f",
+      "dryColor": "#cbb583",
+      "summerDryness": 0.28,
+      "winterDryness": 0.97,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "autumnStart": "10-01",
+      "autumnEnd": "12-01",
+      "springStart": "06-15",
+      "springEnd": "08-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-15",
+        "end": "10-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Thar desert: Lasiurus sindicus, Cenchrus ciliaris and Dichanthium. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 316,
+      "name": "Godavari-Krishna mangroves",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.07,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 40,
+      "naturalColor": "#78934a",
+      "dryColor": "#b9a776",
+      "summerDryness": 0.15,
+      "winterDryness": 0.6,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Godavari-Krishna mangroves: salt-tolerant grass analogues on eligible land margins only. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 319,
+      "name": "Indochina mangroves",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.08,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 40,
+      "naturalColor": "#78934a",
+      "dryColor": "#b9a776",
+      "summerDryness": 0.15,
+      "winterDryness": 0.6,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Indochina mangroves: salt-tolerant grass analogues on eligible land margins only. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 320,
+      "name": "Indus River Delta-Arabian Sea mangroves",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.03,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 40,
+      "naturalColor": "#78934a",
+      "dryColor": "#b9a776",
+      "summerDryness": 0.15,
+      "winterDryness": 0.6,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Indus River Delta-Arabian Sea mangroves: salt-tolerant grass analogues on eligible land margins only. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 321,
+      "name": "Myanmar Coast mangroves",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.06,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 40,
+      "naturalColor": "#78934a",
+      "dryColor": "#b9a776",
+      "summerDryness": 0.15,
+      "winterDryness": 0.6,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Myanmar Coast mangroves: salt-tolerant grass analogues on eligible land margins only. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 323,
+      "name": "Sundarbans mangroves",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.05,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 40,
+      "naturalColor": "#78934a",
+      "dryColor": "#b9a776",
+      "summerDryness": 0.15,
+      "winterDryness": 0.6,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "12-01",
+      "autumnEnd": "02-01",
+      "springStart": "04-15",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "12-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://onlinelibrary.wiley.com/doi/10.1111/jse.12846"
+      ],
+      "notes": "Sundarbans mangroves: salt-tolerant grass analogues on eligible land margins only. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 694,
+      "name": "East Afghan montane conifer forests",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.57,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.36,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 50,
+      "naturalColor": "#74874c",
+      "dryColor": "#bca77a",
+      "summerDryness": 0.15,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.25,
+      "autumnStart": "10-01",
+      "autumnEnd": "11-15",
+      "springStart": "03-01",
+      "springEnd": "05-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "05-15",
+        "end": "08-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0e.htm",
+        "https://www.iranicaonline.org/articles/afghanistan-ii-flora/"
+      ],
+      "notes": "East Afghan montane conifer forests: Poa, Stipa and Festuca analogues. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 752,
+      "name": "Ghorat-Hazarajat alpine meadow",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.52,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.7,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 72,
+      "naturalColor": "#7b934c",
+      "dryColor": "#c3ae7e",
+      "summerDryness": 0.16,
+      "winterDryness": 0.89,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.15,
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0e.htm",
+        "https://www.iranicaonline.org/articles/afghanistan-ii-flora/"
+      ],
+      "notes": "Ghorat-Hazarajat alpine meadow: Festuca, Poa and Stipa alpine pasture analogues. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation.",
+      "seasonCycles": [
+        {
+          "deathStart": "09-15",
+          "deathEnd": "11-01",
+          "growStart": "03-15",
+          "growEnd": "05-01"
+        },
+        {
+          "deathStart": "07-01",
+          "deathEnd": "07-20",
+          "growStart": "08-01",
+          "growEnd": "09-01"
+        }
+      ]
+    },
+    {
+      "ecosystemId": 766,
+      "name": "Sulaiman Range alpine meadows",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.46,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.52,
+      "clumpWidthMeters": 0.21,
+      "bladesPerClump": 48,
+      "naturalColor": "#8d9856",
+      "dryColor": "#c7b37e",
+      "summerDryness": 0.25,
+      "winterDryness": 0.95,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.3,
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "05-15",
+        "end": "08-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0e.htm",
+        "https://www.iranicaonline.org/articles/afghanistan-ii-flora/"
+      ],
+      "notes": "Sulaiman Range alpine meadows: Stipa, Poa bulbosa and Aristida mountain steppe. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation.",
+      "seasonCycles": [
+        {
+          "deathStart": "09-15",
+          "deathEnd": "11-01",
+          "growStart": "03-15",
+          "growEnd": "05-01"
+        },
+        {
+          "deathStart": "07-01",
+          "deathEnd": "07-20",
+          "growStart": "08-01",
+          "growEnd": "09-01"
+        }
+      ]
+    },
+    {
+      "ecosystemId": 807,
+      "name": "Afghan Mountains semi-desert",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.46,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.14,
+      "clumpWidthMeters": 0.21,
+      "bladesPerClump": 48,
+      "naturalColor": "#8d9856",
+      "dryColor": "#c7b37e",
+      "summerDryness": 0.25,
+      "winterDryness": 0.95,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.3,
+      "autumnStart": "10-01",
+      "autumnEnd": "11-15",
+      "springStart": "03-01",
+      "springEnd": "05-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "05-15",
+        "end": "08-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0e.htm",
+        "https://www.iranicaonline.org/articles/afghanistan-ii-flora/"
+      ],
+      "notes": "Afghan Mountains semi-desert: Stipa, Poa bulbosa and Aristida mountain steppe. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 814,
+      "name": "Baluchistan xeric woodlands",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 40,
+      "naturalColor": "#8b965c",
+      "dryColor": "#c4b284",
+      "summerDryness": 0.25,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.35,
+      "autumnStart": "10-01",
+      "autumnEnd": "11-15",
+      "springStart": "03-01",
+      "springEnd": "05-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "05-15",
+        "end": "08-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0e.htm",
+        "https://www.iranicaonline.org/articles/afghanistan-ii-flora/"
+      ],
+      "notes": "Baluchistan xeric woodlands: Poa, Stipa and Aristida in xeric woodland openings. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 816,
+      "name": "Central Afghan Mountains xeric woodlands",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.17,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 40,
+      "naturalColor": "#8b965c",
+      "dryColor": "#c4b284",
+      "summerDryness": 0.25,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.35,
+      "autumnStart": "10-01",
+      "autumnEnd": "11-15",
+      "springStart": "03-01",
+      "springEnd": "05-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "05-15",
+        "end": "08-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0e.htm",
+        "https://www.iranicaonline.org/articles/afghanistan-ii-flora/"
+      ],
+      "notes": "Central Afghan Mountains xeric woodlands: Poa, Stipa and Aristida in xeric woodland openings. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 838,
+      "name": "Registan-North Pakistan sandy desert",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.4,
+      "clumpsPerSquareMeter": 2,
+      "groundCoverage": 0.02,
+      "clumpWidthMeters": 0.18,
+      "bladesPerClump": 24,
+      "naturalColor": "#959c65",
+      "dryColor": "#cbb98b",
+      "summerDryness": 0.28,
+      "winterDryness": 0.97,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "autumnStart": "06-01",
+      "autumnEnd": "07-01",
+      "springStart": "03-01",
+      "springEnd": "04-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "04-20",
+        "end": "06-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0e.htm",
+        "https://www.iranicaonline.org/articles/afghanistan-ii-flora/"
+      ],
+      "notes": "Registan-North Pakistan sandy desert: spring ephemeral grass analogue, Poa bulbosa and Stipa; rare suitable patches. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 127,
+      "name": "Northwest Antarctic Peninsula tundra",
+      "heightMeters": 0.06,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.5,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.01,
+      "clumpWidthMeters": 0.08,
+      "bladesPerClump": 40,
+      "naturalColor": "#77834b",
+      "dryColor": "#a99b75",
+      "summerDryness": 0.18,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.15,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "12-20",
+        "end": "02-20",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Northwest Antarctic Peninsula tundra: Deschampsia antarctica; only localized maritime ice-free habitats. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 130,
+      "name": "South Antarctic Peninsula tundra",
+      "heightMeters": 0.06,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.5,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.001,
+      "clumpWidthMeters": 0.08,
+      "bladesPerClump": 40,
+      "naturalColor": "#77834b",
+      "dryColor": "#a99b75",
+      "summerDryness": 0.18,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.15,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "12-20",
+        "end": "02-20",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "South Antarctic Peninsula tundra: Deschampsia antarctica; only localized maritime ice-free habitats. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 131,
+      "name": "South Orkney Islands tundra",
+      "heightMeters": 0.06,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.5,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.025,
+      "clumpWidthMeters": 0.08,
+      "bladesPerClump": 40,
+      "naturalColor": "#77834b",
+      "dryColor": "#a99b75",
+      "summerDryness": 0.18,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.15,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "12-20",
+        "end": "02-20",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "South Orkney Islands tundra: Deschampsia antarctica; only localized maritime ice-free habitats. Regional community analogue, not a local plot inventory. Density, mask, morphology, color and phenology are artistic estimates on the Montreal scale; no surveyed canopy or inundation."
+    },
+    {
+      "ecosystemId": 0,
+      "name": "Rock and Ice",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://doi.org/10.1093/biosci/bix014"
+      ],
+      "notes": "Explicit grass-free rock/ice identity; no generated grass."
+    },
+    {
+      "ecosystemId": 117,
+      "name": "Adelie Land tundra",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Explicit grass-free Antarctic tundra recipe; mosses and lichens not modeled as grass. Conservative regional approximation."
+    },
+    {
+      "ecosystemId": 118,
+      "name": "Central South Antarctic Peninsula tundra",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Explicit grass-free Antarctic tundra recipe; mosses and lichens not modeled as grass. Conservative regional approximation."
+    },
+    {
+      "ecosystemId": 119,
+      "name": "Dronning Maud Land tundra",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Explicit grass-free Antarctic tundra recipe; mosses and lichens not modeled as grass. Conservative regional approximation."
+    },
+    {
+      "ecosystemId": 120,
+      "name": "East Antarctic tundra",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Explicit grass-free Antarctic tundra recipe; mosses and lichens not modeled as grass. Conservative regional approximation."
+    },
+    {
+      "ecosystemId": 121,
+      "name": "Ellsworth Land tundra",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Explicit grass-free Antarctic tundra recipe; mosses and lichens not modeled as grass. Conservative regional approximation."
+    },
+    {
+      "ecosystemId": 122,
+      "name": "Ellsworth Mountains tundra",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Explicit grass-free Antarctic tundra recipe; mosses and lichens not modeled as grass. Conservative regional approximation."
+    },
+    {
+      "ecosystemId": 123,
+      "name": "Enderby Land tundra",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Explicit grass-free Antarctic tundra recipe; mosses and lichens not modeled as grass. Conservative regional approximation."
+    },
+    {
+      "ecosystemId": 124,
+      "name": "Marie Byrd Land tundra",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Explicit grass-free Antarctic tundra recipe; mosses and lichens not modeled as grass. Conservative regional approximation."
+    },
+    {
+      "ecosystemId": 125,
+      "name": "North Victoria Land tundra",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Explicit grass-free Antarctic tundra recipe; mosses and lichens not modeled as grass. Conservative regional approximation."
+    },
+    {
+      "ecosystemId": 126,
+      "name": "Northeast Antarctic Peninsula tundra",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Explicit grass-free Antarctic tundra recipe; mosses and lichens not modeled as grass. Conservative regional approximation."
+    },
+    {
+      "ecosystemId": 128,
+      "name": "Prince Charles Mountains tundra",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Explicit grass-free Antarctic tundra recipe; mosses and lichens not modeled as grass. Conservative regional approximation."
+    },
+    {
+      "ecosystemId": 132,
+      "name": "South Victoria Land tundra",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Explicit grass-free Antarctic tundra recipe; mosses and lichens not modeled as grass. Conservative regional approximation."
+    },
+    {
+      "ecosystemId": 134,
+      "name": "Transantarctic Mountains tundra",
+      "heightMeters": 0,
+      "bladeWidthMeters": 0,
+      "curvature": 0,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0,
+      "bladesPerClump": 0,
+      "naturalColor": "#000000",
+      "dryColor": "#000000",
+      "summerDryness": 0,
+      "winterDryness": 0,
+      "behavior": "perennial",
+      "winterHeightFactor": 0,
+      "autumnStart": "03-01",
+      "autumnEnd": "04-15",
+      "springStart": "11-01",
+      "springEnd": "12-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "01-01",
+        "end": "02-01",
+        "heightFactor": 1
+      },
+      "variation": {
+        "size": 0,
+        "color": 0
+      },
+      "sources": [
+        "https://legacy.bas.ac.uk/about_antarctica/wildlife/plants/index.php",
+        "https://www.tandfonline.com/doi/full/10.3402/polar.v30i0.8929"
+      ],
+      "notes": "Explicit grass-free Antarctic tundra recipe; mosses and lichens not modeled as grass. Conservative regional approximation."
     }
   ]
 }
