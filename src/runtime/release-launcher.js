@@ -150,7 +150,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
     return preparationId;
   }
   async function activate(chosen,signal) {
-    const {handle,latestConfirmed,versionStatus,intent,generation}=chosen;
+    const {handle,latestConfirmed,versionStatus,intent,generation,recovery}=chosen;
     let preparationId=chosen.preparationId,reservation;
     try {
       abortCheck(signal);
@@ -175,7 +175,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
         entry.hash || !entry.searchParams.get('dw-pin'))
         throw fail('routing','Unexpected pinned entry URL');
       publish({phase:'ready',releaseId:handle.releaseId,bytesDone:handle.bytesTotal,
-        bytesTotal:handle.bytesTotal,latestConfirmed,...(versionStatus?{versionStatus}:{})});
+        bytesTotal:handle.bytesTotal,latestConfirmed,...(recovery?{recovery:true}:{}),...(versionStatus?{versionStatus}:{})});
       abortCheck(signal);
       await navigate(reservation.entryUrl);
       activated=true;
@@ -186,13 +186,13 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       throw error;
     }
   }
-  async function finishVerification(handle,signal,latestConfirmed,versionStatus,intent,generation) {
+  async function finishVerification(handle,signal,latestConfirmed,versionStatus,intent,generation,recovery=false) {
     const preparationId=await prepare(handle,signal,intent,generation);
-    const chosen={handle,latestConfirmed,versionStatus,intent,generation,preparationId};
+    const chosen={handle,latestConfirmed,versionStatus,intent,generation,preparationId,recovery};
     if(!deferNavigation) return activate(chosen,signal);
     ready=chosen;
     publish({phase:'awaiting-continue',releaseId:handle.releaseId,bytesDone:handle.bytesTotal,
-      bytesTotal:handle.bytesTotal,latestConfirmed,...(versionStatus?{versionStatus}:{})});
+      bytesTotal:handle.bytesTotal,latestConfirmed,...(recovery?{recovery:true}:{}),...(versionStatus?{versionStatus}:{})});
     return true;
   }
   async function continueLaunch() {
@@ -245,7 +245,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
         if(!validHandle(handle,chosen.handle.releaseId,chosen.handle.bytesTotal))
           throw fail('unavailable','Offline release no longer complete');
         await ensureController(signal,{latestConfirmed:false});
-        return await finishVerification(handle,signal,false,undefined,selectionMode==='historical'?'historical':'offline');
+        return await finishVerification(handle,signal,false,undefined,selectionMode==='historical'?'historical':'offline',undefined,chosen.recovery);
       }
       const {manifest,generation}=await discover(signal);
       await ensureController(signal,{latestConfirmed:true});
@@ -312,11 +312,19 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
     }},
     listRetainedReleases:()=>storage.listRetainedReleases(),
     async removeHistorical(id) {
-      if(current||ready||activated) return Object.freeze({ok:false,reason:'routing'});
+      if(current||activated) return Object.freeze({ok:false,reason:'routing'});
       const controller=new AbortController();current=controller;
       try {
         await cleanup;
         await ensureController(controller.signal,{latestConfirmed:false});
+        // Removing the historical selection also cancels its pending Continue,
+        // so a later Continue cannot silently reassert the user's removed intent.
+        if(ready?.intent==='historical' && ready.handle.releaseId===id) {
+          const {preparationId}=ready;ready=null;
+          await abandon(preparationId);
+          publish({phase:'error',reason:'cancelled'});
+        }
+        if(offline?.handle.releaseId===id && selectionMode==='historical')offline=null;
         return Object.freeze({ok:true,...await storage.removeHistorical(id)});
       } catch(error) {return Object.freeze({ok:false,reason:codeOf(error)});}
       finally {current=null;}
