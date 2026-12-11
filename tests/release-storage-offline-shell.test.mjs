@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const base='https://example.test/game/';
-const shellNamespace='deadworld-release-shell-v2:'+base;
-const internal=new URL('__deadworld_release_shell_v2__/',base).href;
+const shellNamespace='deadworld-release-shell-v3:'+base;
+const internal=new URL('__deadworld_release_shell_v3__/',base).href;
 const latest=new URL('releases/latest/index.html',base).href;
 const historical=new URL('releases/'+'a'.repeat(64)+'/index.html',base).href;
 const headers={'Cache-Control':'no-store'};
@@ -27,10 +27,10 @@ const paths={
  'styles/brand.css':['body{color:red}','text/css'],
  'assets/fonts/Anton-Regular.ttf':['font bytes','font/ttf'],
  'src/runtime/release-entry.js':['// canonicalReleaseEntry','text/javascript'],
- 'src/runtime/release-launcher.js':['// deadworld-release-probe-v2','text/javascript'],
+ 'src/runtime/release-launcher.js':['// deadworld-release-probe-v3','text/javascript'],
  'src/ui/branding.js':['// brand A','text/javascript'],
  'src/ui/release-loading.js':['// loading A','text/javascript'],
- 'src/persistence/release-storage.js':['// deadworld-release-probe-v2 X-Deadworld-Release-Install','text/javascript'],
+ 'src/persistence/release-storage.js':['// deadworld-release-probe-v3 X-Deadworld-Release-Install','text/javascript'],
  'src/persistence/sha256.js':['// hash','text/javascript']
 };
 let online=true,failPath=null,forceHttpError=false,network=[];
@@ -70,6 +70,10 @@ async function nav(url,id){
 }
 const dependency=new URL('src/ui/branding.js',base).href;
 async function resource(id){return (await request(dependency,{mode:'cors',clientId:id}).response).text();}
+const oldShell=await caches.open('deadworld-release-shell-v2:'+base);
+await oldShell.put('old-sentinel',new Response('preserve old shell'));
+const oldGame=await caches.open('deadworld-release-v2:'+base);
+await oldGame.put('old-sentinel',new Response('preserve old game'));
 await boot('initial');
 await event('install');
 const cache=await caches.open(shellNamespace);
@@ -110,6 +114,14 @@ await nav(latest,'online-C');failPath=null;
 online=false;
 assert.equal((await nav(latest,'offline-after-failure')).status,200);
 assert.equal(await resource('offline-after-failure'),'// brand B');
+// A v2 launcher cannot overwrite the compatible v3 offline closure.
+online=true;
+paths['src/runtime/release-launcher.js'][0]='// deadworld-release-probe-v2';
+await nav(latest,'incompatible-online');
+online=false;
+assert.equal((await nav(latest,'offline-after-incompatible')).status,200);
+assert.equal(await resource('offline-after-incompatible'),'// brand B');
+paths['src/runtime/release-launcher.js'][0]='// deadworld-release-probe-v3';
 // HTTP status is not a network exception and must not select offline shell.
 online=true;forceHttpError=true;
 assert.equal((await nav(latest,'http-error')).status,503);forceHttpError=false;
@@ -120,5 +132,7 @@ assert.equal((await nav(latest,'corrupt')).status,503);
 await cache.delete(internal+'current');
 assert.equal((await nav(historical,'missing')).status,503);
 assert.equal(await resource('offline-A'),'// brand A','Current corruption damaged active snapshot');
-assert.ok(![...cachesByName.keys()].some(name=>name.startsWith('deadworld-release-v1:')),'Shell touched game cache');
+assert.ok(![...cachesByName.keys()].some(name=>name.startsWith('deadworld-release-v1:')||name.startsWith('deadworld-release-v3:')),'Shell touched game cache');
+assert.equal(await (await oldShell.match('old-sentinel')).text(),'preserve old shell');
+assert.equal(await (await oldGame.match('old-sentinel')).text(),'preserve old game');
 console.log('PASS: offline launcher closure, root/latest/historical, fresh network, retained client, restart, interrupted refresh, no manifest/game fallback');
