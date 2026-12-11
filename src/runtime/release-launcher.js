@@ -363,26 +363,36 @@ export async function ensureReleaseController(baseUrl,signal,{serviceWorker=glob
   if(!requireFresh && serviceWorker.controller?.scriptURL===script) {
     await probeController(serviceWorker.controller,base,signal,timeoutMs);return;
   }
-  let timer;
-  let change,abort;
+  let timer,change,abort,probe=null,probingWorker=null;
   let registrationReady=false;
   try {
     await new Promise((resolve,reject)=>{
-        timer=setTimeout(()=>reject(fail('routing','Worker control timed out')),timeoutMs);
-        abort=()=>reject(fail('cancelled','Release check cancelled'));
-        signal.addEventListener('abort',abort,{once:true});
-        change=()=>{if(registrationReady && serviceWorker.controller?.scriptURL===script) resolve();};
-        serviceWorker.addEventListener('controllerchange',change);
-        serviceWorker.register(script,{type:'module',scope:base.href,updateViaCache:'none'})
-          .then(async registration=>{
-            if(requireFresh && registration.active) await registration.update();
-            registrationReady=true;change();
-          }).catch(reject);
+      timer=setTimeout(()=>reject(fail('routing','Compatible worker control timed out')),timeoutMs);
+      abort=()=>reject(fail('cancelled','Release check cancelled'));
+      signal.addEventListener('abort',abort,{once:true});
+      change=()=>{
+        const worker=serviceWorker.controller;
+        if(!registrationReady || worker?.scriptURL!==script || worker===probingWorker)return;
+        // A previous worker at the same script URL can still control us
+        // during update. Stop its probe as soon as the controller changes.
+        probe?.abort();probingWorker=worker;
+        const candidate=new AbortController();probe=candidate;
+        probeController(worker,base,candidate.signal,timeoutMs).then(()=>{
+          if(probe===candidate && serviceWorker.controller===worker)resolve();
+        }).catch(()=>{
+          // Fail closed at the outer deadline unless a compatible worker claims us.
+        });
+      };
+      serviceWorker.addEventListener('controllerchange',change);
+      serviceWorker.register(script,{type:'module',scope:base.href,updateViaCache:'none'})
+        .then(async registration=>{
+          if(requireFresh && registration.active) await registration.update();
+          registrationReady=true;change();
+        }).catch(reject);
     });
     abortCheck(signal);
-    await probeController(serviceWorker.controller,base,signal,timeoutMs);
   } finally {
-    clearTimeout(timer);
+    probe?.abort();clearTimeout(timer);
     if(change) serviceWorker.removeEventListener('controllerchange',change);
     if(abort) signal.removeEventListener('abort',abort);
   }
