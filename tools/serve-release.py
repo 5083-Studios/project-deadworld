@@ -34,7 +34,7 @@ def launcher_url(port, debug=False, xr_preset=None):
     params = {"debug": "1"} if debug else {}
     if xr_preset is not None:
         params.update(XR_PRESETS[xr_preset])
-    base = f"http://127.0.0.1:{port}/"
+    base = f"http://127.0.0.1:{port}/latest/"
     return base + ("?" + urlencode(params) if params else "")
 
 
