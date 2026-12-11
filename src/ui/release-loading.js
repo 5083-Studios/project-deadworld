@@ -43,7 +43,7 @@ export function releasePresentation(snapshot={}) {
     (networkBytesTotal-networkBytesDone)/downloadBytesPerSecond:null;
   const historical=snapshot.selectionMode==='historical';
   const status=historical&&phase==='checking'?'Checking historical game version…':
-    snapshot.recovery?'Verified local recovery version available. Successful activation is unconfirmed.':
+    snapshot.recovery&&phase==='offline-available'?'Verified local recovery version available. Successful activation is unconfirmed.':
     historical&&phase==='offline-available'?'The selected historical version is available offline.':
     messages[phase]||messages.checking;
   return {status,percent,active,historical,latestUrl:snapshot.latestUrl||'',
@@ -52,7 +52,7 @@ export function releasePresentation(snapshot={}) {
     eta:phase==='downloading'?duration(eta===null?NaN:eta):'—',
     version:historical?(snapshot.versionStatus==='current'?'Selected historical files are installed.':snapshot.versionStatus==='repair'?versions.repair:''):snapshot.latestConfirmed===false&&snapshot.versionStatus==='current'?'Verified local version.':versions[snapshot.versionStatus]||'',
     release:typeof snapshot.releaseId==='string'?snapshot.releaseId:'',
-    detail:typeof snapshot.message==='string'?snapshot.message:'',
+    detail:snapshot.recovery?'Recovery version: successful activation is unconfirmed.':typeof snapshot.message==='string'?snapshot.message:'',
     error:snapshot.reason?(reasons[snapshot.reason]||'An unexpected loading error occurred.'):'',
     retry:phase==='error'||phase==='offline-available',offline:phase==='offline-available',canContinue:phase==='awaiting-continue'};
 }
@@ -120,7 +120,7 @@ export function initializeReleaseLoading({root,createLauncher}) {
   const fail=()=>render({...lastSnapshot,phase:'error',reason:'unavailable'});
   const invoke=async command=>{
     if(managing||commandBusy||continuing||disposed)return;
-    commandBusy=true;render(lastSnapshot);
+    commandBusy=true;list.replaceChildren();removalStatus.textContent='';render(lastSnapshot);
     try {await command();}
     catch{fail();}
     finally{commandBusy=false;render(lastSnapshot);}
