@@ -119,6 +119,7 @@ export function createReleaseStorage({
   const blobKey=file=>internal+'blob/'+file.sha256+'/'+file.bytes;
   const commitKey=id=>internal+'commit/'+id;
   const pinKey=id=>internal+'pin/'+id;
+  const downloadKey=internal+'active-download';
   const workerUrl=new URL('release-storage-worker.js',base).href;
   const fileUrl=(id,path)=>contentPrefix+id+'/'+path;
 
@@ -184,10 +185,10 @@ export function createReleaseStorage({
       return null;
     },undefined,'shared');
   }
-  async function stage(cache,manifest,file,fetchFile,signal,transfer) {
+  async function stage(cache,manifest,file,fetchFile,signal,transfer,downloadToken) {
     const url=fileUrl(manifest.releaseId,file.path);
     let response;
-    try {response=await fetchFile(file,{url,signal,headers:{'X-Deadworld-Release-Download':'1'}});}
+    try {response=await fetchFile(file,{url,signal,headers:{'X-Deadworld-Release-Download':'1','X-Deadworld-Release-Install':downloadToken}});}
     catch(error) {checkAbort(signal);throw failure('network','Release download failed: '+file.path,error);}
     checkAbort(signal);
     if(!response || response.status!==200 || response.url!==url || response.redirected ||
@@ -280,6 +281,9 @@ export function createReleaseStorage({
       report();
       // Interrupted stages are unreachable; remove only unreferenced blobs.
       await removeOrphans(cache);
+      // A previous interrupted installer may have left its single permit.
+      await cache.delete(downloadKey);
+      let downloadToken;
       try {
         // Plan missing unique blobs under the installation lock. Identical
         // digest/size pairs are fetched once even if several paths use them.
@@ -300,10 +304,16 @@ export function createReleaseStorage({
           else networkBytesTotal+=item.file.bytes;
         }
         report();
+        if([...plan.values()].some(item=>!item.available)) {
+          checkAbort(signal);
+          downloadToken=randomId();
+          if(!/^[a-f0-9-]{36}$/.test(downloadToken)) throw failure('routing','Invalid download permit');
+          await putJson(cache,downloadKey,{token:downloadToken,releaseId:manifest.releaseId});
+        }
         for(const item of plan.values()) {
           checkAbort(signal);
           if(item.available) continue;
-          try {await stage(cache,manifest,item.file,fetchFile,signal,transfer);}
+          try {await stage(cache,manifest,item.file,fetchFile,signal,transfer,downloadToken);}
           finally {transfer.stop();}
           bytesDone+=item.requiredBytes;
           report();
@@ -320,6 +330,9 @@ export function createReleaseStorage({
       } catch(error) {
         try {await removeOrphans(cache);} catch {}
         throw error;
+      } finally {
+        // Best effort: never mask the actual install result or a committed release.
+        if(downloadToken) {try {await cache.delete(downloadKey);} catch {}}
       }
     },signal);
     requestPrune();
@@ -401,8 +414,26 @@ export function createReleaseStorage({
     }
     return null;
   }
-  async function getBinding(clientId) {
-    return locked(cache=>binding(cache,clientId),undefined,'shared');
+  // Install owns the exclusive namespace lock while its fetch waits for the
+  // worker. This one read-only routing check MUST NOT acquire that lock.
+  // The installer publishes a single atomic permit before issuing any fetch;
+  // it is not a committed manifest or permission to serve game bytes.
+  async function authorizeDownload(clientId,releaseId,token) {
+    if(!clientId || !HEX.test(releaseId) || typeof token!=='string' ||
+      !/^[a-f0-9-]{36}$/.test(token)) return false;
+    try {
+      const cache=await cacheStorage.open(namespace);
+      const permit=await readJson(cache,downloadKey);
+      if(permit?.token!==token || permit.releaseId!==releaseId) return false;
+      // The current installer excludes pin transfer/prune. A live game
+      // cannot obtain this bypass even if it sends the install headers.
+      for(const key of await cache.keys()) {
+        if(!key.url.startsWith(internal+'pin/')) continue;
+        const pin=await readJson(cache,key.url);
+        if(!pin || !HEX.test(pin.releaseId) || pin.clientId===clientId) return false;
+      }
+      return true;
+    } catch {return false;}
   }
   const unavailable=()=>new Response('Verified release routing unavailable. Return to the deployment root and retry.',{status:503,headers:{'Cache-Control':'no-store'}});
   async function activate(request,resultingClientId) {
@@ -502,5 +533,5 @@ export function createReleaseStorage({
       await removeOrphans(cache);
     });
   }
-  return Object.freeze({getInstalled,getLastVerified,install,pin,serve,prune,parseReleaseUrl,releasePrefix,contentPrefix,getBinding});
+  return Object.freeze({getInstalled,getLastVerified,install,pin,serve,prune,parseReleaseUrl,releasePrefix,contentPrefix,authorizeDownload});
 }

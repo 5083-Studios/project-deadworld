@@ -46,9 +46,14 @@ self.addEventListener('fetch',event=>{
     const client=event.clientId?await self.clients.get(event.clientId):null;
     if(!client) return unavailable();
     const route=storage.parseReleaseUrl(request.url);
-    const pin=await storage.getBinding(client.id);
-    if(immutable && route && !pin && launcherUrl(client.url) && request.method==='GET' &&
-      request.headers.get('X-Deadworld-Release-Download')==='1') return fetch(request);
+    // Never wait for the install's Web Lock on its intercepted download.
+    // Failed explicit bypasses fail immediately rather than queuing on it.
+    if(immutable && route && launcherUrl(client.url) && request.method==='GET' &&
+      request.headers.get('X-Deadworld-Release-Download')==='1') {
+      if(!await storage.authorizeDownload(client.id,route.id,
+        request.headers.get('X-Deadworld-Release-Install'))) return unavailable();
+      return fetch(request);
+    }
     return storage.serve(request,{clientId:client.id,clientUrl:client.url});
   })().catch(unavailable));
 });
