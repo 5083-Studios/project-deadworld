@@ -34,7 +34,7 @@ for(const phase of ['awaiting-continue','ready']){
   const local=releasePresentation({...historical,phase,onlineVerified:false,latestConfirmed:false});
   assert.match(local.status,/Offline mode/);
   assert.equal(local.continueLabel,'CONTINUE OFFLINE');
-  assert.equal(local.requested,historical.requestedReleaseId);
+  assert.equal(local.release,historical.requestedReleaseId);
   assert.match(releasePresentation({selectionMode:'latest',phase,onlineVerified:false}).status,/not confirmed as the latest/);
 }
 assert.match(releasePresentation({...historical,phase:'offline-available',reason:'network'}).offlineLabel,/selected release offline/);
@@ -57,7 +57,7 @@ const ui=initializeReleaseLoading({root,createLauncher:callback=>{
   emit=callback;return {check(){checks++;},listRetainedReleases(){return records;},removeHistorical(id){removals++;records=records.filter(r=>r.releaseId!==id);emit({phase:'error',reason:'cancelled',...historical});return {ok:true,status:'eligible',releaseId:id};},retry(){retries++;},launchOffline(){offlines++;},cancel(){cancels++;},continueLaunch(){continues++;emit({phase:'ready',bytesDone:2,bytesTotal:2});return true;}};
 }});
 assert.equal(checks,1);
-const panel=root.children[0], actions=panel.children.at(-2), management=panel.children.at(-1);
+const panel=root.children[0], actions=panel.children.at(-1);
 const [retry,offline,cancel,proceed]=actions.children;
 assert.equal(proceed.hidden,true);
 assert.equal(retry.hidden,true);
@@ -75,10 +75,12 @@ assert.equal(proceed.hidden,false);assert.equal(panel.children[4].value,100);
 assert.equal(panel.children[8].textContent,'Your game is up to date.');
 emit({...historical,phase:'awaiting-continue',latestUrl:'https://example.test/releases/latest/index.html',onlineVerified:true});
 assert.equal(panel.children[1].hidden,false);assert.equal(panel.children[2].href,'https://example.test/releases/latest/index.html');
-const [manage,list,removalStatus]=management.children;
-await manage.onclick();assert.equal(list.children.length,1);
-await list.children[0].children[1].onclick();assert.equal(removals,0);
-accept=true;await list.children[0].children[1].onclick();assert.equal(removals,1);assert.match(removalStatus.textContent,/eligible/);assert.equal(proceed.hidden,true);
+assert.equal(panel.children.filter(e=>e.className==='release-loading-id').length,1);
+assert.equal(panel.children[9].textContent,'Release: '+historical.requestedReleaseId);
+assert.equal(panel.children.some(e=>e.className==='release-loading-management'),false);
+emit({...historical,phase:'offline-available',latestUrl:'https://example.test/releases/latest/index.html',onlineVerified:false});assert.equal(panel.children[2].hidden,true);
+emit({...historical,phase:'awaiting-continue',latestUrl:'https://example.test/releases/latest/index.html',onlineVerified:false});assert.equal(panel.children[2].hidden,true);assert.equal(proceed.textContent,'CONTINUE OFFLINE');
+emit({...historical,releaseId:'b'.repeat(64),phase:'awaiting-continue',latestUrl:'https://example.test/releases/latest/index.html',onlineVerified:true});assert.equal(panel.children[9].textContent,'Release: '+'b'.repeat(64));assert.equal(panel.children[2].hidden,false);
 emit({phase:'awaiting-continue',bytesDone:2,bytesTotal:2,selectionMode:'latest',onlineVerified:true,latestConfirmed:true});
 await proceed.onclick();assert.equal(continues,1);assert.equal(proceed.hidden,true);
 await proceed.onclick();assert.equal(continues,1);
