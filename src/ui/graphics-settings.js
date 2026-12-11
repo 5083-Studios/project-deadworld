@@ -56,7 +56,7 @@ export function initializeGraphicsSettings({home,report,canOpen,releaseManagemen
   reset.onclick=()=>{load(Object.fromEntries(grassGraphicsOptions.map(o=>[o.id,o.defaultValue])));preset.value='';};
   group.append(presetLabel,preset,reset);panel.append(group);
   const purge=initializePurgeSettings({panel,releaseManagement,onBusy:busy=>{cancel.disabled=confirm.disabled=busy;}});
-  const close=()=>{if(purge.busy())return;panel.hidden=true;home.hidden=false;report('');button.focus();};
+  const close=()=>{if(purge.busy())return;purge.close();panel.hidden=true;home.hidden=false;report('');button.focus();};
   button.onclick=()=>{
     if(!canOpen())return;
     load(getGrassGraphicsSettings());preset.value='';home.hidden=true;panel.hidden=false;report('');controls.length&&group.querySelector('input').focus();
