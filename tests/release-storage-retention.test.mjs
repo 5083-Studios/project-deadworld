@@ -17,7 +17,7 @@ const cacheStorage={async open(name){
       if(quota && key.includes('/retention')) throw new DOMException('quota','QuotaExceededError');
       entries.set(key,new Response(await response.arrayBuffer()));
     },
-    async delete(key){return entries.delete(key);},
+    async delete(key){return entries.delete(typeof key==='string'?key:key.url);},
     async keys(){return [...entries.keys()].map(url=>({url}));}};
 }};
 let clock=1000;
@@ -34,7 +34,10 @@ function data(label){
 const A=data('a'),B=data('b'),C=data('c'),H=data('historical'),D=data('d');
 let calls=[];
 async function install(d){
-  return storage.install(d.manifest,{fetchFile:async(file,{url})=>{
+  return storage.install(d.manifest,{fetchFile:async(file,{url,headers})=>{
+    assert.ok(url.startsWith(baseUrl+'release-content/'+d.manifest.releaseId+'/'));
+    assert.equal(await storage.authorizeDownload('launcher',d.manifest.releaseId,headers['X-Deadworld-Release-Install']),true);
+    assert.equal(await storage.authorizeDownload('launcher',d.manifest.releaseId,'invalid'),false);
     calls.push(file.path);const response=new Response(d.content[file.path]);
     Object.defineProperty(response,'url',{value:url});return response;
   }});
@@ -57,6 +60,10 @@ const installed=async d=>!!await storage.getInstalled(d.manifest.releaseId);
 const latest=async()=> (await storage.getLastActivated())?.releaseId??null;
 const prune=clients=>storage.prune(async()=>clients??[]);
 const advance=()=>{clock+=16*60*1000;};
+const incompatible={...worker,postMessage(message,ports){ports[0]?.postMessage({type:'deadworld-release-ready-v2',baseUrl});}};
+serviceWorker.controller=incompatible;
+await assert.rejects(install(A),{code:'routing'});
+serviceWorker.controller=worker;
 const ha=await install(A);
 assert.equal(await latest(),null,'Install is not activation');
 const pa=await prepare(ha,'latest',1);
