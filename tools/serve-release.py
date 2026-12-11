@@ -102,8 +102,10 @@ if __name__ == "__main__":
         parser.error("Expected a generated release directory")
     directory = args.directory.resolve()
     manifest = json.loads((directory / "release-manifest.json").read_text(encoding="utf-8"))
-    if not (directory / "releases/latest/index.html").is_file():
-        parser.error("Expected a compatible v2 release directory")
+    generation = manifest.get("generation")
+    if (not (directory / "releases/latest/index.html").is_file() or
+            type(generation) is not int or not 0 < generation <= 9007199254740991):
+        parser.error("Expected a compatible v3 release directory with publication generation")
     handler = partial(FreshHandler, directory=str(directory))
     try:
         server = ExclusiveServer(("127.0.0.1", args.port), handler)
@@ -118,7 +120,7 @@ if __name__ == "__main__":
             temporary = record.with_name(record.name + "." + str(os.getpid()) + ".tmp")
             temporary.write_text(str(directory), encoding="utf-8")
             os.replace(temporary, record)
-        print(f"Serving commit {manifest['sourceCommit']} release {manifest['releaseId']}", flush=True)
+        print(f"Serving commit {manifest['sourceCommit']} release {manifest['releaseId']} generation {generation}", flush=True)
         url = launcher_url(server.server_address[1], args.debug, args.xr_preset)
         print(f"Release test origin: {url}", flush=True)
         # Construction binds and starts listening; a failed bind never opens the browser.
