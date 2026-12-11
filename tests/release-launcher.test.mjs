@@ -171,7 +171,9 @@ for(const invalid of [{...manifest,files:[{...files[0],path:'../index.html'}]},
   const offline=fixture({selection:historical,networkError:true,installed:handle});
   assert.equal(await offline.launcher.check(),false);
   assert.equal(offline.launcher.getSnapshot().phase,'offline-available');
+  assert.equal(offline.launcher.getSnapshot().latestUrl,'');
   assert.equal(await offline.launcher.launchOffline(),true);
+  assert.equal(offline.launcher.getSnapshot().latestUrl,'');
   assert.equal(offline.launcher.getSnapshot().onlineVerified,false);
   const absent=fixture({selection:historical,networkError:true});
   await absent.launcher.check();assert.equal(absent.launcher.getSnapshot().phase,'error');
@@ -222,5 +224,16 @@ for(const generation of [0,-1,1.5,Number.MAX_SAFE_INTEGER+1,null,undefined]){
   await f.launcher.check();
   assert.equal(await f.launcher.launchOffline(),true);
   assert.deepEqual(f.calls.find(c=>c[0]==='prepare'),['prepare',manifest.releaseId,'historical',undefined]);
+}
+{
+  const f=fixture({selection:{mode:'historical',releaseId:manifest.releaseId},installed:handle,
+    networkError:true,deferNavigation:true});
+  assert.equal(await f.launcher.check(),false);
+  assert.equal(f.launcher.getSnapshot().latestUrl,'');
+  assert.equal(await f.launcher.launchOffline(),true);
+  assert.equal(f.launcher.getSnapshot().phase,'awaiting-continue');
+  assert.equal(f.launcher.getSnapshot().latestUrl,'');
+  assert.equal(await f.launcher.continueLaunch(),true);
+  assert.equal(f.launcher.getSnapshot().latestUrl,'');
 }
 console.log('Release launcher fixtures passed');
