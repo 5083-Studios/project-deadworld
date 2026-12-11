@@ -28,7 +28,10 @@ const tilePrefix='assets/terrain/global-v2/';
 // terrain staging manifests or mutable launcher/worker implementation in the release.
 export function releaseInventory(tracked) {
   const names=new Set(tracked);
-  const shellOnly=new Set(launcherFiles.filter(p=>p!=='src/ui/branding.js'));
+  // Game-menu management uses the same public persistence adapter. Include
+  // its immutable copy and SHA dependency without adding mutable shell code.
+  const gameShared=new Set(['src/ui/branding.js','src/persistence/release-storage.js','src/persistence/sha256.js']);
+  const shellOnly=new Set(launcherFiles.filter(p=>!gameShared.has(p)));
   const modules=tracked.filter(p=>p.startsWith('src/')&&p.endsWith('.js')&&!shellOnly.has(p));
   const tiles=[];
   for(let id=0;id<288;id++){
@@ -38,7 +41,7 @@ export function releaseInventory(tracked) {
       String(Math.abs(west)).padStart(3,'0')+'_surface.bin');
   }
   const game=['index.html','styles/world.css',...sharedBrandAssets,...modules,...requiredAssets,...tiles];
-  for(const path of [...game,...launcherFiles,'src/main.js','src/ui/branding.js'])
+  for(const path of [...game,...launcherFiles,'src/main.js','src/ui/branding.js','src/runtime/game-release-management.js','src/runtime/release-activation.js'])
     if(!names.has(path)) throw Error('Missing tracked release dependency: '+path);
   return [...new Set(game)].sort();
 }
@@ -78,7 +81,27 @@ async function retainPublished(previous,site) {
     await writeFile(join(site,'release-manifests',name),JSON.stringify(prior,null,2)+'\n',{flag:'wx'});
   }
 }
-export async function buildRelease(root,output,{retainFrom}={}) {
+function validGeneration(value) {
+  if(!Number.isSafeInteger(value)||value<=0)throw Error('Expected positive safe-integer publication generation');
+  return value;
+}
+async function nextGeneration(retainFrom,requested) {
+  let prior=0;
+  if(retainFrom) {
+    const pointer=JSON.parse(await readFile(join(retainFrom,'release-manifest.json'),'utf8'));
+    if(pointer.generation===undefined) {
+      // First v3 publication from an ADR-009 pre-retention stage. A damaged
+      // v3 pointer must not be mistaken for an initial publication.
+      const launcher=await readFile(join(retainFrom,'src/runtime/release-launcher.js'),'utf8');
+      if(launcher.includes('deadworld-release-probe-v3'))throw Error('Previous v3 publication generation missing');
+    } else prior=validGeneration(pointer.generation);
+  }
+  const generation=validGeneration(requested===undefined?prior+1:requested);
+  if(generation<=prior)throw Error('Publication generation must advance');
+  return generation;
+}
+export async function buildRelease(root,output,{retainFrom,generation:requestedGeneration}={}) {
+  const generation=await nextGeneration(retainFrom,requestedGeneration);
   root=resolve(root);output=resolve(output);
   clean(root);
   const commit=git(root,['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -139,16 +162,24 @@ export async function buildRelease(root,output,{retainFrom}={}) {
       await mkdir(dirname(entry),{recursive:true});await writeFile(entry,nested,{flag:'wx'});
     }
     // The pointer is written only after the entire runnable release is staged.
-    await writeFile(join(site,'release-manifest.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
+    await writeFile(join(site,'release-manifest.json'),JSON.stringify({...manifest,generation},null,2)+'\n',{flag:'wx'});
     await rename(site,output);
     return manifest;
   } finally {await rm(work,{recursive:true,force:true});}
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
-  if(process.argv.length!==3 && !(process.argv.length===5&&process.argv[3]==='--retain-from'))
-    throw Error('Usage: node tools/build-release.mjs NEW_OUTPUT_DIRECTORY [--retain-from PREVIOUS_SITE]');
+  const [output,...args]=process.argv.slice(2);
+  const options={};
+  if(!output||args.length%2)throw Error('Usage: node tools/build-release.mjs NEW_OUTPUT_DIRECTORY [--retain-from PREVIOUS_SITE] [--generation N]');
+  for(let i=0;i<args.length;i+=2){
+    const key=args[i],value=args[i+1];
+    if(key==='--retain-from'&&options.retainFrom===undefined)options.retainFrom=value;
+    else if(key==='--generation'&&options.generation===undefined)options.generation=Number(value);
+    else throw Error('Invalid or repeated build option: '+key);
+  }
   const root=fileURLToPath(new URL('../',import.meta.url));
-  const manifest=await buildRelease(root,process.argv[2],{retainFrom:process.argv[4]});
-  console.log('Checkout '+manifest.sourceCommit+'; staged release '+manifest.releaseId+' ('+manifest.files.length+' verified inventory files)');
+  const manifest=await buildRelease(root,output,options);
+  const pointer=JSON.parse(await readFile(join(output,'release-manifest.json'),'utf8'));
+  console.log('Checkout '+manifest.sourceCommit+'; staged release '+manifest.releaseId+' generation '+pointer.generation+' ('+manifest.files.length+' verified inventory files)');
 }
