@@ -23695,6 +23695,3572 @@
         "https://journals.ametsoc.org/view/journals/clim/33/12/jcli-d-19-0811.1.xml"
       ],
       "notes": "mang community analogue; representative morphology: salt-tolerant coastal grass analogues on eligible terrestrial margins only. eq regional rainfall/stress calendar is approximate, not a local phenology inventory. Density, color, dimensions, seed timing and coverage are Montreal-scale artistic hypotheses; coverage is eligible-cell probability, not surveyed land cover. Perennial foliage persists in the dry phase."
+    },
+    {
+      "ecosystemId": 142,
+      "name": "Lord Howe Island subtropical forests",
+      "heightMeters": 0.29,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 60,
+      "naturalColor": "#587e40",
+      "dryColor": "#af9f69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22",
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/"
+      ],
+      "notes": "Subtropical island forest margins, Oplismenus/Poa-type shade and gap grasses; regional analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 146,
+      "name": "New Caledonia rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.16,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Moist forest-gap grass analogue: Oplismenus spp., Cyrtococcum spp.; grasses sparse beneath closed canopy. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 147,
+      "name": "Norfolk Island subtropical forests",
+      "heightMeters": 0.29,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.37,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 60,
+      "naturalColor": "#587e40",
+      "dryColor": "#af9f69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22",
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/"
+      ],
+      "notes": "Subtropical island forest margins, Oplismenus/Poa-type shade and gap grasses; regional analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 150,
+      "name": "Queensland tropical rain forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.14,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#517b3b",
+      "dryColor": "#ad9c66",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Australian wet forest gaps, shade-tolerant grass analogues; closed rainforest has little grass. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 152,
+      "name": "Solomon Islands rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.14,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Moist forest-gap grass analogue: Oplismenus spp., Cyrtococcum spp.; grasses sparse beneath closed canopy. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 159,
+      "name": "Vanuatu rain forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.2,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Moist forest-gap grass analogue: Oplismenus spp., Cyrtococcum spp.; grasses sparse beneath closed canopy. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 164,
+      "name": "New Caledonia dry forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.62,
+      "clumpWidthMeters": 0.38,
+      "bladesPerClump": 96,
+      "naturalColor": "#769944",
+      "dryColor": "#c4aa65",
+      "summerDryness": 0.15,
+      "winterDryness": 0.86,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://nativeplants.hawaii.edu/plants/heteropogon-contortus/",
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22",
+        "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.821129/Hawaii_Lowland_Dry_Grassland"
+      ],
+      "notes": "Seasonally dry tropical openings, Heteropogon contortus and other tropical tussock grasses; regional analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 167,
+      "name": "Chatham Island temperate forests",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.44,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 65,
+      "naturalColor": "#628342",
+      "dryColor": "#b4a06d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.47,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/"
+      ],
+      "notes": "Forest openings with Poa, Rytidosperma and Chionochloa analogues; not a plot inventory. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 168,
+      "name": "Eastern Australian temperate forests",
+      "heightMeters": 0.37,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 68,
+      "naturalColor": "#719047",
+      "dryColor": "#baa06a",
+      "summerDryness": 0.15,
+      "winterDryness": 0.63,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "06-15",
+          "growStart": "08-01",
+          "growEnd": "09-15"
+        },
+        {
+          "deathStart": "12-15",
+          "deathEnd": "01-15",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "10-01",
+            "end": "12-01"
+          },
+          {
+            "start": "04-20",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.dcceew.gov.au/environment/biodiversity/threatened/conservation-advices/natural-temperate-grassland-southern-tablelands",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Australian woodland grass layer: Microlaena, Poa, Rytidosperma and Themeda in openings. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 169,
+      "name": "Fiordland temperate forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 65,
+      "naturalColor": "#628342",
+      "dryColor": "#b4a06d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.47,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/"
+      ],
+      "notes": "Forest openings with Poa, Rytidosperma and Chionochloa analogues; not a plot inventory. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 170,
+      "name": "Nelson Coast temperate forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.34,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 65,
+      "naturalColor": "#628342",
+      "dryColor": "#b4a06d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.47,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/"
+      ],
+      "notes": "Forest openings with Poa, Rytidosperma and Chionochloa analogues; not a plot inventory. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 171,
+      "name": "New Zealand North Island temperate forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.29,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 65,
+      "naturalColor": "#628342",
+      "dryColor": "#b4a06d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.47,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/"
+      ],
+      "notes": "Forest openings with Poa, Rytidosperma and Chionochloa analogues; not a plot inventory. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 172,
+      "name": "New Zealand South Island temperate forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.36,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 65,
+      "naturalColor": "#628342",
+      "dryColor": "#b4a06d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.47,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "09-01",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/"
+      ],
+      "notes": "Forest openings with Poa, Rytidosperma and Chionochloa analogues; not a plot inventory. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 173,
+      "name": "Northland temperate kauri forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.16,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 65,
+      "naturalColor": "#628342",
+      "dryColor": "#b4a06d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.47,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/"
+      ],
+      "notes": "Forest openings with Poa, Rytidosperma and Chionochloa analogues; not a plot inventory. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 174,
+      "name": "Rakiura Island temperate forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.2,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 65,
+      "naturalColor": "#628342",
+      "dryColor": "#b4a06d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.47,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/"
+      ],
+      "notes": "Forest openings with Poa, Rytidosperma and Chionochloa analogues; not a plot inventory. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 175,
+      "name": "Richmond temperate forests",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.4,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 68,
+      "naturalColor": "#719047",
+      "dryColor": "#baa06a",
+      "summerDryness": 0.15,
+      "winterDryness": 0.63,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "06-15",
+          "growStart": "08-01",
+          "growEnd": "09-15"
+        },
+        {
+          "deathStart": "12-15",
+          "deathEnd": "01-15",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "10-01",
+            "end": "12-01"
+          },
+          {
+            "start": "04-20",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.dcceew.gov.au/environment/biodiversity/threatened/conservation-advices/natural-temperate-grassland-southern-tablelands",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Australian woodland grass layer: Microlaena, Poa, Rytidosperma and Themeda in openings. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 176,
+      "name": "Southeast Australia temperate forests",
+      "heightMeters": 0.37,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.46,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 68,
+      "naturalColor": "#719047",
+      "dryColor": "#baa06a",
+      "summerDryness": 0.15,
+      "winterDryness": 0.63,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "06-15",
+          "growStart": "08-01",
+          "growEnd": "09-15"
+        },
+        {
+          "deathStart": "12-15",
+          "deathEnd": "01-15",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "10-01",
+            "end": "12-01"
+          },
+          {
+            "start": "04-20",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.dcceew.gov.au/environment/biodiversity/threatened/conservation-advices/natural-temperate-grassland-southern-tablelands",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Australian woodland grass layer: Microlaena, Poa, Rytidosperma and Themeda in openings. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 177,
+      "name": "Tasmanian Central Highland forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 90,
+      "naturalColor": "#83914e",
+      "dryColor": "#b9a776",
+      "summerDryness": 0.13,
+      "winterDryness": 0.65,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.42,
+      "seasonCycles": [
+        {
+          "deathStart": "03-15",
+          "deathEnd": "05-15",
+          "growStart": "09-15",
+          "growEnd": "11-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "03-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.dcceew.gov.au/environment/biodiversity/threatened/conservation-advices/natural-temperate-grassland-southern-tablelands"
+      ],
+      "notes": "Alpine Poa and Rytidosperma tussock grassland; winter lodging, not root mortality. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 178,
+      "name": "Tasmanian temperate forests",
+      "heightMeters": 0.37,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.32,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 68,
+      "naturalColor": "#719047",
+      "dryColor": "#baa06a",
+      "summerDryness": 0.15,
+      "winterDryness": 0.63,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "09-01",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.dcceew.gov.au/environment/biodiversity/threatened/conservation-advices/natural-temperate-grassland-southern-tablelands",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Australian woodland grass layer: Microlaena, Poa, Rytidosperma and Themeda in openings. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 179,
+      "name": "Tasmanian temperate rain forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.09,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#517b3b",
+      "dryColor": "#ad9c66",
+      "summerDryness": 0.09,
+      "winterDryness": 0.36,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Australian wet forest gaps, shade-tolerant grass analogues; closed rainforest has little grass. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 180,
+      "name": "Westland temperate forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.15,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 65,
+      "naturalColor": "#628342",
+      "dryColor": "#b4a06d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.47,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/"
+      ],
+      "notes": "Forest openings with Poa, Rytidosperma and Chionochloa analogues; not a plot inventory. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 181,
+      "name": "Arnhem Land tropical savanna",
+      "heightMeters": 0.85,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.88,
+      "clumpWidthMeters": 0.4,
+      "bladesPerClump": 96,
+      "naturalColor": "#769944",
+      "dryColor": "#c4aa65",
+      "summerDryness": 0.14,
+      "winterDryness": 0.91,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://anbg.gov.au/gnp/interns-2004/themeda-triandra.html",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Northern monsoonal savanna tussocks, native Sorghum, Heteropogon and Themeda. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 182,
+      "name": "Brigalow tropical savanna",
+      "heightMeters": 0.57,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.67,
+      "clumpWidthMeters": 0.4,
+      "bladesPerClump": 85,
+      "naturalColor": "#769944",
+      "dryColor": "#c4aa65",
+      "summerDryness": 0.14,
+      "winterDryness": 0.91,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://anbg.gov.au/gnp/interns-2004/themeda-triandra.html",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Northern monsoonal savanna tussocks, native Sorghum, Heteropogon and Themeda. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 183,
+      "name": "Cape York Peninsula tropical savanna",
+      "heightMeters": 0.72,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.83,
+      "clumpWidthMeters": 0.4,
+      "bladesPerClump": 96,
+      "naturalColor": "#769944",
+      "dryColor": "#c4aa65",
+      "summerDryness": 0.14,
+      "winterDryness": 0.91,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://anbg.gov.au/gnp/interns-2004/themeda-triandra.html",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Northern monsoonal savanna tussocks, native Sorghum, Heteropogon and Themeda. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 184,
+      "name": "Carpentaria tropical savanna",
+      "heightMeters": 0.7,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.4,
+      "bladesPerClump": 96,
+      "naturalColor": "#769944",
+      "dryColor": "#c4aa65",
+      "summerDryness": 0.14,
+      "winterDryness": 0.91,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://anbg.gov.au/gnp/interns-2004/themeda-triandra.html",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Northern monsoonal savanna tussocks, native Sorghum, Heteropogon and Themeda. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 185,
+      "name": "Einasleigh upland savanna",
+      "heightMeters": 0.62,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.74,
+      "clumpWidthMeters": 0.4,
+      "bladesPerClump": 96,
+      "naturalColor": "#769944",
+      "dryColor": "#c4aa65",
+      "summerDryness": 0.14,
+      "winterDryness": 0.91,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://anbg.gov.au/gnp/interns-2004/themeda-triandra.html",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Northern monsoonal savanna tussocks, native Sorghum, Heteropogon and Themeda. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 186,
+      "name": "Kimberly tropical savanna",
+      "heightMeters": 0.67,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.72,
+      "clumpWidthMeters": 0.4,
+      "bladesPerClump": 96,
+      "naturalColor": "#769944",
+      "dryColor": "#c4aa65",
+      "summerDryness": 0.14,
+      "winterDryness": 0.91,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://anbg.gov.au/gnp/interns-2004/themeda-triandra.html",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Northern monsoonal savanna tussocks, native Sorghum, Heteropogon and Themeda. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 187,
+      "name": "Mitchell Grass Downs",
+      "heightMeters": 0.55,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.83,
+      "clumpWidthMeters": 0.33,
+      "bladesPerClump": 96,
+      "naturalColor": "#899649",
+      "dryColor": "#c9b583",
+      "summerDryness": 0.19,
+      "winterDryness": 0.91,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-15"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Mitchell grass downs, Astrebla spp. and associated Dichanthium tussocks; episodic rain approximated. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 189,
+      "name": "Victoria Plains tropical savanna",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 27,
+      "groundCoverage": 0.68,
+      "clumpWidthMeters": 0.4,
+      "bladesPerClump": 96,
+      "naturalColor": "#769944",
+      "dryColor": "#c4aa65",
+      "summerDryness": 0.14,
+      "winterDryness": 0.91,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://anbg.gov.au/gnp/interns-2004/themeda-triandra.html",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Northern monsoonal savanna tussocks, native Sorghum, Heteropogon and Themeda. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 190,
+      "name": "Canterbury-Otago tussock grasslands",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.75,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 90,
+      "naturalColor": "#92954e",
+      "dryColor": "#c1a065",
+      "summerDryness": 0.24,
+      "winterDryness": 0.66,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "09-01",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/",
+        "https://teara.govt.nz/en/grasslands/page-2"
+      ],
+      "notes": "Short tussock Festuca novae-zelandiae and Poa cita. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 191,
+      "name": "Eastern Australia mulga shrublands",
+      "heightMeters": 0.31,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.53,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 70,
+      "naturalColor": "#8b9656",
+      "dryColor": "#c5af76",
+      "summerDryness": 0.21,
+      "winterDryness": 0.88,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "03-01",
+          "deathEnd": "05-01",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "03-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Mulga interspaces, Aristida, Eragrostis and perennial bunchgrasses with episodic rain. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 192,
+      "name": "Southeast Australia temperate savanna",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.85,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 90,
+      "naturalColor": "#719047",
+      "dryColor": "#baa06a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.72,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "06-15",
+          "growStart": "08-01",
+          "growEnd": "09-15"
+        },
+        {
+          "deathStart": "12-15",
+          "deathEnd": "01-15",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "10-01",
+            "end": "12-01"
+          },
+          {
+            "start": "04-20",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/environment/biodiversity/threatened/conservation-advices/natural-temperate-grassland-southern-tablelands",
+        "https://anbg.gov.au/gnp/interns-2004/themeda-triandra.html",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Temperate tussocks: Themeda triandra, Poa, Austrostipa, Rytidosperma. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 193,
+      "name": "Australian Alps montane grasslands",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.96,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 90,
+      "naturalColor": "#83914e",
+      "dryColor": "#b9a776",
+      "summerDryness": 0.13,
+      "winterDryness": 0.65,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.42,
+      "seasonCycles": [
+        {
+          "deathStart": "03-15",
+          "deathEnd": "05-15",
+          "growStart": "09-15",
+          "growEnd": "11-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "03-15"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.dcceew.gov.au/environment/biodiversity/threatened/conservation-advices/natural-temperate-grassland-southern-tablelands"
+      ],
+      "notes": "Alpine Poa and Rytidosperma tussock grassland; winter lodging, not root mortality. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 194,
+      "name": "New Zealand South Island montane grasslands",
+      "heightMeters": 0.9,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.86,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.875,
+      "clumpWidthMeters": 0.65,
+      "bladesPerClump": 96,
+      "naturalColor": "#92954e",
+      "dryColor": "#c1a065",
+      "summerDryness": 0.27,
+      "winterDryness": 0.62,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "03-15",
+          "deathEnd": "05-15",
+          "growStart": "09-15",
+          "growEnd": "11-30"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "12-15",
+            "end": "03-15"
+          }
+        ],
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://teara.govt.nz/en/alpine-plants/page-2",
+        "https://teara.govt.nz/en/grasslands/page-2"
+      ],
+      "notes": "Tall evergreen snow tussock Chionochloa; broad curved clumps, retained winter foliage. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 196,
+      "name": "Antipodes Subantarctic Islands tundra",
+      "heightMeters": 1.1,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.82,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.85,
+      "clumpWidthMeters": 0.72,
+      "bladesPerClump": 96,
+      "naturalColor": "#527d3c",
+      "dryColor": "#9f9b62",
+      "summerDryness": 0.14,
+      "winterDryness": 0.45,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.nzpcn.org.nz/flora/species/poa-foliosa/",
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/"
+      ],
+      "notes": "Maritime subantarctic Poa foliosa and related coastal tussocks; persistent foliage. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 197,
+      "name": "Coolgardie woodlands",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.27,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 60,
+      "naturalColor": "#85904e",
+      "dryColor": "#c0ad76",
+      "summerDryness": 0.19,
+      "winterDryness": 0.83,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "01-01",
+          "growStart": "04-01",
+          "growEnd": "06-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "08-15",
+            "end": "11-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Mallee/woodland openings, Austrostipa, Rytidosperma, and local Triodia; winter rainfall analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 198,
+      "name": "Esperance mallee",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.46,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 60,
+      "naturalColor": "#85904e",
+      "dryColor": "#c0ad76",
+      "summerDryness": 0.19,
+      "winterDryness": 0.83,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "01-01",
+          "growStart": "04-01",
+          "growEnd": "06-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "08-15",
+            "end": "11-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Mallee/woodland openings, Austrostipa, Rytidosperma, and local Triodia; winter rainfall analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 199,
+      "name": "Eyre and York mallee",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.37,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 60,
+      "naturalColor": "#85904e",
+      "dryColor": "#c0ad76",
+      "summerDryness": 0.19,
+      "winterDryness": 0.83,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "01-01",
+          "growStart": "04-01",
+          "growEnd": "06-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "08-15",
+            "end": "11-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Mallee/woodland openings, Austrostipa, Rytidosperma, and local Triodia; winter rainfall analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 200,
+      "name": "Flinders-Lofty montane woodlands",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 60,
+      "naturalColor": "#85904e",
+      "dryColor": "#c0ad76",
+      "summerDryness": 0.19,
+      "winterDryness": 0.83,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "01-01",
+          "growStart": "04-01",
+          "growEnd": "06-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "08-15",
+            "end": "11-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Mallee/woodland openings, Austrostipa, Rytidosperma, and local Triodia; winter rainfall analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 201,
+      "name": "Hampton mallee and woodlands",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.25,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 60,
+      "naturalColor": "#85904e",
+      "dryColor": "#c0ad76",
+      "summerDryness": 0.19,
+      "winterDryness": 0.83,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "01-01",
+          "growStart": "04-01",
+          "growEnd": "06-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "08-15",
+            "end": "11-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Mallee/woodland openings, Austrostipa, Rytidosperma, and local Triodia; winter rainfall analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 202,
+      "name": "Jarrah-Karri forest and shrublands",
+      "heightMeters": 0.46,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.31,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 60,
+      "naturalColor": "#85904e",
+      "dryColor": "#c0ad76",
+      "summerDryness": 0.19,
+      "winterDryness": 0.83,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "01-01",
+          "growStart": "04-01",
+          "growEnd": "06-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "08-15",
+            "end": "11-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Mallee/woodland openings, Austrostipa, Rytidosperma, and local Triodia; winter rainfall analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 203,
+      "name": "Murray-Darling woodlands and mallee",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 60,
+      "naturalColor": "#85904e",
+      "dryColor": "#c0ad76",
+      "summerDryness": 0.19,
+      "winterDryness": 0.83,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "06-15",
+          "growStart": "08-01",
+          "growEnd": "09-15"
+        },
+        {
+          "deathStart": "12-15",
+          "deathEnd": "01-15",
+          "growStart": "03-01",
+          "growEnd": "04-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "10-01",
+            "end": "12-01"
+          },
+          {
+            "start": "04-20",
+            "end": "05-15"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Mallee/woodland openings, Austrostipa, Rytidosperma, and local Triodia; winter rainfall analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 204,
+      "name": "Naracoorte woodlands",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 22,
+      "groundCoverage": 0.54,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 90,
+      "naturalColor": "#719047",
+      "dryColor": "#baa06a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.72,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "01-01",
+          "growStart": "04-01",
+          "growEnd": "06-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "08-15",
+            "end": "11-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/environment/biodiversity/threatened/conservation-advices/natural-temperate-grassland-southern-tablelands",
+        "https://anbg.gov.au/gnp/interns-2004/themeda-triandra.html",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Temperate tussocks: Themeda triandra, Poa, Austrostipa, Rytidosperma. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 205,
+      "name": "Southwest Australia savanna",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.63,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 90,
+      "naturalColor": "#719047",
+      "dryColor": "#baa06a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.72,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "01-01",
+          "growStart": "04-01",
+          "growEnd": "06-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "periods": [
+          {
+            "start": "08-15",
+            "end": "11-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/environment/biodiversity/threatened/conservation-advices/natural-temperate-grassland-southern-tablelands",
+        "https://anbg.gov.au/gnp/interns-2004/themeda-triandra.html",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Temperate tussocks: Themeda triandra, Poa, Austrostipa, Rytidosperma. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 206,
+      "name": "Southwest Australia woodlands",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 60,
+      "naturalColor": "#85904e",
+      "dryColor": "#c0ad76",
+      "summerDryness": 0.19,
+      "winterDryness": 0.83,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "01-01",
+          "growStart": "04-01",
+          "growEnd": "06-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "08-15",
+            "end": "11-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Mallee/woodland openings, Austrostipa, Rytidosperma, and local Triodia; winter rainfall analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 207,
+      "name": "Carnarvon xeric shrublands",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.34,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.15,
+      "clumpWidthMeters": 0.54,
+      "bladesPerClump": 90,
+      "naturalColor": "#85905e",
+      "dryColor": "#c0b28a",
+      "summerDryness": 0.28,
+      "winterDryness": 0.76,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "03-01",
+          "deathEnd": "05-01",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "03-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://anbg.gov.au/photo/vegetation/hummock-grasslands.html",
+        "https://www.qld.gov.au/environment/plants-animals/habitats/habitat/hummock-grasslands",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Arid Triodia hummock analogue; fine stiff blades, rounded patchy clumps and exposed soil. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 208,
+      "name": "Central Ranges xeric scrub",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.34,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.25,
+      "clumpWidthMeters": 0.54,
+      "bladesPerClump": 90,
+      "naturalColor": "#85905e",
+      "dryColor": "#c0b28a",
+      "summerDryness": 0.28,
+      "winterDryness": 0.76,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "03-01",
+          "deathEnd": "05-01",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "03-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://anbg.gov.au/photo/vegetation/hummock-grasslands.html",
+        "https://www.qld.gov.au/environment/plants-animals/habitats/habitat/hummock-grasslands",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Arid Triodia hummock analogue; fine stiff blades, rounded patchy clumps and exposed soil. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 209,
+      "name": "Gibson desert",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.34,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.54,
+      "bladesPerClump": 90,
+      "naturalColor": "#85905e",
+      "dryColor": "#c0b28a",
+      "summerDryness": 0.28,
+      "winterDryness": 0.76,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "03-01",
+          "deathEnd": "05-01",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "03-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://anbg.gov.au/photo/vegetation/hummock-grasslands.html",
+        "https://www.qld.gov.au/environment/plants-animals/habitats/habitat/hummock-grasslands",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Arid Triodia hummock analogue; fine stiff blades, rounded patchy clumps and exposed soil. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 210,
+      "name": "Great Sandy-Tanami desert",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.34,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.2,
+      "clumpWidthMeters": 0.54,
+      "bladesPerClump": 90,
+      "naturalColor": "#85905e",
+      "dryColor": "#c0b28a",
+      "summerDryness": 0.28,
+      "winterDryness": 0.76,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "03-01",
+          "deathEnd": "05-01",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "03-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://anbg.gov.au/photo/vegetation/hummock-grasslands.html",
+        "https://www.qld.gov.au/environment/plants-animals/habitats/habitat/hummock-grasslands",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Arid Triodia hummock analogue; fine stiff blades, rounded patchy clumps and exposed soil. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 211,
+      "name": "Great Victoria desert",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.34,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.23,
+      "clumpWidthMeters": 0.54,
+      "bladesPerClump": 90,
+      "naturalColor": "#85905e",
+      "dryColor": "#c0b28a",
+      "summerDryness": 0.28,
+      "winterDryness": 0.76,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "01-01",
+          "growStart": "04-01",
+          "growEnd": "06-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "08-15",
+            "end": "11-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://anbg.gov.au/photo/vegetation/hummock-grasslands.html",
+        "https://www.qld.gov.au/environment/plants-animals/habitats/habitat/hummock-grasslands",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Arid Triodia hummock analogue; fine stiff blades, rounded patchy clumps and exposed soil. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 212,
+      "name": "Nullarbor Plains xeric shrublands",
+      "heightMeters": 0.2,
+      "bladeWidthMeters": 0.0014,
+      "curvature": 0.44,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.1,
+      "clumpWidthMeters": 0.2,
+      "bladesPerClump": 60,
+      "naturalColor": "#8e985f",
+      "dryColor": "#bda980",
+      "summerDryness": 0.23,
+      "winterDryness": 0.92,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "11-01",
+          "deathEnd": "01-01",
+          "growStart": "04-01",
+          "growEnd": "06-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "08-15",
+            "end": "11-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://anbg.gov.au/photo/vegetation/hummock-grasslands.html",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Sparse Enneapogon, Aristida and Austrostipa in stony desert; rainfall pulses not deterministic in reality. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 213,
+      "name": "Pilbara shrublands",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.34,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.54,
+      "bladesPerClump": 90,
+      "naturalColor": "#85905e",
+      "dryColor": "#c0b28a",
+      "summerDryness": 0.28,
+      "winterDryness": 0.76,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "03-01",
+          "deathEnd": "05-01",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "03-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://anbg.gov.au/photo/vegetation/hummock-grasslands.html",
+        "https://www.qld.gov.au/environment/plants-animals/habitats/habitat/hummock-grasslands",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Arid Triodia hummock analogue; fine stiff blades, rounded patchy clumps and exposed soil. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 214,
+      "name": "Simpson desert",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.34,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.11,
+      "clumpWidthMeters": 0.54,
+      "bladesPerClump": 90,
+      "naturalColor": "#85905e",
+      "dryColor": "#c0b28a",
+      "summerDryness": 0.28,
+      "winterDryness": 0.76,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "03-01",
+          "deathEnd": "05-01",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "03-01"
+          }
+        ],
+        "heightFactor": 1.45
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://anbg.gov.au/photo/vegetation/hummock-grasslands.html",
+        "https://www.qld.gov.au/environment/plants-animals/habitats/habitat/hummock-grasslands",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Arid Triodia hummock analogue; fine stiff blades, rounded patchy clumps and exposed soil. Zygochloa-type dune grasses are a secondary analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 215,
+      "name": "Tirari-Sturt stony desert",
+      "heightMeters": 0.16,
+      "bladeWidthMeters": 0.0014,
+      "curvature": 0.44,
+      "clumpsPerSquareMeter": 3,
+      "groundCoverage": 0.03,
+      "clumpWidthMeters": 0.2,
+      "bladesPerClump": 60,
+      "naturalColor": "#8e985f",
+      "dryColor": "#bda980",
+      "summerDryness": 0.23,
+      "winterDryness": 0.92,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "03-01",
+          "deathEnd": "05-01",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "03-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://anbg.gov.au/photo/vegetation/hummock-grasslands.html",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Sparse Enneapogon, Aristida and Austrostipa in stony desert; rainfall pulses not deterministic in reality. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 216,
+      "name": "Western Australian Mulga shrublands",
+      "heightMeters": 0.31,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.53,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 70,
+      "naturalColor": "#8b9656",
+      "dryColor": "#c5af76",
+      "summerDryness": 0.21,
+      "winterDryness": 0.88,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "03-01",
+          "deathEnd": "05-01",
+          "growStart": "11-01",
+          "growEnd": "01-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "03-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.dcceew.gov.au/agriculture-land/land/publications/nvis-fact-sheet-series-4-2",
+        "https://www.bom.gov.au/climate/maps/averages/rainfall-percentage/"
+      ],
+      "notes": "Mulga interspaces, Aristida, Eragrostis and perennial bunchgrasses with episodic rain. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 618,
+      "name": "Carolines tropical moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.15,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-01",
+            "end": "06-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Moist forest-gap grass analogue: Oplismenus spp., Cyrtococcum spp.; grasses sparse beneath closed canopy. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 619,
+      "name": "Central Polynesian tropical moist forests",
+      "heightMeters": 0.15,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.37,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 80,
+      "naturalColor": "#6c9145",
+      "dryColor": "#b7a26d",
+      "summerDryness": 0.2,
+      "winterDryness": 0.51,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "01-01",
+            "end": "06-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://kureatollconservancy.org/ourwork/lepturus-repens/",
+        "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.821129/Hawaii_Lowland_Dry_Grassland"
+      ],
+      "notes": "Coral island strand, Lepturus repens and Sporobolus virginicus; open coastal patches only. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 620,
+      "name": "Cook Islands tropical moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Moist forest-gap grass analogue: Oplismenus spp., Cyrtococcum spp.; grasses sparse beneath closed canopy. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 621,
+      "name": "Eastern Micronesia tropical moist forests",
+      "heightMeters": 0.15,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.45,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 80,
+      "naturalColor": "#6c9145",
+      "dryColor": "#b7a26d",
+      "summerDryness": 0.2,
+      "winterDryness": 0.51,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "01-01",
+            "end": "06-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://kureatollconservancy.org/ourwork/lepturus-repens/",
+        "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.821129/Hawaii_Lowland_Dry_Grassland"
+      ],
+      "notes": "Coral island strand, Lepturus repens and Sporobolus virginicus; open coastal patches only. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 622,
+      "name": "Fiji tropical moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.2,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Moist forest-gap grass analogue: Oplismenus spp., Cyrtococcum spp.; grasses sparse beneath closed canopy. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 623,
+      "name": "Hawai'i tropical moist forests",
+      "heightMeters": 0.36,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.17,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "12-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "periods": [
+          {
+            "start": "01-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://research.fs.usda.gov/feis/fire-regimes/hawaii",
+        "https://nativeplants.hawaii.edu/plants/deschampsia-nubigena/"
+      ],
+      "notes": "Hawaiian mesic/wet forest gaps; Deschampsia and other native grass analogues, not surveyed canopy cover. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 624,
+      "name": "Kermadec Islands subtropical moist forests",
+      "heightMeters": 0.29,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.23,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 60,
+      "naturalColor": "#587e40",
+      "dryColor": "#af9f69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-15",
+          "deathEnd": "07-15",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "periods": [
+          {
+            "start": "12-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22",
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/"
+      ],
+      "notes": "Subtropical island forest margins, Oplismenus/Poa-type shade and gap grasses; regional analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 625,
+      "name": "Marquesas tropical moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.26,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Moist forest-gap grass analogue: Oplismenus spp., Cyrtococcum spp.; grasses sparse beneath closed canopy. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 626,
+      "name": "Ogasawara subtropical moist forests",
+      "heightMeters": 0.29,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 60,
+      "naturalColor": "#587e40",
+      "dryColor": "#af9f69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.38,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-15",
+          "deathEnd": "12-15",
+          "growStart": "03-01",
+          "growEnd": "05-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "periods": [
+          {
+            "start": "06-01",
+            "end": "10-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22",
+        "https://www.nzpcn.org.nz/ecosystems/plant-communities/grasslands/"
+      ],
+      "notes": "Subtropical island forest margins, Oplismenus/Poa-type shade and gap grasses; regional analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 627,
+      "name": "Palau tropical moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.14,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-01",
+            "end": "06-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Moist forest-gap grass analogue: Oplismenus spp., Cyrtococcum spp.; grasses sparse beneath closed canopy. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 629,
+      "name": "Samoan tropical moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.19,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Moist forest-gap grass analogue: Oplismenus spp., Cyrtococcum spp.; grasses sparse beneath closed canopy. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 630,
+      "name": "Society Islands tropical moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Moist forest-gap grass analogue: Oplismenus spp., Cyrtococcum spp.; grasses sparse beneath closed canopy. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 631,
+      "name": "Tongan tropical moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Moist forest-gap grass analogue: Oplismenus spp., Cyrtococcum spp.; grasses sparse beneath closed canopy. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 632,
+      "name": "Tuamotu tropical moist forests",
+      "heightMeters": 0.15,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.55,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 80,
+      "naturalColor": "#6c9145",
+      "dryColor": "#b7a26d",
+      "summerDryness": 0.2,
+      "winterDryness": 0.51,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-15",
+          "growStart": "10-01",
+          "growEnd": "11-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "01-01",
+            "end": "06-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://kureatollconservancy.org/ourwork/lepturus-repens/",
+        "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.821129/Hawaii_Lowland_Dry_Grassland"
+      ],
+      "notes": "Coral island strand, Lepturus repens and Sporobolus virginicus; open coastal patches only. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 633,
+      "name": "Tubuai tropical moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.27,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Moist forest-gap grass analogue: Oplismenus spp., Cyrtococcum spp.; grasses sparse beneath closed canopy. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 634,
+      "name": "Western Polynesian tropical moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 64,
+      "naturalColor": "#548c38",
+      "dryColor": "#b5a168",
+      "summerDryness": 0.09,
+      "winterDryness": 0.3,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22"
+      ],
+      "notes": "Moist forest-gap grass analogue: Oplismenus spp., Cyrtococcum spp.; grasses sparse beneath closed canopy. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 635,
+      "name": "Fiji tropical dry forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 23,
+      "groundCoverage": 0.78,
+      "clumpWidthMeters": 0.38,
+      "bladesPerClump": 96,
+      "naturalColor": "#769944",
+      "dryColor": "#c4aa65",
+      "summerDryness": 0.15,
+      "winterDryness": 0.86,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "12-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "01-15",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://nativeplants.hawaii.edu/plants/heteropogon-contortus/",
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22",
+        "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.821129/Hawaii_Lowland_Dry_Grassland"
+      ],
+      "notes": "Seasonally dry tropical openings, Heteropogon contortus and other tropical tussock grasses; regional analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 636,
+      "name": "Hawai'i tropical dry forests",
+      "heightMeters": 0.5,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 22,
+      "groundCoverage": 0.53,
+      "clumpWidthMeters": 0.33,
+      "bladesPerClump": 80,
+      "naturalColor": "#829447",
+      "dryColor": "#bfa06b",
+      "summerDryness": 0.18,
+      "winterDryness": 0.88,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "12-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "01-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.821129/Hawaii_Lowland_Dry_Grassland",
+        "https://nativeplants.hawaii.edu/plants/heteropogon-contortus/"
+      ],
+      "notes": "Hawaiian dry openings, Heteropogon contortus, Eragrostis variabilis. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 637,
+      "name": "Marianas tropical dry forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 23,
+      "groundCoverage": 0.55,
+      "clumpWidthMeters": 0.38,
+      "bladesPerClump": 96,
+      "naturalColor": "#769944",
+      "dryColor": "#c4aa65",
+      "summerDryness": 0.15,
+      "winterDryness": 0.86,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "12-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "01-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://nativeplants.hawaii.edu/plants/heteropogon-contortus/",
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22",
+        "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.821129/Hawaii_Lowland_Dry_Grassland"
+      ],
+      "notes": "Seasonally dry tropical openings, Heteropogon contortus and other tropical tussock grasses; regional analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 638,
+      "name": "Yap tropical dry forests",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 23,
+      "groundCoverage": 0.49,
+      "clumpWidthMeters": 0.38,
+      "bladesPerClump": 96,
+      "naturalColor": "#769944",
+      "dryColor": "#c4aa65",
+      "summerDryness": 0.15,
+      "winterDryness": 0.86,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "12-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "periods": [
+          {
+            "start": "01-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://nativeplants.hawaii.edu/plants/heteropogon-contortus/",
+        "https://collections.si.edu/search/results.htm?fq=tax_family%3A%22Poaceae%22&q=set_name%3A%22Flora+of+Fiji%22",
+        "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.821129/Hawaii_Lowland_Dry_Grassland"
+      ],
+      "notes": "Seasonally dry tropical openings, Heteropogon contortus and other tropical tussock grasses; regional analogue. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 639,
+      "name": "Hawai'i tropical high shrublands",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.45,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 85,
+      "naturalColor": "#849653",
+      "dryColor": "#bba373",
+      "summerDryness": 0.2,
+      "winterDryness": 0.64,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-15",
+          "deathEnd": "12-15",
+          "growStart": "03-01",
+          "growEnd": "05-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "periods": [
+          {
+            "start": "06-01",
+            "end": "10-01"
+          }
+        ],
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://research.fs.usda.gov/feis/fire-regimes/hawaii",
+        "https://nativeplants.hawaii.edu/plants/deschampsia-nubigena/"
+      ],
+      "notes": "Hawaiian high shrubland openings: Deschampsia nubigena, Eragrostis atropioides, Panicum tenuifolium. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 640,
+      "name": "Hawai'i tropical low shrublands",
+      "heightMeters": 0.5,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 22,
+      "groundCoverage": 0.6,
+      "clumpWidthMeters": 0.33,
+      "bladesPerClump": 80,
+      "naturalColor": "#829447",
+      "dryColor": "#bfa06b",
+      "summerDryness": 0.18,
+      "winterDryness": 0.88,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "12-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "periods": [
+          {
+            "start": "01-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.821129/Hawaii_Lowland_Dry_Grassland",
+        "https://nativeplants.hawaii.edu/plants/heteropogon-contortus/"
+      ],
+      "notes": "Hawaiian dry openings, Heteropogon contortus, Eragrostis variabilis. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
+    },
+    {
+      "ecosystemId": 641,
+      "name": "Northwest Hawai'i scrub",
+      "heightMeters": 0.15,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 80,
+      "naturalColor": "#6c9145",
+      "dryColor": "#b7a26d",
+      "summerDryness": 0.2,
+      "winterDryness": 0.65,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "12-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "periods": [
+          {
+            "start": "01-01",
+            "end": "04-01"
+          }
+        ],
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://kureatollconservancy.org/ourwork/lepturus-repens/",
+        "https://explorer.natureserve.org/Taxon/ELEMENT_GLOBAL.2.821129/Hawaii_Lowland_Dry_Grassland"
+      ],
+      "notes": "Coral island strand, Lepturus repens and Sporobolus virginicus; open coastal patches only. Regional community analogue; dimensions, density, colors and UTC phenology are Montreal-scale artistic estimates, not measured local abundance. Coverage is eligible-cell probability, not surveyed grass cover."
     }
   ]
 }
