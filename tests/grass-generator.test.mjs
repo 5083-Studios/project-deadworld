@@ -32,7 +32,7 @@ assert.ok(catalog.profileFor(1));
 const dictionary=JSON.parse(await read('assets/ecosystems/catalog.json'));
 const byId=new Map(dictionary.map(m=>[m.id,m]));
 assert.equal(data.version,2);
-assert.equal(data.ecosystems.length,652);
+assert.equal(data.ecosystems.length,704);
 for(const m of dictionary.filter(m=>m.realm==='Afrotropic')){
   assert.equal(Boolean(catalog.profileFor(m.id)),true);
 }
@@ -164,6 +164,22 @@ assert.ok(oceaniaSeason(636,8).dryness>oceaniaSeason(636,2).dryness);
 assert.equal(oceaniaSeason(196,7).presence,1);
 assert.equal(oceaniaSeason(192,7).winter,1);
 assert.equal(oceaniaSeason(192,2).winter,1);
+// Former Soviet regional expansion: shared identities and seasonal/density contrasts.
+for(const id of [666,669,685,687,690,693,707,709,710,712,713,714,715,716,718,720,721,724,726,728,730,733,734,736,737,738,740,741,746,749,753,754,762,764,767,771,772,773,775,777,779,781,782,783,784,813,817,818,819,826,827,834])assert.ok(catalog.profileFor(id));
+for(const id of [694,752,766,807,814,816,838,302,317,318,320])assert.equal(catalog.profileFor(id),null);
+assert.equal(bladeProxy(713),bladeProxy(334));
+assert.ok(bladeProxy(741)>bladeProxy(710)*10);
+assert.ok(bladeProxy(733)>bladeProxy(819)*100);
+assert.ok(bladeProxy(784)>bladeProxy(777)*100);
+const sovietSeason=(id,m,d=15)=>season(m,d,catalog.profileFor(id));
+assert.equal(sovietSeason(733,1).winter,1);
+assert.equal(sovietSeason(733,7,25).winter,1);
+assert.equal(sovietSeason(733,5).winter,0);
+assert.equal(sovietSeason(733,10,1).winter,0);
+assert.equal(sovietSeason(813,8).presence,0);
+assert.equal(sovietSeason(813,5).presence,1);
+assert.equal(sovietSeason(819,8).presence,1);
+assert.ok(sovietSeason(777,7,25).heightFactor>sovietSeason(777,1).heightFactor);
 const bimodal=data.ecosystems.find(p=>p.ecosystemId===54);
 const parseCycle=patch=>createGrassCatalog({version:2,ecosystems:[{...bimodal,...patch}]}).profileFor(54);
 const two=parseCycle({});
