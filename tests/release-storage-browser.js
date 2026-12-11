@@ -18,7 +18,7 @@ async function rejects(operation,code) {
   throw Error('Expected rejection '+code);
 }
 const baseUrl=new URL('../',location.href).href;
-const namespace='deadworld-release-v1:'+baseUrl;
+const namespace='deadworld-release-v2:'+baseUrl;
 const storage=createReleaseStorage({baseUrl});
 const makeData=n=>({
   'index.html':'<!doctype html><meta charset="utf-8"><p>'+n+'</p><script type="module" src="app.js"></script>',
@@ -70,6 +70,8 @@ async function run() {
     }
     await rejects(()=>validateManifest({...ma,releaseId:'0'.repeat(64)}),'invalid-manifest');
     await rejects(()=>validateManifest({...ma,files:[{...ma.files[0],path:'../app.js'},ma.files[1]]}),'invalid-manifest');
+    await navigator.serviceWorker.register(new URL('release-storage-worker.js',baseUrl),{type:'module',scope:baseUrl,updateViaCache:'none'});
+    await waitForControl();
     let calls=[],progress=[];
     const ha=await storage.install(ma,{fetchFile:fakeFetch(a,calls),onProgress:p=>progress.push(p)});
     assert(calls.length===2 && ha.releaseId===ma.releaseId,'First install');
@@ -99,10 +101,10 @@ async function run() {
     }}});
     await rejects(()=>quotaStorage.install(mc,{fetchFile:fakeFetch(c,[])}),'quota');
     assert((await storage.getLastVerified()).releaseId===mb.releaseId,'Quota failure replaced previous');
-    await navigator.serviceWorker.register(new URL('release-storage-worker.js',baseUrl),{type:'module',scope:baseUrl,updateViaCache:'none'});
-    await waitForControl();
+
     assert((await storage.getInstalled(ma.releaseId))?.releaseId===ma.releaseId,'SHA-256 provenance commit not readable');
-    const pin=await storage.pin(ha);
+    const {preparationId}=await storage.prepareRelease(ha,{intent:'latest',generation:1});
+    const pin=await storage.pin(ha,{preparationId});
     const iframe=document.createElement('iframe');
     iframe.src=pin.entryUrl;
     document.body.append(iframe);
