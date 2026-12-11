@@ -32,7 +32,7 @@ assert.ok(catalog.profileFor(1));
 const dictionary=JSON.parse(await read('assets/ecosystems/catalog.json'));
 const byId=new Map(dictionary.map(m=>[m.id,m]));
 assert.equal(data.version,2);
-assert.equal(data.ecosystems.length,428);
+assert.equal(data.ecosystems.length,481);
 const arabianMainland=new Set([56,59,107,108,109]);
 for(const m of dictionary.filter(m=>m.realm==='Afrotropic')){
   assert.equal(Boolean(catalog.profileFor(m.id)),!arabianMainland.has(m.id));
@@ -96,6 +96,25 @@ assert.ok(africanSeason(758,1,15).heightFactor<africanSeason(758,5,20).heightFac
 assert.ok(africanSeason(758,7,25).heightFactor<africanSeason(758,5,20).heightFactor);
 assert.ok(africanSeason(823,9,15).dryness<africanSeason(823,2,15).dryness);
 assert.equal(africanSeason(822,7,15).presence,1);
+// European expansion: exact owner-approved identities, density and seasonal contrasts.
+for(const id of [644,646,647,648,650,651,654,658,660,661,663,664,665,672,674,675,676,678,679,686,689,691,692,708,711,717,719,729,731,732,735,774,776,778,780,785,788,789,790,791,792,793,794,795,799,800,801,802,803,805,806,815,828])assert.ok(catalog.profileFor(id));
+assert.equal(bladeProxy(729),2560);
+assert.ok(bladeProxy(664)>bladeProxy(334));
+assert.equal(bladeProxy(778),1);
+assert.ok(bladeProxy(735)>bladeProxy(815)*50);
+assert.ok(bladeProxy(711)>bladeProxy(717)*5);
+assert.ok(bladeProxy(803)<bladeProxy(793)/5);
+const euroSeason=(id,m,d)=>season(m,d,catalog.profileFor(id));
+assert.equal(euroSeason(790,8,15).presence,0);
+assert.equal(euroSeason(790,2,15).presence,1);
+assert.equal(euroSeason(793,8,15).presence,1);
+assert.ok(euroSeason(793,8,15).dryness>euroSeason(793,2,15).dryness);
+assert.equal(euroSeason(735,1,15).winter,1);
+assert.equal(euroSeason(735,7,25).winter,1);
+assert.equal(euroSeason(735,5,15).winter,0);
+assert.equal(euroSeason(735,10,1).winter,0);
+assert.ok(euroSeason(717,7,15).heightFactor>euroSeason(717,1,15).heightFactor);
+assert.ok(euroSeason(774,7,15).heightFactor>euroSeason(774,1,15).heightFactor);
 const bimodal=data.ecosystems.find(p=>p.ecosystemId===54);
 const parseCycle=patch=>createGrassCatalog({version:2,ecosystems:[{...bimodal,...patch}]}).profileFor(54);
 const two=parseCycle({});
