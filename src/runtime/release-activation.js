@@ -10,6 +10,7 @@ export async function acknowledgeReleaseActivation({
   if(!match) return result(true); // Raw-source development.
   const url=new URL(location.href);
   if(!url.searchParams.get('dw-pin')) return result(false,'routing');
+  if(typeof MessageChannel!=='function')return result(false,'unavailable');
   const expectedWorker=new URL('../../release-storage-worker.js',url).href;
   for(let attempt=0;attempt<attempts;attempt++) {
     const worker=serviceWorker?.controller;
