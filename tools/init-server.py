@@ -38,14 +38,23 @@ def main():
     if node is None:
         raise RuntimeError("Node.js was not found on PATH.")
     print(f"Building Project Deadworld in {release}...", flush=True)
-    subprocess.run([node, "tools/build-release.mjs", str(release)], check=True)
+    record = ROOT.parent / ".deadworld-release-publication"
+    expected_previous = record.read_text(encoding="utf-8").strip() if record.is_file() else ""
+    command = [node, "tools/build-release.mjs", str(release)]
+    if expected_previous:
+        previous = Path(expected_previous).resolve()
+        if previous.parent != ROOT.parent or not (previous.name == "deadworld-release" or previous.name.startswith("deadworld-release-")):
+            raise RuntimeError("Invalid previous local publication path")
+        command += ["--retain-from", str(previous)]
+    subprocess.run(command, check=True)
 
     print("Starting the local server on port 8000...")
     print("Close this window or press Ctrl+C to stop the server.", flush=True)
     # Run the server in this Python process so no batch interpreter is waiting.
     server_script = ROOT / "tools" / "serve-release.py"
     sys.argv = [str(server_script), str(release), "--port", "8000",
-                "--open-browser", "--xr-preset", str(preset)]
+                "--open-browser", "--xr-preset", str(preset), "--publication-record", str(record),
+                "--expected-previous", expected_previous]
     if args.debug:
         sys.argv.append("--debug")
     runpy.run_path(str(server_script), run_name="__main__")

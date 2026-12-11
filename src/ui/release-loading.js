@@ -41,11 +41,31 @@ export function releasePresentation(snapshot={}) {
   const transfer=phase==='downloading'&&valid(downloadBytesPerSecond)&&downloadBytesPerSecond>0;
   const eta=transfer&&valid(networkBytesDone)&&valid(networkBytesTotal)&&networkBytesDone<=networkBytesTotal?
     (networkBytesTotal-networkBytesDone)/downloadBytesPerSecond:null;
-  return {status:messages[phase]||messages.checking,percent,active,
+  const historical=snapshot.selectionMode==='historical';
+  const offlineReady=['ready','awaiting-continue'].includes(phase)&&snapshot.onlineVerified===false;
+  const offline=phase==='offline-available'||offlineReady;
+  let status=messages[phase]||'Checking game version…';
+  if(phase==='checking')status=historical?'Checking the selected historical release…':
+    snapshot.selectionMode==='latest'?messages.checking:'Checking game version…';
+  if(historical&&phase==='offline-available')status='The selected historical release is available locally. Online verification failed.';
+  if(historical&&phase==='awaiting-continue')status='Selected historical release verified. Ready to play.';
+  if(historical&&phase==='ready')status='Selected historical release verified. Opening main menu…';
+  if(offlineReady)status=(historical?'Selected historical release verified locally. Offline mode.':
+    'Local release verified. Offline mode; not confirmed as the latest.')+
+    (phase==='ready'?' Opening main menu…':' Ready to play.');
+  let version=versions[snapshot.versionStatus]||'';
+  if(snapshot.versionStatus==='current')version=historical?'Selected release is installed and verified.':
+    snapshot.latestConfirmed===true&&snapshot.onlineVerified===true?versions.current:'';
+  if(historical&&snapshot.versionStatus==='new-version')version='';
+  if(offline)version='';
+  return {status,percent,active,
+    requested:historical&&typeof snapshot.requestedReleaseId==='string'?snapshot.requestedReleaseId:'',
+    offlineLabel:historical?'Launch selected release offline':'Launch verified local version offline',
+    continueLabel:offlineReady?'CONTINUE OFFLINE':'CONTINUE',
     verified:known?bytes(Math.min(bytesDone,bytesTotal))+' / '+bytes(bytesTotal)+' verified':'',
     speed:transfer?bytes(downloadBytesPerSecond)+'/s':'—',
     eta:phase==='downloading'?duration(eta===null?NaN:eta):'—',
-    version:versions[snapshot.versionStatus]||'',
+    version,
     release:typeof snapshot.releaseId==='string'?snapshot.releaseId:'',
     detail:typeof snapshot.message==='string'?snapshot.message:'',
     error:snapshot.reason?(reasons[snapshot.reason]||'An unexpected loading error occurred.'):'',
@@ -69,12 +89,13 @@ export function initializeReleaseLoading({root,createLauncher}) {
   const release=make('p','release-loading-id');
   const detail=make('p','release-loading-detail');
   const error=make('p','release-loading-error');error.setAttribute('role','alert');
+  const requested=make('p','release-loading-id');
   const actions=make('div','release-loading-actions');
   const retry=make('button','','Retry'),offline=make('button','','Launch verified local version'),cancel=make('button','','Cancel');
   const proceed=make('button','release-loading-continue','CONTINUE');
   for(const button of [retry,offline,cancel,proceed])button.type='button';
   actions.append(retry,offline,cancel,proceed);
-  panel.append(heading,status,bar,count,speed,eta,version,release,detail,error,actions);
+  panel.append(heading,status,bar,count,speed,eta,version,release,detail,error,requested,actions);
   root.replaceChildren(panel);
   let disposed=false,continuing=false;
   function render(snapshot) {
@@ -90,7 +111,9 @@ export function initializeReleaseLoading({root,createLauncher}) {
     speed.hidden=eta.hidden=snapshot.phase!=='downloading';
     version.textContent=view.version;release.textContent=view.release?'Release: '+view.release:'';
     detail.textContent=view.detail;error.textContent=view.error;
-    for(const e of [version,release,detail,error])e.hidden=!e.textContent;
+    requested.textContent=view.requested?'Selected historical release: '+view.requested:'';
+    offline.textContent=view.offlineLabel;proceed.textContent=view.continueLabel;
+    for(const e of [version,release,detail,error,requested])e.hidden=!e.textContent;
     retry.hidden=!view.retry;offline.hidden=!view.offline;cancel.hidden=!view.active;
     proceed.hidden=!view.canContinue;
     proceed.disabled=continuing;

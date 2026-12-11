@@ -1,28 +1,40 @@
 import '../ui/branding.js';
 import { initializeReleaseLoading } from '../ui/release-loading.js';
 import { createReleaseStorage } from '../persistence/release-storage.js';
-import { createReleaseLauncher, ensureReleaseController, forwardDebugStartupQuery } from './release-launcher.js';
+import { canonicalReleaseEntry, createReleaseLauncher, ensureReleaseController } from './release-launcher.js';
 
-// The generated launcher lives at the deployment root (including project subpaths).
-const baseUrl=new URL('./',window.location.href).href;
-initializeReleaseLoading({
-  root:document.querySelector('#loading'),
-  createLauncher:onSnapshot=>{
-    try {
-      return createReleaseLauncher({
-        baseUrl,storage:createReleaseStorage({baseUrl}),onSnapshot,deferNavigation:true,
-        ensureController:(signal,{latestConfirmed})=>
-          ensureReleaseController(baseUrl,signal,{requireFresh:latestConfirmed}),
-        // Preserve the storage reservation token; the worker transfers the pin.
-        navigate:entryUrl=>window.location.replace(forwardDebugStartupQuery(entryUrl,window.location.search))
-      });
-    } catch(error) {
-      const check=()=>onSnapshot({phase:'error',reason:error.code||'unavailable'});
-      return {check,retry:()=>window.location.reload(),launchOffline:()=>false,cancel:()=>{}};
+// Module location, not the public route, identifies the deployment base.
+const baseUrl=new URL('../../',import.meta.url).href;
+const {selection,publicEntryUrl}=canonicalReleaseEntry(baseUrl,window.location.href);
+const root=document.querySelector('#loading');
+function launch() {
+  initializeReleaseLoading({
+    root,
+    createLauncher:onSnapshot=>{
+      try {
+        return createReleaseLauncher({
+          baseUrl,selection,publicEntryUrl,storage:createReleaseStorage({baseUrl}),onSnapshot,deferNavigation:true,
+          ensureController:(signal,{onlineVerified})=>
+            ensureReleaseController(baseUrl,signal,{requireFresh:onlineVerified}),
+          navigate:entryUrl=>window.location.replace(entryUrl),
+          redirectLatest:entryUrl=>window.location.replace(entryUrl)
+        });
+      } catch(error) {
+        const check=()=>onSnapshot({phase:'error',reason:error.code||'unavailable'});
+        return {check,retry:()=>window.location.reload(),launchOffline:()=>false,cancel:()=>{}};
+      }
     }
-  }
-});
-// A restored launcher must not retain an earlier online version check.
-window.addEventListener('pageshow',event=>{
-  if(event.persisted) window.location.reload();
-});
+  });
+}
+// Root bootstrap is outside the v1 worker's release prefix. Upgrade before
+// entering the v2 public namespace.
+if(window.location.href!==publicEntryUrl) {
+  ensureReleaseController(baseUrl,new AbortController().signal).then(
+    ()=>window.location.replace(publicEntryUrl),
+    ()=>{
+      root.textContent='Release launcher could not update its worker. Check the server and retry from the deployment root.';
+      const retry=document.createElement('button');retry.textContent='Retry';
+      retry.onclick=()=>window.location.reload();root.append(retry);
+    });
+} else launch();
+window.addEventListener('pageshow',event=>{if(event.persisted)window.location.reload();});

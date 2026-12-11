@@ -1,5 +1,6 @@
 import { createRenderer } from './rendering/webgl.js';
 import { createFallback } from './rendering/canvas.js';
+import { loadLocalVegetation } from './world-data/vegetation-local.js';
 import { createEarthTime } from './simulation/clock.js';
 import { createStartupGate } from './startup.js';
 import { readXrPerformanceOptions, createXrLayer, createXrPerformanceMonitor, createPerformanceReport, downloadPerformanceReport, geometryDepthRange, geometryProjection, geometryEye, clearGeometryDepth } from './runtime/xr-performance.js';
@@ -19,11 +20,11 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   const epoch = midnight + (720-4*longitude/rad-eq+4*sunsetHour/rad-18)*60000;
   const xrOptions=readXrPerformanceOptions(globalThis.location?.search);
   document.getElementById('enter').disabled = true;
-  let active = null, activationFailed = false;
+  let active = null, activationFailed = false, navigationSuspended=false;
   const gate = createStartupGate({
     validateFinalizedConfiguration,defaultStartEpoch:epoch,spawnLongitudeDegrees:longitude/rad,
     prepareStart() {
-      if(activationFailed) return false;
+      if(activationFailed||navigationSuspended) return false;
       try {
         active = createActiveWorld(gate,epoch,decl,latitude,longitude,xrOptions);
         return active !== null;
@@ -34,6 +35,7 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
     }
   });
   function startGame(finalizedConfiguration,characterProperties,startSettings) {
+    if(navigationSuspended) return {ok:false,reason:'navigation-suspended'};
     const result = gate.startGame(finalizedConfiguration,characterProperties,startSettings);
     if(result.ok) active.beginGameplay();
     return result;
@@ -41,8 +43,9 @@ export function createWorld({validateFinalizedConfiguration} = {}) {
   return Object.freeze({startGame,isStarted:gate.isStarted,isDebugEnabled:gate.isDebugEnabled,
     getConfiguration:gate.getConfiguration,getStartSettings:gate.getStartSettings,
     getDefaultStartSettings:gate.getDefaultStartSettings,
-    debugTeleport:(...args)=>active?.debugTeleport(...args) ?? false,
-    resetCameraCalibration:()=>active?.resetCameraCalibration() ?? false,
+    suspendForNavigation:()=>{navigationSuspended=true;active?.suspendForNavigation();},
+    debugTeleport:(...args)=>!navigationSuspended&&(active?.debugTeleport(...args) ?? false),
+    resetCameraCalibration:()=>!navigationSuspended&&(active?.resetCameraCalibration() ?? false),
     ...(xrOptions.enabled?{
       exportPerformance:()=>active?.exportPerformance() ?? false,
       performanceSnapshot:()=>active?.performanceSnapshot() ?? null
@@ -71,7 +74,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
   let yaw = 2*Math.PI-Math.acos(Math.sin(decl)/Math.cos(latitude));
   let pitch = -0.06, speed = 0, lastTime = null, session = null, space = null;
   let xrYaw = yaw, signedHeading = yaw, displayTick = -Infinity;
-  let desktopRequest = 0, hud;
+  let desktopRequest = 0, hud, navigationSuspended=false;
   let productionClockStarted=false;
   function suspendProduction(timestamp=performance.now()) {
     if(!gate.isDebugEnabled()) earthTime.suspend(timestamp);
@@ -88,7 +91,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
   const recenterGesture = createRecenterGesture();
   let referenceSpaceType=null, xrSessionNumber=0, calibrationNumber=0;
   let calibrationStartedAt=null, firstAcceptedAt=null, settledLogged=false;
-  const releaseId=globalThis.location?.pathname.match(/\/releases\/([a-f0-9]{64})\/index\.html$/)?.[1] ?? null;
+  const releaseId=new URL(document.baseURI).pathname.match(/\/(?:release-content|releases)\/([a-f0-9]{64})\/(?:index\.html)?$/)?.[1] ?? null;
   const performanceHistory=xrOptions.enabled?createPerformanceReport({
     releaseId,requestedScale:xrOptions.scale??null,requestedFoveation:xrOptions.foveation??null,
     renderer:gl?'webgl1':'canvas2d',userAgent:navigator.userAgent,terrainPipeline:gl?'mesh':'canvas-preview'
@@ -350,7 +353,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
   }
 
   function desktop(time) {
-    if(!gate.isStarted() || session || !gate.isDebugEnabled()) return;
+    if(navigationSuspended || !gate.isStarted() || session || !gate.isDebugEnabled()) return;
     const monitor=desktopPerformance&&!document.hidden?desktopPerformance:null;
     if(!monitor){runDesktop(time);return;}
     const start=monitor.begin(),stages={};let rendered=false;
@@ -507,7 +510,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
   }
   function runXrFrame(time,frame,stages,start) {
     const active=frame.session;
-    if(active!==session) return;
+    if(navigationSuspended || active!==session) return;
     if(!gate.isStarted()){forwardSwing.reset();recenterGesture.reset();return;}
     active.requestAnimationFrame(xrFrame);
     const pose=frame.getViewerPose(space),dt=elapsed(time);
@@ -593,13 +596,14 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
     return true;
   }
   async function begin() {
-    if(!gate.isStarted() || enter.disabled) return;
+    if(navigationSuspended || !gate.isStarted() || enter.disabled) return;
     if(!gl){show(status,'VR requires WebGL. Reload in a supported VR browser.');return;}
     if(session){await session.end();return;}
     if(!navigator.xr){show(status,'Open this world in Meta Quest Browser to enter VR.');return;}
     enter.disabled=true;
     try{
       const active=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor']});
+      if(navigationSuspended){await active.end();return;}
       session=active; cancelAnimationFrame(desktopRequest); stopDesktopPerformance(); pressed.clear(); lastTime=null; xrYaw=yaw;
       xrSkippedFrames=0;
       const resetSwing=()=>{
@@ -629,7 +633,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
         // The headset owner can retrieve the JSON from browser downloads after leaving VR.
         // Browsers may block automatic downloads; explicit export remains available.
         if(hadPerformance)exportPerformance();
-        if(gate.isDebugEnabled()){
+        if(!navigationSuspended && gate.isDebugEnabled()){
           startDesktopPerformance();
           desktopRequest=requestAnimationFrame(desktop);
         }
@@ -661,11 +665,38 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
       show(status,'VR session could not start. '+error.message);enter.disabled=false;
     }
   }
+  // Vegetation belongs to the active world, not an individual desktop/XR session.
+  // Existing geometry frames already supply the same simulated Date to both eyes.
+  let vegetationLoad=null;
+  function startVegetation() {
+    if(!render.setVegetationData || vegetationLoad)return;
+    const controller=new AbortController();
+    vegetationLoad=controller;
+    window.addEventListener('pagehide',disposeVegetation);
+    loadLocalVegetation({signal:controller.signal}).then(data=>{
+      if(vegetationLoad!==controller || controller.signal.aborted)return;
+      render.setVegetationData(data);
+      console.info('[Deadworld vegetation] Local data ready');
+    }).catch(error=>{
+      if(vegetationLoad===controller && !controller.signal.aborted)
+        console.warn('[Deadworld vegetation] Unavailable; continuing without grass',error);
+    });
+  }
+  function disposeVegetation(event) {
+    // A back/forward cached document retains the same active world and resources.
+    if(event.persisted)return;
+    window.removeEventListener('pagehide',disposeVegetation);
+    vegetationLoad?.abort();
+    vegetationLoad=null;
+    render.disposeVegetation?.();
+  }
   function beginGameplay() {
+    if(navigationSuspended)return;
     // Publish validated startup state first; menu and renderer initialization time never count.
     forwardSwing.reset();
     pressed.clear(); drag=null; lastTime=null; displayTick=-Infinity;
     enter.disabled = !gl;
+    startVegetation();
     if(gate.isDebugEnabled()){
       earthTime.begin(performance.now(),gate.getStartSettings().epochMs);
       startDesktopPerformance();
@@ -676,5 +707,7 @@ function createActiveWorld(gate,epoch,decl,initialLatitude,initialLongitude,xrOp
   }
   enter.addEventListener('click',begin);
   return Object.freeze({beginGameplay,debugTeleport:teleport,resetCameraCalibration,
+    suspendForNavigation(){navigationSuspended=true;cancelAnimationFrame(desktopRequest);pressed.clear();
+      earthTime.suspend();enter.disabled=true;session?.end().catch(()=>{});},
     ...(performanceHistory?{exportPerformance,performanceSnapshot}:{})});
 }

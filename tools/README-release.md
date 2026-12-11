@@ -2,6 +2,17 @@
 
 Status: implemented, verification pending. References: R-08/R-09/R-12/R-13, ADR-002/006, architect approval in issue #7.
 
+## Accepted target (ADR-009 / issue #35) — runtime integration; acceptance pending
+
+The legacy build/serving instructions below record v1 behavior; use the v2 pilot instructions and ADR-009 for current implementation. Do not publish partially migrated artifacts. Production publication remains unauthorized.
+
+- Stage public launcher entry for releases/latest/index.html and historical routes; root and releases/ canonicalize after compatible worker bootstrap. Resolve deployment base correctly for nested paths. The public routes serve the shell, never raw unverified game index; internal release-content/<releaseId>/ serves immutable inventoried game bytes. Direct internal navigation is not a play entry.
+- Write release-manifests/<releaseId>.json before advancing release-manifest.json; the historical manifest describes the same immutable inventory (sourceCommit provenance may differ between builds with identical bytes; retain the first published historical record). Serve exact historical manifest or authoritative 404/410 for absent/retired IDs; do not redirect manifest requests. Retain published historical manifests, content and matching optional pack artifacts until owner-approved retirement. Local staged origins must retain/serve the intended prior published releases across rebuilds for same-origin historical tests, without silently claiming unserved sibling directories are published. No overwrite of immutable objects. Publish content, historical manifest, compatible shell/worker, latest pointer last. All mutable shell, worker, manifest paths no-store/CDN bypass. Raw-source dev server stays separate.
+- Windows launch must use an exclusive socket bind (no address reuse allowing duplicate listeners) before browser launch; fail with endpoint/port conflict guidance, do not kill other processes. Log checkout sourceCommit, staged manifest releaseId, actual listening endpoint and served manifest ID. Exercise both batch entries and deliberate double launch; stop prior listener and verify current staged/served IDs against checked-out commit.
+- Acceptance: two successive committed builds at same origin, stable latest URL after Continue, reload/history/bookmarks and exact historical URL, two different concurrent game clients, malformed and confirmed absent vs offline historical IDs, no hard refresh/cache clear, legacy dw-pin migration, cold offline explicit selection, worker upgrade and debug/XR preservation. Reuse existing integrity, corruption, quota, interruption, save/preset and desktop/Quest gates. No production claim from local fixture.
+
+## Legacy build and acceptance record
+
 Run from a clean, immutable staging snapshot using Node:
 ```sh
 node tools/release-manifest.mjs STAGING_ROOT inventory.json COMMIT_SHA manifest.json
@@ -37,3 +48,9 @@ Task: integrate the approved runtime/storage/UI APIs and stage a testable releas
 ## Source commit compatibility correction
 
 Git sourceCommit is provenance only: preserve the full lowercase 40-hex SHA-1 or 64-hex SHA-256 Git object ID, never truncate or substitute it. Release IDs and file digests remain 64-hex SHA-256 with unchanged canonical encoding. This addresses the owner's Windows build failure in issue #7. Generator and runtime validation corrected, and regression fixtures extended (including SHA-256 Git checkout); persistence adapter and worker validation corrected as well. Owner reports local release flow working after these corrections; full browser, Windows and deployment acceptance remains pending. See [ADR-007](../docs/architecture/adr/007-verified-release-delivery.md).
+
+## v2 pilot local build and serving (#35)
+
+Build a fresh stage with `node tools/build-release.mjs NEW_OUTPUT_DIRECTORY [--retain-from PREVIOUS_V2_SITE]`. The generated root shell bootstraps the v2 worker, public nested shells use a relative deployment base, and immutable game bytes live under release-content. The local HTTP server serves the launcher for well-formed unpublished historical IDs so the exact manifest endpoint can return 404; it does not substitute a historical manifest. The batch launchers retain all previously published v2 history by copying and verifying the prior bound publication recorded in .deadworld-release-publication beside the repository. V1 staging directories are not automatically published as v2 historical releases. Do not delete the recorded prior stage before its successor is published. Existing historical records keep first-publication sourceCommit; latest pointer reflects the current checkout. Exclusive Windows socket binding rejects a second server, never kills it. Logs identify source commit and served release. No production host is configured; static hosting must implement equivalent public shell fallback and immutable content routing. Cold offline bootstrap, browser migration, BFCache, actual Windows and Quest acceptance remain outstanding.
+
+Regression evidence: `node tests/release-build.test.mjs`, `node tests/release-launcher.test.mjs` and `python tests/release-server.test.py` passed on Node 22.16.0/Python 3.13.5 (exact committed code, Git SHA-256 blob-checked; fixture assets, Linux loopback). Full real-data build and browser/Windows/Quest acceptance remain pending. Retention currently copies and re-verifies prior historical content into the new stage; disk and staging cost grows with published history. No automatic retirement or deletion of user data.

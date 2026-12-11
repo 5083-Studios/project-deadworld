@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, rename, rm, writeFile, lstat, readFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rename, rm, writeFile, lstat, readFile, readdir, copyFile } from 'node:fs/promises';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { generateManifest } from './release-manifest.mjs';
@@ -17,7 +17,9 @@ const requiredAssets=[
   'assets/soil/soil-global.bin.gz','assets/soil/soil-global.json','assets/soil/LICENSE.md',
   'assets/textures/soil.jpg','assets/terrain/global-v2/index-v1.json',
   'src/world-data/soil-pilot-LICENSE.md','assets/ui/main-menu.svg',
-  'assets/audio/menu-theme.mp3','assets/audio/LICENSE.md'
+  'assets/audio/menu-theme.mp3','assets/audio/LICENSE.md',
+  'assets/ecosystems/manifest.json','assets/ecosystems/ecosystems.bin','assets/ecosystems/catalog.json',
+  'assets/vegetation/grass-ecoregions.json'
 ];
 const tilePrefix='assets/terrain/global-v2/';
 
@@ -54,7 +56,29 @@ function checkout(root,target,paths) {
     '--stdin','-z'],{input:paths.join('\0')+'\0'});
 }
 
-export async function buildRelease(root,output) {
+// Retain the previously published, independently verified historical inventory.
+async function retainPublished(previous,site) {
+  if(!previous)return;
+  const dir=join(previous,'release-manifests');
+  for(const name of (await readdir(dir)).sort()) {
+    if(!/^[a-f0-9]{64}\.json$/.test(name))throw Error('Unexpected historical manifest: '+name);
+    const id=name.slice(0,-5);
+    const prior=JSON.parse(await readFile(join(dir,name),'utf8'));
+    const source=join(previous,'release-content',id);
+    const verified=await generateManifest(source,prior.files.map(f=>f.path),prior.sourceCommit);
+    if(prior.schemaVersion!==1||prior.releaseId!==id||verified.releaseId!==id||
+      prior.entryPath!==verified.entryPath||JSON.stringify(prior.files)!==JSON.stringify(verified.files))
+      throw Error('Historical release integrity mismatch: '+id);
+    for(const file of verified.files) {
+      const target=join(site,'release-content',id,file.path);
+      await mkdir(dirname(target),{recursive:true});await copyFile(join(source,file.path),target);
+    }
+    const copied=await generateManifest(join(site,'release-content',id),verified.files.map(f=>f.path),prior.sourceCommit);
+    if(copied.releaseId!==id)throw Error('Historical content changed during staging: '+id);
+    await writeFile(join(site,'release-manifests',name),JSON.stringify(prior,null,2)+'\n',{flag:'wx'});
+  }
+}
+export async function buildRelease(root,output,{retainFrom}={}) {
   root=resolve(root);output=resolve(output);
   clean(root);
   const commit=git(root,['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -87,9 +111,33 @@ export async function buildRelease(root,output) {
         String(Math.abs(west)).padStart(3,'0')+'_surface.bin';
       if(hashes.get(path)!==index.tiles[id][0]) throw Error('Terrain hash mismatch: '+path);
     }
+    // The vegetation loader verifies ECO1 again at Play; reject incomplete release packs here.
+    const ecosystem=JSON.parse(await readFile(join(game,'assets/ecosystems/manifest.json'),'utf8'));
+    const matches=(path,bytes,sha256)=>manifest.files.some(f=>f.path===path&&f.bytes===bytes&&f.sha256===sha256);
+    if(ecosystem.format!=='ECO1'||ecosystem.status!=='validated'||
+      !matches('assets/ecosystems/ecosystems.bin',ecosystem.geometry_bytes,ecosystem.geometry_sha256)||
+      !matches('assets/ecosystems/catalog.json',ecosystem.dictionary_bytes,ecosystem.dictionary_sha256))
+      throw Error('Ecosystem package does not match its manifest');
     await rename(join(site,'launcher.html'),join(site,'index.html'));
-    await mkdir(join(site,'releases'));
-    await rename(game,join(site,'releases',manifest.releaseId));
+    await mkdir(join(site,'release-content'));await mkdir(join(site,'release-manifests'));
+    await retainPublished(retainFrom,site);
+    const historicalPath=join(site,'release-manifests',manifest.releaseId+'.json');
+    let alreadyPublished=false;
+    try {await lstat(historicalPath);alreadyPublished=true;}
+    catch(error){if(error.code!=='ENOENT')throw error;}
+    if(!alreadyPublished) {
+      await rename(game,join(site,'release-content',manifest.releaseId));
+      await writeFile(historicalPath,JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
+    }
+    // Public entry shells share the root launcher modules, not game content.
+    const shell=await readFile(join(site,'index.html'),'utf8');
+    if(!/<head(?:\s[^>]*)?>/i.test(shell)||/<\s*base\b/i.test(shell))
+      throw Error('Unexpected launcher head');
+    const nested=shell.replace(/<head(?:\s[^>]*)?>/i,head=>head+'<base href="../../">');
+    for(const id of ['latest',...(await readdir(join(site,'release-manifests'))).map(name=>name.slice(0,-5))]) {
+      const entry=join(site,'releases',id,'index.html');
+      await mkdir(dirname(entry),{recursive:true});await writeFile(entry,nested,{flag:'wx'});
+    }
     // The pointer is written only after the entire runnable release is staged.
     await writeFile(join(site,'release-manifest.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
     await rename(site,output);
@@ -98,8 +146,9 @@ export async function buildRelease(root,output) {
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
-  if(process.argv.length!==3) throw Error('Usage: node tools/build-release.mjs NEW_OUTPUT_DIRECTORY');
+  if(process.argv.length!==3 && !(process.argv.length===5&&process.argv[3]==='--retain-from'))
+    throw Error('Usage: node tools/build-release.mjs NEW_OUTPUT_DIRECTORY [--retain-from PREVIOUS_SITE]');
   const root=fileURLToPath(new URL('../',import.meta.url));
-  const manifest=await buildRelease(root,process.argv[2]);
-  console.log('Staged release '+manifest.releaseId+' ('+manifest.files.length+' verified inventory files)');
+  const manifest=await buildRelease(root,process.argv[2],{retainFrom:process.argv[4]});
+  console.log('Checkout '+manifest.sourceCommit+'; staged release '+manifest.releaseId+' ('+manifest.files.length+' verified inventory files)');
 }

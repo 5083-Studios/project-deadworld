@@ -6,6 +6,7 @@ import { createSoilLookup, MAP_SIZE } from '../world-data/soil-lookup.js';
 import { buildSoilPattern, PATTERN_SIZE } from './soil-pattern.js';
 import { createTerrainLookup } from '../world-data/terrain-lookup.js';
 import {createTerrainMeshRenderer,makeGeometrySources} from './terrain-mesh-renderer.js';
+import {createGrassRenderer} from './grass-renderer.js';
 
 const backgroundVert = `
   attribute vec2 aPos;
@@ -101,6 +102,7 @@ export function createRenderer(gl,getConfiguration=()=>null){
   fetch(starCatalog).then(response=>{if(!response.ok) throw new Error('Star catalog unavailable');return response.arrayBuffer();}).then(bytes=>{
     gl.bindBuffer(gl.ARRAY_BUFFER,catalog);gl.bufferData(gl.ARRAY_BUFFER,bytes,gl.STATIC_DRAW);count=bytes.byteLength/20;
   }).catch(console.error);
+  const grass=createGrassRenderer(gl,program);
   let geometry=null,background=null,preview=null,programsAttempted=false,prepared=null,lastMode=null;
   function uploadSoil(region){
     bind(0,mapTexture);
@@ -136,6 +138,7 @@ export function createRenderer(gl,getConfiguration=()=>null){
     const label=mode==='mesh'?'mesh':mode+': '+reason;
     if(label!==lastMode){console.info('Surface geometry:',label,mesh.error??'');lastMode=label;}
     prepared={frame,terrain,region,sky,lighting,blendField,mesh,ready,status};
+    grass.prepare(prepared);
     return status;
   }
   function render({projection,transform,lat,lon,date,east,north,height,geometryFrame,geometryEye}){
@@ -212,9 +215,13 @@ export function createRenderer(gl,getConfiguration=()=>null){
     if(meshReady){
       bind(0,mapTexture);bind(1,colorTexture);bind(2,recipeTexture);bind(3,patternTexture);gl.activeTexture(gl.TEXTURE0);
       geometry.draw(snapshot,geometryEye);
+      grass.draw(snapshot,geometryEye);
     }
     gl.disable(gl.DEPTH_TEST);gl.depthMask(true);
   }
   render.prepareGeometryFrame=prepareGeometryFrame;
+  // Runtime supplies verified data after game activation; null releases grass resources.
+  render.setVegetationData=data=>{grass.setData(data);prepared=null;};
+  render.disposeVegetation=()=>{grass.dispose();prepared=null;};
   return render;
 };

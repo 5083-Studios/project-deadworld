@@ -9,3 +9,34 @@ export const runtime = createWorld({validateFinalizedConfiguration:sandboxSchema
 export const startGame = runtime.startGame;
 initializeTeleport(runtime.debugTeleport);
 initializeStartupMenu({schema:sandboxSchema,runtime});
+
+// The verified entry envelope supplies the immutable content base. Raw-source
+// development is deliberately independent of release routing.
+if(new URL(document.baseURI).pathname.match(/\/release-content\/[a-f0-9]{64}\/$/)) {
+  const stop=()=>{
+    document.documentElement.inert=true;
+    runtime.suspendForNavigation();
+  };
+  window.addEventListener('pagehide',event=>{if(event.persisted)stop();});
+  window.addEventListener('pageshow',event=>{
+    if(event.persisted){stop();window.location.reload();}
+  });
+  // Compatible controllers preserve durable bindings; an incompatible one
+  // requires a new verified startup instead of unverified game requests.
+  navigator.serviceWorker?.addEventListener('controllerchange',()=>{
+    const controller=navigator.serviceWorker.controller;
+    const baseUrl=new URL('../../',document.baseURI).href;
+    const expected=new URL('release-storage-worker.js',baseUrl).href;
+    if(controller?.scriptURL!==expected){stop();window.location.reload();return;}
+    const channel=new MessageChannel();
+    const reject=()=>{channel.port1.close();stop();window.location.reload();};
+    const timer=setTimeout(reject,1000);
+    channel.port1.onmessage=event=>{
+      clearTimeout(timer);channel.port1.close();
+      if(event.data?.type!=='deadworld-release-ready-v2'||event.data.baseUrl!==baseUrl||
+        navigator.serviceWorker.controller!==controller) reject();
+    };
+    try {controller.postMessage({type:'deadworld-release-probe-v2'},[channel.port2]);}
+    catch {clearTimeout(timer);reject();}
+  });
+}

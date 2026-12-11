@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash, webcrypto } from 'node:crypto';
-import { createReleaseLauncher, validateReleaseManifest, ensureReleaseController } from '../src/runtime/release-launcher.js';
+import { createReleaseLauncher, validateReleaseManifest, ensureReleaseController, canonicalReleaseEntry } from '../src/runtime/release-launcher.js';
 
 const base='https://example.test/project/';
 const files=[{path:'index.html',bytes:4,sha256:createHash('sha256').update('game').digest('hex')}];
@@ -12,36 +12,39 @@ for(const sourceCommit of ['a'.repeat(39),'a'.repeat(41),'a'.repeat(63),'a'.repe
   await assert.rejects(validateReleaseManifest({...manifest,sourceCommit},webcrypto),e=>e.code==='invalid-manifest');
 const handle={releaseId:manifest.releaseId,entryPath:'index.html',bytesTotal:4};
 const old={...handle,releaseId:'b'.repeat(64)};
-const entry=h=>base+'releases/'+h.releaseId+'/index.html?dw-pin=fixture';
+const token='00000000-0000-0000-0000-000000000001';
+const entry=h=>base+'releases/latest/index.html?dw-activate='+token;
 const response=(url,body,redirected=false)=>Object.assign({url,status:200,redirected},{body:new Response(body).body});
 
 function fixture({installed=null,networkError=false,badManifest=false,redirected=false,installError=false,
-  pinError=false,wrongHandle=false,wrongEntry=false,oldHandle=old,deferNavigation=false}={}) {
+  pinError=false,wrongHandle=false,wrongEntry=false,oldHandle=old,deferNavigation=false,selection={mode:'latest'},missing=false}={}) {
   const calls=[],snapshots=[];
   const storage={
     async getInstalled(id){calls.push(['get',id]);return id===old.releaseId?oldHandle:installed;},
     async getLastVerified(){calls.push(['fallback']);return oldHandle;},
     async install(m,{fetchFile,onProgress,signal}){
       calls.push(['install',m.releaseId]);
-      await fetchFile(m.files[0],{url:base+'releases/'+m.releaseId+'/index.html',signal,
+      await fetchFile(m.files[0],{url:base+'release-content/'+m.releaseId+'/index.html',signal,
         headers:{'X-Deadworld-Release-Download':'1'}});
       onProgress({bytesDone:1,bytesTotal:4,networkBytesDone:1,networkBytesTotal:4,downloadBytesPerSecond:2});
       onProgress({bytesDone:4,bytesTotal:4,networkBytesDone:4,networkBytesTotal:4});
       if(installError) throw Object.assign(new Error('quota'),{code:'quota'});
       return wrongHandle?old:handle;
     },
-    async pin(h){
+    async pin(h,{publicEntryUrl}){
       calls.push(['pin',h.releaseId]);
       if(pinError) throw Object.assign(new Error('routing'),{code:'routing'});
-      return {entryUrl:wrongEntry?entry(old):entry(h),release:async()=>{calls.push(['release']);}};
+      return {entryUrl:wrongEntry?base+'releases/'+old.releaseId+'/index.html?dw-activate='+token:publicEntryUrl+'?dw-activate='+token,release:async()=>{calls.push(['release']);}};
     }
   };
-  const launcher=createReleaseLauncher({baseUrl:base,storage,cryptoImpl:webcrypto,deferNavigation,
+  const launcher=createReleaseLauncher({baseUrl:base,storage,cryptoImpl:webcrypto,deferNavigation,selection,
+    redirectLatest:async url=>{calls.push(['redirect',url]);},
     onSnapshot:s=>snapshots.push(s),ensureController:async()=>{calls.push(['control']);},
     navigate:async url=>{calls.push(['navigate',url]);},
     fetchImpl:async(url,options)=>{
       calls.push(['fetch',url,options.cache,options.redirect,options.headers]);
-      if(url.endsWith('release-manifest.json')){
+      if(url.endsWith('release-manifest.json')||url.includes('/release-manifests/')){
+        if(missing)return {...response(url,''),status:404};
         if(networkError) throw new Error('offline');
         return response(url,JSON.stringify(badManifest?{...manifest,releaseId:'c'.repeat(64)}:manifest),redirected);
       }
@@ -113,7 +116,7 @@ for(const invalid of [{...manifest,files:[{...files[0],path:'../index.html'}]},
   const sw=new EventTarget();
   let registration;
   sw.register=async(url,opts)=>{registration={url,opts};return {active:{},update:async()=>{
-    sw.controller={scriptURL:url};sw.dispatchEvent(new Event('controllerchange'));
+    sw.controller={scriptURL:url,postMessage(_message,[port]){port.postMessage({type:'deadworld-release-ready-v2',baseUrl:base});}};sw.dispatchEvent(new Event('controllerchange'));
   }};};
   await ensureReleaseController(base,new AbortController().signal,{serviceWorker:sw,timeoutMs:1000});
   assert.deepEqual(registration,{url:base+'release-storage-worker.js',opts:{type:'module',scope:base,updateViaCache:'none'}});
@@ -146,5 +149,35 @@ for(const invalid of [{...manifest,files:[{...files[0],path:'../index.html'}]},
   f.launcher.cancel();
   assert.equal(await f.launcher.continueLaunch(),false);
   assert.equal(f.launcher.getSnapshot().reason,'cancelled');
+}
+{
+  const historical={mode:'historical',releaseId:manifest.releaseId};
+  const f=fixture({selection:historical,installed:handle});
+  assert.equal(await f.launcher.check(),true);
+  assert.equal(f.calls[0][1],base+'release-manifests/'+manifest.releaseId+'.json');
+  assert.equal(f.launcher.getSnapshot().onlineVerified,true);
+  assert.equal(f.launcher.getSnapshot().latestConfirmed,false);
+  assert.equal(f.calls.at(-1)[1],base+'releases/'+manifest.releaseId+'/index.html?dw-activate='+token);
+  const missing=fixture({selection:historical,missing:true});
+  assert.equal(await missing.launcher.check(),false);
+  assert.deepEqual(missing.calls.at(-1),['redirect',base+'releases/latest/index.html']);
+  const offline=fixture({selection:historical,networkError:true,installed:handle});
+  assert.equal(await offline.launcher.check(),false);
+  assert.equal(offline.launcher.getSnapshot().phase,'offline-available');
+  assert.equal(await offline.launcher.launchOffline(),true);
+  assert.equal(offline.launcher.getSnapshot().onlineVerified,false);
+  const absent=fixture({selection:historical,networkError:true});
+  await absent.launcher.check();assert.equal(absent.launcher.getSnapshot().phase,'error');
+  const wrong=fixture({selection:{mode:'historical',releaseId:old.releaseId}});
+  await wrong.launcher.check();assert.equal(wrong.launcher.getSnapshot().onlineVerified,false);
+  assert(!kinds(wrong).includes('redirect'));
+}
+{
+  const latest=base+'releases/latest/index.html';
+  for(const path of ['', 'releases/', 'releases/invalid/index.html',
+    'releases/'+old.releaseId+'/index.html?dw-pin=legacy&debug=1'])
+    assert.equal(canonicalReleaseEntry(base,base+path).publicEntryUrl,latest+(path.includes('debug')?'?debug=1':''));
+  assert.equal(canonicalReleaseEntry(base,base+'releases/'+old.releaseId+'/').selection.releaseId,old.releaseId);
+  assert.equal(canonicalReleaseEntry(base,latest+'?dw-activate=stale&xrPerf=1').publicEntryUrl,latest+'?xrPerf=1');
 }
 console.log('Release launcher fixtures passed');
