@@ -13,6 +13,18 @@ export function forwardDebugStartupQuery(entryUrl,search) {
   return entry.href;
 }
 
+export function canonicalReleaseEntry(baseUrl,locationUrl) {
+  const base=baseOf(baseUrl), location=new URL(locationUrl);
+  if(location.origin!==base.origin || !location.pathname.startsWith(base.pathname))
+    throw fail('routing','Entry outside deployment');
+  const relative=location.pathname.slice(base.pathname.length);
+  const match=/^releases\/([a-f0-9]{64})(?:\/(?:index\.html)?)?$/.exec(relative);
+  const selection=Object.freeze(match&&!location.searchParams.has('dw-pin')?
+    {mode:'historical',releaseId:match[1]}:{mode:'latest'});
+  return Object.freeze({selection,publicEntryUrl:forwardDebugStartupQuery(
+    new URL('releases/'+(selection.releaseId||'latest')+'/index.html',base).href,location.search)});
+}
+
 export class ReleaseLauncherError extends Error {
   constructor(code,message) {super(message);this.code=code;}
 }
@@ -93,24 +105,41 @@ async function readManifest(response,signal) {
 
 async function networkResponse(fetchImpl,url,options) {
   let response;
-  try {response=await fetchImpl(url,options);}
+  try {const {historicalLookup,...fetchOptions}=options;response=await fetchImpl(url,fetchOptions);}
   catch(error) {
     if(options.signal?.aborted) throw fail('cancelled','Release check cancelled');
     throw fail('network','Release request failed');
   }
-  if(response.status!==200 || response.redirected || response.url!==url)
+  if(response.redirected || response.url!==url) throw fail('network','Unexpected release response');
+  if((response.status===404 || response.status===410) && options.historicalLookup)
+    throw fail('unpublished','Historical release is not published');
+  if(response.status!==200)
     throw fail('network','Unexpected release response');
   return response;
 }
 
 export function createReleaseLauncher({baseUrl,storage,ensureController,navigate,
   onSnapshot=()=>{},fetchImpl=globalThis.fetch,cryptoImpl=globalThis.crypto,
-  manifestTimeoutMs=30000,deferNavigation=false}) {
+  manifestTimeoutMs=30000,deferNavigation=false,selection={mode:'latest'},publicEntryUrl,redirectLatest}) {
   const base=baseOf(baseUrl);
+  if(!selection || !['latest','historical'].includes(selection.mode) ||
+    (selection.mode==='historical' && (typeof selection.releaseId!=='string'||!HEX.test(selection.releaseId))))
+    throw fail('routing','Invalid release selection');
+  const historical=selection.mode==='historical';
+  const requested=historical?selection.releaseId:undefined;
+  const expected=new URL('releases/'+(requested||'latest')+'/index.html',base);
+  const publicEntry=new URL(publicEntryUrl||expected.href);
+  publicEntry.search=publicEntry.searchParams.toString();
+  if(publicEntry.origin!==expected.origin || publicEntry.pathname!==expected.pathname ||
+    publicEntry.username||publicEntry.password||publicEntry.hash ||
+    [...publicEntry.searchParams.keys()].some(key=>!['debug','xrPerf','xrScale','xrFoveation'].includes(key)))
+    throw fail('routing','Invalid public entry');
+  const modeFields={selectionMode:selection.mode,...(historical?{requestedReleaseId:requested}:{})};
+  const status=onlineVerified=>({onlineVerified,latestConfirmed:onlineVerified&&!historical});
   let current=null,offline=null,activated=false,ready=null;
-  let snapshot=Object.freeze({phase:'checking'});
+  let snapshot=Object.freeze({phase:'checking',...modeFields});
   const publish=value=>{
-    snapshot=Object.freeze(value);
+    snapshot=Object.freeze({...modeFields,...value});
     onSnapshot(snapshot);
   };
   const codeOf=error=>error?.code || 'unavailable';
@@ -120,20 +149,21 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       handle.bytesTotal>=0 && (id===undefined || handle.releaseId===id) &&
       (total===undefined || handle.bytesTotal===total);
   }
-  async function activate(handle,signal,latestConfirmed,versionStatus) {
+  async function activate(handle,signal,onlineVerified,versionStatus) {
     abortCheck(signal);
-    await ensureController(signal,{latestConfirmed});
+    await ensureController(signal,status(onlineVerified));
     abortCheck(signal);
-    const reservation=await storage.pin(handle);
+    if(historical && handle.releaseId!==requested) throw fail('integrity','Historical selection changed');
+    const reservation=await storage.pin(handle,{publicEntryUrl:publicEntry.href});
     try {
       abortCheck(signal);
       const entry=new URL(reservation.entryUrl);
-      const expected=new URL('releases/'+handle.releaseId+'/'+handle.entryPath,base);
-      if(entry.origin!==expected.origin || entry.pathname!==expected.pathname ||
-        entry.hash || !entry.searchParams.get('dw-pin'))
-        throw fail('routing','Unexpected pinned entry URL');
+      const tokens=entry.searchParams.getAll('dw-activate');
+      entry.searchParams.delete('dw-activate');
+      if(tokens.length!==1 || !/^[a-f0-9-]{36}$/.test(tokens[0]) || entry.href!==publicEntry.href)
+        throw fail('routing','Unexpected activation entry URL');
       publish({phase:'ready',releaseId:handle.releaseId,bytesDone:handle.bytesTotal,
-        bytesTotal:handle.bytesTotal,latestConfirmed,...(versionStatus?{versionStatus}:{})});
+        bytesTotal:handle.bytesTotal,...status(onlineVerified),...(versionStatus?{versionStatus}:{})});
       abortCheck(signal);
       await navigate(reservation.entryUrl);
       activated=true;
@@ -143,13 +173,13 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       throw error;
     }
   }
-  async function finishVerification(handle,signal,latestConfirmed,versionStatus) {
-    if(!deferNavigation) return activate(handle,signal,latestConfirmed,versionStatus);
-    await ensureController(signal,{latestConfirmed});
+  async function finishVerification(handle,signal,onlineVerified,versionStatus) {
+    if(!deferNavigation) return activate(handle,signal,onlineVerified,versionStatus);
+    await ensureController(signal,status(onlineVerified));
     abortCheck(signal);
-    ready={handle,latestConfirmed,versionStatus};
+    ready={handle,onlineVerified,versionStatus};
     publish({phase:'awaiting-continue',releaseId:handle.releaseId,bytesDone:handle.bytesTotal,
-      bytesTotal:handle.bytesTotal,latestConfirmed,...(versionStatus?{versionStatus}:{})});
+      bytesTotal:handle.bytesTotal,...status(onlineVerified),...(versionStatus?{versionStatus}:{})});
     return true;
   }
   async function continueLaunch() {
@@ -158,7 +188,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
     const controller=new AbortController();current=controller;
     try {
       // Reserve at click time: an idle verification screen must not age out a pin.
-      return await activate(chosen.handle,controller.signal,chosen.latestConfirmed,chosen.versionStatus);
+      return await activate(chosen.handle,controller.signal,chosen.onlineVerified,chosen.versionStatus);
     } catch(error) {
       publish({phase:'error',reason:controller.signal.aborted?'cancelled':codeOf(error)});
       return false;
@@ -171,12 +201,13 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
     const timer=setTimeout(cancel,manifestTimeoutMs);
     try {
       abortCheck(signal);
-      const url=new URL('release-manifest.json',base).href;
+      const url=new URL(historical?'release-manifests/'+requested+'.json':'release-manifest.json',base).href;
       const response=await networkResponse(fetchImpl,url,{signal:controller.signal,
-        redirect:'error',cache:'no-store'});
+        redirect:'error',cache:'no-store',historicalLookup:historical});
       const manifest=await readManifest(response,controller.signal);
       const validated=await validateReleaseManifest(manifest,cryptoImpl);
       abortCheck(controller.signal);
+      if(historical && validated.releaseId!==requested) throw fail('invalid-manifest','Historical manifest identity mismatch');
       return validated;
     } catch(error) {
       if(controller.signal.aborted && !signal.aborted) throw fail('network','Manifest check timed out');
@@ -208,7 +239,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
         console.info('[Deadworld release]',{releaseId:manifest.releaseId,sourceCommit:manifest.sourceCommit});
       const total=manifest.files.reduce((sum,file)=>sum+file.bytes,0);
       let versionStatus;
-      const progress=(phase,bytesDone,telemetry={})=>publish({phase,releaseId:manifest.releaseId,
+      const progress=(phase,bytesDone,telemetry={})=>publish({phase,...status(true),releaseId:manifest.releaseId,
         bytesDone,bytesTotal:total,...(versionStatus?{versionStatus}:{}),
         ...Object.fromEntries(['networkBytesDone','networkBytesTotal','downloadBytesPerSecond']
           .filter(key=>Number.isFinite(telemetry[key]) && telemetry[key]>=0 &&
@@ -221,7 +252,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       else {
         // A verified fallback identifies an update; absence cannot distinguish repair from first install.
         try {
-          const previous=await storage.getLastVerified();
+          const previous=historical?null:await storage.getLastVerified();
           if(validHandle(previous)) versionStatus=previous.releaseId===manifest.releaseId?'repair':'new-version';
         } catch {}
         abortCheck(signal);
@@ -229,7 +260,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
         handle=await storage.install(manifest,{
           signal,
           fetchFile:(file,{url,signal:downloadSignal,headers})=>{
-            const expected=new URL('releases/'+manifest.releaseId+'/'+file.path,base).href;
+            const expected=new URL('release-content/'+manifest.releaseId+'/'+file.path,base).href;
             if(url!==expected) throw fail('routing','Unexpected download URL');
             return networkResponse(fetchImpl,url,{signal:downloadSignal,headers,
               redirect:'error',cache:'no-store'});
@@ -241,14 +272,22 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       return await finishVerification(handle,signal,true,versionStatus);
     } catch(error) {
       const reason=signal.aborted?'cancelled':codeOf(error);
+      if(!signal.aborted && reason==='unpublished' && historical) {
+        if(redirectLatest) {
+          await redirectLatest(forwardDebugStartupQuery(new URL('releases/latest/index.html',base).href,publicEntry.search));
+          return false;
+        }
+        publish({phase:'error',reason,...status(false)});
+        return false;
+      }
       if(!signal.aborted && !useOffline) {
         try {
-          const fallback=await storage.getLastVerified();
-          if(!signal.aborted && validHandle(fallback)) offline=fallback;
+          const fallback=historical?await storage.getInstalled(requested):await storage.getLastVerified();
+          if(!signal.aborted && validHandle(fallback,requested)) offline=fallback;
         } catch {}
       }
       publish(offline?{phase:'offline-available',releaseId:offline.releaseId,
-        bytesTotal:offline.bytesTotal,reason,latestConfirmed:false}:{phase:'error',reason});
+        bytesTotal:offline.bytesTotal,reason,...status(false)}:{phase:'error',reason,...status(false)});
       return false;
     } finally {current=null;}
   }
@@ -259,34 +298,59 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
   });
 }
 
-// Browser-only registration helper. Persistence pin() checks protocol compatibility.
+// Confirm the actual controlling worker rather than its script URL alone.
+export async function probeReleaseController(baseUrl,controller,{timeoutMs=1000,signal}={}) {
+  const base=baseOf(baseUrl);
+  if(controller?.scriptURL!==new URL('release-storage-worker.js',base).href || signal?.aborted) return false;
+  const channel=new MessageChannel();
+  let timer,abort;
+  try {
+    return await new Promise(resolve=>{
+      timer=setTimeout(()=>resolve(false),timeoutMs);
+      abort=()=>resolve(false);
+      signal?.addEventListener('abort',abort,{once:true});
+      channel.port1.onmessage=event=>resolve(event.data?.type==='deadworld-release-ready-v2' &&
+        event.data.baseUrl===base.href);
+      try {controller.postMessage({type:'deadworld-release-probe-v2'},[channel.port2]);}
+      catch {resolve(false);}
+    });
+  } finally {
+    clearTimeout(timer);signal?.removeEventListener('abort',abort);
+    channel.port1.close();channel.port2.close();
+  }
+}
 export async function ensureReleaseController(baseUrl,signal,{serviceWorker=globalThis.navigator?.serviceWorker,
   timeoutMs=30000,requireFresh=true}={}) {
   const base=baseOf(baseUrl);
   if(!serviceWorker) throw fail('unavailable','Service worker unavailable');
   abortCheck(signal);
   const script=new URL('release-storage-worker.js',base).href;
-  if(!requireFresh && serviceWorker.controller?.scriptURL===script) return;
-  let timer;
-  let change,abort;
-  let registrationReady=false;
+  const deadline=Date.now()+timeoutMs;
+  let timer,abort,registration;
   try {
-    await new Promise((resolve,reject)=>{
+    await Promise.race([
+      (async()=>{
+        if(requireFresh) {
+          registration=await serviceWorker.register(script,{type:'module',scope:base.href,updateViaCache:'none'});
+          if(registration.active) await registration.update();
+        }
+        while(!signal.aborted && Date.now()<deadline) {
+          const controller=serviceWorker.controller;
+          if(!registration?.installing && !registration?.waiting &&
+            await probeReleaseController(base.href,controller,{signal,timeoutMs:Math.min(1000,Math.max(1,deadline-Date.now()))}) &&
+            controller===serviceWorker.controller) return;
+          if(!requireFresh) throw fail('routing','Compatible offline worker unavailable');
+          await new Promise(resolve=>setTimeout(resolve,50));
+        }
+        abortCheck(signal);
+        throw fail('routing','Worker control timed out');
+      })(),
+      new Promise((_,reject)=>{
         timer=setTimeout(()=>reject(fail('routing','Worker control timed out')),timeoutMs);
         abort=()=>reject(fail('cancelled','Release check cancelled'));
         signal.addEventListener('abort',abort,{once:true});
-        change=()=>{if(registrationReady && serviceWorker.controller?.scriptURL===script) resolve();};
-        serviceWorker.addEventListener('controllerchange',change);
-        serviceWorker.register(script,{type:'module',scope:base.href,updateViaCache:'none'})
-          .then(async registration=>{
-            if(requireFresh && registration.active) await registration.update();
-            registrationReady=true;change();
-          }).catch(reject);
-    });
+      })
+    ]);
     abortCheck(signal);
-  } finally {
-    clearTimeout(timer);
-    if(change) serviceWorker.removeEventListener('controllerchange',change);
-    if(abort) signal.removeEventListener('abort',abort);
-  }
+  } finally {clearTimeout(timer);signal.removeEventListener('abort',abort);}
 }

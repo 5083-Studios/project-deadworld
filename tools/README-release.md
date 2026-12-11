@@ -2,7 +2,7 @@
 
 Status: implemented, verification pending. References: R-08/R-09/R-12/R-13, ADR-002/006, architect approval in issue #7.
 
-## Accepted target (ADR-009 / issue #35) — migration pending
+## Accepted target (ADR-009 / issue #35) — runtime integration; acceptance pending
 
 The legacy build/serving instructions below describe the current v1 implementation until Runtime and Persistence integrate v2. Do not publish partially migrated artifacts.
 
@@ -48,3 +48,7 @@ Task: integrate the approved runtime/storage/UI APIs and stage a testable releas
 ## Source commit compatibility correction
 
 Git sourceCommit is provenance only: preserve the full lowercase 40-hex SHA-1 or 64-hex SHA-256 Git object ID, never truncate or substitute it. Release IDs and file digests remain 64-hex SHA-256 with unchanged canonical encoding. This addresses the owner's Windows build failure in issue #7. Generator and runtime validation corrected, and regression fixtures extended (including SHA-256 Git checkout); persistence adapter and worker validation corrected as well. Owner reports local release flow working after these corrections; full browser, Windows and deployment acceptance remains pending. See [ADR-007](../docs/architecture/adr/007-verified-release-delivery.md).
+
+## v2 pilot local build and serving (#35)
+
+Build a fresh stage with `node tools/build-release.mjs NEW_OUTPUT_DIRECTORY [--retain-from PREVIOUS_V2_SITE]`. The generated root shell bootstraps the v2 worker, public nested shells use a relative deployment base, and immutable game bytes live under release-content. The local HTTP server serves the launcher for well-formed unpublished historical IDs so the exact manifest endpoint can return 404; it does not substitute a historical manifest. The batch launchers retain all previously published v2 history by copying and verifying the prior bound publication recorded in .deadworld-release-publication beside the repository. V1 staging directories are not automatically published as v2 historical releases. Do not delete the recorded prior stage before its successor is published. Existing historical records keep first-publication sourceCommit; latest pointer reflects the current checkout. Exclusive Windows socket binding rejects a second server, never kills it. Logs identify source commit and served release. No production host is configured; static hosting must implement equivalent public shell fallback and immutable content routing. Cold offline bootstrap, browser migration, BFCache, actual Windows and Quest acceptance remain outstanding.

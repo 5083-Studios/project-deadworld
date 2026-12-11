@@ -23,6 +23,7 @@ try {
     'assets/soil/soil-global.json','assets/soil/LICENSE.md','assets/textures/soil.jpg',
     'src/world-data/soil-pilot-LICENSE.md','assets/ui/main-menu.svg','assets/audio/menu-theme.mp3','assets/audio/LICENSE.md',
     'assets/vegetation/grass-ecoregions.json']) await put(path,path);
+  await put('launcher.html','<!doctype html><html><head></head><body>launcher</body></html>');
   for(let north=-75;north<=90;north+=15)for(let west=-180;west<=165;west+=15)
     await put(tileRoot+'etopo_2022_v1_15s_'+(north<0?'s':'n')+String(Math.abs(north)).padStart(2,'0')+
       (west<0?'w':'e')+String(Math.abs(west)).padStart(3,'0')+'_surface.bin',bytes);
@@ -40,19 +41,21 @@ try {
   assert.equal(manifest.sourceCommit,git('rev-parse','HEAD').toString().trim());
   const stored=JSON.parse(await readFile(join(out,'release-manifest.json'),'utf8'));
   assert.deepEqual(stored,manifest);
-  assert.equal(await readFile(join(out,'index.html'),'utf8'),'launcher.html');
-  assert.equal(await readFile(join(out,'releases',manifest.releaseId,'index.html'),'utf8'),'index.html');
+  assert.match(await readFile(join(out,'index.html'),'utf8'),/launcher/);
+  assert.match(await readFile(join(out,'releases','latest','index.html'),'utf8'),/<base href="\.\.\/\.\.\/">/);
+  assert.deepEqual(JSON.parse(await readFile(join(out,'release-manifests',manifest.releaseId+'.json'),'utf8')),manifest);
+  assert.equal(await readFile(join(out,'release-content',manifest.releaseId,'index.html'),'utf8'),'index.html');
   for(const path of ['styles/brand.css','assets/fonts/Anton-Regular.ttf','assets/fonts/Anton-OFL.txt']){
     assert.equal(await readFile(join(out,path),'utf8'),path);
-    assert.equal(await readFile(join(out,'releases',manifest.releaseId,path),'utf8'),path);
+    assert.equal(await readFile(join(out,'release-content',manifest.releaseId,path),'utf8'),path);
     assert(manifest.files.some(f=>f.path===path));
   }
-  assert.equal(await readFile(join(out,'releases',manifest.releaseId,'assets/ui/main-menu.svg'),'utf8'),'assets/ui/main-menu.svg');
+  assert.equal(await readFile(join(out,'release-content',manifest.releaseId,'assets/ui/main-menu.svg'),'utf8'),'assets/ui/main-menu.svg');
   assert(manifest.files.some(f=>f.path==='assets/ui/main-menu.svg'));
   for(const path of ['assets/ecosystems/manifest.json','assets/ecosystems/ecosystems.bin',
     'assets/ecosystems/catalog.json','assets/vegetation/grass-ecoregions.json']){
     assert(manifest.files.some(f=>f.path===path));
-    assert.deepEqual(await readFile(join(out,'releases',manifest.releaseId,path)),await readFile(join(root,path)));
+    assert.deepEqual(await readFile(join(out,'release-content',manifest.releaseId,path)),await readFile(join(root,path)));
     assert.throws(()=>releaseInventory(git('ls-files').toString().trim().split('\n').filter(p=>p!==path)),/Missing tracked/);
   }
   assert(!manifest.files.some(f=>f.path.endsWith('.zip')));
@@ -65,7 +68,13 @@ try {
   assert.throws(()=>releaseInventory(['index.html']),/Missing tracked/);
   await put('src/main.js','changed');await assert.rejects(buildRelease(root,join(temp,'dirty')),/clean/);
   git('add','.');git('commit','-qm','change');
-  assert.notEqual((await buildRelease(root,join(temp,'next'))).releaseId,manifest.releaseId);
+  const nextDir=join(temp,'next');
+  const next=await buildRelease(root,nextDir,{retainFrom:out});
+  assert.notEqual(next.releaseId,manifest.releaseId);
+  assert.deepEqual(JSON.parse(await readFile(join(nextDir,'release-manifests',manifest.releaseId+'.json'),'utf8')),manifest);
+  assert.equal(await readFile(join(nextDir,'release-content',manifest.releaseId,'src/main.js'),'utf8'),'src/main.js');
+  assert.equal(await readFile(join(nextDir,'release-content',next.releaseId,'src/main.js'),'utf8'),'changed');
+  assert.match(await readFile(join(nextDir,'releases',manifest.releaseId,'index.html'),'utf8'),/launcher/);
   await put('assets/ecosystems/ecosystems.bin','corrupted bytes');
   git('add','.');git('commit','-qm','invalid ecosystem');
   await assert.rejects(buildRelease(root,join(temp,'bad-ecosystem')),/Ecosystem package does not match/);
