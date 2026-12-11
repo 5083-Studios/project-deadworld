@@ -32,3 +32,13 @@ body>header{font-size:clamp(1.8rem,4vw,3rem);text-transform:uppercase;letter-spa
 
 .release-loading-actions .release-loading-continue{background:var(--brand-ash,#E1E1D7);color:var(--brand-carbon,#101211);border-color:var(--brand-ash,#E1E1D7);min-width:9rem;letter-spacing:.075em}
 .release-loading-actions .release-loading-continue:disabled{opacity:.55;cursor:default}
+
+.release-loading-historical { border-left: 3px solid var(--brand-red,#A44739); padding-left: .75rem; letter-spacing: .06em; }
+.release-loading-latest { color: inherit; text-decoration: underline; }
+.release-loading-management { margin-top: 1.5rem; border-top: 1px solid var(--brand-military,#666D60); padding-top: 1rem; }
+.release-loading-management button { font: inherit; color: inherit; background: #666d6033; border: 1px solid var(--brand-military,#666D60); border-radius: .4rem; padding: .6rem 1rem; cursor: pointer; }
+.release-loading-management button:disabled { opacity: .55; cursor: default; }
+.release-loading-management button:focus-visible, .release-loading-latest:focus-visible { outline: 2px solid var(--brand-ash,#E1E1D7); outline-offset: 3px; }
+.release-loading-retained { margin-top: 1rem; }
+
+.release-loading-actions button:disabled{opacity:.55;cursor:default}
