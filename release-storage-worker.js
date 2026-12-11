@@ -7,11 +7,31 @@ self.addEventListener('install',event=>{event.waitUntil(self.skipWaiting());});
 self.addEventListener('activate',event=>{event.waitUntil(self.clients.claim());});
 
 self.addEventListener('message',event=>{
-  if(event.data?.type==='deadworld-release-probe-v1') {
-    event.ports[0]?.postMessage({type:'deadworld-release-ready-v1',baseUrl});
+  if(event.data?.type==='deadworld-release-probe-v2') {
+    event.ports[0]?.postMessage({type:'deadworld-release-ready-v2',baseUrl});
   }
-  if(event.data?.type==='deadworld-release-prune-v1') {
+  if(event.data?.type==='deadworld-release-prune-v2') {
     event.waitUntil(storage.prune(()=>self.clients.matchAll({type:'all',includeUncontrolled:true})));
+  }
+  if(event.data?.type==='deadworld-release-activated-v2') {
+    const port=event.ports[0];
+    if(!port) return; // Activation requires an acknowledgement channel.
+    event.waitUntil((async()=>{
+      try {
+        const source=event.source;
+        if(!source?.id || source.type!=='window') throw new Error('Invalid activation source');
+        const client=await self.clients.get(source.id);
+        if(!client || client.type!=='window') throw new Error('Missing activation client');
+        const result=await storage.acknowledgeActivation(client);
+        port.postMessage({type:'deadworld-release-activation-result-v2',ok:true,...result});
+      } catch(error) {
+        port.postMessage({type:'deadworld-release-activation-result-v2',ok:false,
+          reason:error.code||'routing'});
+        return;
+      }
+      // Acknowledgement is durable even if subsequent GC fails.
+      await storage.prune(()=>self.clients.matchAll({type:'all',includeUncontrolled:true})).catch(()=>{});
+    })());
   }
 });
 self.addEventListener('fetch',event=>{
