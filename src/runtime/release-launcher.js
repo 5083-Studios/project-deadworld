@@ -324,7 +324,9 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
           await abandon(preparationId);
           publish({phase:'error',reason:'cancelled'});
         }
-        if(offline?.handle.releaseId===id && selectionMode==='historical')offline=null;
+        if(offline?.handle.releaseId===id && selectionMode==='historical') {
+          offline=null;publish({phase:'error',reason:'cancelled'});
+        }
         return Object.freeze({ok:true,...await storage.removeHistorical(id)});
       } catch(error) {return Object.freeze({ok:false,reason:codeOf(error)});}
       finally {current=null;}
