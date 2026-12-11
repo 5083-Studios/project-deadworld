@@ -27,6 +27,7 @@ This vision summarizes the approved direction; the requirements below and applic
 | R-11 | Build, test and adjust systems incrementally; tolerable simplification/arcade behavior is decided feature by feature. No exhaustive system design required upfront. |
 | R-12 | Preserve the prototype and evolve incrementally. Internal contract-preserving refactoring is welcome; significant architectural refactors require explicit owner clearance. |
 | R-13 | Organize source code, documentation and issue retrieval so reasonably scoped tasks remain accessible to models with a 100,000-token context window (reference initial context target ≤60,000 tokens). This is an architectural design constraint, not an execution cap. Agents MAY use their full available capacity for necessary task work. No agent is assigned an entire unspecified system. |
+| R-14 | Ordinary browser entry, refresh, bookmarks and history select and verify the latest online release through a stable public URL; intentional published historical links select the requested release. Active gameplay remains pinned; offline use requires disclosed explicit selection. See [ADR-009](adr/009-stable-release-entry.md) and issue #35. |
 
 ## Open design questions (not blockers for this baseline)
 

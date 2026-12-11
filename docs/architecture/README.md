@@ -12,7 +12,7 @@ Baseline 0.1 — 2026-12-04. **Accepted by the project owner.** This is a docume
 | World content, generation, streaming | World data, lifecycle, affected content specifications |
 | Time, decay, save, activation | Lifecycle, applicable state-owner specification |
 | Sandbox options, initialization | [ADR-004](adr/004-modular-sandbox-configuration.md), [startup contract](../systems/game-startup.md), foundations, lifecycle for persistence, affected system specifications |
-| Game launcher, release packaging, hosting, deployment | [ADR-006](adr/006-release-delivery-ownership.md), [ADR-007](adr/007-verified-release-delivery.md), [launcher](../systems/release-launcher.md), [storage](../systems/release-storage.md); [build/hosting](../../tools/README-release.md) and ADR-002 when relevant |
+| Game launcher, release packaging, hosting, deployment | [ADR-006](adr/006-release-delivery-ownership.md), [ADR-009](adr/009-stable-release-entry.md), [launcher](../systems/release-launcher.md), [storage](../systems/release-storage.md); [build/hosting](../../tools/README-release.md) and ADR-002 when relevant |
 | Architecture decision | Foundations, relevant requirements and ADRs |
 
 ## Documents

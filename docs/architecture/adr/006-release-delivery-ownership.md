@@ -1,6 +1,6 @@
 # ADR-006: Release delivery ownership
 
-Status: Accepted — 2026-12-05 (project owner). Ownership only; the subsequently approved mechanism is recorded in [ADR-007](007-verified-release-delivery.md). The original proposal is in [issue #7](https://github.com/5083-Studios/project-deadworld/issues/7).
+Status: Accepted — 2026-12-05 (project owner). Ownership only; the subsequently approved mechanism is recorded in [ADR-009](009-stable-release-entry.md) (superseding [ADR-007](007-verified-release-delivery.md)). The original proposal is in [issue #7](https://github.com/5083-Studios/project-deadworld/issues/7).
 
 ## Context and problem
 

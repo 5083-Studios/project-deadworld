@@ -1,6 +1,6 @@
 # ADR-007: Verified release delivery and startup
 
-Status: Accepted — 2026-12-05, by the architect under explicit project-owner delegation in [issue #7](https://github.com/5083-Studios/project-deadworld/issues/7#issuecomment-7444878044). Implementation and acceptance evidence are separate from this decision; no production host is selected.
+Status: Superseded by [ADR-009](009-stable-release-entry.md) — 2026-12-10. Historical decision: Accepted — 2026-12-05, by the architect under explicit project-owner delegation in [issue #7](https://github.com/5083-Studios/project-deadworld/issues/7#issuecomment-7444878044). Implementation and acceptance evidence are separate from this decision; no production host is selected.
 
 ## Context and problem
 

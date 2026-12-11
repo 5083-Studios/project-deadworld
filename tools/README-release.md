@@ -2,6 +2,17 @@
 
 Status: implemented, verification pending. References: R-08/R-09/R-12/R-13, ADR-002/006, architect approval in issue #7.
 
+## Accepted target (ADR-009 / issue #35) — migration pending
+
+The legacy build/serving instructions below describe the current v1 implementation until Runtime and Persistence integrate v2. Do not publish partially migrated artifacts.
+
+- Stage public launcher entry for releases/latest/index.html and historical routes; root and releases/ canonicalize after compatible worker bootstrap. Resolve deployment base correctly for nested paths. The public routes serve the shell, never raw unverified game index; internal release-content/<releaseId>/ serves immutable inventoried game bytes. Direct internal navigation is not a play entry.
+- Write release-manifests/<releaseId>.json before advancing release-manifest.json; the historical manifest describes the same immutable inventory (sourceCommit provenance may differ between builds with identical bytes; retain the first published historical record). Serve exact historical manifest or authoritative 404/410 for absent/retired IDs; do not redirect manifest requests. Retain published historical manifests, content and matching optional pack artifacts until owner-approved retirement. Local staged origins must retain/serve the intended prior published releases across rebuilds for same-origin historical tests, without silently claiming unserved sibling directories are published. No overwrite of immutable objects. Publish content, historical manifest, compatible shell/worker, latest pointer last. All mutable shell, worker, manifest paths no-store/CDN bypass. Raw-source dev server stays separate.
+- Windows launch must use an exclusive socket bind (no address reuse allowing duplicate listeners) before browser launch; fail with endpoint/port conflict guidance, do not kill other processes. Log checkout sourceCommit, staged manifest releaseId, actual listening endpoint and served manifest ID. Exercise both batch entries and deliberate double launch; stop prior listener and verify current staged/served IDs against checked-out commit.
+- Acceptance: two successive committed builds at same origin, stable latest URL after Continue, reload/history/bookmarks and exact historical URL, two different concurrent game clients, malformed and confirmed absent vs offline historical IDs, no hard refresh/cache clear, legacy dw-pin migration, cold offline explicit selection, worker upgrade and debug/XR preservation. Reuse existing integrity, corruption, quota, interruption, save/preset and desktop/Quest gates. No production claim from local fixture.
+
+## Legacy build and acceptance record
+
 Run from a clean, immutable staging snapshot using Node:
 ```sh
 node tools/release-manifest.mjs STAGING_ROOT inventory.json COMMIT_SHA manifest.json

@@ -8,6 +8,8 @@ The three baseline records below were accepted by the project owner on 2026-12-0
 - [ADR-004: Modular sandbox configuration](004-modular-sandbox-configuration.md) — Accepted
 - [ADR-005: Repository-owned agent roles](005-repository-owned-agent-roles.md) — Accepted
 - [ADR-006: Release delivery ownership](006-release-delivery-ownership.md) — Accepted
-- [ADR-007: Verified release delivery and startup](007-verified-release-delivery.md) — Accepted
+- [ADR-007: Verified release delivery and startup](007-verified-release-delivery.md) — Superseded by ADR-009
 
 - [ADR-008: Geometry-based world rendering](008-geometry-rendering.md) — Accepted
+
+- [ADR-009: Stable public release entry and verified client activation](009-stable-release-entry.md) — Accepted
