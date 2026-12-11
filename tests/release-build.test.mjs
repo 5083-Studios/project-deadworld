@@ -21,7 +21,7 @@ try {
   for(const path of [...launcherFiles,'index.html','styles/world.css','src/main.js',
     'assets/catalogs/stars.bin','assets/catalogs/catalog-license.txt','assets/soil/soil-global.bin.gz',
     'assets/soil/soil-global.json','assets/soil/LICENSE.md','assets/textures/soil.jpg',
-    'src/world-data/soil-pilot-LICENSE.md','assets/ui/main-menu.svg','assets/audio/menu-theme.mp3','assets/audio/LICENSE.md']) await put(path,path);
+    'src/world-data/soil-pilot-LICENSE.md','assets/ui/main-menu.svg']) await put(path,path);
   for(let north=-75;north<=90;north+=15)for(let west=-180;west<=165;west+=15)
     await put(tileRoot+'etopo_2022_v1_15s_'+(north<0?'s':'n')+String(Math.abs(north)).padStart(2,'0')+
       (west<0?'w':'e')+String(Math.abs(west)).padStart(3,'0')+'_surface.bin',bytes);
@@ -29,11 +29,7 @@ try {
     payloadBytes:288*bytes.length,tiles:Array.from({length:288},()=>[digest,'fixture'])}));
   await put(tileRoot+'batch-manifest.json','staging only');
   await put('tests/ignore.js','not game');git('add','.');git('commit','-qm','fixture');
-  const registryPath=join(temp,'registry.json');
-  await writeFile(registryPath,JSON.stringify({schemaVersion:1,builds:[]}));
-  const manifest=await buildRelease(root,out,{registryPath});
-  assert.match(manifest.buildId,/^0\.\d{4}\.\d{2}\.\d{2}\.\d{4}$/);
-  assert.equal(manifest.buildHash,manifest.releaseId);
+  const manifest=await buildRelease(root,out);
   assert.match(manifest.sourceCommit,/^[a-f0-9]{64}$/);
   assert.equal(manifest.sourceCommit,git('rev-parse','HEAD').toString().trim());
   const stored=JSON.parse(await readFile(join(out,'release-manifest.json'),'utf8'));
@@ -50,15 +46,12 @@ try {
   assert.equal(manifest.files.filter(f=>f.path.endsWith('_surface.bin')).length,288);
   assert(!manifest.files.some(f=>f.path.includes('batch-manifest')||f.path.startsWith('tests/')||
     f.path==='release-storage-worker.js'||f.path==='src/runtime/release-entry.js'));
-  const second=await buildRelease(root,join(temp,'repeat'),{registryPath});
-  assert.equal(second.buildId,manifest.buildId);
+  const second=await buildRelease(root,join(temp,'repeat'));
   assert.equal(second.releaseId,manifest.releaseId);
   await assert.rejects(buildRelease(root,out),/already exists/);
   assert.throws(()=>releaseInventory(['index.html']),/Missing tracked/);
   await put('src/main.js','changed');await assert.rejects(buildRelease(root,join(temp,'dirty')),/clean/);
   git('add','.');git('commit','-qm','change');
-  const next=await buildRelease(root,join(temp,'next'),{registryPath});
-  assert.notEqual(next.buildHash,manifest.buildHash);
-  assert.notEqual(next.buildId,manifest.buildId);
+  assert.notEqual((await buildRelease(root,join(temp,'next'))).releaseId,manifest.releaseId);
   console.log('release-build regression passed');
 } finally {await rm(temp,{recursive:true,force:true});}
