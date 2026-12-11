@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, rename, rm, writeFile, lstat, readFile } from 'node:fs/
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { generateManifest } from './release-manifest.mjs';
+import { registerBuild } from './build-identity.mjs';
 
 const sharedBrandAssets=['styles/brand.css','assets/fonts/Anton-Regular.ttf','assets/fonts/Anton-OFL.txt'];
 export const launcherFiles=[
@@ -54,7 +55,7 @@ function checkout(root,target,paths) {
     '--stdin','-z'],{input:paths.join('\0')+'\0'});
 }
 
-export async function buildRelease(root,output) {
+export async function buildRelease(root,output,{registryPath}={}) {
   root=resolve(root);output=resolve(output);
   clean(root);
   const commit=git(root,['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -87,9 +88,11 @@ export async function buildRelease(root,output) {
         String(Math.abs(west)).padStart(3,'0')+'_surface.bin';
       if(hashes.get(path)!==index.tiles[id][0]) throw Error('Terrain hash mismatch: '+path);
     }
+    // Number only builds registered with the explicitly configured shared authority.
+    if(registryPath) manifest.buildId=await registerBuild(registryPath,manifest.buildHash);
     await rename(join(site,'launcher.html'),join(site,'index.html'));
     await mkdir(join(site,'releases'));
-    await rename(game,join(site,'releases',manifest.releaseId));
+    await rename(game,join(site,'releases',manifest.buildHash));
     // The pointer is written only after the entire runnable release is staged.
     await writeFile(join(site,'release-manifest.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
     await rename(site,output);
@@ -100,6 +103,7 @@ export async function buildRelease(root,output) {
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
   if(process.argv.length!==3) throw Error('Usage: node tools/build-release.mjs NEW_OUTPUT_DIRECTORY');
   const root=fileURLToPath(new URL('../',import.meta.url));
-  const manifest=await buildRelease(root,process.argv[2]);
-  console.log('Staged release '+manifest.releaseId+' ('+manifest.files.length+' verified inventory files)');
+  const manifest=await buildRelease(root,process.argv[2],{registryPath:process.env.DEADWORLD_BUILD_REGISTRY});
+  console.log('Staged build '+(manifest.buildId?manifest.buildId+' / ':'')+manifest.buildHash+' ('+manifest.files.length+' verified inventory files)');
+  if(!manifest.buildId) console.log('Unnumbered development build: no shared build registry configured.');
 }

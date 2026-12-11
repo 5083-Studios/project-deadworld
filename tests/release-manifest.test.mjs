@@ -16,6 +16,7 @@ try {
   assert.deepEqual(first, await generateManifest(root, [...paths].reverse(), commit));
   const expected = [{path:'index.html',bytes:4,sha256:createHash('sha256').update('game').digest('hex')},{path:'src/main.js',bytes:5,sha256:createHash('sha256').update('start').digest('hex')}];
   assert.deepEqual(first.files, expected);
+  assert.equal(first.buildHash,first.releaseId);
   assert.equal(first.releaseId, createHash('sha256').update(JSON.stringify(expected)).digest('hex'));
   assert.equal((await generateManifest(root, paths, 'b'.repeat(40))).releaseId, first.releaseId);
   const sha256Commit = 'c'.repeat(64);

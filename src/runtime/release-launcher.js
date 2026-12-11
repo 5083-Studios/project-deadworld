@@ -53,8 +53,15 @@ export async function validateReleaseManifest(input,cryptoImpl=globalThis.crypto
   if(encoded.byteLength>MAX_MANIFEST_BYTES) bad();
   const digest=await cryptoImpl.subtle.digest('SHA-256',encoded);
   const id=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
-  if(id!==input.releaseId) bad();
-  return Object.freeze({schemaVersion:1,releaseId:id,sourceCommit:input.sourceCommit,
+  if(id!==input.releaseId || (input.buildHash!==undefined && input.buildHash!==id)) bad();
+  if(input.buildId!==undefined) {
+    const match=typeof input.buildId==='string' && /^0\.(\d{4})\.(\d{2})\.(\d{2})\.(\d{4})$/.exec(input.buildId);
+    if(input.buildHash!==id || !match || Number(match[4])===0) bad();
+    const day=match.slice(1,4).join('-'),date=new Date(day+'T00:00:00Z');
+    if(!Number.isFinite(date.getTime()) || date.toISOString().slice(0,10)!==day) bad();
+  }
+  return Object.freeze({schemaVersion:1,releaseId:id,...(input.buildHash!==undefined?{buildHash:id}:{}),
+    ...(input.buildId!==undefined?{buildId:input.buildId}:{}),sourceCommit:input.sourceCommit,
     entryPath:'index.html',files:Object.freeze(files)});
 }
 
@@ -205,7 +212,8 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
       // Startup diagnostics: report the verified online manifest, never the pin token.
       const debugValues=new URLSearchParams(globalThis.location?.search).getAll('debug');
       if(debugValues.length===1 && debugValues[0]==='1')
-        console.info('[Deadworld release]',{releaseId:manifest.releaseId,sourceCommit:manifest.sourceCommit});
+        console.info('[Deadworld build]',{buildHash:manifest.buildHash??manifest.releaseId,
+          ...(manifest.buildId?{buildId:manifest.buildId}:{}),sourceCommit:manifest.sourceCommit});
       const total=manifest.files.reduce((sum,file)=>sum+file.bytes,0);
       let versionStatus;
       const progress=(phase,bytesDone,telemetry={})=>publish({phase,releaseId:manifest.releaseId,
