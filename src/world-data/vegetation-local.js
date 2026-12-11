@@ -2,7 +2,8 @@
 import {loadLocalEcosystemAtlas} from './ecosystem-local.js';
 import {createGrassCatalog} from '../rendering/grass-generator.js';
 const ROOT=new URL('../../assets/vegetation/grass-ecoregions.json',import.meta.url);
-const LIMIT=1024*1024;
+// Bounded local catalog read; accommodates all ECO1 recipes and future expansion.
+const LIMIT=4*1024*1024;
 export async function loadLocalVegetation({signal,fetcher=globalThis.fetch,subtle=globalThis.crypto?.subtle}={}){
   const atlas=await loadLocalEcosystemAtlas({signal,fetcher,subtle});
   const response=await fetcher(ROOT,{signal});
