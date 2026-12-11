@@ -17182,6 +17182,2099 @@
         "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A402924-1"
       ],
       "notes": "Azores oceanic grassy clearings and pasture-like analogue, Festuca jubata, Agrostis and Lolium spp.; extra Macaronesian scope. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 651,
+      "name": "Celtic broadleaf forests",
+      "heightMeters": 0.36,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.77,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
+      "naturalColor": "#4f853b",
+      "dryColor": "#ab9a62",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "autumnStart": "10-25",
+      "autumnEnd": "12-20",
+      "springStart": "02-15",
+      "springEnd": "04-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/R1M"
+      ],
+      "notes": "Atlantic cool-season grass openings; representative graminoid morphology: Festuca rubra, Agrostis capillaris, Anthoxanthum odoratum, Holcus lanatus. Community analogue for Celtic broadleaf forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 663,
+      "name": "English Lowlands beech forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.66,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 60,
+      "naturalColor": "#56813e",
+      "dryColor": "#b39c69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "autumnStart": "10-25",
+      "autumnEnd": "12-20",
+      "springStart": "02-15",
+      "springEnd": "04-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/T1B"
+      ],
+      "notes": "deciduous woodland grass patches; representative graminoid morphology: Melica uniflora, Milium effusum, Brachypodium sylvaticum, Holcus mollis. Community analogue for English Lowlands beech forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 664,
+      "name": "European Atlantic mixed forests",
+      "heightMeters": 0.36,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.98,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
+      "naturalColor": "#4f853b",
+      "dryColor": "#ab9a62",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "autumnStart": "10-25",
+      "autumnEnd": "12-20",
+      "springStart": "02-15",
+      "springEnd": "04-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/R1M"
+      ],
+      "notes": "Atlantic cool-season grass openings; representative graminoid morphology: Festuca rubra, Agrostis capillaris, Anthoxanthum odoratum, Holcus lanatus. Community analogue for European Atlantic mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 686,
+      "name": "Western European broadleaf forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.6,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 60,
+      "naturalColor": "#56813e",
+      "dryColor": "#b39c69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.42,
+      "autumnStart": "10-25",
+      "autumnEnd": "12-20",
+      "springStart": "02-15",
+      "springEnd": "04-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/T1B"
+      ],
+      "notes": "deciduous woodland grass patches; representative graminoid morphology: Melica uniflora, Milium effusum, Brachypodium sylvaticum, Holcus mollis. Community analogue for Western European broadleaf forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 647,
+      "name": "Baltic mixed forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.55,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 60,
+      "naturalColor": "#56813e",
+      "dryColor": "#b39c69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-25",
+      "autumnEnd": "11-20",
+      "springStart": "03-20",
+      "springEnd": "05-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/T1B"
+      ],
+      "notes": "deciduous woodland grass patches; representative graminoid morphology: Melica uniflora, Milium effusum, Brachypodium sylvaticum, Holcus mollis. Community analogue for Baltic mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 654,
+      "name": "Central European mixed forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.5,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 60,
+      "naturalColor": "#56813e",
+      "dryColor": "#b39c69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-25",
+      "autumnEnd": "11-20",
+      "springStart": "03-20",
+      "springEnd": "05-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/T1B"
+      ],
+      "notes": "deciduous woodland grass patches; representative graminoid morphology: Melica uniflora, Milium effusum, Brachypodium sylvaticum, Holcus mollis. Community analogue for Central European mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 679,
+      "name": "Sarmatic mixed forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.44,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 60,
+      "naturalColor": "#56813e",
+      "dryColor": "#b39c69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.1,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-20",
+      "springStart": "05-01",
+      "springEnd": "06-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/T1B"
+      ],
+      "notes": "deciduous woodland grass patches; representative graminoid morphology: Melica uniflora, Milium effusum, Brachypodium sylvaticum, Holcus mollis. Community analogue for Sarmatic mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 646,
+      "name": "Balkan mixed forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.58,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 60,
+      "naturalColor": "#56813e",
+      "dryColor": "#b39c69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-25",
+      "autumnEnd": "11-20",
+      "springStart": "03-20",
+      "springEnd": "05-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/T1B"
+      ],
+      "notes": "deciduous woodland grass patches; representative graminoid morphology: Melica uniflora, Milium effusum, Brachypodium sylvaticum, Holcus mollis. Community analogue for Balkan mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 660,
+      "name": "Dinaric Mountains mixed forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.46,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 60,
+      "naturalColor": "#56813e",
+      "dryColor": "#b39c69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-10",
+      "springStart": "04-15",
+      "springEnd": "06-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/T1B"
+      ],
+      "notes": "deciduous woodland grass patches; representative graminoid morphology: Melica uniflora, Milium effusum, Brachypodium sylvaticum, Holcus mollis. Community analogue for Dinaric Mountains mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 678,
+      "name": "Rodope montane mixed forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.57,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 72,
+      "naturalColor": "#638044",
+      "dryColor": "#b49d6a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.08,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-10",
+      "springStart": "04-15",
+      "springEnd": "06-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "06-15",
+        "end": "09-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1M",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "montane fine tussock meadow; representative graminoid morphology: Nardus stricta, Festuca nigrescens, Poa alpina, Agrostis capillaris. Community analogue for Rodope montane mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 794,
+      "name": "Illyrian deciduous forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.53,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 60,
+      "naturalColor": "#56813e",
+      "dryColor": "#b39c69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.34,
+      "autumnStart": "10-25",
+      "autumnEnd": "12-20",
+      "springStart": "02-15",
+      "springEnd": "04-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/T1B"
+      ],
+      "notes": "deciduous woodland grass patches; representative graminoid morphology: Melica uniflora, Milium effusum, Brachypodium sylvaticum, Holcus mollis. Community analogue for Illyrian deciduous forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 801,
+      "name": "Pindus Mountains mixed forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.56,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 72,
+      "naturalColor": "#638044",
+      "dryColor": "#b49d6a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.08,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-10",
+      "springStart": "04-15",
+      "springEnd": "06-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "06-15",
+        "end": "09-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1M",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "montane fine tussock meadow; representative graminoid morphology: Nardus stricta, Festuca nigrescens, Poa alpina, Agrostis capillaris. Community analogue for Pindus Mountains mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 661,
+      "name": "East European forest steppe",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 31,
+      "groundCoverage": 0.9,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 80,
+      "naturalColor": "#59833a",
+      "dryColor": "#bc9e62",
+      "summerDryness": 0.13,
+      "winterDryness": 0.86,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-15",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-20"
+        },
+        {
+          "deathStart": "06-10",
+          "deathEnd": "07-15",
+          "growStart": "08-25",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "heightFactor": 1.75,
+        "periods": [
+          {
+            "start": "04-25",
+            "end": "06-10"
+          },
+          {
+            "start": "09-25",
+            "end": "10-15"
+          }
+        ]
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://www.fao.org/4/y8344e/y8344e0h.htm"
+      ],
+      "notes": "continental forest-steppe meadow; representative graminoid morphology: Poa pratensis, Festuca pratensis, Dactylis glomerata, Bromopsis inermis. Community analogue for East European forest steppe; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability. Two visual stress phases share one configured amplitude; winter cold and summer drought are approximate."
+    },
+    {
+      "ecosystemId": 674,
+      "name": "Pannonian mixed forests",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 31,
+      "groundCoverage": 0.78,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 80,
+      "naturalColor": "#59833a",
+      "dryColor": "#bc9e62",
+      "summerDryness": 0.13,
+      "winterDryness": 0.86,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-15",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-20"
+        },
+        {
+          "deathStart": "06-10",
+          "deathEnd": "07-15",
+          "growStart": "08-25",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "heightFactor": 1.75,
+        "periods": [
+          {
+            "start": "04-25",
+            "end": "06-10"
+          },
+          {
+            "start": "09-25",
+            "end": "10-15"
+          }
+        ]
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://www.fao.org/4/y8344e/y8344e0h.htm"
+      ],
+      "notes": "continental forest-steppe meadow; representative graminoid morphology: Poa pratensis, Festuca pratensis, Dactylis glomerata, Bromopsis inermis. Community analogue for Pannonian mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability. Two visual stress phases share one configured amplitude; winter cold and summer drought are approximate."
+    },
+    {
+      "ecosystemId": 644,
+      "name": "Appenine deciduous montane forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 60,
+      "naturalColor": "#56813e",
+      "dryColor": "#b39c69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-10",
+      "springStart": "04-15",
+      "springEnd": "06-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/T1B"
+      ],
+      "notes": "deciduous woodland grass patches; representative graminoid morphology: Melica uniflora, Milium effusum, Brachypodium sylvaticum, Holcus mollis. Community analogue for Appenine deciduous montane forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 675,
+      "name": "Po Basin mixed forests",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 31,
+      "groundCoverage": 0.75,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 80,
+      "naturalColor": "#59833a",
+      "dryColor": "#bc9e62",
+      "summerDryness": 0.13,
+      "winterDryness": 0.86,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.35,
+      "autumnStart": "10-25",
+      "autumnEnd": "12-20",
+      "springStart": "02-15",
+      "springEnd": "04-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "start": "05-20",
+        "end": "09-20",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://www.fao.org/4/y8344e/y8344e0h.htm"
+      ],
+      "notes": "continental forest-steppe meadow; representative graminoid morphology: Poa pratensis, Festuca pratensis, Dactylis glomerata, Bromopsis inermis. Community analogue for Po Basin mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 802,
+      "name": "South Apennine mixed montane forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.43,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 60,
+      "naturalColor": "#56813e",
+      "dryColor": "#b39c69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-10",
+      "springStart": "04-15",
+      "springEnd": "06-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/T1B"
+      ],
+      "notes": "deciduous woodland grass patches; representative graminoid morphology: Melica uniflora, Milium effusum, Brachypodium sylvaticum, Holcus mollis. Community analogue for South Apennine mixed montane forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 648,
+      "name": "Cantabrian mixed forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.74,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
+      "naturalColor": "#4f853b",
+      "dryColor": "#ab9a62",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "autumnStart": "10-25",
+      "autumnEnd": "12-20",
+      "springStart": "02-15",
+      "springEnd": "04-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/R1M"
+      ],
+      "notes": "Atlantic cool-season grass openings; representative graminoid morphology: Festuca rubra, Agrostis capillaris, Anthoxanthum odoratum, Holcus lanatus. Community analogue for Cantabrian mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 792,
+      "name": "Iberian conifer forests",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 72,
+      "naturalColor": "#638044",
+      "dryColor": "#b49d6a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "seasonCycles": [
+        {
+          "deathStart": "11-15",
+          "deathEnd": "12-20",
+          "growStart": "02-15",
+          "growEnd": "03-25"
+        },
+        {
+          "deathStart": "05-20",
+          "deathEnd": "07-01",
+          "growStart": "09-05",
+          "growEnd": "10-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "06-15",
+        "end": "09-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1M",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "montane fine tussock meadow; representative graminoid morphology: Nardus stricta, Festuca nigrescens, Poa alpina, Agrostis capillaris. Community analogue for Iberian conifer forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability. Two visual stress phases share one configured amplitude; winter cold and summer drought are approximate."
+    },
+    {
+      "ecosystemId": 800,
+      "name": "Northwest Iberian montane forests",
+      "heightMeters": 0.23,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.62,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 72,
+      "naturalColor": "#638044",
+      "dryColor": "#b49d6a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.35,
+      "autumnStart": "10-25",
+      "autumnEnd": "12-20",
+      "springStart": "02-15",
+      "springEnd": "04-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "06-15",
+        "end": "09-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1M",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "montane fine tussock meadow; representative graminoid morphology: Nardus stricta, Festuca nigrescens, Poa alpina, Agrostis capillaris. Community analogue for Northwest Iberian montane forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 676,
+      "name": "Pyrenees conifer and mixed forests",
+      "heightMeters": 0.16,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.75,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 72,
+      "naturalColor": "#638044",
+      "dryColor": "#b49d6a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.08,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-10",
+      "springStart": "04-15",
+      "springEnd": "06-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "06-15",
+        "end": "09-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1M",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://eur-lex.europa.eu/eli/reg/2024/1991"
+      ],
+      "notes": "montane fine tussock meadow; representative graminoid morphology: Festuca eskia, Nardus stricta, Festuca nigrescens, Poa alpina. Community analogue for Pyrenees conifer and mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 689,
+      "name": "Alps conifer and mixed forests",
+      "heightMeters": 0.16,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.75,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 72,
+      "naturalColor": "#638044",
+      "dryColor": "#b49d6a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.08,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-10",
+      "springStart": "04-15",
+      "springEnd": "06-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "06-15",
+        "end": "09-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1M",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "montane fine tussock meadow; representative graminoid morphology: Nardus stricta, Festuca nigrescens, Poa alpina, Agrostis capillaris. Community analogue for Alps conifer and mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 692,
+      "name": "Carpathian montane forests",
+      "heightMeters": 0.2,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.68,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 72,
+      "naturalColor": "#638044",
+      "dryColor": "#b49d6a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.08,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-10",
+      "springStart": "04-15",
+      "springEnd": "06-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "06-15",
+        "end": "09-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1M",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "montane fine tussock meadow; representative graminoid morphology: Nardus stricta, Festuca nigrescens, Poa alpina, Agrostis capillaris. Community analogue for Carpathian montane forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 691,
+      "name": "Caledon conifer forests",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 60,
+      "naturalColor": "#627e44",
+      "dryColor": "#b29b68",
+      "summerDryness": 0.16,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.35,
+      "autumnStart": "10-01",
+      "autumnEnd": "11-25",
+      "springStart": "03-20",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "06-20",
+        "end": "09-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/taxon/overview/Avenella%20flexuosa",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "boreal forest grass patches; representative graminoid morphology: Avenella flexuosa, Calamagrostis arundinacea, Deschampsia cespitosa. Community analogue for Caledon conifer forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 708,
+      "name": "Scandinavian coastal conifer forests",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.49,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 60,
+      "naturalColor": "#627e44",
+      "dryColor": "#b29b68",
+      "summerDryness": 0.16,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.35,
+      "autumnStart": "10-01",
+      "autumnEnd": "11-25",
+      "springStart": "03-20",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "06-20",
+        "end": "09-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/taxon/overview/Avenella%20flexuosa",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "boreal forest grass patches; representative graminoid morphology: Avenella flexuosa, Calamagrostis arundinacea, Deschampsia cespitosa. Community analogue for Scandinavian coastal conifer forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 672,
+      "name": "North Atlantic moist mixed forests",
+      "heightMeters": 0.27,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.85,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 80,
+      "naturalColor": "#4f853b",
+      "dryColor": "#ab9a62",
+      "summerDryness": 0.08,
+      "winterDryness": 0.42,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.4,
+      "autumnStart": "10-01",
+      "autumnEnd": "11-25",
+      "springStart": "03-20",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/R1M"
+      ],
+      "notes": "Atlantic cool-season grass openings; representative graminoid morphology: Festuca rubra, Agrostis capillaris, Anthoxanthum odoratum, Holcus lanatus. Community analogue for North Atlantic moist mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 711,
+      "name": "Iceland boreal birch forests and alpine tundra",
+      "heightMeters": 0.23,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 66,
+      "naturalColor": "#648743",
+      "dryColor": "#ae9d70",
+      "summerDryness": 0.1,
+      "winterDryness": 0.75,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.35,
+      "autumnStart": "10-01",
+      "autumnEnd": "11-25",
+      "springStart": "03-20",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "start": "06-01",
+        "end": "09-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.natt.is/en/flora-funga/habitat-types/terrestrial-habitat-types",
+        "https://www.natt.is/is/grodur/vistgerdir/land/grasengjavist"
+      ],
+      "notes": "Iceland cool maritime grasslands; representative graminoid morphology: Festuca rubra, Agrostis capillaris, Deschampsia cespitosa, Carex nigra. Community analogue for Iceland boreal birch forests and alpine tundra; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 729,
+      "name": "Faroe Islands boreal grasslands",
+      "heightMeters": 0.27,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 1,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 80,
+      "naturalColor": "#4e843e",
+      "dryColor": "#a39b68",
+      "summerDryness": 0.07,
+      "winterDryness": 0.62,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.35,
+      "autumnStart": "10-01",
+      "autumnEnd": "11-25",
+      "springStart": "03-20",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-20",
+        "end": "09-10",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://trap.fo/en/nature-and-landscape/planteliv-pa-faeroerne/",
+        "https://ojs.setur.fo/index.php/frit/article/download/28/html_7"
+      ],
+      "notes": "Faroe maritime open grassland; representative graminoid morphology: Festuca vivipara, Agrostis capillaris, Avenella flexuosa. Community analogue for Faroe Islands boreal grasslands; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 780,
+      "name": "Scandinavian Montane Birch forest and grasslands",
+      "heightMeters": 0.16,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.68,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 72,
+      "naturalColor": "#638044",
+      "dryColor": "#b49d6a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.08,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-20",
+      "springStart": "05-01",
+      "springEnd": "06-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "06-15",
+        "end": "09-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1M",
+        "https://floraveg.eu/en/taxon/overview/Avenella%20flexuosa"
+      ],
+      "notes": "montane fine tussock meadow; representative graminoid morphology: Nardus stricta, Festuca ovina, Avenella flexuosa, Poa alpina. Community analogue for Scandinavian Montane Birch forest and grasslands; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 717,
+      "name": "Scandinavian and Russian taiga",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 60,
+      "naturalColor": "#627e44",
+      "dryColor": "#b29b68",
+      "summerDryness": 0.16,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.08,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-20",
+      "springStart": "05-01",
+      "springEnd": "06-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "06-20",
+        "end": "09-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/taxon/overview/Avenella%20flexuosa",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "boreal forest grass patches; representative graminoid morphology: Avenella flexuosa, Calamagrostis arundinacea, Deschampsia cespitosa. Community analogue for Scandinavian and Russian taiga; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 719,
+      "name": "Urals montane forest and taiga",
+      "heightMeters": 0.23,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.4,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 60,
+      "naturalColor": "#627e44",
+      "dryColor": "#b29b68",
+      "summerDryness": 0.16,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.08,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-20",
+      "springStart": "05-01",
+      "springEnd": "06-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "06-20",
+        "end": "09-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/taxon/overview/Avenella%20flexuosa",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "boreal forest grass patches; representative graminoid morphology: Avenella flexuosa, Calamagrostis arundinacea, Deschampsia cespitosa. Community analogue for Urals montane forest and taiga; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 735,
+      "name": "Pontic steppe",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 65,
+      "naturalColor": "#738840",
+      "dryColor": "#c6ab70",
+      "summerDryness": 0.16,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-15",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-20"
+        },
+        {
+          "deathStart": "06-10",
+          "deathEnd": "07-15",
+          "growStart": "08-25",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.27,
+        "heightFactor": 2.05,
+        "periods": [
+          {
+            "start": "04-25",
+            "end": "06-10"
+          },
+          {
+            "start": "09-25",
+            "end": "10-15"
+          }
+        ]
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0h.htm",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "Pontic feathergrass steppe; representative graminoid morphology: Stipa capillata, Stipa lessingiana, Festuca valesiaca, Koeleria spp.. Community analogue for Pontic steppe; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability. Two visual stress phases share one configured amplitude; winter cold and summer drought are approximate."
+    },
+    {
+      "ecosystemId": 774,
+      "name": "Kola Peninsula tundra",
+      "heightMeters": 0.14,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.37,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.46,
+      "clumpWidthMeters": 0.17,
+      "bladesPerClump": 40,
+      "naturalColor": "#77874d",
+      "dryColor": "#b2a178",
+      "summerDryness": 0.22,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.08,
+      "autumnStart": "08-20",
+      "autumnEnd": "09-25",
+      "springStart": "05-25",
+      "springEnd": "07-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "start": "07-01",
+        "end": "08-25",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://cruise-handbook.npolar.no/en/svalbard/vegetation.html",
+        "https://npolar.no/en/themes/vegetation-svalbard/"
+      ],
+      "notes": "low Arctic graminoid patches; representative graminoid morphology: Poa arctica, Alopecurus spp., Arctagrostis latifolia, Carex and Eriophorum spp.. Community analogue for Kola Peninsula tundra; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 776,
+      "name": "Northwest Russian-Novaya Zemlya tundra",
+      "heightMeters": 0.11,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.37,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.17,
+      "bladesPerClump": 40,
+      "naturalColor": "#77874d",
+      "dryColor": "#b2a178",
+      "summerDryness": 0.22,
+      "winterDryness": 0.9,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.08,
+      "autumnStart": "08-20",
+      "autumnEnd": "09-25",
+      "springStart": "05-25",
+      "springEnd": "07-05",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "start": "07-01",
+        "end": "08-25",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://cruise-handbook.npolar.no/en/svalbard/vegetation.html",
+        "https://npolar.no/en/themes/vegetation-svalbard/"
+      ],
+      "notes": "low Arctic graminoid patches; representative graminoid morphology: Poa arctica, Alopecurus spp., Arctagrostis latifolia, Carex and Eriophorum spp.. Community analogue for Northwest Russian-Novaya Zemlya tundra; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 778,
+      "name": "Russian Arctic desert",
+      "heightMeters": 0.05,
+      "bladeWidthMeters": 0.001,
+      "curvature": 0.28,
+      "clumpsPerSquareMeter": 1,
+      "groundCoverage": 0.05,
+      "clumpWidthMeters": 0.08,
+      "bladesPerClump": 20,
+      "naturalColor": "#82945a",
+      "dryColor": "#b4a77f",
+      "summerDryness": 0.25,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.05,
+      "autumnStart": "08-10",
+      "autumnEnd": "09-10",
+      "springStart": "06-15",
+      "springEnd": "07-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.05,
+        "start": "07-10",
+        "end": "08-10",
+        "heightFactor": 1.4
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://cruise-handbook.npolar.no/en/svalbard/vegetation.html",
+        "https://npolar.no/en/themes/vegetation-svalbard/",
+        "https://svalbardmuseum.no/en/plants"
+      ],
+      "notes": "polar desert isolated grass; representative graminoid morphology: Poa alpina, Alopecurus spp., Phippsia spp.; sparse favorable microsites only. Community analogue for Russian Arctic desert; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 658,
+      "name": "Crimean Submediterranean forest complex",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#71873b",
+      "dryColor": "#c4aa6d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.94,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.22,
+      "seasonCycles": [
+        {
+          "deathStart": "11-15",
+          "deathEnd": "12-20",
+          "growStart": "02-15",
+          "growEnd": "03-25"
+        },
+        {
+          "deathStart": "05-20",
+          "deathEnd": "07-01",
+          "growStart": "09-05",
+          "growEnd": "10-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "start": "03-10",
+        "end": "06-25",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1E",
+        "https://floraveg.eu/en/habitat/overview/R1D"
+      ],
+      "notes": "Mediterranean perennial dry grass; representative graminoid morphology: Brachypodium retusum, Dactylis glomerata, Hyparrhenia hirta. Community analogue for Crimean Submediterranean forest complex; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability. Two visual stress phases share one configured amplitude; winter cold and summer drought are approximate."
+    },
+    {
+      "ecosystemId": 785,
+      "name": "Aegean and Western Turkey sclerophyllous and mixed forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.52,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#71873b",
+      "dryColor": "#c4aa6d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "05-15",
+      "autumnEnd": "07-01",
+      "springStart": "09-15",
+      "springEnd": "11-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "start": "03-10",
+        "end": "06-25",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1E",
+        "https://floraveg.eu/en/habitat/overview/R1D"
+      ],
+      "notes": "Mediterranean perennial dry grass; representative graminoid morphology: Brachypodium retusum, Dactylis glomerata, Hyparrhenia hirta. Community analogue for Aegean and Western Turkey sclerophyllous and mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 788,
+      "name": "Corsican montane broadleaf and mixed forests",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.42,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.5,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 72,
+      "naturalColor": "#638044",
+      "dryColor": "#b49d6a",
+      "summerDryness": 0.13,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.27,
+      "seasonCycles": [
+        {
+          "deathStart": "11-15",
+          "deathEnd": "12-20",
+          "growStart": "02-15",
+          "growEnd": "03-25"
+        },
+        {
+          "deathStart": "05-20",
+          "deathEnd": "07-01",
+          "growStart": "09-05",
+          "growEnd": "10-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "06-15",
+        "end": "09-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1M",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "montane fine tussock meadow; representative graminoid morphology: Nardus stricta, Festuca nigrescens, Poa alpina, Agrostis capillaris. Community analogue for Corsican montane broadleaf and mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability. Two visual stress phases share one configured amplitude; winter cold and summer drought are approximate."
+    },
+    {
+      "ecosystemId": 789,
+      "name": "Crete Mediterranean forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.43,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#71873b",
+      "dryColor": "#c4aa6d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "05-15",
+      "autumnEnd": "07-01",
+      "springStart": "09-15",
+      "springEnd": "11-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "start": "03-10",
+        "end": "06-25",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1E",
+        "https://floraveg.eu/en/habitat/overview/R1D"
+      ],
+      "notes": "Mediterranean perennial dry grass; representative graminoid morphology: Brachypodium retusum, Dactylis glomerata, Hyparrhenia hirta. Community analogue for Crete Mediterranean forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 790,
+      "name": "Cyprus Mediterranean forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.51,
+      "clumpsPerSquareMeter": 22,
+      "groundCoverage": 0.56,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 58,
+      "naturalColor": "#758b40",
+      "dryColor": "#c5ad70",
+      "summerDryness": 0.12,
+      "winterDryness": 0.96,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "autumnStart": "05-15",
+      "autumnEnd": "07-01",
+      "springStart": "09-15",
+      "springEnd": "11-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.24,
+        "start": "03-01",
+        "end": "06-15",
+        "heightFactor": 1.85
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/habitat/species/R1F",
+        "https://floraveg.eu/en/habitat/overview/R1D"
+      ],
+      "notes": "Mediterranean annual-rich grass patches; representative graminoid morphology: Avena barbata, Brachypodium distachyon, Aegilops geniculata, Vulpia ciliata. Community analogue for Cyprus Mediterranean forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 793,
+      "name": "Iberian sclerophyllous and semi-deciduous forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.58,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#71873b",
+      "dryColor": "#c4aa6d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "05-15",
+      "autumnEnd": "07-01",
+      "springStart": "09-15",
+      "springEnd": "11-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "start": "03-10",
+        "end": "06-25",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1E",
+        "https://floraveg.eu/en/habitat/overview/R1D"
+      ],
+      "notes": "Mediterranean perennial dry grass; representative graminoid morphology: Brachypodium retusum, Dactylis glomerata, Hyparrhenia hirta. Community analogue for Iberian sclerophyllous and semi-deciduous forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 799,
+      "name": "Northeast Spain and Southern France Mediterranean forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.57,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#71873b",
+      "dryColor": "#c4aa6d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "05-15",
+      "autumnEnd": "07-01",
+      "springStart": "09-15",
+      "springEnd": "11-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "start": "03-10",
+        "end": "06-25",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1E",
+        "https://floraveg.eu/en/habitat/overview/R1D"
+      ],
+      "notes": "Mediterranean perennial dry grass; representative graminoid morphology: Brachypodium retusum, Dactylis glomerata, Hyparrhenia hirta. Community analogue for Northeast Spain and Southern France Mediterranean forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 803,
+      "name": "Southeast Iberian shrubs and woodlands",
+      "heightMeters": 0.48,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.28,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 50,
+      "naturalColor": "#8a9149",
+      "dryColor": "#c9ad73",
+      "summerDryness": 0.32,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-25",
+      "autumnEnd": "06-15",
+      "springStart": "10-01",
+      "springEnd": "12-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "03-01",
+        "end": "06-01",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1E",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "Iberian xeric stiff tussocks; representative graminoid morphology: Macrochloa tenacissima, Lygeum spartum, Brachypodium retusum. Community analogue for Southeast Iberian shrubs and woodlands; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 805,
+      "name": "Southwest Iberian Mediterranean sclerophyllous and mixed forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.7,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#71873b",
+      "dryColor": "#c4aa6d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "05-15",
+      "autumnEnd": "07-01",
+      "springStart": "09-15",
+      "springEnd": "11-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "start": "03-10",
+        "end": "06-25",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1E",
+        "https://floraveg.eu/en/habitat/overview/R1D"
+      ],
+      "notes": "Mediterranean perennial dry grass; representative graminoid morphology: Brachypodium retusum, Dactylis glomerata, Hyparrhenia hirta. Community analogue for Southwest Iberian Mediterranean sclerophyllous and mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 795,
+      "name": "Italian sclerophyllous and semi-deciduous forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.56,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#71873b",
+      "dryColor": "#c4aa6d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "05-15",
+      "autumnEnd": "07-01",
+      "springStart": "09-15",
+      "springEnd": "11-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "start": "03-10",
+        "end": "06-25",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1E",
+        "https://floraveg.eu/en/habitat/overview/R1D"
+      ],
+      "notes": "Mediterranean perennial dry grass; representative graminoid morphology: Brachypodium retusum, Dactylis glomerata, Hyparrhenia hirta. Community analogue for Italian sclerophyllous and semi-deciduous forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 806,
+      "name": "Tyrrhenian-Adriatic sclerophyllous and mixed forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.46,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#71873b",
+      "dryColor": "#c4aa6d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "05-15",
+      "autumnEnd": "07-01",
+      "springStart": "09-15",
+      "springEnd": "11-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.19,
+        "start": "03-10",
+        "end": "06-25",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/en/habitat/species/R1E",
+        "https://floraveg.eu/en/habitat/overview/R1D"
+      ],
+      "notes": "Mediterranean perennial dry grass; representative graminoid morphology: Brachypodium retusum, Dactylis glomerata, Hyparrhenia hirta. Community analogue for Tyrrhenian-Adriatic sclerophyllous and mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 791,
+      "name": "Eastern Mediterranean conifer-broadleaf forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.51,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 58,
+      "naturalColor": "#758b40",
+      "dryColor": "#c5ad70",
+      "summerDryness": 0.12,
+      "winterDryness": 0.96,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "autumnStart": "05-15",
+      "autumnEnd": "07-01",
+      "springStart": "09-15",
+      "springEnd": "11-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.24,
+        "start": "03-01",
+        "end": "06-15",
+        "heightFactor": 1.85
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://floraveg.eu/habitat/species/R1F",
+        "https://floraveg.eu/en/habitat/overview/R1D"
+      ],
+      "notes": "Mediterranean annual-rich grass patches; representative graminoid morphology: Avena barbata, Brachypodium distachyon, Aegilops geniculata, Vulpia ciliata. Community analogue for Eastern Mediterranean conifer-broadleaf forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 815,
+      "name": "Caspian lowland desert",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.3,
+      "clumpsPerSquareMeter": 4,
+      "groundCoverage": 0.15,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 40,
+      "naturalColor": "#87904c",
+      "dryColor": "#c8ad75",
+      "summerDryness": 0.3,
+      "winterDryness": 0.95,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-25",
+      "autumnEnd": "06-15",
+      "springStart": "10-01",
+      "springEnd": "12-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "03-25",
+        "end": "06-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0h.htm",
+        "https://iprdatabase.eu/db/recent/sites/m21-north-caspian-halophytic-desert-steppes-artemisia-pauciflora-artemisia-lerchiana-leymus-ramosus-agropyron-desertorum-stipa-sareptana-festuca-valesiaca-in-combination-with-artemisia-pauciflora-and-atriplex-cana-communities-east-of-the-volga-with-anabasis-salsa-communities-on-solontchak-solonetz-soils"
+      ],
+      "notes": "Caspian desert-steppe sparse grasses; representative graminoid morphology: Stipa sareptana, Festuca valesiaca, Leymus ramosus, Agropyron desertorum. Community analogue for Caspian lowland desert; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 650,
+      "name": "Caucasus mixed forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.5,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 60,
+      "naturalColor": "#56813e",
+      "dryColor": "#b39c69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.12,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-10",
+      "springStart": "04-15",
+      "springEnd": "06-10",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/T1B"
+      ],
+      "notes": "deciduous woodland grass patches; representative graminoid morphology: Melica uniflora, Milium effusum, Brachypodium sylvaticum, Holcus mollis. Community analogue for Caucasus mixed forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 665,
+      "name": "Euxine-Colchic broadleaf forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.6,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 60,
+      "naturalColor": "#56813e",
+      "dryColor": "#b39c69",
+      "summerDryness": 0.12,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "autumnStart": "10-25",
+      "autumnEnd": "12-20",
+      "springStart": "02-15",
+      "springEnd": "04-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "09-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://floraveg.eu/en/habitat/species/T1B"
+      ],
+      "notes": "deciduous woodland grass patches; representative graminoid morphology: Melica uniflora, Milium effusum, Brachypodium sylvaticum, Holcus mollis. Community analogue for Euxine-Colchic broadleaf forests; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability."
+    },
+    {
+      "ecosystemId": 731,
+      "name": "Kazakh forest steppe",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 31,
+      "groundCoverage": 0.72,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 80,
+      "naturalColor": "#59833a",
+      "dryColor": "#bc9e62",
+      "summerDryness": 0.13,
+      "winterDryness": 0.86,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-15",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-20"
+        },
+        {
+          "deathStart": "06-10",
+          "deathEnd": "07-15",
+          "growStart": "08-25",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "heightFactor": 1.75,
+        "periods": [
+          {
+            "start": "04-25",
+            "end": "06-10"
+          },
+          {
+            "start": "09-25",
+            "end": "10-15"
+          }
+        ]
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519",
+        "https://www.fao.org/4/y8344e/y8344e0h.htm"
+      ],
+      "notes": "continental forest-steppe meadow; representative graminoid morphology: Poa pratensis, Festuca pratensis, Dactylis glomerata, Bromopsis inermis. Community analogue for Kazakh forest steppe; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability. Two visual stress phases share one configured amplitude; winter cold and summer drought are approximate."
+    },
+    {
+      "ecosystemId": 732,
+      "name": "Kazakh steppe",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 23,
+      "groundCoverage": 0.63,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 65,
+      "naturalColor": "#738840",
+      "dryColor": "#c6ab70",
+      "summerDryness": 0.16,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-15",
+          "deathEnd": "12-01",
+          "growStart": "03-01",
+          "growEnd": "04-20"
+        },
+        {
+          "deathStart": "06-10",
+          "deathEnd": "07-15",
+          "growStart": "08-25",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.27,
+        "heightFactor": 2.05,
+        "periods": [
+          {
+            "start": "04-25",
+            "end": "06-10"
+          },
+          {
+            "start": "09-25",
+            "end": "10-15"
+          }
+        ]
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0h.htm",
+        "https://onlinelibrary.wiley.com/doi/full/10.1111/avsc.12519"
+      ],
+      "notes": "Pontic feathergrass steppe; representative graminoid morphology: Stipa capillata, Stipa lessingiana, Festuca valesiaca, Koeleria spp.. Community analogue for Kazakh steppe; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability. Two visual stress phases share one configured amplitude; winter cold and summer drought are approximate."
+    },
+    {
+      "ecosystemId": 828,
+      "name": "Kazakh semi-desert",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.0015,
+      "curvature": 0.3,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.29,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 40,
+      "naturalColor": "#87904c",
+      "dryColor": "#c8ad75",
+      "summerDryness": 0.3,
+      "winterDryness": 0.95,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.14,
+      "seasonCycles": [
+        {
+          "deathStart": "11-15",
+          "deathEnd": "12-20",
+          "growStart": "02-15",
+          "growEnd": "03-25"
+        },
+        {
+          "deathStart": "05-20",
+          "deathEnd": "07-01",
+          "growStart": "09-05",
+          "growEnd": "10-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "03-25",
+        "end": "06-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0h.htm",
+        "https://iprdatabase.eu/db/recent/sites/m21-north-caspian-halophytic-desert-steppes-artemisia-pauciflora-artemisia-lerchiana-leymus-ramosus-agropyron-desertorum-stipa-sareptana-festuca-valesiaca-in-combination-with-artemisia-pauciflora-and-atriplex-cana-communities-east-of-the-volga-with-anabasis-salsa-communities-on-solontchak-solonetz-soils"
+      ],
+      "notes": "Caspian desert-steppe sparse grasses; representative graminoid morphology: Stipa sareptana, Festuca valesiaca, Leymus ramosus, Agropyron desertorum. Community analogue for Kazakh semi-desert; not a plot-specific inventory. Density, coverage, dimensions, colors and seasonal dates are Montreal-calibrated artistic estimates, not measured field abundance or ecoregion land cover. Coverage is eligible-cell probability. Two visual stress phases share one configured amplitude; winter cold and summer drought are approximate."
     }
   ]
 }
