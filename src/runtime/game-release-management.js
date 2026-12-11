@@ -31,6 +31,23 @@ export function createGameReleaseManagement({documentBaseUrl,locationUrl,createS
     return storage;
   }
   return Object.freeze({
+    // Presence is a UI hint only. The detailed listing and removal still
+    // use authoritative storage operations; do not infer verified bytes.
+    async hasHistoricalRetention() {
+      try {
+        const adapter=getStorage();
+        if(typeof adapter.hasHistoricalRetention==='function'){
+          const present=await adapter.hasHistoricalRetention();
+          if(typeof present!=='boolean')throw failure('integrity');
+          return present;
+        }
+        // Transitional fallback until the fast metadata query is integrated.
+        const records=await adapter.listRetainedReleases();
+        if(!Array.isArray(records)||records.some(record=>typeof record?.historical!=='boolean'))
+          throw failure('integrity');
+        return records.some(record=>record.historical);
+      } catch(error){throw failure(reason(error));}
+    },
     async listRetainedReleases() {
       try {
         const records=await getStorage().listRetainedReleases();
