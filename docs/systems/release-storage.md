@@ -13,6 +13,10 @@ Status: persistence integration on a main-derived branch; incompatible with both
 - Runtime owns launcher, publication generation, game-menu acknowledgement, settings capability and BFCache/controllerchange consumer. Shell compatibility check expects v3 launcher and adapter. Do not deploy persistence-only branch.
 - Regression commands: node tests/release-storage-retention.test.mjs; node tests/release-storage-telemetry.test.mjs; disposable localhost browser fixture tests/release-storage-browser.html?isolated-test. Native browser/Quest and full build remain gates. Context: AGENTS, registry, role, architecture index, requirements/foundations/development, ADR-009, #37, main entry, both storage implementations and focused fixtures. No measured context claim.
 
+## Persistence integration verification
+
+- Exact committed adapter and SHA source plus retention fixture exercised in V8 using mocked Cache Storage, MessageChannel, URL, streams, clock and assertions: 71 assertions passed, including incompatible v2 response, permit checks inside fetch callback, one-use replay, foreign client, failed activation write, generation ordering/rollback, sticky historical intent, disconnected grace, explicit removal and shared asset survival. Hash fixture used the same SHA implementation; this is not independent hash verification or native browser evidence. Syntax checks passed for changed JS files before fixture refinement. Native Node/build/browser and Quest were not run: repository clone DNS unavailable. Real worker source identity, concurrent Web Locks, shell closure and end-to-end startup remain integration gates. Main/old branches and caches unchanged. No deployment authorized.
+
 ## Prior contracts and evidence (historical; v3 section above takes precedence)
 
 
