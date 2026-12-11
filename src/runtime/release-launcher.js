@@ -139,7 +139,11 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
   let current=null,offline=null,activated=false,ready=null,cleanup=Promise.resolve();
   let snapshot=Object.freeze({phase:'checking',...modeFields});
   const publish=value=>{
-    snapshot=Object.freeze({...modeFields,...value});
+    // A historical offline offer/selection must not advertise switching to
+    // an unconfirmed online latest release.
+    const historicalOffline=historical&&(value.phase==='offline-available'||
+      (value.onlineVerified===false&&['awaiting-continue','ready'].includes(value.phase)));
+    snapshot=Object.freeze({...modeFields,...value,...(historicalOffline?{latestUrl:''}:{})});
     onSnapshot(snapshot);
   };
   const codeOf=error=>error?.code || 'unavailable';
@@ -250,7 +254,7 @@ export function createReleaseLauncher({baseUrl,storage,ensureController,navigate
     try {
       await cleanup;
       abortCheck(signal);
-      publish({phase:'checking'});
+      publish({phase:'checking',...(historical&&useOffline?{latestUrl:''}:{})});
       if(useOffline) {
         const handle=await storage.getInstalled(chosen.handle.releaseId);
         if(!validHandle(handle,chosen.handle.releaseId,chosen.handle.bytesTotal))
