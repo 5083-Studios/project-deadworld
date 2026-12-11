@@ -265,4 +265,31 @@ assert.equal(atlas.regionDistances(northOf(-700),downtown.lon).some(r=>r.id===33
 const dateLineBlend=createGrassTransition(polarAtlas,catalog);
 assert.equal(dateLineBlend.weightsAt(52.5,179.99999).get(406),1);
 assert.equal(dateLineBlend.weightsAt(52.5,-179.99999).get(406),1);
+
+// South American IDs use the same ecotone/lattice path, without a regional whitelist.
+const southLat=-35,southLon=-61,southDate=new Date('2026-01-15T00:00:00Z');
+const southAtlas=createEcosystemAtlas({format:'ecoregions-polygon-v1',regions:[
+  meta(575,[[rectangle(-62,-36,-60,southLat)]]),
+  meta(576,[[rectangle(-62,southLat,-60,-34)]])
+]});
+const southMix=createGrassTransition(southAtlas,catalog);
+const southernNorth=m=>southLat+m/(R*rad);
+assert.equal(southMix.weightsAt(southernNorth(-800),southLon).get(575),1);
+assert.equal(southMix.weightsAt(southernNorth(800),southLon).get(576),1);
+const southWeights=southMix.weightsAt(southLat,southLon);
+assert.ok(southWeights.get(575)>.3&&southWeights.get(576)>.3);
+assert.ok(Math.abs([...southWeights.values()].reduce((a,b)=>a+b,0)-1)<1e-10);
+const southSettings={...mixedSettings,densityPercent:100};
+const southCandidates=(id,m=0)=>grassCandidates(catalog.profileFor(id),grassSeason(catalog.profileFor(id),southDate),southernNorth(m),southLon,southSettings,southAtlas,catalog);
+const espinal=southCandidates(575),pampas=southCandidates(576);
+assert.ok(espinal.some(c=>c.lat>southLat)&&pampas.some(c=>c.lat<southLat));
+const espinalSlots=positions(espinal);
+assert.ok(pampas.every(c=>!espinalSlots.has(c.e+'/'+c.n)));
+assert.equal(southCandidates(575,800).length,0);
+assert.equal(southCandidates(576,-800).length,0);
+assert.ok(southCandidates(576,800).length>southCandidates(575,-800).length);
+const rockyAtlas=createEcosystemAtlas({format:'ecoregions-polygon-v1',regions:[meta(609,[[rectangle(-30,0,-29,1)]])]});
+const rocky=catalog.profileFor(609);
+assert.equal(grassCandidates(rocky,grassSeason(rocky,southDate),.5,-29.5,southSettings,rockyAtlas,catalog).length,0);
+
 console.log('Grass renderer checks passed: '+cards.clumps+' clumps.');
