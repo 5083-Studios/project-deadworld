@@ -9,7 +9,8 @@ export const GRASS_TEST_SITE=Object.freeze({id:'maisonneuve',lat:45.56492,lon:-7
 // Owner-requested 1 km² circular test area (area, not a 1 km linear radius).
 export const GRASS_DOWNTOWN_TEST_SITE=Object.freeze({id:'downtown',lat:45.50170,lon:-73.56730,radius:Math.sqrt(1_000_000/Math.PI)});
 export const GRASS_TEST_SITES=Object.freeze([GRASS_TEST_SITE,GRASS_DOWNTOWN_TEST_SITE]);
-export const MAX_GRASS_CLUMPS=1600;
+// Structural upper bound, not a shared quota that redistributes clumps.
+export const MAX_GRASS_CLUMPS=14164;
 const R=6371000,RAD=Math.PI/180,STEP=2;
 const local=(site,lat,lon)=>[(lon-site.lon)*RAD*R*Math.cos(site.lat*RAD),(lat-site.lat)*RAD*R];
 const geographic=(site,e,n)=>[site.lat+n/(R*RAD),site.lon+e/(R*RAD*Math.cos(site.lat*RAD))];
@@ -36,17 +37,17 @@ function random01(x){
   return unit(x^(x>>>16));
 }
 const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/Math.max(.001,b-a)));return t*t*(3-2*t);};
-export function grassLod(settings,d){
-  const far=settings.distanceMeters,near=Math.min(settings.detailMeters,far*.8);
-  const mid=Math.max(near,far*.375);
-  const middle=1-.5*smooth(near,Math.max(near+1,mid),d);
-  const outer=1-.7*smooth(mid,Math.max(mid+1,far*.8),d);
-  return {density:middle*outer*(1-smooth(far*.8,far+2,d)),near,mid};
+// Fixed visual LOD curve, independent of draw range, card detail and quality.
+export function grassDensityFactor(d){
+  return .5-.45*smooth(4,12,d)-.044*smooth(15,32,d);
 }
-// One stable 2m cell lattice, stratified 12x12 candidates with a seeded permutation.
-// Budget shares preserve distant coverage even if near grass would fill the entire cap.
-// At most 105x105 cell visits at the 100m graphics limit, independent of habitat area.
-// <=6400 candidate attempts plus one rounding candidate per eligible cell.
+export function grassLod(settings,d){
+  return {density:grassDensityFactor(d),near:Math.min(settings.detailMeters,settings.distanceMeters*.8)};
+}
+// Stable 2m cell lattice and seeded candidate prefixes. Density controls prefix
+// length, range clips candidates, detail changes card count. No shared quota.
+// Validated settings bound attempts to 14,164 at 100m (including snap/cell
+// guards), 100% density and <=32 clumps/m². Habitat/season only reduce counts.
 export function grassCandidates(p,season,lat,lon,settings=DEFAULT_GRASS_GRAPHICS){
   const site=grassTestSiteAt(lat,lon);
   if(!site||!season.presence||!p.groundCoverage||settings.quality==='off')return [];
@@ -54,42 +55,30 @@ export function grassCandidates(p,season,lat,lon,settings=DEFAULT_GRASS_GRAPHICS
   const center=[(cx+.5)*STEP,(cy+.5)*STEP],radius=settings.distanceMeters+2;
   const bound=Math.ceil(site.radius/STEP),span=Math.ceil(radius/STEP)+1;
   const density=Math.min(32,p.clumpsPerSquareMeter)*settings.densityPercent/100;
-  const maxCount=Math.floor(MAX_GRASS_CLUMPS*settings.densityPercent/100);
-  const quota=[Math.floor(maxCount*.5),Math.floor(maxCount*.3),0];
-  quota[2]=maxCount-quota[0]-quota[1];
-  const sums=[0,0,0],cells=[],groups=[[],[],[]];
+  const points=[];
   for(let j=Math.max(-bound,cy-span);j<=Math.min(bound-1,cy+span);j++){
     for(let i=Math.max(-bound,cx-span);i<=Math.min(bound-1,cx+span);i++){
-      const x=(i+.5)*STEP,y=(j+.5)*STEP,d=Math.hypot(x-center[0],y-center[1]);
-      if(d>radius+1.5||Math.hypot(x,y)>site.radius+1.5)continue;
-      const lod=grassLod(settings,d),band=d<=lod.near?0:d<=lod.mid?1:2;
-      const want=density*STEP*STEP*lod.density;
-      if(want<=0)continue;
-      sums[band]+=want;cells.push({i,j,band,want});
+      const cellX=(i+.5)*STEP,cellY=(j+.5)*STEP,d=Math.hypot(cellX-center[0],cellY-center[1]);
+      if(d>radius+1.5||Math.hypot(cellX,cellY)>site.radius+1.5)continue;
+      const target=density*STEP*STEP*grassDensityFactor(d),seed=hash(i,j);
+      const attempts=Math.min(144,Math.floor(target)+(random01(seed^0x15e92a3d)<target%1?1:0));
+      const offset=Math.floor(random01(seed^0x5d8ac191)*144);
+      for(let k=0;k<attempts;k++){
+        const slot=(offset+53*k)%144,h=seed^Math.imul(slot+1,0x9e3779b1);
+        const x=(i+(slot%12+random01(h^0x2ad7931))/12)*STEP;
+        const y=(j+(Math.floor(slot/12)+random01(h^0x7ad231c))/12)*STEP;
+        const d=Math.hypot(x-center[0],y-center[1]);
+        if(d>radius||Math.hypot(x,y)>site.radius)continue;
+        const coverage=random01(hash(Math.floor(x*2),Math.floor(y*2))^0x1234abcd);
+        if(coverage>=p.groundCoverage||random01(h^0x396ab245)>=season.presence)continue;
+        const near=grassLod(settings,d).near;
+        const crossed=grassQuality[settings.quality].crossed&&random01(h^0x841972c3)>smooth(near*.8,near*1.2,d);
+        points.push({e:x,n:y,variant:Math.floor(random01(h^0x5c9a121)*4),
+          angle:random01(h^0x6b8429ad)*Math.PI,d,cards:crossed?2:1});
+      }
     }
   }
-  const expected=Math.max(.25,p.groundCoverage*season.presence);
-  const scales=sums.map((sum,b)=>sum?Math.min(1,quota[b]/(sum*expected)):0);
-  for(const {i,j,band,want} of cells){
-    const seed=hash(i,j),target=want*scales[band];
-    const attempts=Math.min(144,Math.floor(target)+(random01(seed^0x15e92a3d)<target%1?1:0));
-    const offset=Math.floor(random01(seed^0x5d8ac191)*144);
-    for(let k=0;k<attempts;k++){
-      // Prefixes of the same permutation preserve candidate positions between LODs.
-      const slot=(offset+53*k)%144, h=seed^Math.imul(slot+1,0x9e3779b1);
-      const x=(i+(slot%12+random01(h^0x2ad7931))/12)*STEP;
-      const y=(j+(Math.floor(slot/12)+random01(h^0x7ad231c))/12)*STEP;
-      const d=Math.hypot(x-center[0],y-center[1]);
-      if(d>radius||Math.hypot(x,y)>site.radius)continue;
-      const coverage=random01(hash(Math.floor(x*2),Math.floor(y*2))^0x1234abcd);
-      if(coverage>=p.groundCoverage||random01(h^0x396ab245)>=season.presence)continue;
-      const near=grassLod(settings,d).near;
-      const crossed=grassQuality[settings.quality].crossed&&random01(h^0x841972c3)>smooth(near*.8,near*1.2,d);
-      groups[band].push({e:x,n:y,variant:Math.floor(random01(h^0x5c9a121)*4),
-        angle:random01(h^0x6b8429ad)*Math.PI,d,cards:crossed?2:1,rank:random01(h^0x55ab12c3)});
-    }
-  }
-  return groups.flatMap((g,b)=>g.sort((a,c)=>a.rank-c.rank).slice(0,quota[b]));
+  return points;
 }
 const vs=`
 precision highp float;
@@ -141,7 +130,8 @@ varying mediump vec2 vUV;
 varying mediump float vDistance;
 void main(){
   vec4 c=texture2D(uGrass,vUV);
-  float fade=smoothstep(uRange*.8,uRange,vDistance);
+  // Fixed edge fade; increasing range does not alter the common interior.
+  float fade=smoothstep(uRange-2.,uRange,vDistance);
   if(vDistance>=uRange || c.a<.43+.57*fade)discard;
   float daylight=smoothstep(-.13,.26,uSun.y);
   float light=clamp(.055+.85*daylight+.26*uMoonlight+.12*uIllumination*daylight,.045,1.);

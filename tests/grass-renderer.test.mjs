@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createGrassCatalog,grassSeason} from '../src/rendering/grass-generator.js';
-import {GRASS_TEST_SITE,GRASS_DOWNTOWN_TEST_SITE,grassTestSiteAt,MAX_GRASS_CLUMPS,grassPilotEligible,grassCell,grassCandidates,buildGrassCards,createGrassRenderer} from '../src/rendering/grass-renderer.js';
+import {GRASS_TEST_SITE,GRASS_DOWNTOWN_TEST_SITE,grassTestSiteAt,MAX_GRASS_CLUMPS,grassPilotEligible,grassCell,grassDensityFactor,grassCandidates,buildGrassCards,createGrassRenderer} from '../src/rendering/grass-renderer.js';
 import {grassGraphicsOptions,grassGraphicsPresets,getGrassGraphicsSettings,setGrassGraphicsSettings,applyGrassGraphicsPreset,resetGrassGraphicsSettings,validateGrassGraphicsSettings} from '../src/rendering/grass-graphics.js';
 assert.equal(grassGraphicsOptions.length,4);
 assert.deepEqual(getGrassGraphicsSettings(),grassGraphicsPresets.balanced);
@@ -48,6 +48,34 @@ assert.ok(downtownPoints.length>0&&downtownPoints.length<=MAX_GRASS_CLUMPS);
 assert.ok(downtownPoints.some(c=>c.d>80&&c.d<100));
 assert.ok(downtownPoints.every(c=>Math.hypot(c.e,c.n)<=downtown.radius&&c.d<=102));
 assert.deepEqual(downtownPoints,grassCandidates(p,season,downtown.lat,downtown.lon,grassGraphicsPresets.ultra));
+// Candidate positions and variants must not depend on range, detail or quality.
+const key=c=>[c.e,c.n,c.variant,c.angle].join('/');
+const keys=ps=>ps.map(key).sort();
+const baseSettings={...grassGraphicsPresets.balanced,densityPercent:75};
+const from=settings=>grassCandidates(p,season,downtown.lat,downtown.lon,settings);
+for(const distanceMeters of [10,20,40,60,100]){
+  const shortSettings={...baseSettings,distanceMeters},shortPoints=from(shortSettings);
+  assert.ok(shortPoints.length>0);
+  assert.deepEqual(keys(shortPoints),keys(from({...baseSettings,distanceMeters:100}).filter(c=>c.d<=distanceMeters+2)));
+  for(const quality of ['low','medium','high'])for(const detailMeters of [2,20]){
+    assert.deepEqual(keys(from({...shortSettings,quality,detailMeters})),keys(shortPoints));
+  }
+}
+const highDensity=from({...baseSettings,distanceMeters:100,densityPercent:100});
+const lowDensity=from({...baseSettings,distanceMeters:100,densityPercent:25});
+const highKeys=new Set(keys(highDensity));
+assert.ok(lowDensity.length<highDensity.length&&lowDensity.every(c=>highKeys.has(key(c))));
+assert.ok(from({...baseSettings,distanceMeters:100}).length>from({...baseSettings,distanceMeters:40}).length);
+// Structural bound, not a density-thinning quota.
+const maxRange=grassGraphicsOptions.find(o=>o.id==='distanceMeters').max;
+let worst=0;
+const span=Math.ceil((maxRange+2)/2)+1;
+for(let i=-span;i<=span;i++)for(let j=-span;j<=span;j++){
+  const d=2*Math.hypot(i,j);
+  if(d<=maxRange+3.5)worst+=Math.ceil(32*4*grassDensityFactor(d));
+}
+assert.equal(worst,MAX_GRASS_CLUMPS);
+assert.ok(grassCandidates({...p,clumpsPerSquareMeter:32,groundCoverage:1},season,downtown.lat,downtown.lon,grassGraphicsPresets.ultra).length<=MAX_GRASS_CLUMPS);
 const edgePoints=grassCandidates(p,season,northOf(550),downtown.lon,grassGraphicsPresets.ultra);
 assert.ok(edgePoints.length>0&&edgePoints.length<=MAX_GRASS_CLUMPS);
 assert.ok(edgePoints.every(c=>Math.hypot(c.e,c.n)<=downtown.radius));
