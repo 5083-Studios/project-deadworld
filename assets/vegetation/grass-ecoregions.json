@@ -7133,6 +7133,3920 @@
         "https://www.fpl.com/environment/wildlife/vegetative-zones.html"
       ],
       "notes": "mangrove margins only; representative morphology: Distichlis spicata, Sporobolus virginicus, Paspalum vaginatum; salt-marsh fringe analogues. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 446,
+      "name": "Caqueta moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.13,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 40,
+      "naturalColor": "#416f35",
+      "dryColor": "#a59260",
+      "summerDryness": 0.09,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Humid Amazon/Guiana shaded ground and small openings; representative morphology: Pariana, Olyra, Raddiella herbaceous bamboo analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 465,
+      "name": "Guianan lowland moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.13,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 40,
+      "naturalColor": "#416f35",
+      "dryColor": "#a59260",
+      "summerDryness": 0.09,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Humid Amazon/Guiana shaded ground and small openings; representative morphology: Pariana, Olyra, Raddiella herbaceous bamboo analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 473,
+      "name": "Japurá-Solimões-Negro moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.13,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 40,
+      "naturalColor": "#416f35",
+      "dryColor": "#a59260",
+      "summerDryness": 0.09,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Humid Amazon/Guiana shaded ground and small openings; representative morphology: Pariana, Olyra, Raddiella herbaceous bamboo analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 474,
+      "name": "Juruá-Purus moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.13,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 40,
+      "naturalColor": "#416f35",
+      "dryColor": "#a59260",
+      "summerDryness": 0.09,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Humid Amazon/Guiana shaded ground and small openings; representative morphology: Pariana, Olyra, Raddiella herbaceous bamboo analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 483,
+      "name": "Napo moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.13,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 40,
+      "naturalColor": "#416f35",
+      "dryColor": "#a59260",
+      "summerDryness": 0.09,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Humid Amazon/Guiana shaded ground and small openings; representative morphology: Pariana, Olyra, Raddiella herbaceous bamboo analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 484,
+      "name": "Negro-Branco moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.13,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 40,
+      "naturalColor": "#416f35",
+      "dryColor": "#a59260",
+      "summerDryness": 0.09,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Humid Amazon/Guiana shaded ground and small openings; representative morphology: Pariana, Olyra, Raddiella herbaceous bamboo analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 503,
+      "name": "Solimões-Japurá moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.13,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 40,
+      "naturalColor": "#416f35",
+      "dryColor": "#a59260",
+      "summerDryness": 0.09,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Humid Amazon/Guiana shaded ground and small openings; representative morphology: Pariana, Olyra, Raddiella herbaceous bamboo analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 511,
+      "name": "Uatumã-Trombetas moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.13,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 40,
+      "naturalColor": "#416f35",
+      "dryColor": "#a59260",
+      "summerDryness": 0.09,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Humid Amazon/Guiana shaded ground and small openings; representative morphology: Pariana, Olyra, Raddiella herbaceous bamboo analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 512,
+      "name": "Ucayali moist forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 7,
+      "groundCoverage": 0.13,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 40,
+      "naturalColor": "#416f35",
+      "dryColor": "#a59260",
+      "summerDryness": 0.09,
+      "winterDryness": 0.32,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Humid Amazon/Guiana shaded ground and small openings; representative morphology: Pariana, Olyra, Raddiella herbaceous bamboo analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 476,
+      "name": "Madeira-Tapajós moist forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 46,
+      "naturalColor": "#4f7b38",
+      "dryColor": "#b5a064",
+      "summerDryness": 0.12,
+      "winterDryness": 0.6,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Seasonal southern/eastern Amazon forest openings; representative morphology: Olyra, Pariana, Paspalum, Axonopus. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 497,
+      "name": "Purus-Madeira moist forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 46,
+      "naturalColor": "#4f7b38",
+      "dryColor": "#b5a064",
+      "summerDryness": 0.12,
+      "winterDryness": 0.6,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Seasonal southern/eastern Amazon forest openings; representative morphology: Olyra, Pariana, Paspalum, Axonopus. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 505,
+      "name": "Southwest Amazon moist forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 46,
+      "naturalColor": "#4f7b38",
+      "dryColor": "#b5a064",
+      "summerDryness": 0.12,
+      "winterDryness": 0.6,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Seasonal southern/eastern Amazon forest openings; representative morphology: Olyra, Pariana, Paspalum, Axonopus. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 507,
+      "name": "Tapajós-Xingu moist forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 46,
+      "naturalColor": "#4f7b38",
+      "dryColor": "#b5a064",
+      "summerDryness": 0.12,
+      "winterDryness": 0.6,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Seasonal southern/eastern Amazon forest openings; representative morphology: Olyra, Pariana, Paspalum, Axonopus. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 508,
+      "name": "Tocantins/Pindare moist forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 46,
+      "naturalColor": "#4f7b38",
+      "dryColor": "#b5a064",
+      "summerDryness": 0.12,
+      "winterDryness": 0.6,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Seasonal southern/eastern Amazon forest openings; representative morphology: Olyra, Pariana, Paspalum, Axonopus. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 518,
+      "name": "Xingu-Tocantins-Araguaia moist forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 46,
+      "naturalColor": "#4f7b38",
+      "dryColor": "#b5a064",
+      "summerDryness": 0.12,
+      "winterDryness": 0.6,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Seasonal southern/eastern Amazon forest openings; representative morphology: Olyra, Pariana, Paspalum, Axonopus. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 442,
+      "name": "Bahia coastal forests",
+      "heightMeters": 0.31,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.23,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 50,
+      "naturalColor": "#4e7c3d",
+      "dryColor": "#b39a67",
+      "summerDryness": 0.12,
+      "winterDryness": 0.5,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Atlantic forest shaded openings; rainfall calendar varies locally; representative morphology: Ichnanthus, Parodiophyllochloa, Ocelochloa, Olyra. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 443,
+      "name": "Bahia interior forests",
+      "heightMeters": 0.31,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.23,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 50,
+      "naturalColor": "#4e7c3d",
+      "dryColor": "#b39a67",
+      "summerDryness": 0.12,
+      "winterDryness": 0.5,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Atlantic forest shaded openings; rainfall calendar varies locally; representative morphology: Ichnanthus, Parodiophyllochloa, Ocelochloa, Olyra. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 491,
+      "name": "Pernambuco coastal forests",
+      "heightMeters": 0.31,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.23,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 50,
+      "naturalColor": "#4e7c3d",
+      "dryColor": "#b39a67",
+      "summerDryness": 0.12,
+      "winterDryness": 0.5,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Atlantic forest shaded openings; rainfall calendar varies locally; representative morphology: Ichnanthus, Parodiophyllochloa, Ocelochloa, Olyra. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 492,
+      "name": "Pernambuco interior forests",
+      "heightMeters": 0.31,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.23,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 50,
+      "naturalColor": "#4e7c3d",
+      "dryColor": "#b39a67",
+      "summerDryness": 0.12,
+      "winterDryness": 0.5,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Atlantic forest shaded openings; rainfall calendar varies locally; representative morphology: Ichnanthus, Parodiophyllochloa, Ocelochloa, Olyra. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 500,
+      "name": "Serra do Mar coastal forests",
+      "heightMeters": 0.31,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.23,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 50,
+      "naturalColor": "#4e7c3d",
+      "dryColor": "#b39a67",
+      "summerDryness": 0.12,
+      "winterDryness": 0.5,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Atlantic forest shaded openings; rainfall calendar varies locally; representative morphology: Ichnanthus, Parodiophyllochloa, Ocelochloa, Olyra. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 439,
+      "name": "Alto Paraná Atlantic forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.29,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 55,
+      "naturalColor": "#537f3e",
+      "dryColor": "#b79c66",
+      "summerDryness": 0.13,
+      "winterDryness": 0.55,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.7,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-15",
+      "springStart": "09-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "start": "11-15",
+        "end": "03-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://iopscience.iop.org/article/10.1088/1748-9326/11/11/113002"
+      ],
+      "notes": "Southern Atlantic forest clearings; representative morphology: Ichnanthus, Paspalum, shade Panicoideae. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 440,
+      "name": "Araucaria moist forests",
+      "heightMeters": 0.48,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 19,
+      "groundCoverage": 0.52,
+      "clumpWidthMeters": 0.33,
+      "bladesPerClump": 65,
+      "naturalColor": "#648745",
+      "dryColor": "#b6a16e",
+      "summerDryness": 0.15,
+      "winterDryness": 0.62,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.55,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-15",
+      "springStart": "09-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "11-15",
+        "end": "03-15",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://iopscience.iop.org/article/10.1088/1748-9326/11/11/113002",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Araucaria woodland and campos mosaic; representative morphology: Andropogon, Aristida, Schizachyrium, Paspalum. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 441,
+      "name": "Atlantic Coast restingas",
+      "heightMeters": 0.29,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.61,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.37,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 58,
+      "naturalColor": "#728e48",
+      "dryColor": "#c0ac77",
+      "summerDryness": 0.16,
+      "winterDryness": 0.5,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/abb/a/ytqK7XFTVGyyQwy8pnJZ8rv/?lang=pt",
+        "https://www.scielo.br/j/hoehnea/a/Df9mCT5TB4zcvVyBRS49VYM/?lang=pt"
+      ],
+      "notes": "Coastal sand ridges; not bare beaches; representative morphology: Sporobolus virginicus, Paspalum vaginatum, Panicum racemosum. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 485,
+      "name": "Northeast Brazil restingas",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.61,
+      "clumpsPerSquareMeter": 11,
+      "groundCoverage": 0.27,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 48,
+      "naturalColor": "#779147",
+      "dryColor": "#c6ad72",
+      "summerDryness": 0.18,
+      "winterDryness": 0.7,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "05-01",
+      "autumnEnd": "07-01",
+      "springStart": "12-01",
+      "springEnd": "02-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "02-01",
+        "end": "05-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/hoehnea/a/Df9mCT5TB4zcvVyBRS49VYM/?lang=pt",
+        "https://www.scielo.br/j/abb/a/ytqK7XFTVGyyQwy8pnJZ8rv/?lang=pt"
+      ],
+      "notes": "Northeastern restinga; representative morphology: Sporobolus virginicus, Paspalum. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 445,
+      "name": "Caatinga Enclaves moist forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.19,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 44,
+      "naturalColor": "#638340",
+      "dryColor": "#c2a56b",
+      "summerDryness": 0.15,
+      "winterDryness": 0.73,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.62,
+      "autumnStart": "05-01",
+      "autumnEnd": "07-01",
+      "springStart": "12-01",
+      "springEnd": "02-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "02-01",
+        "end": "05-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://fra-data.fao.org/assessments/fra/2025/BRA/originalDataPoints/2004/forestCharacteristics/"
+      ],
+      "notes": "Moist forest enclaves in semiarid northeast; representative morphology: Paspalum, Ichnanthus, Aristida. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 444,
+      "name": "Bolivian Yungas",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.33,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 58,
+      "naturalColor": "#557c3d",
+      "dryColor": "#b5a06b",
+      "summerDryness": 0.13,
+      "winterDryness": 0.58,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Andean Yungas clearings; representative morphology: Montane Paspalum and Poa; woody bamboo excluded. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 493,
+      "name": "Peruvian Yungas",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.33,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 58,
+      "naturalColor": "#557c3d",
+      "dryColor": "#b5a06b",
+      "summerDryness": 0.13,
+      "winterDryness": 0.58,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Andean Yungas clearings; representative morphology: Montane Paspalum and Poa; woody bamboo excluded. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 504,
+      "name": "Southern Andean Yungas",
+      "heightMeters": 0.43,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.36,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 58,
+      "naturalColor": "#627e40",
+      "dryColor": "#b69d6a",
+      "summerDryness": 0.17,
+      "winterDryness": 0.72,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.45,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-15",
+      "springStart": "09-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "11-15",
+        "end": "03-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Southern Yungas subtropical openings; representative morphology: Poa, Festuca, Paspalum. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 448,
+      "name": "Cauca Valley montane forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 55,
+      "naturalColor": "#507a3e",
+      "dryColor": "#b0a06d",
+      "summerDryness": 0.12,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5985761/",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Northern Andean cloud forest openings; representative morphology: Poa, Festuca, Paspalum montane analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 457,
+      "name": "Cordillera Oriental montane forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 55,
+      "naturalColor": "#507a3e",
+      "dryColor": "#b0a06d",
+      "summerDryness": 0.12,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5985761/",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Northern Andean cloud forest openings; representative morphology: Poa, Festuca, Paspalum montane analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 460,
+      "name": "Eastern Cordillera Real montane forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 55,
+      "naturalColor": "#507a3e",
+      "dryColor": "#b0a06d",
+      "summerDryness": 0.12,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5985761/",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Northern Andean cloud forest openings; representative morphology: Poa, Festuca, Paspalum montane analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 477,
+      "name": "Magdalena Valley montane forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 55,
+      "naturalColor": "#507a3e",
+      "dryColor": "#b0a06d",
+      "summerDryness": 0.12,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5985761/",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Northern Andean cloud forest openings; representative morphology: Poa, Festuca, Paspalum montane analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 486,
+      "name": "Northwest Andean montane forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 55,
+      "naturalColor": "#507a3e",
+      "dryColor": "#b0a06d",
+      "summerDryness": 0.12,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5985761/",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Northern Andean cloud forest openings; representative morphology: Poa, Festuca, Paspalum montane analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 499,
+      "name": "Santa Marta montane forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 55,
+      "naturalColor": "#507a3e",
+      "dryColor": "#b0a06d",
+      "summerDryness": 0.12,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5985761/",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Northern Andean cloud forest openings; representative morphology: Poa, Festuca, Paspalum montane analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 513,
+      "name": "Venezuelan Andes montane forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 55,
+      "naturalColor": "#507a3e",
+      "dryColor": "#b0a06d",
+      "summerDryness": 0.12,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5985761/",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Northern Andean cloud forest openings; representative morphology: Poa, Festuca, Paspalum montane analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 447,
+      "name": "Catatumbo moist forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.21,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 50,
+      "naturalColor": "#537f3b",
+      "dryColor": "#bda36b",
+      "summerDryness": 0.13,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Northern tropical moist forest openings; representative morphology: Paspalum, shade-adapted Panicoideae. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 478,
+      "name": "Magdalena-Urabá moist forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.21,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 50,
+      "naturalColor": "#537f3b",
+      "dryColor": "#bda36b",
+      "summerDryness": 0.13,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Northern tropical moist forest openings; representative morphology: Paspalum, shade-adapted Panicoideae. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 516,
+      "name": "Western Ecuador moist forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.21,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 50,
+      "naturalColor": "#537f3b",
+      "dryColor": "#bda36b",
+      "summerDryness": 0.13,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Northern tropical moist forest openings; representative morphology: Paspalum, shade-adapted Panicoideae. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 464,
+      "name": "Guianan Highlands moist forests",
+      "heightMeters": 0.36,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.29,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 50,
+      "naturalColor": "#5e8040",
+      "dryColor": "#b8a16b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.4,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Guiana Shield wooded openings; representative morphology: Dichanthelium, Trichanthecium, Axonopus. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 466,
+      "name": "Guianan piedmont moist forests",
+      "heightMeters": 0.36,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.29,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 50,
+      "naturalColor": "#5e8040",
+      "dryColor": "#b8a16b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.4,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Guiana Shield wooded openings; representative morphology: Dichanthelium, Trichanthecium, Axonopus. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 490,
+      "name": "Pantepui forests & shrublands",
+      "heightMeters": 0.55,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 19,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.4,
+      "bladesPerClump": 65,
+      "naturalColor": "#6c854b",
+      "dryColor": "#b7aa76",
+      "summerDryness": 0.12,
+      "winterDryness": 0.42,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Tepui plateau mosaic; representative morphology: Cortaderia roraimensis, Dichanthelium, Trichanthecium. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 498,
+      "name": "Rio Negro campinarana",
+      "heightMeters": 0.36,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.66,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 60,
+      "naturalColor": "#739149",
+      "dryColor": "#bba872",
+      "summerDryness": 0.13,
+      "winterDryness": 0.54,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Campinarana woodland/savanna; representative morphology: Axonopus, Paspalum white-sand grass communities. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 463,
+      "name": "Guianan freshwater swamp forests",
+      "heightMeters": 0.53,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.2,
+      "clumpWidthMeters": 0.37,
+      "bladesPerClump": 55,
+      "naturalColor": "#4b8141",
+      "dryColor": "#a9a06a",
+      "summerDryness": 0.09,
+      "winterDryness": 0.39,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.866082/full",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Swamp forest exposed margins only; representative morphology: Paspalum, Hymenachne, Leersia. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 488,
+      "name": "Orinoco Delta swamp forests",
+      "heightMeters": 0.53,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.2,
+      "clumpWidthMeters": 0.37,
+      "bladesPerClump": 55,
+      "naturalColor": "#4b8141",
+      "dryColor": "#a9a06a",
+      "summerDryness": 0.09,
+      "winterDryness": 0.39,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.866082/full",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Swamp forest exposed margins only; representative morphology: Paspalum, Hymenachne, Leersia. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 467,
+      "name": "Gurupa várzea",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.34,
+      "clumpWidthMeters": 0.39,
+      "bladesPerClump": 60,
+      "naturalColor": "#5b8940",
+      "dryColor": "#b7a66c",
+      "summerDryness": 0.1,
+      "winterDryness": 0.43,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.866082/full",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Amazon floodplain forest banks and grassy openings; not aquatic mats; representative morphology: Echinochloa polystachya, Paspalum fasciculatum, Hymenachne amplexicaulis. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 469,
+      "name": "Iquitos várzea",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.34,
+      "clumpWidthMeters": 0.39,
+      "bladesPerClump": 60,
+      "naturalColor": "#5b8940",
+      "dryColor": "#b7a66c",
+      "summerDryness": 0.1,
+      "winterDryness": 0.43,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.866082/full",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Amazon floodplain forest banks and grassy openings; not aquatic mats; representative morphology: Echinochloa polystachya, Paspalum fasciculatum, Hymenachne amplexicaulis. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 480,
+      "name": "Marajó várzea",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.34,
+      "clumpWidthMeters": 0.39,
+      "bladesPerClump": 60,
+      "naturalColor": "#5b8940",
+      "dryColor": "#b7a66c",
+      "summerDryness": 0.1,
+      "winterDryness": 0.43,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.866082/full",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Amazon floodplain forest banks and grassy openings; not aquatic mats; representative morphology: Echinochloa polystachya, Paspalum fasciculatum, Hymenachne amplexicaulis. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 482,
+      "name": "Monte Alegre várzea",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.34,
+      "clumpWidthMeters": 0.39,
+      "bladesPerClump": 60,
+      "naturalColor": "#5b8940",
+      "dryColor": "#b7a66c",
+      "summerDryness": 0.1,
+      "winterDryness": 0.43,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.866082/full",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Amazon floodplain forest banks and grassy openings; not aquatic mats; representative morphology: Echinochloa polystachya, Paspalum fasciculatum, Hymenachne amplexicaulis. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 496,
+      "name": "Purus várzea",
+      "heightMeters": 0.65,
+      "bladeWidthMeters": 0.008,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.34,
+      "clumpWidthMeters": 0.39,
+      "bladesPerClump": 60,
+      "naturalColor": "#5b8940",
+      "dryColor": "#b7a66c",
+      "summerDryness": 0.1,
+      "winterDryness": 0.43,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.866082/full",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Amazon floodplain forest banks and grassy openings; not aquatic mats; representative morphology: Echinochloa polystachya, Paspalum fasciculatum, Hymenachne amplexicaulis. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 479,
+      "name": "Marañón dry forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 50,
+      "naturalColor": "#789043",
+      "dryColor": "#c6a56a",
+      "summerDryness": 0.18,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Seasonally dry northern inter-Andean/foothill forest; representative morphology: Aristida, Paspalum, Andropogon. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 520,
+      "name": "Apure-Villavicencio dry forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 50,
+      "naturalColor": "#789043",
+      "dryColor": "#c6a56a",
+      "summerDryness": 0.18,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Seasonally dry northern inter-Andean/foothill forest; representative morphology: Aristida, Paspalum, Andropogon. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 526,
+      "name": "Cauca Valley dry forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 50,
+      "naturalColor": "#789043",
+      "dryColor": "#c6a56a",
+      "summerDryness": 0.18,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Seasonally dry northern inter-Andean/foothill forest; representative morphology: Aristida, Paspalum, Andropogon. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 538,
+      "name": "Magdalena Valley dry forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 50,
+      "naturalColor": "#789043",
+      "dryColor": "#c6a56a",
+      "summerDryness": 0.18,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Seasonally dry northern inter-Andean/foothill forest; representative morphology: Aristida, Paspalum, Andropogon. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 542,
+      "name": "Patía valley dry forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 50,
+      "naturalColor": "#789043",
+      "dryColor": "#c6a56a",
+      "summerDryness": 0.18,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Seasonally dry northern inter-Andean/foothill forest; representative morphology: Aristida, Paspalum, Andropogon. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 546,
+      "name": "Sinú Valley dry forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 50,
+      "naturalColor": "#789043",
+      "dryColor": "#c6a56a",
+      "summerDryness": 0.18,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Seasonally dry northern inter-Andean/foothill forest; representative morphology: Aristida, Paspalum, Andropogon. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 523,
+      "name": "Bolivian montane dry forests",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.37,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 56,
+      "naturalColor": "#728b42",
+      "dryColor": "#c0a269",
+      "summerDryness": 0.19,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.scielo.br/j/cflo/a/ywBNBKfdjTwQc7sfQxFcz9d/?lang=pt"
+      ],
+      "notes": "Seasonally dry southern tropical woodland; representative morphology: Andropogon, Aristida, Paspalum. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 524,
+      "name": "Brazilian Atlantic dry forests",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.37,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 56,
+      "naturalColor": "#728b42",
+      "dryColor": "#c0a269",
+      "summerDryness": 0.19,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.scielo.br/j/cflo/a/ywBNBKfdjTwQc7sfQxFcz9d/?lang=pt"
+      ],
+      "notes": "Seasonally dry southern tropical woodland; representative morphology: Andropogon, Aristida, Paspalum. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 529,
+      "name": "Chiquitano dry forests",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.37,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 56,
+      "naturalColor": "#728b42",
+      "dryColor": "#c0a269",
+      "summerDryness": 0.19,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.scielo.br/j/cflo/a/ywBNBKfdjTwQc7sfQxFcz9d/?lang=pt"
+      ],
+      "notes": "Seasonally dry southern tropical woodland; representative morphology: Andropogon, Aristida, Paspalum. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 540,
+      "name": "Maranhão Babaçu forests",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.37,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 56,
+      "naturalColor": "#728b42",
+      "dryColor": "#c0a269",
+      "summerDryness": 0.19,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.scielo.br/j/cflo/a/ywBNBKfdjTwQc7sfQxFcz9d/?lang=pt"
+      ],
+      "notes": "Seasonally dry southern tropical woodland; representative morphology: Andropogon, Aristida, Paspalum. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 481,
+      "name": "Mato Grosso tropical dry forests",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.37,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 56,
+      "naturalColor": "#728b42",
+      "dryColor": "#c0a269",
+      "summerDryness": 0.19,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.scielo.br/j/cflo/a/ywBNBKfdjTwQc7sfQxFcz9d/?lang=pt"
+      ],
+      "notes": "Seasonally dry southern tropical woodland; representative morphology: Andropogon, Aristida, Paspalum. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 525,
+      "name": "Caatinga",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.13,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 32,
+      "naturalColor": "#8a9a46",
+      "dryColor": "#c8aa72",
+      "summerDryness": 0.22,
+      "winterDryness": 0.93,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "autumnStart": "05-01",
+      "autumnEnd": "07-01",
+      "springStart": "12-01",
+      "springEnd": "02-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "02-01",
+        "end": "05-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://fra-data.fao.org/assessments/fra/2025/BRA/originalDataPoints/2004/forestCharacteristics/",
+        "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/527142/1/CNPC1981Rangelands.pdf"
+      ],
+      "notes": "Ephemeral Caatinga herbaceous layer; not shrub cover; representative morphology: Annual Aristida, Setaria, Echinochloa, Dactyloctenium. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 536,
+      "name": "Lara-Falcón dry forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.15,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 38,
+      "naturalColor": "#85934a",
+      "dryColor": "#c8a66c",
+      "summerDryness": 0.23,
+      "winterDryness": 0.91,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.38,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Dry northern woodland; representative morphology: Aristida and dryland Panicoideae analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 539,
+      "name": "Maracaibo dry forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.15,
+      "clumpWidthMeters": 0.22,
+      "bladesPerClump": 38,
+      "naturalColor": "#85934a",
+      "dryColor": "#c8a66c",
+      "summerDryness": 0.23,
+      "winterDryness": 0.91,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.38,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Dry northern woodland; representative morphology: Aristida and dryland Panicoideae analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 531,
+      "name": "Ecuadorian dry forests",
+      "heightMeters": 0.27,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.2,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 42,
+      "naturalColor": "#819246",
+      "dryColor": "#c7aa72",
+      "summerDryness": 0.2,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.42,
+      "autumnStart": "05-01",
+      "autumnEnd": "07-01",
+      "springStart": "12-01",
+      "springEnd": "02-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "02-01",
+        "end": "05-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Pacific dry forest/Tumbesian openings; representative morphology: Aristida, Paspalum and dry tropical grass analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 549,
+      "name": "Tumbes-Piura dry forests",
+      "heightMeters": 0.27,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.62,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.2,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 42,
+      "naturalColor": "#819246",
+      "dryColor": "#c7aa72",
+      "summerDryness": 0.2,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.42,
+      "autumnStart": "05-01",
+      "autumnEnd": "07-01",
+      "springStart": "12-01",
+      "springEnd": "02-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "02-01",
+        "end": "05-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Pacific dry forest/Tumbesian openings; representative morphology: Aristida, Paspalum and dry tropical grass analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 565,
+      "name": "Beni savanna",
+      "heightMeters": 0.71,
+      "bladeWidthMeters": 0.0065,
+      "curvature": 0.69,
+      "clumpsPerSquareMeter": 29,
+      "groundCoverage": 0.89,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 76,
+      "naturalColor": "#668f40",
+      "dryColor": "#c2a368",
+      "summerDryness": 0.13,
+      "winterDryness": 0.72,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.72,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/bjb/a/qrzWKGGCrDybRgnghTL3X3g/?lang=en"
+      ],
+      "notes": "Beni flooded savanna; representative morphology: Paspalum, Axonopus, Leersia, Andropogon. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 566,
+      "name": "Campos Rupestres montane savanna",
+      "heightMeters": 0.37,
+      "bladeWidthMeters": 0.0032,
+      "curvature": 0.69,
+      "clumpsPerSquareMeter": 19,
+      "groundCoverage": 0.57,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 62,
+      "naturalColor": "#748c45",
+      "dryColor": "#c1a86f",
+      "summerDryness": 0.18,
+      "winterDryness": 0.77,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.67,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.mdpi.com/2813-3463/5/1/4",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Rocky campos rupestres; representative morphology: Paspalum, Axonopus, Aristida flaccida, Trachypogon montufari. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 567,
+      "name": "Cerrado",
+      "heightMeters": 0.62,
+      "bladeWidthMeters": 0.0048,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 27,
+      "groundCoverage": 0.82,
+      "clumpWidthMeters": 0.4,
+      "bladesPerClump": 76,
+      "naturalColor": "#789841",
+      "dryColor": "#c6a46a",
+      "summerDryness": 0.15,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.68,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://seb-ecologia.org.br/revistas/indexar/revista2/art2.html",
+        "https://www.scielo.br/j/cflo/a/ywBNBKfdjTwQc7sfQxFcz9d/?lang=pt",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Cerrado open grassy layer; woody cover not represented; representative morphology: Echinolaena inflexa, Axonopus, Trachypogon, Schizachyrium. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 569,
+      "name": "Dry Chaco",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.66,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.34,
+      "clumpWidthMeters": 0.3,
+      "bladesPerClump": 50,
+      "naturalColor": "#819047",
+      "dryColor": "#c4a571",
+      "summerDryness": 0.2,
+      "winterDryness": 0.86,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Dry Chaco woodland/grass mosaic; representative morphology: Aristida, Paspalum, Andropogon. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 570,
+      "name": "Guianan savanna",
+      "heightMeters": 0.5,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.69,
+      "clumpsPerSquareMeter": 25,
+      "groundCoverage": 0.76,
+      "clumpWidthMeters": 0.35,
+      "bladesPerClump": 69,
+      "naturalColor": "#789447",
+      "dryColor": "#bea36a",
+      "summerDryness": 0.16,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.7,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Guianan open savanna; representative morphology: Trachypogon, Axonopus, Paspalum. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 571,
+      "name": "Humid Chaco",
+      "heightMeters": 0.6,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 25,
+      "groundCoverage": 0.75,
+      "clumpWidthMeters": 0.39,
+      "bladesPerClump": 70,
+      "naturalColor": "#6c9145",
+      "dryColor": "#bd9f68",
+      "summerDryness": 0.15,
+      "winterDryness": 0.72,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-15",
+      "springStart": "09-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "11-15",
+        "end": "03-15",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://iopscience.iop.org/article/10.1088/1748-9326/11/11/113002"
+      ],
+      "notes": "Humid Chaco; representative morphology: Andropogon lateralis, Paspalum, Axonopus. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 572,
+      "name": "Llanos",
+      "heightMeters": 0.66,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 29,
+      "groundCoverage": 0.87,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 75,
+      "naturalColor": "#729442",
+      "dryColor": "#c4a36a",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.66,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Llanos northern dry season; representative morphology: Trachypogon plumosus, Andropogon selloanus, Paspalum plicatulum. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 574,
+      "name": "Uruguayan savanna",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.66,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.93,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 78,
+      "naturalColor": "#658d42",
+      "dryColor": "#baa36d",
+      "summerDryness": 0.13,
+      "winterDryness": 0.51,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.72,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-15",
+      "springStart": "09-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "11-15",
+        "end": "03-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://iopscience.iop.org/article/10.1088/1748-9326/11/11/113002",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Uruguayan mixed C3/C4 Campos; winter green persists; representative morphology: Paspalum, Axonopus, Andropogon, Briza, Stipa. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 575,
+      "name": "Espinal",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.0036,
+      "curvature": 0.66,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.56,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 65,
+      "naturalColor": "#758c42",
+      "dryColor": "#bca36c",
+      "summerDryness": 0.17,
+      "winterDryness": 0.65,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.6,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-15",
+      "springStart": "09-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "11-15",
+        "end": "03-15",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://iopscience.iop.org/article/10.1088/1748-9326/11/11/113002",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Espinal woodland/grass mosaic; representative morphology: Stipa, Piptochaetium, Paspalum, Andropogon. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 576,
+      "name": "Humid Pampas",
+      "heightMeters": 0.43,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.66,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.95,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 80,
+      "naturalColor": "#6b9142",
+      "dryColor": "#bba26d",
+      "summerDryness": 0.12,
+      "winterDryness": 0.51,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.72,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-15",
+      "springStart": "09-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "11-15",
+        "end": "03-15",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://iopscience.iop.org/article/10.1088/1748-9326/11/11/113002",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Humid Pampas dense mixed-season perennial grassland; representative morphology: Stipa sensu lato, Piptochaetium, Paspalum, Poa. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 577,
+      "name": "Low Monte",
+      "heightMeters": 0.23,
+      "bladeWidthMeters": 0.0024,
+      "curvature": 0.66,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 40,
+      "naturalColor": "#88904d",
+      "dryColor": "#bdab77",
+      "summerDryness": 0.26,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.46,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-15",
+      "springStart": "09-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "11-15",
+        "end": "03-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e09.htm",
+        "https://simbio.mma.gob.cl/Ecosistemas/Details/106"
+      ],
+      "notes": "Monte xeric scrub interspaces; representative morphology: Nassella, Jarava, Aristida dryland analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 592,
+      "name": "High Monte",
+      "heightMeters": 0.23,
+      "bladeWidthMeters": 0.0024,
+      "curvature": 0.66,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 40,
+      "naturalColor": "#88904d",
+      "dryColor": "#bdab77",
+      "summerDryness": 0.26,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.46,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-15",
+      "springStart": "09-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "11-15",
+        "end": "03-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e09.htm",
+        "https://simbio.mma.gob.cl/Ecosistemas/Details/106"
+      ],
+      "notes": "Monte xeric scrub interspaces; representative morphology: Nassella, Jarava, Aristida dryland analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 578,
+      "name": "Patagonian steppe",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.73,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.43,
+      "clumpWidthMeters": 0.36,
+      "bladesPerClump": 60,
+      "naturalColor": "#829052",
+      "dryColor": "#c0ae7b",
+      "summerDryness": 0.23,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.56,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-01",
+      "springStart": "10-01",
+      "springEnd": "12-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "12-01",
+        "end": "03-01",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e09.htm",
+        "https://brahmsonline.kew.org/Falklands",
+        "https://onlinelibrary.wiley.com/doi/10.1002/jqs.3150",
+        "https://carbonmap.com/ecoregions/patagonian-steppe/"
+      ],
+      "notes": "Patagonian steppe including Falkland grass heath under shared ECO1 identity; compromise tussock recipe, not tall coastal tussac stands; representative morphology: Festuca gracillima, Poa, Cortaderia pilosa, Deschampsia flexuosa. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 582,
+      "name": "Guayaquil flooded grasslands",
+      "heightMeters": 0.59,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 25,
+      "groundCoverage": 0.73,
+      "clumpWidthMeters": 0.38,
+      "bladesPerClump": 68,
+      "naturalColor": "#648c40",
+      "dryColor": "#bca26a",
+      "summerDryness": 0.12,
+      "winterDryness": 0.68,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "05-01",
+      "autumnEnd": "07-01",
+      "springStart": "12-01",
+      "springEnd": "02-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "02-01",
+        "end": "05-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.866082/full",
+        "https://www.scielo.br/j/bjb/a/qrzWKGGCrDybRgnghTL3X3g/?lang=en"
+      ],
+      "notes": "Guayaquil floodplain exposed ground; representative morphology: Paspalum, Echinochloa, Hymenachne. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 583,
+      "name": "Orinoco wetlands",
+      "heightMeters": 0.7,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.66,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.78,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 73,
+      "naturalColor": "#5c8b3f",
+      "dryColor": "#bfa269",
+      "summerDryness": 0.12,
+      "winterDryness": 0.68,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0i.htm",
+        "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.866082/full"
+      ],
+      "notes": "Orinoco exposed wetlands; representative morphology: Paspalum, Hymenachne, Leersia, Echinochloa. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 584,
+      "name": "Pantanal",
+      "heightMeters": 0.68,
+      "bladeWidthMeters": 0.007,
+      "curvature": 0.66,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.91,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 77,
+      "naturalColor": "#648e40",
+      "dryColor": "#bea76e",
+      "summerDryness": 0.11,
+      "winterDryness": 0.71,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.74,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/bjb/a/qrzWKGGCrDybRgnghTL3X3g/?lang=en",
+        "https://www.fao.org/4/y8344e/y8344e0i.htm"
+      ],
+      "notes": "Pantanal open flooded grasslands; no flood timing; representative morphology: Paspalum, Panicum, Andropogon, Leersia. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 585,
+      "name": "Paraná flooded savanna",
+      "heightMeters": 0.64,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.84,
+      "clumpWidthMeters": 0.41,
+      "bladesPerClump": 74,
+      "naturalColor": "#6a9145",
+      "dryColor": "#bea66e",
+      "summerDryness": 0.13,
+      "winterDryness": 0.61,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-15",
+      "springStart": "09-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "11-15",
+        "end": "03-15",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://iopscience.iop.org/article/10.1088/1748-9326/11/11/113002",
+        "https://www.scielo.br/j/bjb/a/qrzWKGGCrDybRgnghTL3X3g/?lang=en"
+      ],
+      "notes": "Parana and Mesopotamian floodplain savanna; representative morphology: Paspalum, Andropogon, Leersia, wet Campos grasses. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 586,
+      "name": "Southern Cone Mesopotamian savanna",
+      "heightMeters": 0.64,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.84,
+      "clumpWidthMeters": 0.41,
+      "bladesPerClump": 74,
+      "naturalColor": "#6a9145",
+      "dryColor": "#bea66e",
+      "summerDryness": 0.13,
+      "winterDryness": 0.61,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-15",
+      "springStart": "09-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "11-15",
+        "end": "03-15",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://iopscience.iop.org/article/10.1088/1748-9326/11/11/113002",
+        "https://www.scielo.br/j/bjb/a/qrzWKGGCrDybRgnghTL3X3g/?lang=en"
+      ],
+      "notes": "Parana and Mesopotamian floodplain savanna; representative morphology: Paspalum, Andropogon, Leersia, wet Campos grasses. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 587,
+      "name": "Central Andean dry puna",
+      "heightMeters": 0.27,
+      "bladeWidthMeters": 0.0021,
+      "curvature": 0.71,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 47,
+      "naturalColor": "#898e55",
+      "dryColor": "#bdaa78",
+      "summerDryness": 0.27,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.63,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://simbio.mma.gob.cl/Ecosistemas/Details/106",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Dry puna bunchgrass; representative morphology: Festuca chrysophylla, Jarava frigida, Nassella nardoides. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 588,
+      "name": "Central Andean puna",
+      "heightMeters": 0.37,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.74,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.5,
+      "clumpWidthMeters": 0.37,
+      "bladesPerClump": 61,
+      "naturalColor": "#818e4b",
+      "dryColor": "#beab75",
+      "summerDryness": 0.21,
+      "winterDryness": 0.76,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.64,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://simbio.mma.gob.cl/Ecosistemas/Details/106",
+        "https://simbio.mma.gob.cl/Ecosistemas/Details/112",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Central Andean puna; representative morphology: Festuca, Jarava, Calamagrostis. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 589,
+      "name": "Central Andean wet puna",
+      "heightMeters": 0.43,
+      "bladeWidthMeters": 0.0035,
+      "curvature": 0.73,
+      "clumpsPerSquareMeter": 23,
+      "groundCoverage": 0.77,
+      "clumpWidthMeters": 0.39,
+      "bladesPerClump": 71,
+      "naturalColor": "#728948",
+      "dryColor": "#b9aa77",
+      "summerDryness": 0.15,
+      "winterDryness": 0.62,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.72,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://simbio.mma.gob.cl/Ecosistemas/Details/112",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Wet puna/bofedal graminoids; representative morphology: Festuca, Deyeuxia, Deschampsia and sedge-like plants. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 590,
+      "name": "Cordillera Central páramo",
+      "heightMeters": 0.52,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.76,
+      "clumpsPerSquareMeter": 25,
+      "groundCoverage": 0.83,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 74,
+      "naturalColor": "#74854a",
+      "dryColor": "#b8a876",
+      "summerDryness": 0.13,
+      "winterDryness": 0.47,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5985761/",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Northern/central paramo, no temperate winter dieback; representative morphology: Calamagrostis ecuadoriensis, Festuca asplundii. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 593,
+      "name": "Northern Andean páramo",
+      "heightMeters": 0.52,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.76,
+      "clumpsPerSquareMeter": 25,
+      "groundCoverage": 0.83,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 74,
+      "naturalColor": "#74854a",
+      "dryColor": "#b8a876",
+      "summerDryness": 0.13,
+      "winterDryness": 0.47,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.75
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5985761/",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Northern/central paramo, no temperate winter dieback; representative morphology: Calamagrostis ecuadoriensis, Festuca asplundii. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 591,
+      "name": "Cordillera de Merida páramo",
+      "heightMeters": 0.43,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.75,
+      "clumpsPerSquareMeter": 21,
+      "groundCoverage": 0.68,
+      "clumpWidthMeters": 0.36,
+      "bladesPerClump": 68,
+      "naturalColor": "#7a8950",
+      "dryColor": "#bdab77",
+      "summerDryness": 0.16,
+      "winterDryness": 0.57,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5985761/",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Isolated northern paramo massifs; representative morphology: Calamagrostis, Festuca tussocks. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 594,
+      "name": "Santa Marta páramo",
+      "heightMeters": 0.43,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.75,
+      "clumpsPerSquareMeter": 21,
+      "groundCoverage": 0.68,
+      "clumpWidthMeters": 0.36,
+      "bladesPerClump": 68,
+      "naturalColor": "#7a8950",
+      "dryColor": "#bdab77",
+      "summerDryness": 0.16,
+      "winterDryness": 0.57,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "07-01",
+        "end": "11-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5985761/",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Isolated northern paramo massifs; representative morphology: Calamagrostis, Festuca tussocks. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 595,
+      "name": "Southern Andean steppe",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.0023,
+      "curvature": 0.72,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.4,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 53,
+      "naturalColor": "#849153",
+      "dryColor": "#bfae7a",
+      "summerDryness": 0.2,
+      "winterDryness": 0.76,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.43,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-01",
+      "springStart": "10-01",
+      "springEnd": "12-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "12-01",
+        "end": "03-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e09.htm",
+        "https://simbio.mma.gob.cl/Ecosistemas/Details/106",
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2021.760118/full"
+      ],
+      "notes": "Southern Andean cold steppe; representative morphology: Festuca, Poa, Jarava. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 596,
+      "name": "Chilean Matorral",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.0032,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.26,
+      "bladesPerClump": 49,
+      "naturalColor": "#738e46",
+      "dryColor": "#c4ab73",
+      "summerDryness": 0.13,
+      "winterDryness": 0.89,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.34,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://simbio.mma.gob.cl/Ecosistemas/Details/19",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Chilean Matorral winter-wet summer-dry; representative morphology: Nassella, Bromus and Mediterranean annual grass analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 598,
+      "name": "Atacama desert",
+      "heightMeters": 0.12,
+      "bladeWidthMeters": 0.0018,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 0.6,
+      "groundCoverage": 0.015,
+      "clumpWidthMeters": 0.15,
+      "bladesPerClump": 22,
+      "naturalColor": "#8f9658",
+      "dryColor": "#b9aa7d",
+      "summerDryness": 0.3,
+      "winterDryness": 0.95,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.25,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-01",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.06,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://simbio.mma.gob.cl/DPA/VistaImpresionRegion/7",
+        "https://simbio.mma.gob.cl/Ecosistemas/Details/106"
+      ],
+      "notes": "Atacama almost grass-free; rare fog/marginal vegetation, not oasis; representative morphology: Jarava/Nassella dryland morphology at desert margins. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 608,
+      "name": "Sechura desert",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.6,
+      "clumpsPerSquareMeter": 3,
+      "groundCoverage": 0.08,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 30,
+      "naturalColor": "#85934c",
+      "dryColor": "#c5ad75",
+      "summerDryness": 0.25,
+      "winterDryness": 0.94,
+      "behavior": "remove",
+      "winterHeightFactor": 0,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "05-01",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://simbio.mma.gob.cl/DPA/VistaImpresionRegion/7",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Sechura rare seasonal vegetation; ENSO pulses not represented; representative morphology: Aristida and Eragrostis dryland analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 462,
+      "name": "Fernando de Noronha-Atol das Rocas moist forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 17,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 58,
+      "naturalColor": "#769044",
+      "dryColor": "#c2a76e",
+      "summerDryness": 0.16,
+      "winterDryness": 0.78,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.63,
+      "autumnStart": "05-01",
+      "autumnEnd": "07-01",
+      "springStart": "12-01",
+      "springEnd": "02-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "02-01",
+        "end": "05-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/aabc/a/JHXGYS6y7jfqx4zM3c6d9kf/?lang=en",
+        "https://world-heritage-datasheets.unep-wcmc.org/datasheet/output/site/brazilian-atlantic-islands-fernando-de-noronha-archipelago-and-atol-das-rocas-reserves/"
+      ],
+      "notes": "Fernando de Noronha grass openings; Atol das Rocas shared identity; representative morphology: Paspalum paniculatum, Eragrostis prolifera, Cyperus ligularis. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 509,
+      "name": "Trindade-Martin Vaz Islands tropical forests",
+      "heightMeters": 0.43,
+      "bladeWidthMeters": 0.0048,
+      "curvature": 0.7,
+      "clumpsPerSquareMeter": 25,
+      "groundCoverage": 0.7,
+      "clumpWidthMeters": 0.36,
+      "bladesPerClump": 68,
+      "naturalColor": "#698b47",
+      "dryColor": "#b9a66f",
+      "summerDryness": 0.13,
+      "winterDryness": 0.58,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.scielo.br/j/abb/a/5BHzsqj8F3L7ZpnwycQTwZc/?lang=en"
+      ],
+      "notes": "Trindade grassy/sedge fields; Martin Vaz rocks share identity; representative morphology: Cyperus atlanticus, Bulbostylis nesiotis and grasses. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 560,
+      "name": "Juan Fernández Islands temperate forests",
+      "heightMeters": 0.39,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.67,
+      "clumpsPerSquareMeter": 17,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 60,
+      "naturalColor": "#638447",
+      "dryColor": "#b9a56f",
+      "summerDryness": 0.14,
+      "winterDryness": 0.69,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.62,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://academic.oup.com/botlinnean/article/199/3/609/6523012",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Juan Fernandez forest/open grass mosaic; representative morphology: Mixed native and introduced oceanic Poaceae morphology. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 562,
+      "name": "San Félix-San Ambrosio Islands temperate forests",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 4,
+      "groundCoverage": 0.11,
+      "clumpWidthMeters": 0.2,
+      "bladesPerClump": 32,
+      "naturalColor": "#86924f",
+      "dryColor": "#c3ad79",
+      "summerDryness": 0.25,
+      "winterDryness": 0.86,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.45,
+      "autumnStart": "11-01",
+      "autumnEnd": "01-01",
+      "springStart": "04-01",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "08-01",
+        "end": "11-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://chileanendemics.rbge.org.uk/regions/id",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Desventuradas sparse rocky vegetation; low confidence; representative morphology: Dry oceanic grass analogue; limited species evidence. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 561,
+      "name": "Magellanic subpolar forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.69,
+      "clumpsPerSquareMeter": 13,
+      "groundCoverage": 0.33,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 52,
+      "naturalColor": "#637e46",
+      "dryColor": "#b0a071",
+      "summerDryness": 0.16,
+      "winterDryness": 0.66,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.46,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-01",
+      "springStart": "10-01",
+      "springEnd": "12-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "start": "12-01",
+        "end": "03-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e09.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Magellanic forest openings and moorland; representative morphology: Festuca, Poa, Deschampsia, Bromus. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 563,
+      "name": "Valdivian temperate forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 50,
+      "naturalColor": "#507640",
+      "dryColor": "#a99b6a",
+      "summerDryness": 0.12,
+      "winterDryness": 0.53,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.62,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-15",
+      "springStart": "09-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "start": "11-15",
+        "end": "03-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e09.htm",
+        "https://www.scielo.br/j/rod/a/XLwC8zx3nB5LLCJvsdWrYWv/?lang=en"
+      ],
+      "notes": "Valdivian forest clearings; woody bamboo excluded; representative morphology: Poa, Bromus, Festuca woodland grass analogues. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 601,
+      "name": "Galápagos Islands xeric scrub",
+      "heightMeters": 0.27,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.66,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.35,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 48,
+      "naturalColor": "#819446",
+      "dryColor": "#c5ab73",
+      "summerDryness": 0.18,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.42,
+      "autumnStart": "05-01",
+      "autumnEnd": "07-01",
+      "springStart": "12-01",
+      "springEnd": "02-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "02-01",
+        "end": "05-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8784015/"
+      ],
+      "notes": "Galapagos xeric grass/shrub mosaic; representative morphology: Aristida subspicata, Bouteloua disticha, Paspalum, Sporobolus pyramidatus. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 604,
+      "name": "Malpelo Island xeric scrub",
+      "heightMeters": 0.16,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 1,
+      "groundCoverage": 0.035,
+      "clumpWidthMeters": 0.18,
+      "bladesPerClump": 28,
+      "naturalColor": "#708843",
+      "dryColor": "#b9a875",
+      "summerDryness": 0.15,
+      "winterDryness": 0.56,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.08,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24912362/"
+      ],
+      "notes": "Malpelo isolated grass patches; representative morphology: Paspalum sp.. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 609,
+      "name": "St. Peter and St. Paul Rocks",
+      "heightMeters": 0.08,
+      "bladeWidthMeters": 0.002,
+      "curvature": 0.45,
+      "clumpsPerSquareMeter": 0,
+      "groundCoverage": 0,
+      "clumpWidthMeters": 0.12,
+      "bladesPerClump": 16,
+      "naturalColor": "#74864b",
+      "dryColor": "#b3a278",
+      "summerDryness": 0.25,
+      "winterDryness": 0.8,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "07-01",
+      "autumnEnd": "08-15",
+      "springStart": "10-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": false,
+        "fraction": 0,
+        "start": "12-01",
+        "end": "06-01",
+        "heightFactor": 1.4
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/st-peter-and-st-paul-rocks/"
+      ],
+      "notes": "St Peter and St Paul Rocks intentionally grass-free; representative morphology: No representative grass assumed. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 616,
+      "name": "Southern Atlantic Brazilian mangroves",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.63,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.09,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 45,
+      "naturalColor": "#668747",
+      "dryColor": "#b4a16b",
+      "summerDryness": 0.13,
+      "winterDryness": 0.59,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.65,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-15",
+      "springStart": "09-01",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "11-15",
+        "end": "03-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2022.797411/full"
+      ],
+      "notes": "Southern Atlantic mangrove/upper saltmarsh fringe; representative morphology: Spartina densiflora, S. alterniflora, Distichlis. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 628,
+      "name": "Rapa Nui and Sala y Gómez subtropical forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0045,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 31,
+      "groundCoverage": 0.92,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 78,
+      "naturalColor": "#779644",
+      "dryColor": "#c0a76c",
+      "summerDryness": 0.13,
+      "winterDryness": 0.55,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "04-15",
+      "autumnEnd": "06-15",
+      "springStart": "09-15",
+      "springEnd": "11-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.16,
+        "start": "12-01",
+        "end": "04-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://www.conaf.cl/parque_nacionales/parque-nacional-rapa-nui/",
+        "https://www.intechopen.com/chapters/47540"
+      ],
+      "notes": "Modern Rapa Nui grassland; Sala y Gomez shares identity; representative morphology: Sporobolus africanus, Paspalum scrobiculatum, Axonopus paschalis. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
+    },
+    {
+      "ecosystemId": 129,
+      "name": "Scotia Sea Islands tundra",
+      "heightMeters": 0.44,
+      "bladeWidthMeters": 0.004,
+      "curvature": 0.76,
+      "clumpsPerSquareMeter": 9,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.47,
+      "bladesPerClump": 54,
+      "naturalColor": "#78864c",
+      "dryColor": "#b7a576",
+      "summerDryness": 0.18,
+      "winterDryness": 0.74,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.58,
+      "autumnStart": "03-15",
+      "autumnEnd": "05-01",
+      "springStart": "10-01",
+      "springEnd": "12-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "12-01",
+        "end": "03-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.2,
+        "color": 0.13
+      },
+      "sources": [
+        "https://gov.gs/plants/"
+      ],
+      "notes": "Scotia Sea islands including South Georgia; conservative tundra/tussac composite, not full-height coastal stands; representative morphology: Poa flabellata (Parodiochloa), Deschampsia, other maritime graminoids. Regional community analogue, not an individual plot inventory. Dimensions, density and phenology are artistic estimates on the Montreal scale; coverage is eligible-cell probability, not measured grass cover."
     }
   ]
 }
