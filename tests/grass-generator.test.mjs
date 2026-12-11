@@ -32,7 +32,7 @@ assert.ok(catalog.profileFor(1));
 const dictionary=JSON.parse(await read('assets/ecosystems/catalog.json'));
 const byId=new Map(dictionary.map(m=>[m.id,m]));
 assert.equal(data.version,2);
-assert.equal(data.ecosystems.length,410);
+assert.equal(data.ecosystems.length,428);
 const arabianMainland=new Set([56,59,107,108,109]);
 for(const m of dictionary.filter(m=>m.realm==='Afrotropic')){
   assert.equal(Boolean(catalog.profileFor(m.id)),!arabianMainland.has(m.id));
@@ -85,6 +85,17 @@ assert.equal(africanSeason(53,2,15).presence,0);
 assert.equal(africanSeason(53,8,15).presence,1);
 assert.ok(africanSeason(81,1,15).heightFactor>africanSeason(81,7,15).heightFactor);
 assert.ok(africanSeason(89,2,15).dryness>africanSeason(89,8,15).dryness);
+// North Africa and Macaronesia: sparse desert, wet Nile, winter rain and two Atlas stress cycles.
+for(const id of [701,758,796,797,798,744,745,822,823,833,837,839,844,845,846,668,787,645])assert.ok(catalog.profileFor(id));
+assert.ok(bladeProxy(744)>bladeProxy(822)*10000);
+assert.ok(bladeProxy(845)>bladeProxy(822));
+assert.ok(bladeProxy(797)>bladeProxy(833)*10);
+assert.ok(bladeProxy(645)>bladeProxy(787)*5);
+assert.ok(africanSeason(798,7,15).dryness>africanSeason(798,2,15).dryness);
+assert.ok(africanSeason(758,1,15).heightFactor<africanSeason(758,5,20).heightFactor);
+assert.ok(africanSeason(758,7,25).heightFactor<africanSeason(758,5,20).heightFactor);
+assert.ok(africanSeason(823,9,15).dryness<africanSeason(823,2,15).dryness);
+assert.equal(africanSeason(822,7,15).presence,1);
 const bimodal=data.ecosystems.find(p=>p.ecosystemId===54);
 const parseCycle=patch=>createGrassCatalog({version:2,ecosystems:[{...bimodal,...patch}]}).profileFor(54);
 const two=parseCycle({});

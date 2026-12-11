@@ -16437,6 +16437,751 @@
         "https://www.oneearth.org/ecoregions/sahelian-acacia-savanna/"
       ],
       "notes": "desert community analogue; representative morphology: Stipagrostis, Aristida; sparse perennial dune tussocks. Shared southern Sahara fringe; very sparse Panicum turgidum/Stipagrostis type, not an extension of continuous Sahel grass. sahel annual calendar is an estimated regional approximation. Dimensions, density and phenology are artistic Montréal-scale estimates, not plot measurements; coverage is eligible-cell probability, not surveyed grass canopy."
+    },
+    {
+      "ecosystemId": 701,
+      "name": "Mediterranean conifer and mixed forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0042,
+      "curvature": 0.58,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.45,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 55,
+      "naturalColor": "#72904b",
+      "dryColor": "#b9a16c",
+      "summerDryness": 0.16,
+      "winterDryness": 0.83,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.5,
+      "seasonCycles": [
+        {
+          "deathStart": "05-10",
+          "deathEnd": "07-01",
+          "growStart": "10-01",
+          "growEnd": "12-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.18,
+        "start": "03-01",
+        "end": "06-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/mediterranean-conifer-and-mixed-forests/",
+        "https://www.oneearth.org/bioregions/south-mediterranean-mixed-woodlands-forests-pa23/"
+      ],
+      "notes": "Mediterranean conifer openings; Dactylis glomerata, Brachypodium spp., Festuca spp. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 758,
+      "name": "Mediterranean High Atlas juniper steppe",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.37,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 55,
+      "naturalColor": "#738b46",
+      "dryColor": "#b3a274",
+      "summerDryness": 0.18,
+      "winterDryness": 0.82,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.25,
+      "seasonCycles": [
+        {
+          "deathStart": "10-15",
+          "deathEnd": "12-01",
+          "growStart": "03-15",
+          "growEnd": "05-01"
+        },
+        {
+          "deathStart": "06-20",
+          "deathEnd": "07-15",
+          "growStart": "08-20",
+          "growEnd": "09-25"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "05-01",
+        "end": "06-20",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/mediterranean-high-atlas-juniper-steppe/",
+        "https://www.oneearth.org/bioregions/south-mediterranean-mixed-woodlands-forests-pa23/"
+      ],
+      "notes": "Rocky alpine meadow openings; Atlas and alpine fescues, alpine oat-grass; summer and winter stress share one amplitude. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 796,
+      "name": "Mediterranean Acacia-Argania dry woodlands and succulent thickets",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.0032,
+      "curvature": 0.37,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 38,
+      "naturalColor": "#85924b",
+      "dryColor": "#c1a36d",
+      "summerDryness": 0.32,
+      "winterDryness": 0.91,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.53,
+      "seasonCycles": [
+        {
+          "deathStart": "05-01",
+          "deathEnd": "08-01",
+          "growStart": "09-20",
+          "growEnd": "11-20"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "02-01",
+        "end": "05-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/mediterranean-acacia-argania-dry-woodlands-and-succulent-thickets/",
+        "https://www.tandfonline.com/doi/full/10.1016/j.ejbas.2014.10.001"
+      ],
+      "notes": "Argan scrub openings; Stipagrostis spp., Hyparrhenia hirta and drought-tolerant bunchgrass analogues. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 797,
+      "name": "Mediterranean dry woodlands and steppe",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.0027,
+      "curvature": 0.27,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.34,
+      "bladesPerClump": 65,
+      "naturalColor": "#84964a",
+      "dryColor": "#c2a66f",
+      "summerDryness": 0.25,
+      "winterDryness": 0.9,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "05-01",
+          "deathEnd": "08-01",
+          "growStart": "09-20",
+          "growEnd": "11-20"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "03-01",
+        "end": "06-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/mediterranean-dry-woodlands-and-steppe/",
+        "https://www.oneearth.org/bioregions/south-mediterranean-mixed-woodlands-forests-pa23/"
+      ],
+      "notes": "Stiff esparto tussocks, Macrochloa tenacissima (Stipa tenacissima), Lygeum spartum. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 798,
+      "name": "Mediterranean woodlands and forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.59,
+      "clumpsPerSquareMeter": 25,
+      "groundCoverage": 0.72,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 65,
+      "naturalColor": "#729345",
+      "dryColor": "#c1a66f",
+      "summerDryness": 0.14,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.47,
+      "seasonCycles": [
+        {
+          "deathStart": "05-10",
+          "deathEnd": "07-01",
+          "growStart": "10-01",
+          "growEnd": "12-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.17,
+        "start": "02-15",
+        "end": "06-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/mediterranean-woodlands-and-forests/",
+        "https://www.oneearth.org/bioregions/south-mediterranean-mixed-woodlands-forests-pa23/"
+      ],
+      "notes": "Winter-wet woodland openings; Brachypodium retusum, Dactylis glomerata, annual Bromus spp. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 744,
+      "name": "Nile Delta flooded savanna",
+      "heightMeters": 0.85,
+      "bladeWidthMeters": 0.009,
+      "curvature": 0.44,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.92,
+      "clumpWidthMeters": 0.42,
+      "bladesPerClump": 75,
+      "naturalColor": "#638d3f",
+      "dryColor": "#b8a264",
+      "summerDryness": 0.12,
+      "winterDryness": 0.51,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "12-01",
+          "deathEnd": "01-01",
+          "growStart": "02-01",
+          "growEnd": "04-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.13,
+        "start": "05-01",
+        "end": "10-15",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/nile-delta-flooded-savanna/",
+        "https://faculty.ksu.edu.sa/en/melsheikh/publication/347664"
+      ],
+      "notes": "Riparian grass/reed mosaic; Phragmites australis, Cynodon dactylon, Panicum repens. Not a flood or cropland map. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 745,
+      "name": "Saharan halophytics",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.3,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.18,
+      "bladesPerClump": 30,
+      "naturalColor": "#8d9c57",
+      "dryColor": "#c2ae80",
+      "summerDryness": 0.36,
+      "winterDryness": 0.83,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "11-15",
+          "growEnd": "02-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.11,
+        "start": "02-01",
+        "end": "04-15",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/saharan-halophytic/",
+        "https://www.tandfonline.com/doi/full/10.1016/j.ejbas.2014.10.001"
+      ],
+      "notes": "Saline depression margins; Aeluropus and Sporobolus salt-tolerant grasses; salt flats often bare. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 822,
+      "name": "East Sahara Desert",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0019,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 0.15,
+      "groundCoverage": 0.01,
+      "clumpWidthMeters": 0.21,
+      "bladesPerClump": 24,
+      "naturalColor": "#9b9e60",
+      "dryColor": "#c6aa78",
+      "summerDryness": 0.69,
+      "winterDryness": 0.98,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "03-15",
+          "deathEnd": "06-01",
+          "growStart": "12-01",
+          "growEnd": "02-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.04,
+        "start": "02-15",
+        "end": "03-15",
+        "heightFactor": 1.5
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/east-sahara-desert/",
+        "https://www.tandfonline.com/doi/full/10.1016/j.ejbas.2014.10.001"
+      ],
+      "notes": "Hyperarid, very isolated Stipagrostis, Aristida and Panicum turgidum analogues. Rain is episodic; calendar is a weak visual proxy. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 823,
+      "name": "East Saharan montane xeric woodlands",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.35,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.25,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 45,
+      "naturalColor": "#85924d",
+      "dryColor": "#c1a56d",
+      "summerDryness": 0.34,
+      "winterDryness": 0.91,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.46,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "12-01",
+          "growStart": "06-01",
+          "growEnd": "08-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "08-01",
+        "end": "10-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/bioregions/southern-sahara-deserts-mountain-woodlands-pa25/",
+        "https://www.tandfonline.com/doi/full/10.1016/j.ejbas.2014.10.001"
+      ],
+      "notes": "Eastern Saharan upland and wadi grasses; Panicum and Aristida analogues; summer rainfall proxy. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 833,
+      "name": "North Saharan Xeric Steppe and Woodland",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.29,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 40,
+      "naturalColor": "#929b52",
+      "dryColor": "#c5a975",
+      "summerDryness": 0.38,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "11-15",
+          "growEnd": "02-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.1,
+        "start": "02-15",
+        "end": "04-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/north-saharan-xeric-steppe-and-woodlands/",
+        "https://www.tandfonline.com/doi/full/10.1016/j.ejbas.2014.10.001"
+      ],
+      "notes": "Sparse northern desert steppe; Stipagrostis, Aristida, Lygeum analogues; winter rain. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 837,
+      "name": "Red Sea-Arabian Desert shrublands",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.26,
+      "clumpsPerSquareMeter": 2,
+      "groundCoverage": 0.06,
+      "clumpWidthMeters": 0.24,
+      "bladesPerClump": 32,
+      "naturalColor": "#939951",
+      "dryColor": "#c2a876",
+      "summerDryness": 0.47,
+      "winterDryness": 0.95,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "11-15",
+          "growEnd": "02-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "start": "02-15",
+        "end": "04-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/red-sea-arabian-desert-shrublands/",
+        "https://www.tandfonline.com/doi/full/10.1016/j.ejbas.2014.10.001"
+      ],
+      "notes": "Red Sea and Sinai arid wadi/bunchgrass analogue; Panicum turgidum and Stipagrostis. Shared Arabian footprint. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 839,
+      "name": "Saharan Atlantic coastal desert",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.0028,
+      "curvature": 0.38,
+      "clumpsPerSquareMeter": 2,
+      "groundCoverage": 0.08,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 32,
+      "naturalColor": "#909a59",
+      "dryColor": "#c0aa79",
+      "summerDryness": 0.42,
+      "winterDryness": 0.91,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "04-15",
+          "deathEnd": "06-15",
+          "growStart": "10-15",
+          "growEnd": "01-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "start": "02-01",
+        "end": "04-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/saharan-atlantic-coastal-desert/",
+        "https://www.tandfonline.com/doi/full/10.1016/j.ejbas.2014.10.001"
+      ],
+      "notes": "Terrestrial fog-influenced coastal dunes and salt-margin grasses; Stipagrostis and Sporobolus analogues; no underwater seagrass. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 844,
+      "name": "Tibesti-Jebel Uweinat montane xeric woodlands",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.0022,
+      "curvature": 0.25,
+      "clumpsPerSquareMeter": 4,
+      "groundCoverage": 0.12,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 35,
+      "naturalColor": "#909b53",
+      "dryColor": "#c3a773",
+      "summerDryness": 0.44,
+      "winterDryness": 0.94,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "12-01",
+          "growStart": "06-01",
+          "growEnd": "08-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.09,
+        "start": "08-01",
+        "end": "10-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/tibesti-jebel-uweinat-montane-xeric-woodlands/",
+        "https://www.oneearth.org/bioregions/southern-sahara-deserts-mountain-woodlands-pa25/",
+        "https://www.tandfonline.com/doi/full/10.1016/j.ejbas.2014.10.001"
+      ],
+      "notes": "Very sparse rocky mountain/wadi grass; Panicum turgidum and Aristida analogues. Summer rain proxy, Uweinat often much drier. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 845,
+      "name": "West Sahara desert",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.0022,
+      "curvature": 0.24,
+      "clumpsPerSquareMeter": 0.4,
+      "groundCoverage": 0.025,
+      "clumpWidthMeters": 0.25,
+      "bladesPerClump": 28,
+      "naturalColor": "#989d58",
+      "dryColor": "#c7ac79",
+      "summerDryness": 0.61,
+      "winterDryness": 0.97,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "03-15",
+          "deathEnd": "06-01",
+          "growStart": "12-01",
+          "growEnd": "02-15"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.06,
+        "start": "02-15",
+        "end": "03-15",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/west-sahara-desert/",
+        "https://www.tandfonline.com/doi/full/10.1016/j.ejbas.2014.10.001"
+      ],
+      "notes": "West Sahara sparse dune and wadi bunchgrasses, Stipagrostis pungens, Panicum turgidum; irregular rain proxy. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 846,
+      "name": "West Saharan montane xeric woodlands",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.0026,
+      "curvature": 0.32,
+      "clumpsPerSquareMeter": 6,
+      "groundCoverage": 0.19,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 40,
+      "naturalColor": "#87954e",
+      "dryColor": "#c1a56f",
+      "summerDryness": 0.36,
+      "winterDryness": 0.92,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "10-15",
+          "deathEnd": "12-01",
+          "growStart": "06-01",
+          "growEnd": "08-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "08-01",
+        "end": "10-15",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/west-saharan-montane-xeric-woodlands/",
+        "https://www.oneearth.org/bioregions/southern-sahara-deserts-mountain-woodlands-pa25/",
+        "https://www.tandfonline.com/doi/full/10.1016/j.ejbas.2014.10.001"
+      ],
+      "notes": "Western Saharan mountain grass and wadi pockets; Panicum, Aristida and relict Mediterranean grass analogues. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 668,
+      "name": "Madeira evergreen forests",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.0042,
+      "curvature": 0.64,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.72,
+      "clumpWidthMeters": 0.32,
+      "bladesPerClump": 70,
+      "naturalColor": "#648d43",
+      "dryColor": "#b7a56e",
+      "summerDryness": 0.1,
+      "winterDryness": 0.51,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "06-01",
+          "deathEnd": "08-01",
+          "growStart": "09-01",
+          "growEnd": "11-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "04-01",
+        "end": "08-01",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/madeira-evergreen-forests/",
+        "https://madeira.flora-on.pt/?q=Poaceae&tab=1"
+      ],
+      "notes": "Madeiran humid openings and upland meadow; Deschampsia maderensis, Festuca jubata; not closed laurel canopy. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 787,
+      "name": "Canary Islands dry woodlands and forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0033,
+      "curvature": 0.47,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.32,
+      "clumpWidthMeters": 0.28,
+      "bladesPerClump": 45,
+      "naturalColor": "#81964c",
+      "dryColor": "#c2a56e",
+      "summerDryness": 0.28,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.48,
+      "seasonCycles": [
+        {
+          "deathStart": "04-01",
+          "deathEnd": "06-01",
+          "growStart": "10-01",
+          "growEnd": "12-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.14,
+        "start": "02-01",
+        "end": "05-01",
+        "heightFactor": 1.65
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/canary-islands-dry-woodlands-and-forests/"
+      ],
+      "notes": "Canary Islands winter-growing dry grass openings; Hyparrhenia, Cenchrus and Brachypodium analogues; islands and elevations vary. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
+    },
+    {
+      "ecosystemId": 645,
+      "name": "Azores temperate mixed forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0038,
+      "curvature": 0.68,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.88,
+      "clumpWidthMeters": 0.29,
+      "bladesPerClump": 75,
+      "naturalColor": "#608c40",
+      "dryColor": "#b7a16b",
+      "summerDryness": 0.08,
+      "winterDryness": 0.37,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "seasonCycles": [
+        {
+          "deathStart": "07-01",
+          "deathEnd": "08-01",
+          "growStart": "09-01",
+          "growEnd": "10-01"
+        }
+      ],
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "04-01",
+        "end": "07-15",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.19,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.oneearth.org/ecoregions/azores-temperate-mixed-forests/",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A402924-1"
+      ],
+      "notes": "Azores oceanic grassy clearings and pasture-like analogue, Festuca jubata, Agrostis and Lolium spp.; extra Macaronesian scope. Research-informed visual analogue, not surveyed density, abundance or phenology. Coverage is eligible-cell probability on the Montreal scale."
     }
   ]
 }
