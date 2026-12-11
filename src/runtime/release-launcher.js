@@ -366,7 +366,7 @@ export async function ensureReleaseController(baseUrl,signal,{serviceWorker=glob
     await probeController(serviceWorker.controller,base,signal,timeoutMs);return;
   }
   let timer,change,abort,probe=null,probingWorker=null;
-  let registrationReady=false;
+  let registrationReady=false,finished=false;
   try {
     await new Promise((resolve,reject)=>{
       timer=setTimeout(()=>reject(fail('routing','Compatible worker control timed out')),timeoutMs);
@@ -374,7 +374,7 @@ export async function ensureReleaseController(baseUrl,signal,{serviceWorker=glob
       signal.addEventListener('abort',abort,{once:true});
       change=()=>{
         const worker=serviceWorker.controller;
-        if(!registrationReady || worker?.scriptURL!==script || worker===probingWorker)return;
+        if(finished || !registrationReady || worker?.scriptURL!==script || worker===probingWorker)return;
         // A previous worker at the same script URL can still control us
         // during update. Stop its probe as soon as the controller changes.
         probe?.abort();probingWorker=worker;
@@ -394,7 +394,7 @@ export async function ensureReleaseController(baseUrl,signal,{serviceWorker=glob
     });
     abortCheck(signal);
   } finally {
-    probe?.abort();clearTimeout(timer);
+    finished=true;probe?.abort();clearTimeout(timer);
     if(change) serviceWorker.removeEventListener('controllerchange',change);
     if(abort) signal.removeEventListener('abort',abort);
   }
