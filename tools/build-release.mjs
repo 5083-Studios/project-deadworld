@@ -26,7 +26,10 @@ const tilePrefix='assets/terrain/global-v2/';
 // terrain staging manifests or mutable launcher/worker implementation in the release.
 export function releaseInventory(tracked) {
   const names=new Set(tracked);
-  const shellOnly=new Set(launcherFiles.filter(p=>p!=='src/ui/branding.js'));
+  // Menu release management shares the verified storage adapter and hash helper.
+  // Both must be immutable game dependencies as well as launcher dependencies.
+  const gameShared=new Set(['src/ui/branding.js','src/persistence/release-storage.js','src/persistence/sha256.js']);
+  const shellOnly=new Set(launcherFiles.filter(p=>!gameShared.has(p)));
   const modules=tracked.filter(p=>p.startsWith('src/')&&p.endsWith('.js')&&!shellOnly.has(p));
   const tiles=[];
   for(let id=0;id<288;id++){
@@ -36,7 +39,7 @@ export function releaseInventory(tracked) {
       String(Math.abs(west)).padStart(3,'0')+'_surface.bin');
   }
   const game=['index.html','styles/world.css',...sharedBrandAssets,...modules,...requiredAssets,...tiles];
-  for(const path of [...game,...launcherFiles,'src/main.js','src/runtime/release-activation.js','src/ui/branding.js'])
+  for(const path of [...game,...launcherFiles,'src/main.js','src/runtime/release-activation.js','src/runtime/game-release-management.js','src/ui/branding.js'])
     if(!names.has(path)) throw Error('Missing tracked release dependency: '+path);
   return [...new Set(game)].sort();
 }
