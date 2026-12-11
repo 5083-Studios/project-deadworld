@@ -22,7 +22,10 @@ const namespace='deadworld-release-v2:'+baseUrl;
 const storage=createReleaseStorage({baseUrl});
 const makeData=n=>({
   'index.html':'<!doctype html><meta charset="utf-8"><p>'+n+'</p><script type="module" src="app.js"></script>',
-  'app.js':'document.body.dataset.loaded="yes";'
+  'app.js':`document.body.dataset.loaded='yes';
+    const channel=new MessageChannel();
+    channel.port1.onmessage=event=>{document.body.dataset.activated=event.data.ok?'yes':'no';channel.port1.close();};
+    navigator.serviceWorker.controller.postMessage({type:'deadworld-release-activated-v2'},[channel.port2]);`
 });
 function fakeFetch(data,calls,override) {
   return async(file,{url,signal,headers})=>{
@@ -111,11 +114,12 @@ async function run() {
     await new Promise((resolve,reject)=>{
       const deadline=Date.now()+10000;
       const check=()=>{
-        if(iframe.contentDocument?.body?.dataset.loaded==='yes') resolve();
+        if(iframe.contentDocument?.body?.dataset.loaded==='yes' && iframe.contentDocument.body.dataset.activated==='yes') resolve();
         else if(Date.now()>deadline) reject(Error('Pinned release module did not execute'));
         else setTimeout(check,50);
       };check();
     });
+    assert((await storage.getLastActivated())?.releaseId===ma.releaseId,'Worker did not durably acknowledge startup');
     const bypassUrl=new URL('releases/'+md.releaseId+'/index.html',baseUrl);
     const blocked=await fetch(bypassUrl);
     assert(blocked.status===503,'Missing release was not fail-closed');
