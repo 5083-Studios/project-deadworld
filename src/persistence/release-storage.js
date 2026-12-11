@@ -273,9 +273,23 @@ export function createReleaseStorage({
       await putJson(cache,stateKey,state);
       const item=await record(cache,releaseId);
       // Physical GC is worker-owned and asynchronous. Never promise freed bytes.
-      return Object.freeze({releaseId,status:!item?'removed':
-        state.latest?.releaseId===releaseId || state.preparations.some(p=>p.releaseId===releaseId && fresh(p))?
-          'retained':'eligible'});
+      if(!item) return Object.freeze({releaseId,status:'removed'});
+      let held=state.latest?.releaseId===releaseId || item.pendingUntil>now() ||
+        state.preparations.some(p=>p.releaseId===releaseId && fresh(p));
+      for(const key of await cache.keys()) {
+        if(!key.url.startsWith(internal+'pin/')) continue;
+        if((await readJson(cache,key.url))?.releaseId===releaseId) held=true;
+      }
+      const latest=state.latest && await record(cache,state.latest.releaseId);
+      if(!latest || !await complete(cache,latest.manifest)) {
+        for(const candidate of await records(cache)) {
+          if(await complete(cache,candidate.manifest)) {
+            if(candidate.manifest.releaseId===releaseId) held=true;
+            break;
+          }
+        }
+      }
+      return Object.freeze({releaseId,status:held?'retained':'eligible'});
     });
     requestPrune();
     return result;
@@ -540,6 +554,7 @@ export function createReleaseStorage({
         !item || route.path!==item.manifest.entryPath) throw failure('routing','Activation does not match a transferred pin');
       const state=await retention(cache);
       const p=pin.preparation;
+      if(!await complete(cache,item.manifest)) throw failure('integrity','Activation release incomplete');
       if(p.intent==='latest') {
         if(state.latest && (p.generation<state.latest.generation ||
           (p.generation===state.latest.generation && p.releaseId!==state.latest.releaseId))) {
@@ -549,7 +564,6 @@ export function createReleaseStorage({
           (p.generation===state.observed.generation && p.releaseId!==state.observed.releaseId)) {
           throw failure('routing','Activation generation was not prepared');
         }
-        if(!await complete(cache,item.manifest)) throw failure('integrity','Activation release incomplete');
         state.latest={releaseId:p.releaseId,generation:p.generation};
       }
       state.preparations=state.preparations.filter(other=>other.id!==p.id && fresh(other));
