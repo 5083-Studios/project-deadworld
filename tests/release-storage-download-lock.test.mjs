@@ -3,8 +3,8 @@ import {createHash} from 'node:crypto';
 import {createReleaseStorage} from '../src/persistence/release-storage.js';
 
 const baseUrl='https://example.test/game/';
-const namespace='deadworld-release-v1:'+baseUrl;
-const internal=new URL('__deadworld_release_storage_v1__/',baseUrl).href;
+const namespace='deadworld-release-v3:'+baseUrl;
+const internal=new URL('__deadworld_release_storage_v3__/',baseUrl).href;
 const publicEntryUrl=new URL('releases/latest/index.html',baseUrl).href;
 const header='X-Deadworld-Release-Download';
 const permitHeader='X-Deadworld-Release-Install';
@@ -86,11 +86,24 @@ const ha=await deadline(install(a));
 assert.equal(originCalls.length,2);
 assert.equal(ha.releaseId,a.releaseId);
 assert.ok(!entries.has(internal+'active-download'),'Permit leaked after success');
-const pin=await storage.pin(ha,{publicEntryUrl});
+const pa=await storage.prepareRelease(ha,{intent:'latest',generation:1});
+const pin=await storage.pin(ha,{publicEntryUrl,...pa});
 const activated=await workerFetch(pin.entryUrl,{mode:'navigate',resultingClientId:'game'});
 assert.equal(activated.status,200);
 assert.match(await activated.text(),/release-content\//);
-clients.set('game',{id:'game',url:publicEntryUrl});
+clients.set('game',{id:'game',type:'window',url:pin.entryUrl}); // WindowClient creation URL
+async function ack(source,type='deadworld-release-activated-v3'){
+  let result,work;
+  handlers.get('message')({data:{type},source,ports:[{postMessage:data=>{result=data;}}],waitUntil:p=>{work=p;}});
+  await work;
+  return result;
+}
+assert.equal(await ack(clients.get('game'),'deadworld-release-activated-v2'),undefined,'Legacy ack accepted');
+assert.equal((await ack({id:'foreign',type:'window',url:publicEntryUrl})).ok,false);
+assert.equal(await storage.getLastActivated(),null,'Navigation promoted latest');
+assert.equal((await ack(clients.get('game'))).ok,true);
+assert.equal((await ack({...clients.get('game'),url:publicEntryUrl})).ok,true); // cleaned URL retry
+assert.equal((await storage.getLastActivated()).releaseId,a.releaseId);
 assert.equal(await (await workerFetch(contentUrl(a,'data.txt'),{clientId:'game'})).text(),'A');
 let spoofStatus;
 duringDownload=async request=>{
@@ -101,12 +114,20 @@ duringDownload=async request=>{
   assert.equal((await workerFetch(request.url,{headers:{[header]:'1'}})).status,503);
 };
 originCalls=[];
-await deadline(install(b));
+const hb=await deadline(install(b));
 duringDownload=null;
 assert.equal(spoofStatus,503);
 assert.deepEqual(originCalls,[contentUrl(b,'data.txt')]);
 assert.equal(await (await workerFetch(contentUrl(a,'data.txt'),{clientId:'game'})).text(),'A');
 assert.equal((await workerFetch(contentUrl(b,'data.txt'),{clientId:'game'})).status,503);
+const pb=await storage.prepareRelease(hb,{intent:'latest',generation:2});
+const pinB=await storage.pin(hb,{publicEntryUrl,...pb});
+assert.equal((await workerFetch(pinB.entryUrl,{mode:'navigate',resultingClientId:'game-B'})).status,200);
+clients.set('game-B',{id:'game-B',type:'window',url:publicEntryUrl});
+assert.equal((await storage.getLastActivated()).releaseId,a.releaseId,'Update navigation replaced latest');
+assert.equal((await ack(clients.get('game-B'))).ok,true);
+assert.equal((await storage.getLastActivated()).releaseId,b.releaseId);
+assert.equal((await ack(clients.get('game'))).ok,false,'Stale ack displaced new latest');
 originCalls=[];
 await deadline(install(b));
 assert.equal(originCalls.length,0,'Unchanged install must not fetch');
@@ -117,7 +138,9 @@ duringDownload=null;
 assert.equal(await storage.getInstalled(c.releaseId),null);
 assert.equal((await storage.getLastVerified()).releaseId,b.releaseId);
 assert.ok(!entries.has(internal+'active-download'),'Permit leaked after cancel');
-await deadline(install(c));
+originCalls=[];
+await deadline(Promise.all([install(c),install(c)]));
+assert.deepEqual(originCalls,[contentUrl(c,'data.txt')],'Competing installs duplicated origin download');
 assert.equal((await storage.getInstalled(c.releaseId)).releaseId,c.releaseId);
 assert.ok(!entries.has(internal+'active-download'));
 assert.equal((await workerFetch(contentUrl(c,'data.txt'),{headers:{[header]:'1',[permitHeader]:'0'.repeat(36)}})).status,503);

@@ -1,9 +1,11 @@
 import { grassGraphicsOptions, grassGraphicsPresets, getGrassGraphicsSettings,
   validateGrassGraphicsSettings, setGrassGraphicsSettings } from '../rendering/grass-graphics.js';
 
+import { initializePurgeSettings } from './purge-settings.js';
+
 const capitalize=value=>value[0].toUpperCase()+value.slice(1);
 
-export function initializeGraphicsSettings({home,report,canOpen}) {
+export function initializeGraphicsSettings({home,report,canOpen,releaseManagement}) {
   const button=document.createElement('button');
   button.type='button';button.id='open-settings';button.textContent='Settings';
   home.querySelector('#start-game').after(button);
@@ -53,13 +55,16 @@ export function initializeGraphicsSettings({home,report,canOpen}) {
   const reset=makeButton('Reset to defaults');
   reset.onclick=()=>{load(Object.fromEntries(grassGraphicsOptions.map(o=>[o.id,o.defaultValue])));preset.value='';};
   group.append(presetLabel,preset,reset);panel.append(group);
-  const close=()=>{panel.hidden=true;home.hidden=false;report('');button.focus();};
+  const purge=initializePurgeSettings({panel,releaseManagement,onBusy:busy=>{cancel.disabled=confirm.disabled=busy;}});
+  const close=()=>{if(purge.busy())return;purge.close();panel.hidden=true;home.hidden=false;report('');button.focus();};
   button.onclick=()=>{
     if(!canOpen())return;
     load(getGrassGraphicsSettings());preset.value='';home.hidden=true;panel.hidden=false;report('');controls.length&&group.querySelector('input').focus();
+    void purge.refresh();
   };
   cancel.onclick=close;
   confirm.onclick=()=>{
+    if(purge.busy())return;
     try {
       const draft=Object.fromEntries(controls.map(control=>[control.id,control.read()]));
       const accepted=setGrassGraphicsSettings(validateGrassGraphicsSettings(draft));

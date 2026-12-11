@@ -20,14 +20,17 @@ function launch() {
           redirectLatest:entryUrl=>window.location.replace(entryUrl)
         });
       } catch(error) {
-        const check=()=>onSnapshot({phase:'error',reason:error.code||'unavailable'});
-        return {check,retry:()=>window.location.reload(),launchOffline:()=>false,cancel:()=>{}};
+        const reason=error.code||'unavailable';
+        const check=()=>onSnapshot({phase:'error',reason,latestUrl:new URL('releases/latest/index.html',baseUrl).href});
+        return {check,retry:()=>window.location.reload(),launchOffline:()=>false,continueLaunch:()=>false,cancel:()=>{},
+          listRetainedReleases:async()=>{throw Object.assign(Error('Release management unavailable'),{code:reason});},
+          removeHistorical:async()=>Object.freeze({ok:false,reason})};
       }
     }
   });
 }
 // Root bootstrap is outside the v1 worker's release prefix. Upgrade before
-// entering the v2 public namespace.
+// entering the stable public namespace.
 if(window.location.href!==publicEntryUrl) {
   ensureReleaseController(baseUrl,new AbortController().signal).then(
     ()=>window.location.replace(publicEntryUrl),

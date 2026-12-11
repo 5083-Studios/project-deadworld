@@ -178,3 +178,10 @@ body.debug-enabled #guide dl,body.debug-enabled #guide .hint{font-size:12px}
 #startup-settings input[type=range]{accent-color:var(--brand-red,#A44739);padding:0;cursor:pointer}
 #startup-settings output{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:480px){#startup-settings .character-heading{grid-template-columns:1fr}#startup-settings .startup-actions{grid-column:1;grid-row:2}}
+
+/* Historical release management is a separate, immediate Settings action. */
+#startup-settings .purge-release-list{display:grid;gap:12px;min-width:0}
+#startup-settings .purge-release-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+#startup-settings .purge-release-row span,#startup-settings .purge-release-status{overflow-wrap:anywhere;min-width:0}
+#startup-settings .purge-release-status:empty{display:none}
+#startup-settings button:disabled{opacity:.55;cursor:default}

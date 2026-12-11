@@ -112,13 +112,24 @@ export function createReleaseStorage({
   randomId=()=>globalThis.crypto.randomUUID()
 }={}) {
   const base=baseOf(baseUrl);
-  const namespace='deadworld-release-v1:'+base.href;
-  const internal=new URL('__deadworld_release_storage_v1__/',base).href;
+  const namespace='deadworld-release-v3:'+base.href;
+  const internal=new URL('__deadworld_release_storage_v3__/',base).href;
   const releasePrefix=new URL('releases/',base).href;
   const contentPrefix=new URL('release-content/',base).href;
   const blobKey=file=>internal+'blob/'+file.sha256+'/'+file.bytes;
   const commitKey=id=>internal+'commit/'+id;
   const pinKey=id=>internal+'pin/'+id;
+  const stateKey=internal+'retention';
+  const validId=id=>typeof id==='string' && HEX.test(id);
+  const validGeneration=n=>Number.isSafeInteger(n) && n>0;
+  const validToken=id=>typeof id==='string' && /^[a-f0-9-]{36}$/.test(id);
+  const validPair=p=>p===null || (p && validId(p.releaseId) && validGeneration(p.generation));
+  const validPreparation=p=>p && validToken(p.id) && validId(p.releaseId) &&
+    ['latest','historical','offline'].includes(p.intent) &&
+    (p.intent==='latest'?validGeneration(p.generation):p.generation===null) &&
+    Number.isFinite(p.expiresAt);
+  const fresh=p=>p.expiresAt>now();
+  const emptyState=()=>({schemaVersion:3,latest:null,observed:null,historical:[],preparations:[]});
   const downloadKey=internal+'active-download';
   const workerUrl=new URL('release-storage-worker.js',base).href;
   const fileUrl=(id,path)=>contentPrefix+id+'/'+path;
@@ -147,7 +158,7 @@ export function createReleaseStorage({
     if(!stored || !Number.isSafeInteger(stored.sequence) || stored.sequence<1) return null;
     try {
       const manifest=validateManifest(stored.manifest);
-      return manifest.releaseId===id?{manifest,sequence:stored.sequence}:null;
+      return manifest.releaseId===id?{manifest,sequence:stored.sequence,pendingUntil:stored.pendingUntil??0}:null;
     } catch {return null;}
   }
   async function records(cache) {
@@ -170,6 +181,144 @@ export function createReleaseStorage({
     for(const key of await cache.keys()) {
       if(key.url.startsWith(internal+'blob/') && !referenced.has(key.url)) await cache.delete(key);
     }
+  }
+  // All intent and activation transitions publish as a single cache entry.
+  // Missing metadata in a populated namespace is an error, not permission to GC.
+  async function retention(cache,initialize=false) {
+    const state=await readJson(cache,stateKey);
+    if(!state && !await cache.match(stateKey) && !(await cache.keys()).length) {
+      const initial=emptyState();
+      if(initialize) await putJson(cache,stateKey,initial);
+      return initial;
+    }
+    if(!state || state.schemaVersion!==3 || !validPair(state.latest) || !validPair(state.observed) ||
+      (state.latest && (!state.observed || state.latest.generation>state.observed.generation ||
+        (state.latest.generation===state.observed.generation && state.latest.releaseId!==state.observed.releaseId))) ||
+      !Array.isArray(state.historical) || !state.historical.every(validId) ||
+      !Array.isArray(state.preparations) || !state.preparations.every(validPreparation)) {
+      throw failure('unavailable','Release retention metadata unavailable');
+    }
+    return state;
+  }
+  async function getLastActivated() {
+    return locked(async cache=>{
+      const state=await retention(cache);
+      const item=state.latest && await record(cache,state.latest.releaseId);
+      return item && await complete(cache,item.manifest)?handleOf(item.manifest):null;
+    },undefined,'shared');
+  }
+  async function prepareRelease(handle,{intent,generation,signal}={}) {
+    if(!['latest','historical','offline'].includes(intent) ||
+      (intent==='latest'?!validGeneration(generation):generation!==undefined)) {
+      throw failure('invalid-manifest','Invalid release selection intent or generation');
+    }
+    const controller=await ensureRouting();
+    const preparationId=randomId();
+    if(!validToken(preparationId)) throw failure('unavailable','Invalid preparation identity');
+    const result=await locked(async cache=>{
+      if(serviceWorker.controller!==controller) throw failure('routing','Release worker changed before mutation');
+      const state=await retention(cache,true);
+      const item=await record(cache,handle?.releaseId);
+      if(!item || !await complete(cache,item.manifest,signal)) throw failure('integrity','Cannot prepare incomplete release');
+      const releaseId=item.manifest.releaseId;
+      if(intent==='latest') {
+        if(state.observed && (generation<state.observed.generation ||
+          (generation===state.observed.generation && releaseId!==state.observed.releaseId))) {
+          throw failure('invalid-manifest','Stale or conflicting latest publication generation');
+        }
+        state.observed={releaseId,generation};
+      }
+      if(intent==='historical' && !state.historical.includes(releaseId)) state.historical.push(releaseId);
+      state.preparations=state.preparations.filter(fresh);
+      if(state.preparations.some(p=>p.id===preparationId)) throw failure('unavailable','Duplicate preparation identity');
+      state.preparations.push({id:preparationId,releaseId,intent,generation:intent==='latest'?generation:null,
+        expiresAt:now()+PIN_GRACE_MS});
+      checkAbort(signal);
+      await putJson(cache,stateKey,state);
+      // Clear the bounded install-to-prepare hold only after preparation commits.
+      try {await putJson(cache,commitKey(releaseId),{manifest:item.manifest,sequence:item.sequence});} catch {}
+      return Object.freeze({preparationId});
+    },signal);
+    requestPrune();
+    return result;
+  }
+  async function abandonPreparation(preparationId) {
+    const controller=await ensureRouting();
+    await locked(async cache=>{
+      if(serviceWorker.controller!==controller) throw failure('routing','Release worker changed before mutation');
+      const state=await retention(cache,true);
+      state.preparations=state.preparations.filter(p=>p.id!==preparationId && fresh(p));
+      await putJson(cache,stateKey,state);
+    });
+    requestPrune();
+  }
+  // Presence is an advisory atomic metadata snapshot, not a byte check or
+  // authorization to mutate. Do not queue behind a long install/verification.
+  async function hasHistoricalRetention() {
+    try {
+      if(!cacheStorage) throw failure('unavailable','Cache Storage is required');
+      const state=await retention(await cacheStorage.open(namespace));
+      return state.historical.length>0;
+    } catch(error) {throw typed(error);}
+  }
+  async function listRetainedReleases() {
+    return locked(async cache=>{
+      const state=await retention(cache);
+      const items=new Map((await records(cache)).map(r=>[r.manifest.releaseId,r]));
+      const historical=new Set(state.historical);
+      const ids=new Set([...items.keys(),...historical,
+        ...(state.latest?[state.latest.releaseId]:[])]);
+      // Within this shared-lock read, verify each unique digest/size once.
+      // No cross-call trust or manifest-only "installed" result.
+      const verified=new Map();
+      const isComplete=async manifest=>{
+        for(const file of manifest.files) {
+          const key=blobKey(file);
+          if(!verified.has(key)) verified.set(key,await verifyResponse(await cache.match(key),file));
+          if(!verified.get(key)) return false;
+        }
+        return true;
+      };
+      const result=[];
+      for(const releaseId of ids) {
+        const item=items.get(releaseId);
+        result.push(Object.freeze({releaseId,historical:historical.has(releaseId),
+          latest:state.latest?.releaseId===releaseId,installed:!!item && await isComplete(item.manifest),
+          bytesTotal:item?totalBytes(item.manifest.files):null}));
+      }
+      return Object.freeze(result);
+    },undefined,'shared');
+  }
+  async function removeHistorical(releaseId) {
+    if(!validId(releaseId)) throw failure('invalid-manifest','Invalid release identity');
+    const controller=await ensureRouting();
+    const result=await locked(async cache=>{
+      if(serviceWorker.controller!==controller) throw failure('routing','Release worker changed before mutation');
+      const state=await retention(cache,true);
+      state.historical=state.historical.filter(id=>id!==releaseId);
+      await putJson(cache,stateKey,state);
+      const item=await record(cache,releaseId);
+      // Physical GC is worker-owned and asynchronous. Never promise freed bytes.
+      if(!item) return Object.freeze({releaseId,status:'removed'});
+      let held=state.latest?.releaseId===releaseId || item.pendingUntil>now() ||
+        state.preparations.some(p=>p.releaseId===releaseId && fresh(p));
+      for(const key of await cache.keys()) {
+        if(!key.url.startsWith(internal+'pin/')) continue;
+        if((await readJson(cache,key.url))?.releaseId===releaseId) held=true;
+      }
+      const latest=state.latest && await record(cache,state.latest.releaseId);
+      if(!latest || !await complete(cache,latest.manifest)) {
+        for(const candidate of await records(cache)) {
+          if(await complete(cache,candidate.manifest)) {
+            if(candidate.manifest.releaseId===releaseId) held=true;
+            break;
+          }
+        }
+      }
+      return Object.freeze({releaseId,status:held?'retained':'eligible'});
+    });
+    requestPrune();
+    return result;
   }
   async function getInstalled(releaseId) {
     return locked(async cache=>{
@@ -237,12 +386,15 @@ export function createReleaseStorage({
   }
   function requestPrune() {
     // Best-effort maintenance, never part of the atomic commit result.
-    try {serviceWorker?.controller?.postMessage({type:'deadworld-release-prune-v1'});} catch {}
+    try {serviceWorker?.controller?.postMessage({type:'deadworld-release-prune-v3'});} catch {}
   }
   async function install(input,{fetchFile,onProgress=()=>{},signal}={}) {
     const manifest=validateManifest(input);
     if(typeof fetchFile!=='function') throw failure('invalid-manifest','fetchFile callback required');
+    const controller=await ensureRouting();
     const result=await locked(async cache=>{
+      if(serviceWorker.controller!==controller) throw failure('routing','Release worker changed before mutation');
+      await retention(cache,true);
       const bytesTotal=totalBytes(manifest.files);
       let bytesDone=0, networkBytesDone=0, networkBytesTotal, downloadBytesPerSecond;
       const report=()=>{
@@ -308,7 +460,7 @@ export function createReleaseStorage({
           checkAbort(signal);
           downloadToken=randomId();
           if(!/^[a-f0-9-]{36}$/.test(downloadToken)) throw failure('routing','Invalid download permit');
-          await putJson(cache,downloadKey,{token:downloadToken,releaseId:manifest.releaseId});
+          await putJson(cache,downloadKey,{version:3,token:downloadToken,releaseId:manifest.releaseId});
         }
         for(const item of plan.values()) {
           checkAbort(signal);
@@ -324,7 +476,8 @@ export function createReleaseStorage({
         const sequence=(previous[0]?.sequence||0)+1;
         if(!Number.isSafeInteger(sequence)) throw failure('unavailable','Release sequence exhausted');
         checkAbort(signal);
-        await putJson(cache,commitKey(manifest.releaseId),{manifest,sequence});
+        if(serviceWorker.controller!==controller) throw failure('routing','Release worker changed during install');
+        await putJson(cache,commitKey(manifest.releaseId),{manifest,sequence,pendingUntil:now()+PIN_GRACE_MS});
         // Cancellation after publication cannot undo a complete commit.
         return handleOf(manifest);
       } catch(error) {
@@ -349,14 +502,15 @@ export function createReleaseStorage({
         const timer=setTimeout(()=>reject(failure('routing','Release worker did not respond')),5000);
         channel.port1.onmessage=event=>{
           clearTimeout(timer);
-          if(event.data?.type==='deadworld-release-ready-v2' && event.data.baseUrl===base.href) resolve();
+          if(event.data?.type==='deadworld-release-ready-v3' && event.data.baseUrl===base.href) resolve();
           else reject(failure('routing','Incompatible release worker'));
         };
-        try {controller.postMessage({type:'deadworld-release-probe-v2'},[channel.port2]);}
+        try {controller.postMessage({type:'deadworld-release-probe-v3'},[channel.port2]);}
         catch(error) {clearTimeout(timer);reject(failure('routing','Release worker probe failed',error));}
       });
     } finally {channel.port1.close();}
     if(serviceWorker.controller!==controller) throw failure('routing','Release worker changed during probe');
+    return controller;
   }
   const optionKeys=new Set(['debug','xrPerf','xrScale','xrFoveation']);
   function publicEntry(url,id) {
@@ -368,24 +522,34 @@ export function createReleaseStorage({
     u.search=u.searchParams.toString();
     return u;
   }
-  async function pin(handle,{publicEntryUrl}={}) {
+  function matchesIntent(entry,preparation) {
+    const latest=entry.origin+entry.pathname===releasePrefix+'latest/index.html';
+    return preparation.intent==='historical'?!latest:latest;
+  }
+  async function pin(handle,{publicEntryUrl,preparationId}={}) {
     const id=handle?.releaseId;
     if(typeof id!=='string' || !HEX.test(id) || !publicEntryUrl) throw failure('routing','Canonical public entry required');
     const entry=publicEntry(publicEntryUrl,id);
-    try {await ensureRouting();}
+    let controller;
+    try {controller=await ensureRouting();}
     catch(error) {throw error instanceof ReleaseStorageError?error:failure('routing','Release worker unavailable',error);}
     const token=randomId();
     if(!/^[a-f0-9-]{36}$/.test(token)) throw failure('routing','Invalid reservation identity');
     const result=await locked(async cache=>{
+      if(serviceWorker.controller!==controller) throw failure('routing','Release worker changed before mutation');
+      const state=await retention(cache);
+      const preparation=state.preparations.find(p=>p.id===preparationId && p.releaseId===id && fresh(p));
+      if(!preparation || !matchesIntent(entry,preparation)) throw failure('routing','Missing or mismatched release preparation');
       const item=await record(cache,id);
       if(!item || !await complete(cache,item.manifest)) throw failure('integrity','Cannot pin incomplete release');
       if(await cache.match(pinKey(token))) throw failure('routing','Reservation collision');
-      await putJson(cache,pinKey(token),{version:2,releaseId:id,createdAt:now(),clientId:null,entry:entry.href});
+      await putJson(cache,pinKey(token),{version:3,releaseId:id,createdAt:now(),clientId:null,entry:entry.href,preparation});
       entry.searchParams.set('dw-activate',token);
       return {entryUrl:entry.href,release:async()=>{
+        await ensureRouting();
         await locked(async c=>{
           const reservation=await readJson(c,pinKey(token));
-          if(reservation?.version===2 && !reservation.clientId) await c.delete(pinKey(token));
+          if(reservation?.version===3 && !reservation.clientId) await c.delete(pinKey(token));
         });
         requestPrune();
       }};
@@ -405,12 +569,18 @@ export function createReleaseStorage({
     if(slash<0 || !HEX.test(id) || !validPath(path)) return null;
     return {id,path,legacy:prefix===releasePrefix};
   }
+  const validBinding=pin=>pin?.version===3 && validId(pin.releaseId) && validPreparation(pin.preparation) &&
+    pin.preparation.releaseId===pin.releaseId && typeof pin.entry==='string' && Number.isFinite(pin.createdAt);
   async function binding(cache,clientId) {
     if(!clientId) return null;
     for(const key of await cache.keys()) {
       if(!key.url.startsWith(internal+'pin/')) continue;
       const pin=await readJson(cache,key.url);
-      if(pin?.clientId===clientId && HEX.test(pin.releaseId)) return pin;
+      // The reservation token comes from the durable record key, not the
+      // message source URL. No unconsumed or malformed key is authoritative.
+      const reservationToken=key.url.slice((internal+'pin/').length);
+      if(pin?.clientId===clientId && validBinding(pin) && validToken(reservationToken))
+        return {...pin,reservationToken};
     }
     return null;
   }
@@ -424,13 +594,13 @@ export function createReleaseStorage({
     try {
       const cache=await cacheStorage.open(namespace);
       const permit=await readJson(cache,downloadKey);
-      if(permit?.token!==token || permit.releaseId!==releaseId) return false;
+      if(permit?.version!==3 || permit.token!==token || permit.releaseId!==releaseId) return false;
       // The current installer excludes pin transfer/prune. A live game
       // cannot obtain this bypass even if it sends the install headers.
       for(const key of await cache.keys()) {
         if(!key.url.startsWith(internal+'pin/')) continue;
         const pin=await readJson(cache,key.url);
-        if(!pin || !HEX.test(pin.releaseId) || pin.clientId===clientId) return false;
+        if(!validBinding(pin) || pin.clientId===clientId) return false;
       }
       return true;
     } catch {return false;}
@@ -445,9 +615,11 @@ export function createReleaseStorage({
     try {
       return await locked(async cache=>{
         const pin=await readJson(cache,pinKey(token));
-        if(pin?.version!==2 || pin.clientId || now()-pin.createdAt>PIN_GRACE_MS ||
+        if(!validBinding(pin) || pin.clientId || now()-pin.createdAt>PIN_GRACE_MS ||
           pin.entry!==url.href || await binding(cache,resultingClientId)) return unavailable();
-        publicEntry(url.href,pin.releaseId);
+        const entry=publicEntry(url.href,pin.releaseId);
+        const state=await retention(cache);
+        if(!matchesIntent(entry,pin.preparation) || !state.preparations.some(p=>p.id===pin.preparation.id && p.releaseId===pin.releaseId && fresh(p))) return unavailable();
         const item=await record(cache,pin.releaseId);
         if(!item || !await complete(cache,item.manifest)) return unavailable();
         const file=item.manifest.files.find(f=>f.path===item.manifest.entryPath);
@@ -483,8 +655,7 @@ export function createReleaseStorage({
     try {
       return await locked(async cache=>{
         const pin=await binding(cache,clientId);
-        if(!pin || pin.releaseId!==route.id || route.legacy===(pin.version===2)) return unavailable();
-        if(route.legacy && (!clientUrl || parseReleaseUrl(clientUrl)?.id!==route.id)) return unavailable();
+        if(!pin || pin.releaseId!==route.id || route.legacy) return unavailable();
         const item=await record(cache,route.id);
         const file=item?.manifest.files.find(f=>f.path===route.path);
         if(!file || !await verifyResponse(await cache.match(blobKey(file)),file)) return unavailable();
@@ -496,15 +667,54 @@ export function createReleaseStorage({
       },undefined,'shared');
     } catch {return unavailable();}
   }
+  // Only the controlling worker calls this with the actual message source,
+  // never an asserted client id or URL supplied by the sender.
+  async function acknowledgeActivation(client) {
+    return locked(async cache=>{
+      if(!client?.id || !client.url) throw failure('routing','Invalid activation source');
+      const pin=await binding(cache,client.id);
+      if(!pin) throw failure('routing','Activation does not match a live public-entry binding');
+      const entry=publicEntry(pin.entry,pin.releaseId);
+      // WindowClient.url can be the creation URL even after the trusted
+      // envelope removes dw-activate via history.replaceState. Accept only
+      // the exact cleaned URL or the exact original URL reconstructed from
+      // this already-consumed binding. Never use a URL token to find a pin.
+      const original=new URL(entry.href);
+      original.searchParams.set('dw-activate',pin.reservationToken);
+      if(pin.entry!==entry.href || (client.url!==entry.href && client.url!==original.href))
+        throw failure('routing','Activation does not match the bound public entry');
+      if(!matchesIntent(entry,pin.preparation)) throw failure('routing','Activation intent mismatch');
+      const item=await record(cache,pin.releaseId);
+      if(!item) throw failure('integrity','Activation release missing');
+      const state=await retention(cache);
+      const p=pin.preparation;
+      if(!await complete(cache,item.manifest)) throw failure('integrity','Activation release incomplete');
+      if(p.intent==='latest') {
+        if(state.latest && (p.generation<state.latest.generation ||
+          (p.generation===state.latest.generation && p.releaseId!==state.latest.releaseId))) {
+          throw failure('routing','Stale or conflicting activation generation');
+        }
+        if(!state.observed || p.generation>state.observed.generation ||
+          (p.generation===state.observed.generation && p.releaseId!==state.observed.releaseId)) {
+          throw failure('routing','Activation generation was not prepared');
+        }
+        state.latest={releaseId:p.releaseId,generation:p.generation};
+      }
+      state.preparations=state.preparations.filter(other=>other.id!==p.id && fresh(other));
+      await putJson(cache,stateKey,state);
+      return Object.freeze({releaseId:p.releaseId,intent:p.intent,generation:p.generation});
+    });
+  }
   async function prune(listClients) {
     return locked(async cache=>{
+      const state=await retention(cache);
       const clients=await listClients();
       const live=new Set(clients.map(c=>c.id));
       const keep=new Set();
       for(const key of await cache.keys()) {
         if(!key.url.startsWith(internal+'pin/')) continue;
         const reservation=await readJson(cache,key.url);
-        if(!reservation || !HEX.test(reservation.releaseId)) {await cache.delete(key);continue;}
+        if(!validBinding(reservation)) throw failure('unavailable','Invalid release binding; refusing garbage collection');
         if(reservation.clientId && live.has(reservation.clientId)) {
           keep.add(reservation.releaseId);
           if(reservation.disconnectedAt!==undefined) {
@@ -517,21 +727,29 @@ export function createReleaseStorage({
         } else if(now()-(reservation.disconnectedAt??reservation.createdAt)<=PIN_GRACE_MS) keep.add(reservation.releaseId);
         else await cache.delete(key);
       }
-      // Retain the most recent and its predecessor, plus all live/pending pins.
+      state.preparations=state.preparations.filter(fresh);
+      for(const p of state.preparations) keep.add(p.releaseId);
+      for(const id of state.historical) keep.add(id);
       const installed=await records(cache);
-      for(const item of installed.slice(0,2)) keep.add(item.manifest.releaseId);
+      for(const item of installed) if(item.pendingUntil>now()) keep.add(item.manifest.releaseId);
+      if(state.latest) keep.add(state.latest.releaseId);
+      // Recovery verification is needed only when a committed release could
+      // actually be deleted. Avoid holding the exclusive lock for a redundant
+      // full latest scan during every prepare/pin maintenance request.
       if(installed.some(item=>!keep.has(item.manifest.releaseId))) {
-        // External eviction can make the two newest records incomplete. Retain
-        // the newest actually complete fallback before discarding older records.
-        for(const item of installed) {
-          if(await complete(cache,item.manifest)) {keep.add(item.manifest.releaseId);break;}
+        const latest=state.latest && await record(cache,state.latest.releaseId);
+        if(!latest || !await complete(cache,latest.manifest)) {
+          for(const item of installed) {
+            if(await complete(cache,item.manifest)) {keep.add(item.manifest.releaseId);break;}
+          }
         }
       }
+      if(await cache.match(stateKey)) await putJson(cache,stateKey,state);
       for(const item of installed) {
         if(!keep.has(item.manifest.releaseId)) await cache.delete(commitKey(item.manifest.releaseId));
       }
       await removeOrphans(cache);
     });
   }
-  return Object.freeze({getInstalled,getLastVerified,install,pin,serve,prune,parseReleaseUrl,releasePrefix,contentPrefix,authorizeDownload});
+  return Object.freeze({getInstalled,getLastVerified,getLastActivated,install,prepareRelease,abandonPreparation,hasHistoricalRetention,listRetainedReleases,removeHistorical,pin,serve,acknowledgeActivation,prune,parseReleaseUrl,releasePrefix,contentPrefix,authorizeDownload});
 }

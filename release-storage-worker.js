@@ -11,8 +11,8 @@ const unavailable=()=>new Response('Verified release routing unavailable. Return
 // bounded, independently committed closure plus copies for live offline shells.
 // No game-install lock is acquired here. Bump the schema/namespace when the
 // worker/launcher protocol ceases to be compatible with these retained bytes.
-const shellNamespace='deadworld-release-shell-v2:'+baseUrl;
-const shellInternal=new URL('__deadworld_release_shell_v2__/',baseUrl).href;
+const shellNamespace='deadworld-release-shell-v3:'+baseUrl;
+const shellInternal=new URL('__deadworld_release_shell_v3__/',baseUrl).href;
 const shellCurrent=shellInternal+'current';
 const shellClientKey=id=>shellInternal+'client/'+encodeURIComponent(id);
 const shellPaths=Object.freeze({
@@ -66,8 +66,8 @@ function compatibleShell(files) {
   return /<head\s*>/i.test(html) && !/<\s*base\b/i.test(html) &&
     /id=["']loading["']/.test(html) &&
     html.includes('./src/runtime/release-entry.js') && html.includes('./styles/release-loading.css') &&
-    entry.includes('canonicalReleaseEntry') && launcher.includes('deadworld-release-probe-v2') &&
-    adapter.includes('deadworld-release-probe-v2') && adapter.includes('X-Deadworld-Release-Install');
+    entry.includes('canonicalReleaseEntry') && launcher.includes('deadworld-release-probe-v3') &&
+    adapter.includes('deadworld-release-probe-v3') && adapter.includes('X-Deadworld-Release-Install');
 }
 async function fetchShellFiles(signal) {
   const files={};
@@ -188,11 +188,29 @@ async function shellResource(request,path,clientId) {
 self.addEventListener('install',event=>{event.waitUntil((async()=>{await retainShell();await self.skipWaiting();})());});
 self.addEventListener('activate',event=>{event.waitUntil(self.clients.claim());});
 self.addEventListener('message',event=>{
-  if(event.data?.type==='deadworld-release-probe-v2') {
-    event.ports[0]?.postMessage({type:'deadworld-release-ready-v2',baseUrl});
+  if(event.data?.type==='deadworld-release-probe-v3') {
+    event.ports[0]?.postMessage({type:'deadworld-release-ready-v3',baseUrl});
   }
-  // Old clients may still request maintenance; never claim to be a v1 controller.
-  if(event.data?.type==='deadworld-release-prune-v1') {
+  // Only v3 messages may mutate the integrated namespace.
+  if(event.data?.type==='deadworld-release-activated-v3') {
+    const port=event.ports[0];
+    if(!port)return;
+    event.waitUntil((async()=>{
+      try {
+        const source=event.source;
+        if(source?.type!=='window' || !source.id) throw Object.assign(Error('Invalid activation source'),{code:'routing'});
+        const result=await storage.acknowledgeActivation(source);
+        port.postMessage({type:'deadworld-release-activation-result-v3',ok:true,...result});
+      } catch(error) {
+        port.postMessage({type:'deadworld-release-activation-result-v3',ok:false,reason:error?.code||'unavailable'});
+        return;
+      }
+      // Successful acknowledgement can newly make the prior latest eligible.
+      // Maintenance is best effort and must never change the durable result.
+      try {await storage.prune(()=>self.clients.matchAll({type:'all',includeUncontrolled:true}));} catch {}
+    })());
+  }
+  if(event.data?.type==='deadworld-release-prune-v3') {
     event.waitUntil(storage.prune(()=>self.clients.matchAll({type:'all',includeUncontrolled:true})));
   }
 });

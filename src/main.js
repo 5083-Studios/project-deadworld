@@ -3,12 +3,27 @@ import { createWorld } from './world.js';
 import { initializeTeleport } from './ui/teleport.js';
 import { sandboxSchema } from './ui/sandbox-options.js';
 import { initializeStartupMenu } from './ui/startup-menu.js';
+import { acknowledgeReleaseActivation } from './runtime/release-activation.js';
+import { createGameReleaseManagement } from './runtime/game-release-management.js';
+import { createReleaseStorage } from './persistence/release-storage.js';
 
 export { debugOptionDefinition } from './startup.js';
 export const runtime = createWorld({validateFinalizedConfiguration:sandboxSchema.validateFinalizedConfiguration});
 export const startGame = runtime.startGame;
 initializeTeleport(runtime.debugTeleport);
-initializeStartupMenu({schema:sandboxSchema,runtime});
+const releaseManagement=createGameReleaseManagement({
+  documentBaseUrl:document.baseURI,locationUrl:window.location.href,
+  createStorage:createReleaseStorage,canManage:()=>!runtime.isStarted()
+});
+initializeStartupMenu({schema:sandboxSchema,runtime,releaseManagement});
+// Usable menu initialization precedes durable latest activation.
+export const releaseActivation=acknowledgeReleaseActivation();
+releaseActivation.then(result=>{
+  if(!result.ok){
+    console.error('[Deadworld] Release activation recording failed:',result.reason);
+    window.dispatchEvent(new CustomEvent('deadworld-release-activation-failed',{detail:result}));
+  }
+});
 
 // The verified entry envelope supplies the immutable content base. Raw-source
 // development is deliberately independent of release routing.
@@ -33,10 +48,10 @@ if(new URL(document.baseURI).pathname.match(/\/release-content\/[a-f0-9]{64}\/$/
     const timer=setTimeout(reject,1000);
     channel.port1.onmessage=event=>{
       clearTimeout(timer);channel.port1.close();
-      if(event.data?.type!=='deadworld-release-ready-v2'||event.data.baseUrl!==baseUrl||
+      if(event.data?.type!=='deadworld-release-ready-v3'||event.data.baseUrl!==baseUrl||
         navigator.serviceWorker.controller!==controller) reject();
     };
-    try {controller.postMessage({type:'deadworld-release-probe-v2'},[channel.port2]);}
+    try {controller.postMessage({type:'deadworld-release-probe-v3'},[channel.port2]);}
     catch {clearTimeout(timer);reject();}
   });
 }

@@ -1,5 +1,7 @@
 # Release inventory generator (issue #7)
 
+**Current staged build:** see [v3 publication and retention](#v3-publication-and-retention-issue-37). Older v1/v2 instructions are historical where superseded.
+
 Status: implemented, verification pending. References: R-08/R-09/R-12/R-13, ADR-002/006, architect approval in issue #7.
 
 ## Accepted target (ADR-009 / issue #35) — runtime integration; acceptance pending
@@ -54,3 +56,66 @@ Git sourceCommit is provenance only: preserve the full lowercase 40-hex SHA-1 or
 Build a fresh stage with `node tools/build-release.mjs NEW_OUTPUT_DIRECTORY [--retain-from PREVIOUS_V2_SITE]`. The generated root shell bootstraps the v2 worker, public nested shells use a relative deployment base, and immutable game bytes live under release-content. The local HTTP server serves the launcher for well-formed unpublished historical IDs so the exact manifest endpoint can return 404; it does not substitute a historical manifest. The batch launchers retain all previously published v2 history by copying and verifying the prior bound publication recorded in .deadworld-release-publication beside the repository. V1 staging directories are not automatically published as v2 historical releases. Do not delete the recorded prior stage before its successor is published. Existing historical records keep first-publication sourceCommit; latest pointer reflects the current checkout. Exclusive Windows socket binding rejects a second server, never kills it. Logs identify source commit and served release. No production host is configured; static hosting must implement equivalent public shell fallback and immutable content routing. Cold offline bootstrap, browser migration, BFCache, actual Windows and Quest acceptance remain outstanding.
 
 Regression evidence: `node tests/release-build.test.mjs`, `node tests/release-launcher.test.mjs` and `python tests/release-server.test.py` passed on Node 22.16.0/Python 3.13.5 (exact committed code, Git SHA-256 blob-checked; fixture assets, Linux loopback). Full real-data build and browser/Windows/Quest acceptance remain pending. Retention currently copies and re-verifies prior historical content into the new stage; disk and staging cost grows with published history. No automatic retirement or deletion of user data.
+
+
+## v3 publication and retention (issue #37)
+
+ADR-009 stable routing stays unchanged. Use the usual Windows init_server.bat or init_server_debug.bat after stopping the previous server. They continue to stage fresh directories, carry all previously published historical inventories/content from the recorded successfully bound site, and use the exclusive listener plus expected-previous record check. The v3 builder automatically advances the generation of the prior pointer (including identical republish or intentional rollback); first publication on a new origin or from a pre-v3 stage without a generation starts at 1. A malformed/missing generation on a known v3 prior stage or a non-increasing explicit generation fails. Do not reset or delete .deadworld-release-publication or its referenced stage on the same v3 browser origin. The previous pointer is authoritative, not time, commit order or hash.
+
+Manual staging (new output each time):
+```sh
+node tools/build-release.mjs ../deadworld-v3-A
+node tools/build-release.mjs ../deadworld-v3-B --retain-from ../deadworld-v3-A
+python tools/serve-release.py ../deadworld-v3-B --port 8000
+```
+An external publisher may pass `--generation N` for a positive safe-integer value allocated from its serialized durable latest pointer, greater than any prior publication. Generation exists only on root latest pointer; historical manifest/inventory and SHA-256 release identity unchanged. Stage complete files and immutable historical manifests before compatible shell/worker, advance pointer last. Local bind records successful publication, preventing stale concurrent staged candidates from serving. Logs include generation. No production deployment mechanism added. Old browser namespaces and previously staged directories are untouched; no migration, no automatic deletion. Pre-v3 published historical bytes remain available as archives but are not guaranteed compatible with v3 startup/Settings or activation; do not republish pre-v3 runtime as latest under v3. Use a disposable origin for initial integration tests; confirm any deliberate historical test records in old namespaces with owner before switching the existing origin.
+
+Game inventory includes immutable menu management, activation module, adapter and SHA dependency, retains all current vegetation/terrain assets and integrity checks. Shell closure unchanged except v3 handshake. Browser-local GC is separate from server-side publication history. Native Node fixture passed on verified copies; real full game build, Windows and browser/Quest acceptance outstanding.
+
+
+## Integrated #37 acceptance checklist (owner test)
+
+Candidate source revision `480ae2be7088939c18d3c656c0f8749db4ba85b2895a2407d899ac4ecb552448` includes Runtime, UI and Persistence v3 fixture reconciliation. This checklist records the local acceptance gate, not a pass or deployment authorization.
+
+On a clean checkout of integration/release-retention-37, run these focused commands using Node 22 and Python 3:
+
+```sh
+node tests/release-manifest.test.mjs
+node tests/release-build.test.mjs
+node tests/release-launcher.test.mjs
+node tests/release-activation.test.mjs
+node tests/game-release-management.test.mjs
+node tests/release-loading.test.mjs
+node tests/purge-settings.test.mjs
+node tests/startup-menu-entry.test.mjs
+node tests/release-storage-retention.test.mjs
+node tests/release-storage-telemetry.test.mjs
+node tests/release-storage-download-lock.test.mjs
+node tests/release-storage-offline-shell.test.mjs
+python tests/release-server.test.py
+```
+
+For the real service worker/Web Locks fixture, run `node tests/release-storage-download-browser.mjs`, open the disposable localhost URL it prints, require PASS, and stop the fixture. These tests include mocked storage/worker scenarios as well as actual Node/Git and browser paths; passing Node fixtures alone is not browser acceptance.
+
+For full-game acceptance, use a new disposable localhost port and new staging directories, not the normal batch publication record or existing browser origin. Do not clear any browser storage or delete prior publication directories. Stop the test server between publications. A is the v3 Runtime source revision before the UI reconciliation; B is the complete integration branch, with distinct runnable inventory. Start from a clean working tree (do not discard local changes).
+
+```sh
+git fetch origin
+git switch --detach 12a68917b7f591cb4d71321f28ac089a88fd706e9f5c23c2356b780e8e9c5409
+node tools/build-release.mjs ../deadworld-37-accept-A
+git switch integration/release-retention-37
+node tools/build-release.mjs ../deadworld-37-accept-B --retain-from ../deadworld-37-accept-A
+python tools/serve-release.py ../deadworld-37-accept-A --port 8001
+```
+
+If the integration branch does not yet exist locally, use `git switch --track origin/integration/release-retention-37` instead; ensure it is current with the remote. Use a fresh unused port/directory names if the examples already exist. Save the logged release IDs A and B and generations. Use the same test origin for the following sequence.
+
+1. Open http://127.0.0.1:8001/ and Continue to A's main menu. Verify public URL ends in /releases/latest/index.html; no activation token remains. Close the game tab.
+2. Stop the A server (Ctrl+C); run `python tools/serve-release.py ../deadworld-37-accept-B --port 8001`. Open the same URL. Cancel B before Continue if offered, then retry; verify no silent downgrade. After B Continue, verify main menu, no activation failure warning, latest URL unchanged, Settings rendering group available, and Purge old versions hidden if no deliberate history.
+3. Open /releases/<A releaseId>/index.html explicitly. Verify historical flag and latest link, exact A identity and Continue. Close its tab or keep it open to exercise live protection. Return to latest B and Settings; A must be listed. Cancel a purge confirmation; A stays listed. Confirm individual purge; A disappears from deliberately retained list; protected bytes may remain. Open A again by exact URL and verify deliberate retention is restored. Deliberately visit /releases/<B releaseId>/index.html too; B is historical AND latest. Back at B latest, verify both list entries and also-latest label, confirm Purge all, verify group hides after final success and B still works. Repeat opening Settings to verify refresh.
+4. Verify refresh/back/forward return to validation, two tabs can use distinct releases, Play still starts the vegetation-enabled game and graphics/preset settings are unchanged by purge. For offline test, first let the compatible online launcher finish capturing its shell. Retain A deliberately again; close game tabs; stop server; open latest and exact historical A URLs. Require offline disclosure and explicit selection/Continue, never substitute another release for A. Reconnect and verify fresh online discovery. A missing or evicted offline shell must report failure, not silently claim success. For production/Quest acceptance, repeat relevant checks on the target secure origin and hardware.
+5. Check actual retention metadata via the existing public storage API if needed; do not infer reclaimed bytes from disappearance in Settings. The regression fixtures separately exercise failed activation writes, generation ordering/rollback, quota, concurrent installs, shared blobs and disconnected grace. A manual cancellation is not evidence of a failed durable activation write.
+
+Report the checkout SHA, logged IDs/generations, browser/device, PASS/FAIL for the native fixture and each relevant scenario, and any console errors (omit reservation tokens). The old development origin remains untouched; obtain owner disposition for any deliberately retained old-namespace records before switching it to v3.
+
+Runtime acceptance session: at source revision 480ae2be, compared build/manifest/test Git SHA-256 blob IDs and reran native Node 22.16.0 build regression successfully. Also transferred exact Git-blob-verified game-release-management/activation source and tests and passed both native Node fixtures (real MessageChannel for activation, mocked worker/storage). Current environment git ls-remote fails DNS; minimal Chromium localhost navigation was attempted and returned ERR_BLOCKED_BY_ADMINISTRATOR, so full game and real worker acceptance cannot be completed here. Remaining native fixture suite and Windows/Quest checks are not newly verified by Runtime in this session; prior agent mock verification remains evidence only. No production code changed in this acceptance pass. No merge to main authorized.

@@ -53,21 +53,21 @@ export function releasePresentation(snapshot={}) {
   if(offlineReady)status=(historical?'Selected historical release verified locally. Offline mode.':
     'Local release verified. Offline mode; not confirmed as the latest.')+
     (phase==='ready'?' Opening main menu…':' Ready to play.');
+  if(snapshot.recovery&&phase==='offline-available')status='Verified local recovery version available. Successful activation is unconfirmed.';
   let version=versions[snapshot.versionStatus]||'';
   if(snapshot.versionStatus==='current')version=historical?'Selected release is installed and verified.':
     snapshot.latestConfirmed===true&&snapshot.onlineVerified===true?versions.current:'';
   if(historical&&snapshot.versionStatus==='new-version')version='';
   if(offline)version='';
-  return {status,percent,active,
-    requested:historical&&typeof snapshot.requestedReleaseId==='string'?snapshot.requestedReleaseId:'',
+  return {status,percent,active,historical,latestUrl:historical&&(offline||snapshot.onlineVerified===false)?'':snapshot.latestUrl||'',
     offlineLabel:historical?'Launch selected release offline':'Launch verified local version offline',
     continueLabel:offlineReady?'CONTINUE OFFLINE':'CONTINUE',
     verified:known?bytes(Math.min(bytesDone,bytesTotal))+' / '+bytes(bytesTotal)+' verified':'',
     speed:transfer?bytes(downloadBytesPerSecond)+'/s':'—',
     eta:phase==='downloading'?duration(eta===null?NaN:eta):'—',
     version,
-    release:typeof snapshot.releaseId==='string'?snapshot.releaseId:'',
-    detail:typeof snapshot.message==='string'?snapshot.message:'',
+    release:typeof snapshot.releaseId==='string'&&snapshot.releaseId?snapshot.releaseId:historical&&typeof snapshot.requestedReleaseId==='string'?snapshot.requestedReleaseId:'',
+    detail:[snapshot.recovery?'Recovery version: successful activation is unconfirmed.':'',typeof snapshot.message==='string'?snapshot.message:''].filter(Boolean).join(' '),
     error:snapshot.reason?(reasons[snapshot.reason]||'An unexpected loading error occurred.'):'',
     retry:phase==='error'||phase==='offline-available',offline:phase==='offline-available',canContinue:phase==='awaiting-continue'};
 }
@@ -89,18 +89,23 @@ export function initializeReleaseLoading({root,createLauncher}) {
   const release=make('p','release-loading-id');
   const detail=make('p','release-loading-detail');
   const error=make('p','release-loading-error');error.setAttribute('role','alert');
-  const requested=make('p','release-loading-id');
+  const historical=make('p','release-loading-historical','HISTORICAL VERSION');
+  const latest=make('a','release-loading-latest','Go to latest version');
   const actions=make('div','release-loading-actions');
   const retry=make('button','','Retry'),offline=make('button','','Launch verified local version'),cancel=make('button','','Cancel');
   const proceed=make('button','release-loading-continue','CONTINUE');
   for(const button of [retry,offline,cancel,proceed])button.type='button';
   actions.append(retry,offline,cancel,proceed);
-  panel.append(heading,status,bar,count,speed,eta,version,release,detail,error,requested,actions);
+  panel.append(heading,historical,latest,status,bar,count,speed,eta,version,release,detail,error,actions);
   root.replaceChildren(panel);
-  let disposed=false,continuing=false;
+  let disposed=false,continuing=false,commandBusy=false,lastSnapshot={phase:'checking'};
   function render(snapshot) {
     if(disposed)return;
+    lastSnapshot=snapshot;
     const view=releasePresentation(snapshot);
+    historical.hidden=!view.historical;
+    latest.hidden=!view.latestUrl||(!view.historical&&snapshot.phase!=='error')||commandBusy||continuing;
+    if(view.latestUrl)latest.href=view.latestUrl;
     status.textContent=view.status;
     if(view.percent===null)bar.removeAttribute('value');else bar.value=view.percent;
     bar.hidden=!view.active&&!['ready','awaiting-continue'].includes(snapshot.phase);
@@ -111,26 +116,32 @@ export function initializeReleaseLoading({root,createLauncher}) {
     speed.hidden=eta.hidden=snapshot.phase!=='downloading';
     version.textContent=view.version;release.textContent=view.release?'Release: '+view.release:'';
     detail.textContent=view.detail;error.textContent=view.error;
-    requested.textContent=view.requested?'Selected historical release: '+view.requested:'';
     offline.textContent=view.offlineLabel;proceed.textContent=view.continueLabel;
-    for(const e of [version,release,detail,error,requested])e.hidden=!e.textContent;
+    for(const e of [version,release,detail,error])e.hidden=!e.textContent;
     retry.hidden=!view.retry;offline.hidden=!view.offline;cancel.hidden=!view.active;
     proceed.hidden=!view.canContinue;
-    proceed.disabled=continuing;
+    proceed.disabled=continuing||commandBusy;
+    retry.disabled=offline.disabled=commandBusy||continuing;
   }
   render({phase:'checking'});
   const launcher=createLauncher(render);
-  const invoke=command=>{try{Promise.resolve(command()).catch(()=>render({phase:'error',reason:'unavailable'}));}
-    catch{render({phase:'error',reason:'unavailable'});}};
+  const fail=()=>render({...lastSnapshot,phase:'error',reason:'unavailable'});
+  const invoke=async command=>{
+    if(commandBusy||continuing||disposed)return;
+    commandBusy=true;render(lastSnapshot);
+    try {await command();}
+    catch{fail();}
+    finally{commandBusy=false;render(lastSnapshot);}
+  };
   retry.onclick=()=>invoke(()=>launcher.retry());
   offline.onclick=()=>invoke(()=>launcher.launchOffline());
-  cancel.onclick=()=>launcher.cancel();
+  cancel.onclick=()=>{if(!continuing&&!disposed)launcher.cancel();};
   proceed.onclick=async()=>{
-    if(disposed||proceed.hidden||continuing)return;
-    continuing=true;proceed.disabled=true;
+    if(disposed||proceed.hidden||continuing||commandBusy)return;
+    continuing=true;render(lastSnapshot);
     try {await launcher.continueLaunch();}
-    catch {render({phase:'error',reason:'unavailable'});}
-    finally {continuing=false;proceed.disabled=false;}
+    catch {fail();}
+    finally {continuing=false;render(lastSnapshot);}
   };
   invoke(()=>launcher.check());
   return {dispose(){if(disposed)return;disposed=true;launcher.cancel();retry.onclick=offline.onclick=cancel.onclick=proceed.onclick=null;panel.remove();}};

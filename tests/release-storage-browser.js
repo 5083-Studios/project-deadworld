@@ -18,7 +18,7 @@ async function rejects(operation,code) {
   throw Error('Expected rejection '+code);
 }
 const baseUrl=new URL('../',location.href).href;
-const namespace='deadworld-release-v1:'+baseUrl;
+const namespace='deadworld-release-v3:'+baseUrl;
 const storage=createReleaseStorage({baseUrl});
 const makeData=n=>({
   'index.html':'<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="app.css"><script type="module" src="app.js"></script></head><body><p>'+n+'</p></body></html>',
@@ -43,6 +43,16 @@ async function waitForControl() {
     navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(timer);resolve();},{once:true});
     if(navigator.serviceWorker.controller){clearTimeout(timer);resolve();}
   });
+}
+async function acknowledge(frame) {
+  // Execute in the game document realm so the worker receives its actual
+  // WindowClient as source, after the envelope has cleaned location.href.
+  return frame.contentWindow.eval(`new Promise((resolve,reject)=>{
+    const channel=new MessageChannel();
+    const timer=setTimeout(()=>reject(Error('Activation ack timed out')),5000);
+    channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data);};
+    navigator.serviceWorker.controller.postMessage({type:'deadworld-release-activated-v3'},[channel.port2]);
+  })`);
 }
 async function run() {
   assert(['localhost','127.0.0.1'].includes(location.hostname) && location.search==='?isolated-test',
@@ -72,6 +82,8 @@ async function run() {
     }
     await rejects(()=>validateManifest({...ma,releaseId:'0'.repeat(64)}),'invalid-manifest');
     await rejects(()=>validateManifest({...ma,files:[{...ma.files[0],path:'../app.js'},ma.files[1]]}),'invalid-manifest');
+    await navigator.serviceWorker.register(new URL('release-storage-worker.js',baseUrl),{type:'module',scope:baseUrl,updateViaCache:'none'});
+    await waitForControl();
     let calls=[],progress=[];
     const ha=await storage.install(ma,{fetchFile:fakeFetch(a,calls),onProgress:p=>progress.push(p)});
     assert(calls.length===4 && ha.releaseId===ma.releaseId,'First install');
@@ -104,8 +116,9 @@ async function run() {
     await navigator.serviceWorker.register(new URL('release-storage-worker.js',baseUrl),{type:'module',scope:baseUrl,updateViaCache:'none'});
     await waitForControl();
     assert((await storage.getInstalled(ma.releaseId))?.releaseId===ma.releaseId,'SHA-256 provenance commit not readable');
-    const publicEntryUrl=new URL('releases/latest/index.html',baseUrl).href;
-    const pin=await storage.pin(ha,{publicEntryUrl});
+    const publicEntryUrl=new URL('releases/latest/index.html?debug=1&xrPerf=1',baseUrl).href;
+    const pa=await storage.prepareRelease(ha,{intent:'latest',generation:1});
+    const pin=await storage.pin(ha,{publicEntryUrl,...pa});
     const iframe=document.createElement('iframe');
     iframe.src=pin.entryUrl;
     document.body.append(iframe);
@@ -117,12 +130,17 @@ async function run() {
         else setTimeout(check,50);
       };check();
     });
+    const ack=await acknowledge(iframe);
+    assert(ack.ok && ack.releaseId===ha.releaseId && (await storage.getLastActivated()).releaseId===ha.releaseId,
+      'Durable activation failed: '+JSON.stringify(ack));
+    assert(!await storage.hasHistoricalRetention(),'Latest activation created historical intent');
     assert(iframe.contentWindow.location.href===publicEntryUrl,'Activation token or unstable public URL');
     assert(iframe.contentDocument.baseURI===new URL('release-content/'+ma.releaseId+'/',baseUrl).href,'Wrong immutable base');
     assert(iframe.contentWindow.getComputedStyle(iframe.contentDocument.body).getPropertyValue('--fixture').trim()==='loaded','Relative CSS not loaded');
     const historical=new URL('releases/'+mb.releaseId+'/index.html',baseUrl).href;
     const hb=await storage.getInstalled(mb.releaseId);
-    const pinB=await storage.pin(hb,{publicEntryUrl:historical});
+    const pb=await storage.prepareRelease(hb,{intent:'historical'});
+    const pinB=await storage.pin(hb,{publicEntryUrl:historical,...pb});
     const second=document.createElement('iframe');
     second.src=pinB.entryUrl;
     document.body.append(second);
@@ -135,6 +153,11 @@ async function run() {
       };check();
     });
     assert(second.contentWindow.location.href===historical,'Wrong historical entry');
+    const historicalAck=await acknowledge(second);
+    assert(historicalAck.ok && historicalAck.releaseId===hb.releaseId && historicalAck.intent==='historical' &&
+      historicalAck.generation===null,'Historical activation failed: '+JSON.stringify(historicalAck));
+    assert((await storage.getLastActivated()).releaseId===ha.releaseId,'Historical acknowledgement promoted latest');
+    assert(await storage.hasHistoricalRetention(),'Historical intent missing');
     const replay=document.createElement('iframe');
     await new Promise(resolve=>{replay.onload=resolve;replay.src=pin.entryUrl;document.body.append(replay);});
     assert(replay.contentDocument.body.dataset.loaded!=='yes','Consumed token replayed');
