@@ -29281,6 +29281,2269 @@
         "https://www.fao.org/4/y8344e/y8344e0i.htm"
       ],
       "notes": "Paropamisus open dry woodland and grassland; Tajik overlap; representative morphology: Poa bulbosa, Stipa spp., Bromus spp.. Shared community analogue, not an ecoregion-specific plot inventory. Density and phenology are estimated artistic starting values on the Montréal scale; coverage is eligible-cell probability, not surveyed land cover."
+    },
+    {
+      "ecosystemId": 232,
+      "name": "Hainan Island monsoon rain forests",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 55,
+      "naturalColor": "#527e3b",
+      "dryColor": "#b4a06b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-01",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "06-01",
+        "end": "11-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://tai2.ntu.edu.tw/species/628%20087%2001%200",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1"
+      ],
+      "notes": "Hainan monsoon openings; Oplismenus compositus and Imperata-type grasses. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 236,
+      "name": "Jian Nan subtropical evergreen forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.26,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 56,
+      "naturalColor": "#527e3b",
+      "dryColor": "#b4a06b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "03-01",
+      "springEnd": "04-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "10-25",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://tai2.ntu.edu.tw/species/628%20087%2001%200",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1"
+      ],
+      "notes": "Jian Nan humid evergreen forest gaps; Oplismenus and Microstegium-type grasses. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 251,
+      "name": "Nansei Islands subtropical evergreen forests",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 54,
+      "naturalColor": "#527e3b",
+      "dryColor": "#b4a06b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "03-01",
+      "springEnd": "04-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "10-25",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://tai2.ntu.edu.tw/species/628%20087%2001%200",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1"
+      ],
+      "notes": "Ryukyu island forest margins; Oplismenus and Miscanthus-type grasses. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 256,
+      "name": "Northern Indochina subtropical forests",
+      "heightMeters": 0.48,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 56,
+      "naturalColor": "#527e3b",
+      "dryColor": "#b4a06b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-01",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "06-01",
+        "end": "11-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://tai2.ntu.edu.tw/species/628%20087%2001%200",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1"
+      ],
+      "notes": "Northern Indochina seasonal forest openings; Oplismenus and Imperata-type grasses. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 259,
+      "name": "Northern Triangle subtropical forests",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 10,
+      "groundCoverage": 0.22,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 52,
+      "naturalColor": "#527e3b",
+      "dryColor": "#b4a06b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-01",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "06-01",
+        "end": "11-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://tai2.ntu.edu.tw/species/628%20087%2001%200",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1"
+      ],
+      "notes": "Northern Triangle subtropical forest understory and gaps; Oplismenus and Arundinella analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 268,
+      "name": "South China-Vietnam subtropical evergreen forests",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.24,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 54,
+      "naturalColor": "#527e3b",
+      "dryColor": "#b4a06b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-01",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "06-01",
+        "end": "11-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://tai2.ntu.edu.tw/species/628%20087%2001%200",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1"
+      ],
+      "notes": "South China-Vietnam humid forest margins; Oplismenus and Microstegium-type grasses. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 269,
+      "name": "South Taiwan monsoon rain forests",
+      "heightMeters": 0.55,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 58,
+      "naturalColor": "#527e3b",
+      "dryColor": "#b4a06b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-01",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "06-01",
+        "end": "11-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://tai2.ntu.edu.tw/species/628%20087%2001%200",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1"
+      ],
+      "notes": "Southern Taiwan exposed monsoon forest gaps; Oplismenus and Miscanthus-type grasses. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 283,
+      "name": "Taiwan subtropical evergreen forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.25,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 54,
+      "naturalColor": "#527e3b",
+      "dryColor": "#b4a06b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "03-01",
+      "springEnd": "04-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "10-25",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://tai2.ntu.edu.tw/species/628%20087%2001%200",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1"
+      ],
+      "notes": "Taiwan evergreen understory; Oplismenus compositus and Microstegium-type grasses. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 642,
+      "name": "Guizhou Plateau broadleaf and mixed forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 15,
+      "groundCoverage": 0.34,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 58,
+      "naturalColor": "#527e3b",
+      "dryColor": "#b4a06b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "03-01",
+      "springEnd": "04-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "10-25",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://tai2.ntu.edu.tw/species/628%20087%2001%200",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1"
+      ],
+      "notes": "Guizhou plateau forest clearings; Oplismenus and Arundinella analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 643,
+      "name": "Yunnan Plateau subtropical evergreen forests",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.35,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#527e3b",
+      "dryColor": "#b4a06b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-01",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "06-01",
+        "end": "11-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://tai2.ntu.edu.tw/species/628%20087%2001%200",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1"
+      ],
+      "notes": "Yunnan plateau forest gaps with monsoonal growth; Arundinella and Oplismenus analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 657,
+      "name": "Changjiang Plain evergreen forests",
+      "heightMeters": 0.5,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.78,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.45,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 62,
+      "naturalColor": "#648d3c",
+      "dryColor": "#c3a66c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.88,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "03-01",
+      "springEnd": "04-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.25,
+        "start": "05-15",
+        "end": "10-25",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://miscanthus.cfans.umn.edu/research",
+        "https://onlinelibrary.wiley.com/doi/10.1002/its2.70041"
+      ],
+      "notes": "Changjiang lowland moist clearings; Miscanthus sacchariflorus and Arundinella analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 659,
+      "name": "Daba Mountains evergreen forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.27,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 54,
+      "naturalColor": "#527e3b",
+      "dryColor": "#b4a06b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "03-01",
+      "springEnd": "04-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "10-25",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://tai2.ntu.edu.tw/species/628%20087%2001%200",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1"
+      ],
+      "notes": "Daba humid montane forest understory; Oplismenus and woodland graminoid analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 680,
+      "name": "Sichuan Basin evergreen broadleaf forests",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.0055,
+      "curvature": 0.65,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.27,
+      "bladesPerClump": 60,
+      "naturalColor": "#527e3b",
+      "dryColor": "#b4a06b",
+      "summerDryness": 0.12,
+      "winterDryness": 0.52,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "03-01",
+      "springEnd": "04-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "05-15",
+        "end": "10-25",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://tai2.ntu.edu.tw/species/628%20087%2001%200",
+        "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A409823-1"
+      ],
+      "notes": "Sichuan basin humid forest openings; Oplismenus and Miscanthus-type grasses. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 653,
+      "name": "Central China Loess Plateau mixed forests",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.38,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.55,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 64,
+      "naturalColor": "#7b914c",
+      "dryColor": "#c5ae79",
+      "summerDryness": 0.23,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.24,
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "start": "06-15",
+        "end": "10-15",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.mdpi.com/2072-4292/17/18/3229",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168099/",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Loess Plateau dry forest-steppe openings; Stipa bungeana and Leymus-type grasses. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover.",
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "03-20",
+          "growEnd": "05-10"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-10",
+          "growStart": "07-25",
+          "growEnd": "08-20"
+        }
+      ]
+    },
+    {
+      "ecosystemId": 655,
+      "name": "Central Korean deciduous forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.78,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.44,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 65,
+      "naturalColor": "#648d3c",
+      "dryColor": "#c3a66c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.2,
+      "autumnStart": "10-05",
+      "autumnEnd": "11-25",
+      "springStart": "03-20",
+      "springEnd": "05-20",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.25,
+        "start": "06-15",
+        "end": "10-15",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://miscanthus.cfans.umn.edu/research",
+        "https://onlinelibrary.wiley.com/doi/10.1002/its2.70041"
+      ],
+      "notes": "Central Korean forest gaps; Miscanthus sinensis and Zoysia japonica analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 656,
+      "name": "Changbai Mountains mixed forests",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 58,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-01",
+      "springStart": "04-15",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "06-20",
+        "end": "09-20",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Changbai cool mixed woodland; Calamagrostis, Poa and Carex analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 667,
+      "name": "Huang He Plain mixed forests",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.38,
+      "clumpsPerSquareMeter": 22,
+      "groundCoverage": 0.58,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 66,
+      "naturalColor": "#7b914c",
+      "dryColor": "#c5ae79",
+      "summerDryness": 0.23,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.24,
+      "autumnStart": "10-05",
+      "autumnEnd": "11-25",
+      "springStart": "03-20",
+      "springEnd": "05-20",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "start": "06-15",
+        "end": "10-15",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.mdpi.com/2072-4292/17/18/3229",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168099/",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Huang He plain open woodland and grass margins; Leymus and Arundinella analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 670,
+      "name": "Nihonkai evergreen forests",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.78,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.32,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 58,
+      "naturalColor": "#648d3c",
+      "dryColor": "#c3a66c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.88,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "03-01",
+      "springEnd": "04-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.25,
+        "start": "05-15",
+        "end": "10-25",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://miscanthus.cfans.umn.edu/research",
+        "https://onlinelibrary.wiley.com/doi/10.1002/its2.70041"
+      ],
+      "notes": "Sea of Japan mild evergreen forest gaps; Miscanthus and Zoysia analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 671,
+      "name": "Nihonkai montane deciduous forests",
+      "heightMeters": 0.42,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.78,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 64,
+      "naturalColor": "#648d3c",
+      "dryColor": "#c3a66c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.2,
+      "autumnStart": "10-15",
+      "autumnEnd": "12-01",
+      "springStart": "03-15",
+      "springEnd": "05-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.25,
+        "start": "07-15",
+        "end": "11-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://miscanthus.cfans.umn.edu/research",
+        "https://onlinelibrary.wiley.com/doi/10.1002/its2.70041"
+      ],
+      "notes": "Snowy Nihonkai deciduous forest openings; Miscanthus and woodland graminoid analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 673,
+      "name": "Northeast China Plain deciduous forests",
+      "heightMeters": 0.38,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.38,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.68,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 74,
+      "naturalColor": "#7b914c",
+      "dryColor": "#c5ae79",
+      "summerDryness": 0.23,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.24,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-01",
+      "springStart": "04-15",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "start": "06-20",
+        "end": "09-20",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.mdpi.com/2072-4292/17/18/3229",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168099/",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Northeast China plain meadow openings; Leymus chinensis and Calamagrostis analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 677,
+      "name": "Qin Ling Mountains deciduous forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.34,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 60,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "10-05",
+      "autumnEnd": "11-25",
+      "springStart": "03-20",
+      "springEnd": "05-20",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "06-15",
+        "end": "10-15",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Qin Ling deciduous forest clearings; Brachypodium and Poa analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 681,
+      "name": "Southern Korea evergreen forests",
+      "heightMeters": 0.48,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.78,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 66,
+      "naturalColor": "#648d3c",
+      "dryColor": "#c3a66c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.2,
+      "autumnStart": "10-15",
+      "autumnEnd": "12-01",
+      "springStart": "03-15",
+      "springEnd": "05-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.25,
+        "start": "07-15",
+        "end": "11-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://miscanthus.cfans.umn.edu/research",
+        "https://onlinelibrary.wiley.com/doi/10.1002/its2.70041"
+      ],
+      "notes": "Southern Korean evergreen forest openings; Miscanthus and Zoysia analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 682,
+      "name": "Taiheiyo evergreen forests",
+      "heightMeters": 0.55,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.78,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 62,
+      "naturalColor": "#648d3c",
+      "dryColor": "#c3a66c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.2,
+      "autumnStart": "10-15",
+      "autumnEnd": "12-01",
+      "springStart": "03-15",
+      "springEnd": "05-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.25,
+        "start": "07-15",
+        "end": "11-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://miscanthus.cfans.umn.edu/research",
+        "https://onlinelibrary.wiley.com/doi/10.1002/its2.70041"
+      ],
+      "notes": "Pacific Japan evergreen forest openings; arching Miscanthus and Zoysia analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 683,
+      "name": "Taiheiyo montane deciduous forests",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.005,
+      "curvature": 0.78,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.4,
+      "clumpWidthMeters": 0.31,
+      "bladesPerClump": 66,
+      "naturalColor": "#648d3c",
+      "dryColor": "#c3a66c",
+      "summerDryness": 0.12,
+      "winterDryness": 0.88,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.2,
+      "autumnStart": "10-15",
+      "autumnEnd": "12-01",
+      "springStart": "03-15",
+      "springEnd": "05-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.25,
+        "start": "07-15",
+        "end": "11-10",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://miscanthus.cfans.umn.edu/research",
+        "https://onlinelibrary.wiley.com/doi/10.1002/its2.70041"
+      ],
+      "notes": "Pacific Japan montane deciduous forest gaps; Miscanthus and Calamagrostis analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 233,
+      "name": "Himalayan subtropical broadleaf forests",
+      "heightMeters": 0.4,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.32,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 58,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-01",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "06-01",
+        "end": "11-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Himalayan subtropical broadleaf openings; Arundinella and Chrysopogon analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 302,
+      "name": "Himalayan subtropical pine forests",
+      "heightMeters": 0.55,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 62,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "11-15",
+      "autumnEnd": "01-15",
+      "springStart": "04-01",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "06-01",
+        "end": "11-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Himalayan pine clearings; Chrysopogon, Bothriochloa and Arundinella analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 306,
+      "name": "Eastern Himalayan broadleaf forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 58,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "10-05",
+      "autumnEnd": "11-25",
+      "springStart": "03-20",
+      "springEnd": "05-20",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "06-15",
+        "end": "10-15",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Eastern Himalayan broadleaf forest margins; Poa and Festuca analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 307,
+      "name": "Northern Triangle temperate forests",
+      "heightMeters": 0.34,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.26,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 56,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "10-05",
+      "autumnEnd": "11-25",
+      "springStart": "03-20",
+      "springEnd": "05-20",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "06-15",
+        "end": "10-15",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Northern Triangle temperate forest gaps; Poa and Elymus analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 308,
+      "name": "Western Himalayan broadleaf forests",
+      "heightMeters": 0.32,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 60,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "10-05",
+      "autumnEnd": "11-25",
+      "springStart": "03-20",
+      "springEnd": "05-20",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "06-15",
+        "end": "10-15",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Western Himalayan broadleaf forest gaps; Dactylis, Festuca and Poa analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 309,
+      "name": "Eastern Himalayan subalpine conifer forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.35,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 64,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Eastern Himalayan subalpine conifer clearings; Festuca and Poa analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 310,
+      "name": "Western Himalayan subalpine conifer forests",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.32,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 62,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Western Himalayan subalpine woodland openings; Festuca, Elymus and Poa analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 696,
+      "name": "Helanshan montane conifer forests",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.38,
+      "clumpsPerSquareMeter": 14,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 52,
+      "naturalColor": "#7b914c",
+      "dryColor": "#c5ae79",
+      "summerDryness": 0.23,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.24,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-01",
+      "springStart": "04-15",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "start": "06-20",
+        "end": "09-20",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.mdpi.com/2072-4292/17/18/3229",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168099/",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Helanshan dry montane forest openings; Stipa and Festuca analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 697,
+      "name": "Hengduan Mountains subalpine conifer forests",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.32,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 62,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Hengduan subalpine forest gaps; Festuca, Poa and Elymus analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 698,
+      "name": "Hokkaido montane conifer forests",
+      "heightMeters": 0.3,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 60,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-01",
+      "springStart": "04-15",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "06-20",
+        "end": "09-20",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Hokkaido montane forest openings; cool-season Calamagrostis and Poa analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 699,
+      "name": "Honshu alpine conifer forests",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.32,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 66,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Honshu alpine conifer openings; fine alpine grass and sedge analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 700,
+      "name": "Khangai Mountains conifer forests",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.38,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.42,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 64,
+      "naturalColor": "#7b914c",
+      "dryColor": "#c5ae79",
+      "summerDryness": 0.23,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.24,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-01",
+      "springStart": "04-15",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "start": "06-20",
+        "end": "09-20",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.mdpi.com/2072-4292/17/18/3229",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168099/",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Khangai larch forest-steppe clearings; Festuca, Poa and Stipa analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 702,
+      "name": "Northeast Himalayan subalpine conifer forests",
+      "heightMeters": 0.24,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.35,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 64,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Northeast Himalayan subalpine forest openings; Festuca and Elymus analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 704,
+      "name": "Nujiang Langcang Gorge alpine conifer and mixed forests",
+      "heightMeters": 0.28,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 16,
+      "groundCoverage": 0.3,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 60,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Nujiang-Lancang high gorge forest openings; Poa and Festuca analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 705,
+      "name": "Qilian Mountains conifer forests",
+      "heightMeters": 0.2,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 64,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Qilian montane conifer openings; Elymus and Festuca analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 706,
+      "name": "Qionglai-Minshan conifer forests",
+      "heightMeters": 0.25,
+      "bladeWidthMeters": 0.003,
+      "curvature": 0.48,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.34,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 62,
+      "naturalColor": "#587f40",
+      "dryColor": "#bca676",
+      "summerDryness": 0.15,
+      "winterDryness": 0.85,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.15,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.55
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/Y4856E/y4856e0i.htm",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Qionglai-Minshan subalpine clearings; Poa, Festuca and sedge analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 742,
+      "name": "Bohai Sea saline meadow",
+      "heightMeters": 0.55,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.68,
+      "clumpWidthMeters": 0.33,
+      "bladesPerClump": 76,
+      "naturalColor": "#668b41",
+      "dryColor": "#c5ae78",
+      "summerDryness": 0.16,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.25,
+      "autumnStart": "10-15",
+      "autumnEnd": "12-01",
+      "springStart": "03-25",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.22,
+        "start": "07-01",
+        "end": "10-15",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://academic.oup.com/jpe/article/13/5/525/5874111",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9282383/"
+      ],
+      "notes": "Bohai saline marsh; Phragmites australis and Aeluropus littoralis analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 743,
+      "name": "Nenjiang River grassland",
+      "heightMeters": 0.45,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.38,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.92,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 90,
+      "naturalColor": "#7b914c",
+      "dryColor": "#c5ae79",
+      "summerDryness": 0.23,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.24,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-01",
+      "springStart": "04-15",
+      "springEnd": "06-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "start": "06-20",
+        "end": "09-20",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.mdpi.com/2072-4292/17/18/3229",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168099/",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Nenjiang moist meadow; Leymus chinensis, Calamagrostis and Poa analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 748,
+      "name": "Yellow Sea saline meadow",
+      "heightMeters": 0.6,
+      "bladeWidthMeters": 0.006,
+      "curvature": 0.55,
+      "clumpsPerSquareMeter": 26,
+      "groundCoverage": 0.75,
+      "clumpWidthMeters": 0.33,
+      "bladesPerClump": 72,
+      "naturalColor": "#668b41",
+      "dryColor": "#c5ae78",
+      "summerDryness": 0.16,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.25,
+      "autumnStart": "10-15",
+      "autumnEnd": "12-01",
+      "springStart": "03-25",
+      "springEnd": "05-25",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.22,
+        "start": "07-01",
+        "end": "10-15",
+        "heightFactor": 1.8
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://academic.oup.com/jpe/article/13/5/525/5874111",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9282383/"
+      ],
+      "notes": "Yellow Sea coastal grass marsh; Phragmites and Aeluropus analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 750,
+      "name": "Central Tibetan Plateau alpine steppe",
+      "heightMeters": 0.12,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 24,
+      "groundCoverage": 0.5,
+      "clumpWidthMeters": 0.16,
+      "bladesPerClump": 72,
+      "naturalColor": "#63813e",
+      "dryColor": "#ad9b65",
+      "summerDryness": 0.15,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "08-25",
+      "autumnEnd": "10-01",
+      "springStart": "05-20",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "07-10",
+        "end": "08-25",
+        "heightFactor": 1.4
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0f.htm",
+        "https://pubmed.ncbi.nlm.nih.gov/30134213/",
+        "https://www.mdpi.com/2072-4292/13/13/2483"
+      ],
+      "notes": "Central Tibetan dry alpine steppe; Stipa purpurea and short sedge analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 751,
+      "name": "Eastern Himalayan alpine shrub and meadows",
+      "heightMeters": 0.16,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.85,
+      "clumpWidthMeters": 0.16,
+      "bladesPerClump": 88,
+      "naturalColor": "#63813e",
+      "dryColor": "#ad9b65",
+      "summerDryness": 0.15,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.4
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0f.htm",
+        "https://pubmed.ncbi.nlm.nih.gov/30134213/",
+        "https://www.mdpi.com/2072-4292/13/13/2483"
+      ],
+      "notes": "Eastern Himalayan moist alpine meadow; Kobresia/Carex and Festuca analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 755,
+      "name": "Khangai Mountains alpine meadow",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.82,
+      "clumpWidthMeters": 0.16,
+      "bladesPerClump": 80,
+      "naturalColor": "#63813e",
+      "dryColor": "#ad9b65",
+      "summerDryness": 0.15,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.4
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0f.htm",
+        "https://pubmed.ncbi.nlm.nih.gov/30134213/",
+        "https://www.mdpi.com/2072-4292/13/13/2483"
+      ],
+      "notes": "Khangai alpine meadow; Festuca, Poa and sedge analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 760,
+      "name": "Northwestern Himalayan alpine shrub and meadows",
+      "heightMeters": 0.15,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 28,
+      "groundCoverage": 0.7,
+      "clumpWidthMeters": 0.16,
+      "bladesPerClump": 78,
+      "naturalColor": "#63813e",
+      "dryColor": "#ad9b65",
+      "summerDryness": 0.15,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "08-25",
+      "autumnEnd": "10-01",
+      "springStart": "05-20",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "07-10",
+        "end": "08-25",
+        "heightFactor": 1.4
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0f.htm",
+        "https://pubmed.ncbi.nlm.nih.gov/30134213/",
+        "https://www.mdpi.com/2072-4292/13/13/2483"
+      ],
+      "notes": "Northwestern Himalayan alpine meadow; Festuca, Poa and sedge analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 761,
+      "name": "Ordos Plateau steppe",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.38,
+      "clumpsPerSquareMeter": 20,
+      "groundCoverage": 0.48,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 64,
+      "naturalColor": "#7b914c",
+      "dryColor": "#c5ae79",
+      "summerDryness": 0.23,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.24,
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "start": "06-20",
+        "end": "09-20",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.mdpi.com/2072-4292/17/18/3229",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168099/",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Ordos dry steppe; Stipa breviflora and Cleistogenes analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover.",
+      "seasonCycles": [
+        {
+          "deathStart": "10-01",
+          "deathEnd": "11-15",
+          "growStart": "03-20",
+          "growEnd": "05-10"
+        },
+        {
+          "deathStart": "06-15",
+          "deathEnd": "07-10",
+          "growStart": "07-25",
+          "growEnd": "08-20"
+        }
+      ]
+    },
+    {
+      "ecosystemId": 763,
+      "name": "Qilian Mountains subalpine meadows",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.9,
+      "clumpWidthMeters": 0.16,
+      "bladesPerClump": 80,
+      "naturalColor": "#63813e",
+      "dryColor": "#ad9b65",
+      "summerDryness": 0.15,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.4
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0f.htm",
+        "https://pubmed.ncbi.nlm.nih.gov/30134213/",
+        "https://www.mdpi.com/2072-4292/13/13/2483"
+      ],
+      "notes": "Qilian subalpine meadow; Kobresia, Elymus and Festuca analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 765,
+      "name": "Southeast Tibet shrublands and meadows",
+      "heightMeters": 0.22,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.8,
+      "clumpWidthMeters": 0.16,
+      "bladesPerClump": 84,
+      "naturalColor": "#63813e",
+      "dryColor": "#ad9b65",
+      "summerDryness": 0.15,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.4
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0f.htm",
+        "https://pubmed.ncbi.nlm.nih.gov/30134213/",
+        "https://www.mdpi.com/2072-4292/13/13/2483"
+      ],
+      "notes": "Southeast Tibetan moist meadow and shrub gaps; Kobresia, Poa and Festuca analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 768,
+      "name": "Tibetan Plateau alpine shrublands and meadows",
+      "heightMeters": 0.08,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 32,
+      "groundCoverage": 0.96,
+      "clumpWidthMeters": 0.12,
+      "bladesPerClump": 92,
+      "naturalColor": "#63813e",
+      "dryColor": "#ad9b65",
+      "summerDryness": 0.15,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.4
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0f.htm",
+        "https://pubmed.ncbi.nlm.nih.gov/30134213/",
+        "https://www.mdpi.com/2072-4292/13/13/2483"
+      ],
+      "notes": "Tibetan short turf meadow; Kobresia pygmaea and K. humilis analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 769,
+      "name": "Western Himalayan alpine shrub and meadows",
+      "heightMeters": 0.16,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.22,
+      "clumpsPerSquareMeter": 30,
+      "groundCoverage": 0.78,
+      "clumpWidthMeters": 0.16,
+      "bladesPerClump": 82,
+      "naturalColor": "#63813e",
+      "dryColor": "#ad9b65",
+      "summerDryness": 0.15,
+      "winterDryness": 0.84,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.18,
+      "autumnStart": "08-25",
+      "autumnEnd": "10-01",
+      "springStart": "05-20",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.07,
+        "start": "07-10",
+        "end": "08-25",
+        "heightFactor": 1.4
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.fao.org/4/y8344e/y8344e0f.htm",
+        "https://pubmed.ncbi.nlm.nih.gov/30134213/",
+        "https://www.mdpi.com/2072-4292/13/13/2483"
+      ],
+      "notes": "Western Himalayan alpine meadow; Festuca, Poa and sedge analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 770,
+      "name": "Yarlung Zanbo arid steppe",
+      "heightMeters": 0.16,
+      "bladeWidthMeters": 0.0025,
+      "curvature": 0.38,
+      "clumpsPerSquareMeter": 18,
+      "groundCoverage": 0.38,
+      "clumpWidthMeters": 0.23,
+      "bladesPerClump": 60,
+      "naturalColor": "#7b914c",
+      "dryColor": "#c5ae79",
+      "summerDryness": 0.23,
+      "winterDryness": 0.92,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.24,
+      "autumnStart": "09-01",
+      "autumnEnd": "10-15",
+      "springStart": "05-01",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.2,
+        "start": "07-01",
+        "end": "09-01",
+        "heightFactor": 1.7
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.mdpi.com/2072-4292/17/18/3229",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10168099/",
+        "https://www.fao.org/4/Y4856E/y4856e0a.htm"
+      ],
+      "notes": "Yarlung Zanbo rain-shadow steppe; Stipa bungeana, Orinus and Elymus nutans analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 684,
+      "name": "Tarim Basin deciduous forests and steppe",
+      "heightMeters": 0.35,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.25,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 48,
+      "naturalColor": "#8d9659",
+      "dryColor": "#c1aa7b",
+      "summerDryness": 0.52,
+      "winterDryness": 0.97,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-01",
+      "springStart": "04-25",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "09-10",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.732441/full",
+        "https://www.mdpi.com/2071-1050/11/3/864",
+        "https://www.mdpi.com/2072-4292/17/18/3229"
+      ],
+      "notes": "Tarim riparian desert-steppe mosaic; Achnatherum and Phragmites analogues in moist patches. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 759,
+      "name": "North Tibetan Plateau-Kunlun Mountains alpine desert",
+      "heightMeters": 0.07,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.25,
+      "clumpsPerSquareMeter": 3,
+      "groundCoverage": 0.03,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 18,
+      "naturalColor": "#8d9659",
+      "dryColor": "#c1aa7b",
+      "summerDryness": 0.52,
+      "winterDryness": 0.97,
+      "behavior": "flatten",
+      "winterHeightFactor": 0.55,
+      "autumnStart": "08-25",
+      "autumnEnd": "10-01",
+      "springStart": "05-20",
+      "springEnd": "07-01",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-10",
+        "end": "08-25",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.732441/full",
+        "https://www.mdpi.com/2071-1050/11/3/864",
+        "https://www.mdpi.com/2072-4292/17/18/3229"
+      ],
+      "notes": "Kunlun cold alpine desert; isolated Stipa purpurea-like tufts. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 808,
+      "name": "Alashan Plateau semi-desert",
+      "heightMeters": 0.16,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.25,
+      "clumpsPerSquareMeter": 5,
+      "groundCoverage": 0.09,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 26,
+      "naturalColor": "#8d9659",
+      "dryColor": "#c1aa7b",
+      "summerDryness": 0.52,
+      "winterDryness": 0.97,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-01",
+      "springStart": "04-25",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "09-10",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.732441/full",
+        "https://www.mdpi.com/2071-1050/11/3/864",
+        "https://www.mdpi.com/2072-4292/17/18/3229"
+      ],
+      "notes": "Alashan semi-desert; Stipa breviflora and Cleistogenes songorica analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 824,
+      "name": "Eastern Gobi desert steppe",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.25,
+      "clumpsPerSquareMeter": 12,
+      "groundCoverage": 0.28,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 40,
+      "naturalColor": "#8d9659",
+      "dryColor": "#c1aa7b",
+      "summerDryness": 0.52,
+      "winterDryness": 0.97,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-01",
+      "springStart": "04-25",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "09-10",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.732441/full",
+        "https://www.mdpi.com/2071-1050/11/3/864",
+        "https://www.mdpi.com/2072-4292/17/18/3229"
+      ],
+      "notes": "Eastern Gobi desert steppe; Stipa gobica and Cleistogenes songorica analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 825,
+      "name": "Gobi Lakes Valley desert steppe",
+      "heightMeters": 0.16,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.25,
+      "clumpsPerSquareMeter": 8,
+      "groundCoverage": 0.18,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 35,
+      "naturalColor": "#8d9659",
+      "dryColor": "#c1aa7b",
+      "summerDryness": 0.52,
+      "winterDryness": 0.97,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-01",
+      "springStart": "04-25",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "09-10",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.732441/full",
+        "https://www.mdpi.com/2071-1050/11/3/864",
+        "https://www.mdpi.com/2072-4292/17/18/3229"
+      ],
+      "notes": "Gobi Lakes Valley desert-steppe; Stipa and Cleistogenes analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 835,
+      "name": "Qaidam Basin semi-desert",
+      "heightMeters": 0.15,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.25,
+      "clumpsPerSquareMeter": 4,
+      "groundCoverage": 0.07,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 28,
+      "naturalColor": "#8d9659",
+      "dryColor": "#c1aa7b",
+      "summerDryness": 0.52,
+      "winterDryness": 0.97,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-01",
+      "springStart": "04-25",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "09-10",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.732441/full",
+        "https://www.mdpi.com/2071-1050/11/3/864",
+        "https://www.mdpi.com/2072-4292/17/18/3229"
+      ],
+      "notes": "Qaidam basin sparse steppe; Stipa purpurea and Achnatherum splendens analogues. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
+    },
+    {
+      "ecosystemId": 843,
+      "name": "Taklimakan desert",
+      "heightMeters": 0.18,
+      "bladeWidthMeters": 0.0017,
+      "curvature": 0.25,
+      "clumpsPerSquareMeter": 1,
+      "groundCoverage": 0.005,
+      "clumpWidthMeters": 0.19,
+      "bladesPerClump": 24,
+      "naturalColor": "#8d9659",
+      "dryColor": "#c1aa7b",
+      "summerDryness": 0.52,
+      "winterDryness": 0.97,
+      "behavior": "perennial",
+      "winterHeightFactor": 1,
+      "autumnStart": "09-15",
+      "autumnEnd": "11-01",
+      "springStart": "04-25",
+      "springEnd": "06-15",
+      "seedHeads": {
+        "enabled": true,
+        "fraction": 0.12,
+        "start": "07-01",
+        "end": "09-10",
+        "heightFactor": 1.6
+      },
+      "variation": {
+        "size": 0.18,
+        "color": 0.12
+      },
+      "sources": [
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.732441/full",
+        "https://www.mdpi.com/2071-1050/11/3/864",
+        "https://www.mdpi.com/2072-4292/17/18/3229"
+      ],
+      "notes": "Taklimakan sand desert; rare grass tufts near suitable moisture, not dune-wide grass. Regional community analogue, not a plot inventory. Density, morphology, colors and seasonal dates are estimated artistic starting values on the Montreal scale; coverage is eligible-cell probability, not measured land cover."
     }
   ]
 }
