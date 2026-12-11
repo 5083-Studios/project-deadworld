@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, rename, rm, writeFile, lstat, readFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rename, rm, writeFile, lstat, readFile, readdir, copyFile } from 'node:fs/promises';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { generateManifest } from './release-manifest.mjs';
@@ -54,7 +54,20 @@ function checkout(root,target,paths) {
     '--stdin','-z'],{input:paths.join('\0')+'\0'});
 }
 
-export async function buildRelease(root,output) {
+function publicationGeneration(value) {
+  if(!Number.isSafeInteger(value)||value<=0) throw Error('Expected positive safe-integer publication generation');
+  return value;
+}
+
+async function writeLauncherAlias(site,route,baseHref,html) {
+  const folder=join(site,route);
+  if(!html.includes('<head>')) throw Error('Launcher shell missing head');
+  await mkdir(folder,{recursive:true});
+  await writeFile(join(folder,'index.html'),html.replace('<head>','<head>\n  <base href="'+baseHref+'">'));
+}
+
+export async function buildRelease(root,output,generation=1) {
+  publicationGeneration(generation);
   root=resolve(root);output=resolve(output);
   clean(root);
   const commit=git(root,['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -90,16 +103,73 @@ export async function buildRelease(root,output) {
     await rename(join(site,'launcher.html'),join(site,'index.html'));
     await mkdir(join(site,'releases'));
     await rename(game,join(site,'releases',manifest.releaseId));
-    // The pointer is written only after the entire runnable release is staged.
-    await writeFile(join(site,'release-manifest.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
+    // The immutable manifest is intentionally outside its own inventory.
+    await writeFile(join(site,'releases',manifest.releaseId,'release-manifest.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
+    const shell=await readFile(join(site,'index.html'),'utf8');
+    await writeLauncherAlias(site,'latest','../',shell);
+    await writeLauncherAlias(site,'history/'+manifest.releaseId,'../../',shell);
+    // Publication order is independent of inventory identity.
+    await writeFile(join(site,'release-manifest.json'),JSON.stringify({...manifest,generation},null,2)+'\n',{flag:'wx'});
     await rename(site,output);
     return manifest;
   } finally {await rm(work,{recursive:true,force:true});}
 }
 
+// Local single-origin publisher. Stop the serving process before publishing.
+// The lock prevents concurrent publishers; the pointer is replaced last.
+export async function publishLocalRelease(root,output) {
+  root=resolve(root);output=resolve(output);
+  await mkdir(dirname(output),{recursive:true});
+  const lock=output+'.publication-lock';
+  await mkdir(lock);
+  let work;
+  try {
+    let previous=null;
+    try {await lstat(output);}
+    catch(error) {if(error.code!=='ENOENT')throw error;return await buildRelease(root,output,1);}
+    previous=JSON.parse(await readFile(join(output,'release-manifest.json'),'utf8'));
+    const generation=publicationGeneration(publicationGeneration(previous.generation)+1);
+    work=await mkdtemp(join(dirname(output),'.deadworld-publish-'));
+    const staged=join(work,'site');
+    const manifest=await buildRelease(root,staged,generation);
+    const archive=join(output,'releases',manifest.releaseId);
+    try {
+      await lstat(archive);
+      const existing=JSON.parse(await readFile(join(archive,'release-manifest.json'),'utf8'));
+      if(existing.releaseId!==manifest.releaseId || JSON.stringify(existing.files)!==JSON.stringify(manifest.files))
+        throw Error('Immutable release archive conflict');
+    } catch(error) {
+      if(error.code!=='ENOENT')throw error;
+      // Do not replace an existing incomplete/corrupt immutable directory.
+      await rename(join(staged,'releases',manifest.releaseId),archive);
+    }
+    for(const path of launcherFiles.map(p=>p==='launcher.html'?'index.html':p)) {
+      const target=join(output,path);
+      await mkdir(dirname(target),{recursive:true});
+      await copyFile(join(staged,path),target);
+    }
+    const shell=await readFile(join(staged,'index.html'),'utf8');
+    await writeLauncherAlias(output,'latest','../',shell);
+    for(const id of await readdir(join(output,'releases'))) {
+      if(/^[a-f0-9]{64}$/.test(id)) await writeLauncherAlias(output,'history/'+id,'../../',shell);
+    }
+    // Atomic same-filesystem pointer replacement after immutable files and shell.
+    await rename(join(staged,'release-manifest.json'),join(output,'release-manifest.json'));
+    return manifest;
+  } finally {
+    if(work)await rm(work,{recursive:true,force:true});
+    await rm(lock,{recursive:true,force:true});
+  }
+}
+
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
-  if(process.argv.length!==3) throw Error('Usage: node tools/build-release.mjs NEW_OUTPUT_DIRECTORY');
+  const [output,option,value]=process.argv.slice(2);
+  if(!output||process.argv.length>5||
+    (option!==undefined&&option!=='--publish-local'&&option!=='--generation')||
+    (option==='--publish-local'&&value!==undefined)||(option==='--generation'&&!value))
+    throw Error('Usage: node tools/build-release.mjs OUTPUT [--generation N | --publish-local]');
   const root=fileURLToPath(new URL('../',import.meta.url));
-  const manifest=await buildRelease(root,process.argv[2]);
+  const manifest=option==='--publish-local'?await publishLocalRelease(root,output):
+    await buildRelease(root,output,option==='--generation'?Number(value):1);
   console.log('Staged release '+manifest.releaseId+' ('+manifest.files.length+' verified inventory files)');
 }
