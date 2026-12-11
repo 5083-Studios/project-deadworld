@@ -36,7 +36,7 @@ export function releaseInventory(tracked) {
       String(Math.abs(west)).padStart(3,'0')+'_surface.bin');
   }
   const game=['index.html','styles/world.css',...sharedBrandAssets,...modules,...requiredAssets,...tiles];
-  for(const path of [...game,...launcherFiles,'src/main.js','src/ui/branding.js'])
+  for(const path of [...game,...launcherFiles,'src/main.js','src/runtime/release-activation.js','src/ui/branding.js'])
     if(!names.has(path)) throw Error('Missing tracked release dependency: '+path);
   return [...new Set(game)].sort();
 }
