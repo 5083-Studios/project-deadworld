@@ -18,7 +18,7 @@ async function put(path,data) {
 function git(...args){return execFileSync('git',args,{cwd:root,stdio:'pipe'});}
 try {
   await mkdir(root);git('init','-q','--object-format=sha256');git('config','user.email','test@example.invalid');git('config','user.name','Fixture');
-  for(const path of [...launcherFiles,'index.html','styles/world.css','src/main.js',
+  for(const path of [...launcherFiles,'index.html','styles/world.css','src/main.js','src/runtime/release-activation.js','src/runtime/game-release-management.js',
     'assets/catalogs/stars.bin','assets/catalogs/catalog-license.txt','assets/soil/soil-global.bin.gz',
     'assets/soil/soil-global.json','assets/soil/LICENSE.md','assets/textures/soil.jpg',
     'src/world-data/soil-pilot-LICENSE.md','assets/ui/main-menu.svg','assets/audio/menu-theme.mp3','assets/audio/LICENSE.md',
@@ -40,7 +40,8 @@ try {
   assert.match(manifest.sourceCommit,/^[a-f0-9]{64}$/);
   assert.equal(manifest.sourceCommit,git('rev-parse','HEAD').toString().trim());
   const stored=JSON.parse(await readFile(join(out,'release-manifest.json'),'utf8'));
-  assert.deepEqual(stored,manifest);
+  assert.deepEqual(stored,{...manifest,generation:1});
+  for(const path of ['src/runtime/release-activation.js','src/runtime/game-release-management.js','src/persistence/release-storage.js','src/persistence/sha256.js'])assert(manifest.files.some(f=>f.path===path));
   assert.match(await readFile(join(out,'index.html'),'utf8'),/launcher/);
   assert.match(await readFile(join(out,'releases','latest','index.html'),'utf8'),/<base href="\.\.\/\.\.\/">/);
   assert.deepEqual(JSON.parse(await readFile(join(out,'release-manifests',manifest.releaseId+'.json'),'utf8')),manifest);
@@ -71,10 +72,20 @@ try {
   const nextDir=join(temp,'next');
   const next=await buildRelease(root,nextDir,{retainFrom:out});
   assert.notEqual(next.releaseId,manifest.releaseId);
+  assert.equal(JSON.parse(await readFile(join(nextDir,'release-manifest.json'),'utf8')).generation,2);
+  await assert.rejects(buildRelease(root,join(temp,'stale'),{retainFrom:nextDir,generation:2}),/must advance/);
+  await assert.rejects(buildRelease(root,join(temp,'invalid-gen'),{generation:0}),/positive safe-integer/);
   assert.deepEqual(JSON.parse(await readFile(join(nextDir,'release-manifests',manifest.releaseId+'.json'),'utf8')),manifest);
   assert.equal(await readFile(join(nextDir,'release-content',manifest.releaseId,'src/main.js'),'utf8'),'src/main.js');
   assert.equal(await readFile(join(nextDir,'release-content',next.releaseId,'src/main.js'),'utf8'),'changed');
   assert.match(await readFile(join(nextDir,'releases',manifest.releaseId,'index.html'),'utf8'),/launcher/);
+  const repeatDir=join(temp,'republished');
+  assert.equal((await buildRelease(root,repeatDir,{retainFrom:nextDir})).releaseId,next.releaseId);
+  assert.equal(JSON.parse(await readFile(join(repeatDir,'release-manifest.json'),'utf8')).generation,3);
+  await put('src/main.js','src/main.js');git('add','.');git('commit','-qm','rollback');
+  const rollbackDir=join(temp,'rollback');
+  assert.equal((await buildRelease(root,rollbackDir,{retainFrom:repeatDir})).releaseId,manifest.releaseId);
+  assert.equal(JSON.parse(await readFile(join(rollbackDir,'release-manifest.json'),'utf8')).generation,4);
   await put('assets/ecosystems/ecosystems.bin','corrupted bytes');
   git('add','.');git('commit','-qm','invalid ecosystem');
   await assert.rejects(buildRelease(root,join(temp,'bad-ecosystem')),/Ecosystem package does not match/);
