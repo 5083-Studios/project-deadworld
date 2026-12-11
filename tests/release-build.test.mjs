@@ -18,7 +18,7 @@ async function put(path,data) {
 function git(...args){return execFileSync('git',args,{cwd:root,stdio:'pipe'});}
 try {
   await mkdir(root);git('init','-q','--object-format=sha256');git('config','user.email','test@example.invalid');git('config','user.name','Fixture');
-  for(const path of [...launcherFiles,'index.html','styles/world.css','src/main.js',
+  for(const path of [...launcherFiles,'index.html','styles/world.css','src/main.js','src/runtime/release-activation.js',
     'assets/catalogs/stars.bin','assets/catalogs/catalog-license.txt','assets/soil/soil-global.bin.gz',
     'assets/soil/soil-global.json','assets/soil/LICENSE.md','assets/textures/soil.jpg',
     'src/world-data/soil-pilot-LICENSE.md','assets/ui/main-menu.svg','assets/audio/menu-theme.mp3','assets/audio/LICENSE.md']) await put(path,path);
@@ -37,6 +37,7 @@ try {
   assert.deepEqual(stored,{...manifest,generation:1});
   assert.deepEqual(JSON.parse(await readFile(join(out,'releases',manifest.releaseId,'release-manifest.json'),'utf8')),manifest);
   assert(!manifest.files.some(f=>f.path==='release-manifest.json'));
+  assert(manifest.files.some(f=>f.path==='src/runtime/release-activation.js'));
   assert.match(await readFile(join(out,'latest','index.html'),'utf8'),/<base href="\.\.\/">/);
   assert.match(await readFile(join(out,'history',manifest.releaseId,'index.html'),'utf8'),/<base href="\.\.\/\.\.\/">/);
   assert.equal(await readFile(join(out,'index.html'),'utf8'),'<html><head></head><body>launcher</body></html>');
