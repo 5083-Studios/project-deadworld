@@ -53,6 +53,23 @@ def ambientcg(source):
             return archive.read(entries[0])
         return extract("_color.jpg"), extract("_normalgl.jpg"), [url]
 
+def cc0materials(source):
+    # The provider's single-map download endpoint can return either an image or a zip.
+    def file(name):
+        query = urllib.parse.urlencode({"format": "PNG", "maps": name, "res": "1K"})
+        url = "https://cc0materials.com/api/download/" + source["asset"] + "?" + query
+        data = fetch(url)
+        if zipfile.is_zipfile(io.BytesIO(data)):
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                entries = [x for x in archive.infolist() if x.filename.lower().endswith((".png", ".jpg", ".jpeg"))]
+                if len(entries) != 1 or entries[0].file_size > LIMIT:
+                    raise ValueError("ambiguous single-map archive")
+                data = archive.read(entries[0])
+        return data, url
+    a, au = file("Diffuse")
+    n, nu = file("Normal (GL)")
+    return a, n, [au, nu]
+
 def prepare(data, kind, dx=False):
     with Image.open(io.BytesIO(data)) as im:
         im.load()
@@ -129,8 +146,6 @@ def main():
         name, a, n = args.manual
         if name not in SOURCES:
             p.error("unknown family")
-        if SOURCES[name]["provider"] != "manual":
-            p.error("use the automated importer for this family")
         install(name, Path(a).read_bytes(), Path(n).read_bytes(), [SOURCES[name]["source"]], args.normal_dx)
         return 0 if verify(name) else 1
     if args.normal_dx:
@@ -147,7 +162,7 @@ def main():
                     failures += 1
                 continue
             try:
-                a, n, urls = (polyhaven if source["provider"] == "polyhaven" else ambientcg)(source)
+                a, n, urls = {"polyhaven": polyhaven, "ambientcg": ambientcg, "cc0materials": cc0materials}[source["provider"]](source)
                 install(name, a, n, urls)
             except Exception as err:
                 print(f"Import failed: {err}")
