@@ -46,3 +46,5 @@ System specifications and contract indexes are added only when a system is intro
 - [Terrain geometry](../systems/terrain-mesh-integration.md): current WebGL mesh renderer, bounded fallback and remaining acceptance gates (ADR-008).
 
 - [Procedural grass pilot](../systems/grass-pilot.md): integrated WebGL pilot, all 847 ecosystem identities, seasonal generation, graphics settings and lifecycle; physical VR acceptance pending.
+
+- [Procedural tree skeleton pilot](../systems/tree-skeleton-pilot.md): isolated Surface branch, 12 parametric growth forms and four LOD tiers; impostor and live renderer pending.
