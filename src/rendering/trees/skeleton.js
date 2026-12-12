@@ -168,7 +168,7 @@ export function generateTreeSkeleton(family, seed, options={}) {
   else if(f.pattern==="pads"){
     // Flattened photosynthetic stems, not leaves. Successive pads overlap at nodes.
     for(let i=0;i<p.branchCount;i++){
-      const parent=i<3?root:1+Math.floor((i-3)/2),pa=paths[parent];
+      const parent=i<3?root:Math.min(paths.length-1,1+Math.floor((i-3)/2)),pa=paths[parent];
       const j=parent===root?Math.min(5,1+i):pa.points.length-1;
       const a=pa.points[j],ang=phase+i*2.399963, len=h*(.16+.07*r());
       const dx=Math.cos(ang)*len*.65,dz=Math.sin(ang)*len*.65,dy=Math.min(h-a[1],len*.7);
