@@ -30,7 +30,10 @@
 <hr><label for="foliage">Compatible foliage family</label><select id="foliage"></select>
 <div id="foliageControls"></div>
 <label><input id="showFoliage" type="checkbox" checked> Show foliage</label>
-<p>Coverage and growth are inputs from future species phenology, not a calendar simulation.</p>
+<label for="phenology">Phenology preview (illustrative)</label><select id="phenology"><option value="manual">Manual coverage / growth</option><option>evergreen</option><option>temperate-deciduous</option><option>dry-deciduous</option></select>
+<label for="phase">Year phase <output id="phaseValue"></output></label><input id="phase" type="range" min="0" max="1" step=".01" value=".5">
+<label for="phaseOffset">Regional phase offset <output id="phaseOffsetValue"></output></label><input id="phaseOffset" type="range" min="0" max="1" step=".01" value="0">
+<p>Illustrative profiles only; colors are diagnostic, not seasonal materials.</p>
 <hr><label for="viewMode">Scale mode</label><select id="viewMode"><option value="fixed">Fixed metric scale</option><option value="fit">Auto-fit specimen</option></select>
 <label for="viewSpan">Fixed view height (m) <output id="viewSpanValue"></output></label><input id="viewSpan" type="range" min="2" max="120" step="1" value="24">
 <label><input id="reference" type="checkbox" checked> Ground grid and 1.75 m human reference</label>
@@ -43,6 +46,7 @@
 <script type="module">
 import {treeSkeletonFamilies,treeSkeletonDefaults,generateTreeSkeleton,buildTreeSkeletonLod} from "../../src/rendering/trees/skeleton.js";
 import {foliageFamilies,foliageDefaults,compatibleFoliage,generateTreeFoliage,buildTreeFoliageLod} from "../../src/rendering/trees/foliage.js";
+import {previewPhenologyProfiles,sampleFoliagePhenology} from "../../src/rendering/trees/phenology.js";
 const $=id=>document.getElementById(id);
 const canvas=$("view"), gl=canvas.getContext("webgl2",{antialias:true});
 const status=$("status");
@@ -78,7 +82,8 @@ uniform bool pointMode;
 out vec4 color;
 void main(){
  if(pointMode){if(length(gl_PointCoord-vec2(.5))>.5)discard;color=vec4(1.,.76,.25,1.);return;}
- float light=.35+.65*max(0.,dot(normalize(normal),normalize(vec3(-.4,.7,1.))));
+ vec3 nn=normalize(normal);if(!gl_FrontFacing)nn=-nn;
+ float light=.35+.65*max(0.,dot(nn,normalize(vec3(-.4,.7,1.))));
  color=vec4(baseColor*light,1.);
 }`;
 function shader(type,code){
@@ -184,17 +189,30 @@ function regenerate(){
   for(const [id,key,factor] of structuralFields)opt[key]=Number($(id).value)/factor;
   const seed=Number($("seed").value);
   if(!$("seed").value||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("Enter an integer seed from 0 to 4294967295.");
-  skeleton=generateTreeSkeleton($("family").value,seed,opt);
-  impostor=$("lod").value==="impostor";
-  const geometryLod=impostor?"medium":$("lod").value;
-  mesh=buildTreeSkeletonLod(skeleton,geometryLod);
+  const nextSkeleton=generateTreeSkeleton($("family").value,seed,opt);
+  const nextImpostor=$("lod").value==="impostor";
+  const geometryLod=nextImpostor?"medium":$("lod").value;
+  const nextMesh=buildTreeSkeletonLod(nextSkeleton,geometryLod);
   const family=$("foliage").value,options={};
   for(const [key] of foliageFields){
    const input=$("f-"+key);$("v-"+key).value=family==="none"?"—":input.value;
    if(family!=="none")options[key]=Number(input.value);
   }
-  foliage=generateTreeFoliage(skeleton,($("showFoliage").checked&&skeleton.sockets.length)?family:"none",($("showFoliage").checked&&skeleton.sockets.length&&family!=="none")?options:{});
-  fmesh=buildTreeFoliageLod(foliage,geometryLod);
+  const profile=$("phenology").value,manual=profile==="manual";
+  const phase=Number($("phase").value),offset=Number($("phaseOffset").value);
+  $("phase").disabled=$("phaseOffset").disabled=manual||family==="none";
+  $("phaseValue").value=phase.toFixed(2);$("phaseOffsetValue").value=offset.toFixed(2);
+  for(const key of ["coverage","growth"])$("f-"+key).disabled=!manual||family==="none";
+  let season=null;
+  if(!manual&&family!=="none"){
+    season=sampleFoliagePhenology(previewPhenologyProfiles[profile],phase,offset);
+    options.coverage=season.coverage;options.growth=season.growth;
+    for(const key of ["coverage","growth"])$("v-"+key).value=season[key].toFixed(2);
+  }
+  const selected=$("showFoliage").checked&&nextSkeleton.sockets.length?family:"none";
+  const nextFoliage=generateTreeFoliage(nextSkeleton,selected,selected==="none"?{}:options);
+  const nextFmesh=buildTreeFoliageLod(nextFoliage,geometryLod);
+  skeleton=nextSkeleton;mesh=nextMesh;foliage=nextFoliage;fmesh=nextFmesh;impostor=nextImpostor;
   if(fmesh.geometry){
    gl.bindVertexArray(fvao);attribute(fp,0,fmesh.geometry.positions);attribute(fn,1,fmesh.geometry.normals);
    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,fi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,fmesh.geometry.indices,gl.STATIC_DRAW);
@@ -209,6 +227,7 @@ function regenerate(){
   $("stats").textContent=skeleton.family+" | seed "+seed+" | "+mesh.lod+" | "+(mesh.indices.length/3).toLocaleString()+" triangles | "+skeleton.paths.length+" canonical axes | "+skeleton.sockets.length+" sockets\nVertical trunk-axis height: "+skeleton.heightMeters.toFixed(2)+" m | nominal generated trunk diameter: "+skeleton.diameterMeters.toFixed(2)+" m";
   const foliageTriangles=(fmesh.geometry?.indices.length??0)/3*fmesh.instanceCount;
   $("stats").textContent+="\nFoliage: "+foliage.family+" | "+fmesh.instanceCount+" instanced shoots | "+foliageTriangles.toLocaleString()+" foliage triangles"+(impostor?" (bake source only; display: 2 triangles, 8 × 256² RGBA views)":"");
+  if(season)$("stats").textContent+="\nPhenology: coverage "+season.coverage.toFixed(2)+" | growth "+season.growth.toFixed(2)+" | senescence "+season.senescence.toFixed(2)+" (future material input)";
   if(impostor){pitch=.12;bake();}
   status.textContent="";draw();
  }catch(e){status.textContent=e.message;}
@@ -295,10 +314,11 @@ function draw(){
 $("family").addEventListener("change",()=>{familyDefaults();regenerate();});
 $("foliage").addEventListener("change",()=>{foliageDefaultsUI();regenerate();});
 $("showFoliage").addEventListener("input",regenerate);
+for(const id of ["phenology","phase","phaseOffset"])$(id).addEventListener("input",regenerate);
 for(const id of ["lod","seed",...geometryInputs])$(id).addEventListener("input",regenerate);
 for(const id of ["sockets","reference","viewMode","viewSpan"])$(id).addEventListener("input",draw);
 $("next").addEventListener("click",()=>{$("seed").value=(Number($("seed").value)+1)>>>0;regenerate();});
-$("reset").addEventListener("click",()=>{$("seed").value=42;$("height").value=10;$("diameter").max=3;$("spread").value=1;$("viewMode").value="fixed";$("viewSpan").value=24;yaw=.55;pitch=.12;zoom=1;familyDefaults();regenerate();});
+$("reset").addEventListener("click",()=>{$("seed").value=42;$("phenology").value="manual";$("phase").value=.5;$("phaseOffset").value=0;$("height").value=10;$("diameter").max=3;$("spread").value=1;$("viewMode").value="fixed";$("viewSpan").value=24;yaw=.55;pitch=.12;zoom=1;familyDefaults();regenerate();});
 canvas.addEventListener("pointerdown",e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener("pointermove",e=>{if(drag?.id!==e.pointerId)return;yaw+=(e.clientX-drag.x)*.012;pitch=impostor?.12:Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag.y)*.012));drag.x=e.clientX;drag.y=e.clientY;draw();});
 for(const event of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(event,()=>{drag=null;});
