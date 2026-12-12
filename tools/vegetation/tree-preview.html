@@ -104,7 +104,7 @@ void main(){
   vec3 tint=baseColor*(1.+optics.z*leafVariation);
   if(textured){
    vec4 texel=texture(clusterAtlas,leafUV);
-   if(texel.a<.35)discard;
+   if(texel.g<.35)discard;
    // The neutral projection already contains local leaf shading.
    float sheen=optics.x*.10*max(0.,texel.r-.65);
    color=vec4(tint*texel.r*(.83+.17*light+optics.y*.10)+vec3(sheen),1.);return;
@@ -142,7 +142,7 @@ const gpuBatches=[foliageGpuBatch(),foliageGpuBatch()];
 const clusterTexture=gl.createTexture();
 // Always bind a complete texture, including bare-tree and legacy draws.
 gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,clusterTexture);
-gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,1,1,0,gl.RG,gl.UNSIGNED_BYTE,new Uint8Array([255,255]));
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
 let uploadedClusterKey=null,clusterBytes=0,materialSample=null;
@@ -150,14 +150,17 @@ function uploadCluster(result){
  if(!result.clusterSource||uploadedClusterKey===result.clusterKey)return;
  const atlas=bakeFoliageCluster(result.clusterSource);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,clusterTexture);
- gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,atlas.width,atlas.height,0,gl.RGBA,gl.UNSIGNED_BYTE,atlas.pixels);
+ // Upload only grayscale shading and coverage; no duplicate RGB channels.
+ const channels=new Uint8Array(atlas.width*atlas.height*2);
+ for(let i=0;i<channels.length;i+=2){channels[i]=atlas.pixels[i*2];channels[i+1]=atlas.pixels[i*2+3];}
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,atlas.width,atlas.height,0,gl.RG,gl.UNSIGNED_BYTE,channels);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LEVEL,4);
  gl.generateMipmap(gl.TEXTURE_2D);
- clusterBytes=0;for(let i=0;i<=4;i++)clusterBytes+=(atlas.width>>i)*(atlas.height>>i)*4;
+ clusterBytes=0;for(let i=0;i<=4;i++)clusterBytes+=(atlas.width>>i)*(atlas.height>>i)*2;
  uploadedClusterKey=result.clusterKey;
 }
 function uploadFoliageBatch(batch,gpu){
@@ -325,7 +328,7 @@ function regenerate(){
   $("stats").textContent+="\nFoliage: "+foliage.family+" | material: "+materialId()+" | "+count+" shoots ("+cards+" textured) | "+fmesh.batches.length+" foliage draw calls";
   $("stats").textContent+="\nFoliage triangles: "+baseline.toLocaleString()+" original → "+actual.toLocaleString()+" current ("+reduction.toFixed(1)+"% reduction)";
   $("stats").textContent+="\nTotal tree triangles: "+(impostor?2:mesh.indices.length/3+actual).toLocaleString()+(impostor?" displayed; source bake: "+(mesh.indices.length/3+actual).toLocaleString()+" triangles, eight 256² views":"");
-  $("stats").textContent+="\nCluster atlas: "+(fmesh.clusterSource?clusterBytes.toLocaleString()+" bytes incl. mip levels":"not used")+" | instance attributes: "+(count*68).toLocaleString()+" bytes | impostor color allocation: 2 MiB";
+  $("stats").textContent+="\nCluster atlas: "+(fmesh.clusterSource?clusterBytes.toLocaleString()+" bytes RG8 incl. mip levels":"not used")+" | instance attributes: "+(count*68).toLocaleString()+" bytes | impostor color allocation: 2 MiB";
   if(season)$("stats").textContent+="\nPhenology: coverage "+season.coverage.toFixed(2)+" | growth "+season.growth.toFixed(2)+" | senescence "+season.senescence.toFixed(2);
   if(impostor){pitch=.12;bake();}
   status.textContent="";draw();
