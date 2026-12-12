@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deadworld — tree skeleton preview</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#171b1e;color:#e7e9e7;font:15px system-ui,sans-serif}header{padding:16px 24px;border-bottom:1px solid #424849}h1{font-size:22px;margin:0 0 6px}p{margin:6px 0;color:#b9c2c4}main{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:75vh}aside{padding:20px;border-right:1px solid #424849}label{display:block;margin:14px 0 4px}select,input[type=number],button{width:100%;padding:8px;color:inherit;background:#282e32;border:1px solid #596269;border-radius:4px;font:inherit}input[type=range]{width:100%;accent-color:#d1ab72}input[type=checkbox]{accent-color:#d1ab72}output{float:right;font-variant-numeric:tabular-nums}button{margin-top:10px;cursor:pointer}canvas{width:100%;height:75vh;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#stats,#status{padding:10px 18px;white-space:pre-wrap}#status{color:#efbc83}#legend{padding:0 18px 14px;font-size:13px;color:#b9c2c4}@media(max-width:680px){main{grid-template-columns:1fr}aside{border-right:none;border-bottom:1px solid #424849}canvas{height:55vh}}
+*{box-sizing:border-box}body{margin:0;background:#171b1e;color:#e7e9e7;font:15px system-ui,sans-serif}header{padding:16px 24px;border-bottom:1px solid #424849}h1{font-size:22px;margin:0 0 6px}p{margin:6px 0;color:#b9c2c4}main{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:75vh}aside{padding:20px;border-right:1px solid #424849;max-height:calc(100vh - 90px);overflow-y:auto}label{display:block;margin:14px 0 4px}select,input[type=number],button{width:100%;padding:8px;color:inherit;background:#282e32;border:1px solid #596269;border-radius:4px;font:inherit}input[type=range]{width:100%;accent-color:#d1ab72}input[type=checkbox]{accent-color:#d1ab72}output{float:right;font-variant-numeric:tabular-nums}button{margin-top:10px;cursor:pointer}canvas{width:100%;height:75vh;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#stats,#status{padding:10px 18px;white-space:pre-wrap}#status{color:#efbc83}#legend{padding:0 18px 14px;font-size:13px;color:#b9c2c4}@media(max-width:680px){main{grid-template-columns:1fr}aside{border-right:none;border-bottom:1px solid #424849;max-height:none}canvas{height:55vh}}
 </style>
 </head>
 <body>
@@ -18,16 +18,26 @@
 <label for="height">Nominal height (m) <output id="heightValue"></output></label><input id="height" type="range" min=".5" max="40" step=".25" value="10">
 <label for="diameter">Nominal diameter (m) <output id="diameterValue"></output></label><input id="diameter" type="range" min=".05" max="3" step=".05" value=".45">
 <label for="spread">Branch spread <output id="spreadValue"></output></label><input id="spread" type="range" min=".1" max="2" step=".05" value="1">
-<label for="curve">Curvature <output id="curveValue"></output></label><input id="curve" type="range" min="0" max="2" step=".05" value="1">
+<label for="crown">Crown starting height (%) <output id="crownValue"></output></label><input id="crown" type="range" min="0" max="95" step="1" value="24">
+<label for="lean">Trunk inclination (°) <output id="leanValue"></output></label><input id="lean" type="range" min="0" max="60" step="1" value="0">
+<label for="trunkCurve">Trunk curvature (%) <output id="trunkCurveValue"></output></label><input id="trunkCurve" type="range" min="0" max="100" step="1" value="4">
+<label for="branchCurve">Branch curvature (%) <output id="branchCurveValue"></output></label><input id="branchCurve" type="range" min="0" max="100" step="1" value="8">
+<label for="branchAngle">Branch inclination (°) <output id="branchAngleValue"></output></label><input id="branchAngle" type="range" min="-90" max="90" step="1" value="25">
+<label for="trunkTaper">Trunk taper (%) <output id="trunkTaperValue"></output></label><input id="trunkTaper" type="range" min="0" max="100" step="1" value="88">
+<label for="branchTaper">Branch taper (%) <output id="branchTaperValue"></output></label><input id="branchTaper" type="range" min="0" max="100" step="1" value="85">
+<label for="asymmetry">Branch asymmetry (%) <output id="asymmetryValue"></output></label><input id="asymmetry" type="range" min="0" max="100" step="1" value="20">
 <label for="branches">Primary branches <output id="branchesValue"></output></label><input id="branches" type="range" min="0" max="32" step="1" value="18">
+<label for="viewMode">Scale mode</label><select id="viewMode"><option value="fixed">Fixed metric scale</option><option value="fit">Auto-fit specimen</option></select>
+<label for="viewSpan">Fixed view height (m) <output id="viewSpanValue"></output></label><input id="viewSpan" type="range" min="2" max="120" step="1" value="24">
+<label><input id="reference" type="checkbox" checked> Ground grid and 1.75 m human reference</label>
 <label><input id="sockets" type="checkbox" checked> Show foliage sockets</label>
 <button id="reset">Reset parameters and view</button>
 <p>Impostor baking is not implemented; only the three geometric tiers are inspectable.</p>
 </aside><section>
-<canvas id="view" aria-label="Interactive 3D tree mesh"></canvas><div id="stats" aria-live="polite"></div><div id="status" role="alert"></div><div id="legend">Gold points: canonical foliage attachment positions (including those on branches omitted at low LOD). Every model is auto-framed; metric dimensions are shown above.</div>
+<canvas id="view" aria-label="Interactive 3D tree mesh"></canvas><div id="stats" aria-live="polite"></div><div id="status" role="alert"></div><div id="legend">Gold points: canonical foliage attachment positions (including those on branches omitted at low LOD). Fixed mode keeps metres the same size when dimensions change; auto-fit reframes the tree. The grid uses one-metre spacing and the cyan person is 1.75 m tall.</div>
 </section></main>
 <script type="module">
-import {treeSkeletonFamilies,generateTreeSkeleton,buildTreeSkeletonLod} from "../../src/rendering/trees/skeleton.js";
+import {treeSkeletonFamilies,treeSkeletonDefaults,generateTreeSkeleton,buildTreeSkeletonLod} from "../../src/rendering/trees/skeleton.js";
 const $=id=>document.getElementById(id);
 const canvas=$("view"), gl=canvas.getContext("webgl2",{antialias:true});
 const status=$("status");
@@ -76,7 +86,7 @@ gl.linkProgram(program);
 if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
 gl.useProgram(program);
 const u=Object.fromEntries(["center","angle","scale","depthScale","baseColor","pointMode"].map(k=>[k,gl.getUniformLocation(program,k)]));
-const vao=gl.createVertexArray(),pb=gl.createBuffer(),nb=gl.createBuffer(),ib=gl.createBuffer(),sb=gl.createBuffer();
+const vao=gl.createVertexArray(),pb=gl.createBuffer(),nb=gl.createBuffer(),ib=gl.createBuffer(),sb=gl.createBuffer(),gridBuffer=gl.createBuffer(),personBuffer=gl.createBuffer();
 gl.bindVertexArray(vao);
 function attribute(buffer,loc,data){
  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);if(data)gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
@@ -86,29 +96,50 @@ let skeleton,mesh,yaw=.55,pitch=.12,zoom=1,drag=null;
 for(const family of Object.keys(treeSkeletonFamilies)){
  const option=document.createElement("option");option.value=option.textContent=family;$("family").append(option);
 }
+const structuralFields=[["crown","crownStart",100],["lean","trunkInclinationDegrees",1],["trunkCurve","trunkCurvature",100],["branchCurve","branchCurvature",100],["branchAngle","branchInclinationDegrees",1],["trunkTaper","trunkTaper",100],["branchTaper","branchTaper",100],["asymmetry","branchAsymmetry",100]];
+const geometryInputs=["height","diameter","spread","branches",...structuralFields.map(f=>f[0])];
 function familyDefaults(){
  const f=treeSkeletonFamilies[$("family").value];
  $("branches").value=f.count;$("branches").disabled=f.pattern==="crown";
  $("diameter").value=f.pattern==="arms"?.9:f.pattern==="pads"?.7:f.pattern==="crown"?.4:.45;
+ const defaults=treeSkeletonDefaults($("family").value);
+ $("crown").max=f.pattern==="crown"?100:95;
+ for(const [id,key,factor] of structuralFields)$(id).value=defaults[key]*factor;
+ $("crown").disabled=f.pattern==="crown"||f.pattern==="basal";
+ for(const id of ["branchCurve","branchAngle","branchTaper","asymmetry","spread"])$(id).disabled=f.pattern==="crown";
 }
 function regenerate(){
  try{
   const height=Number($("height").value);
   $("diameter").max=Math.min(3,height);
   if(Number($("diameter").value)>height)$("diameter").value=height;
-  const opt={heightMeters:height,diameterMeters:Number($("diameter").value),spreadFactor:Number($("spread").value),curvatureFactor:Number($("curve").value),branchCount:Number($("branches").value)};
+  const opt={heightMeters:height,diameterMeters:Number($("diameter").value),spreadFactor:Number($("spread").value),branchCount:Number($("branches").value)};
+  for(const [id,key,factor] of structuralFields)opt[key]=Number($(id).value)/factor;
   const seed=Number($("seed").value);
   if(!$("seed").value||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("Enter an integer seed from 0 to 4294967295.");
   skeleton=generateTreeSkeleton($("family").value,seed,opt);
   mesh=buildTreeSkeletonLod(skeleton,$("lod").value);
-  for(const id of ["height","diameter","spread","curve","branches"])$(id+"Value").value=$(id).value;
+  for(const id of geometryInputs)$(id+"Value").value=$(id).value;
   gl.bindVertexArray(vao);
   attribute(pb,0,mesh.positions);attribute(nb,1,mesh.normals);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.indices,gl.STATIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,sb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(skeleton.sockets.flatMap(s=>s.position)),gl.STATIC_DRAW);
-  $("stats").textContent=skeleton.family+" | seed "+seed+" | "+mesh.lod+" | "+(mesh.indices.length/3).toLocaleString()+" triangles | "+skeleton.paths.length+" canonical axes | "+skeleton.sockets.length+" sockets\nHeight: "+skeleton.heightMeters.toFixed(2)+" m | trunk diameter: "+skeleton.diameterMeters.toFixed(2)+" m";
+  $("stats").textContent=skeleton.family+" | seed "+seed+" | "+mesh.lod+" | "+(mesh.indices.length/3).toLocaleString()+" triangles | "+skeleton.paths.length+" canonical axes | "+skeleton.sockets.length+" sockets\nVertical trunk-axis height: "+skeleton.heightMeters.toFixed(2)+" m | nominal generated trunk diameter: "+skeleton.diameterMeters.toFixed(2)+" m";
   status.textContent="";draw();
  }catch(e){status.textContent=e.message;}
+}
+// Diagnostic line geometry in local metres; no effect on actual mesh.
+function lineData(span){
+ const extent=Math.max(2,Math.min(60,Math.ceil(span/2)));
+ const grid=[];
+ for(let i=-extent;i<=extent;i++)grid.push(-extent,0,i,extent,0,i,i,0,-extent,i,0,extent);
+ const person=[],x=-1.5,z=0;
+ const line=(a,b)=>person.push(x+a[0],a[1],z+a[2],x+b[0],b[1],z+b[2]);
+ // Human reference: 1.75 m standing, head radius .11 m.
+ line([0,.93,0],[0,1.46,0]);line([0,.93,0],[-.14,0,0]);line([0,.93,0],[.14,0,0]);
+ line([-.26,1.02,0],[-.16,1.38,0]);line([-.16,1.38,0],[.16,1.38,0]);line([.16,1.38,0],[.26,1.02,0]);line([0,1.46,0],[0,1.53,0]);
+ for(let j=0;j<20;j++){const a=j*Math.PI/10,b=(j+1)*Math.PI/10;line([.11*Math.cos(a),1.64+.11*Math.sin(a),0],[.11*Math.cos(b),1.64+.11*Math.sin(b),0]);}
+ return [new Float32Array(grid),new Float32Array(person)];
 }
 function draw(){
  if(!mesh)return;
@@ -118,11 +149,21 @@ function draw(){
  gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
  gl.useProgram(program);gl.bindVertexArray(vao);
  const {min,max}=skeleton.bounds;
- const center=min.map((x,i)=>(x+max[i])*.5),radius=Math.max(.1,Math.hypot(...max.map((x,i)=>x-center[i])));
- const fit=.92*zoom/radius,aspect=w/h;
+ const fixed=$("viewMode").value==="fixed",span=Number($("viewSpan").value);
+ $("viewSpanValue").value=span;
+ $("viewSpan").disabled=!fixed;
+ const center=fixed?[0,span*.42,0]:min.map((x,i)=>(x+max[i])*.5);
+ const radius=Math.max(.1,Math.hypot(...max.map((x,i)=>Math.max(Math.abs(x-center[i]),Math.abs(min[i]-center[i])))));
+ const fit=(fixed?2/span:.92/radius)*zoom,aspect=w/h;
  gl.uniform3fv(u.center,center);gl.uniform2f(u.angle,yaw,pitch);
  gl.uniform2f(u.scale,fit/Math.max(1,aspect),fit*Math.min(1,aspect));
- gl.uniform1f(u.depthScale,.9/radius);
+ gl.uniform1f(u.depthScale,.9/Math.max(radius,span*2));
+ if($("reference").checked){
+  const [grid,person]=lineData(fixed?span:Math.min(120,radius*2));
+  gl.uniform1i(u.pointMode,0);gl.disableVertexAttribArray(1);gl.vertexAttrib3f(1,0,1,0);
+  gl.uniform3fv(u.baseColor,[.35,.41,.42]);attribute(gridBuffer,0,grid);gl.drawArrays(gl.LINES,0,grid.length/3);
+  gl.uniform3fv(u.baseColor,[.35,.9,1]);attribute(personBuffer,0,person);gl.drawArrays(gl.LINES,0,person.length/3);
+ }
  const succulent=["candelabra","segmented-succulent"].includes(skeleton.family);
  gl.uniform3fv(u.baseColor,succulent?[.38,.65,.40]:[.65,.45,.29]);gl.uniform1i(u.pointMode,0);
  attribute(pb,0);attribute(nb,1);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
@@ -134,10 +175,10 @@ function draw(){
  }
 }
 $("family").addEventListener("change",()=>{familyDefaults();regenerate();});
-for(const id of ["lod","seed","height","diameter","spread","curve","branches"])$(id).addEventListener("input",regenerate);
-$("sockets").addEventListener("change",draw);
+for(const id of ["lod","seed",...geometryInputs])$(id).addEventListener("input",regenerate);
+for(const id of ["sockets","reference","viewMode","viewSpan"])$(id).addEventListener("input",draw);
 $("next").addEventListener("click",()=>{$("seed").value=(Number($("seed").value)+1)>>>0;regenerate();});
-$("reset").addEventListener("click",()=>{$("seed").value=42;$("height").value=10;$("diameter").max=3;$("spread").value=1;$("curve").value=1;yaw=.55;pitch=.12;zoom=1;familyDefaults();regenerate();});
+$("reset").addEventListener("click",()=>{$("seed").value=42;$("height").value=10;$("diameter").max=3;$("spread").value=1;$("viewMode").value="fixed";$("viewSpan").value=24;yaw=.55;pitch=.12;zoom=1;familyDefaults();regenerate();});
 canvas.addEventListener("pointerdown",e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener("pointermove",e=>{if(drag?.id!==e.pointerId)return;yaw+=(e.clientX-drag.x)*.012;pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag.y)*.012));drag.x=e.clientX;drag.y=e.clientY;draw();});
 for(const event of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(event,()=>{drag=null;});
