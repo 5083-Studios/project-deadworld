@@ -138,7 +138,7 @@ void main(){
     t-=nn*dot(nn,t);b-=nn*dot(nn,b);
     if(length(t)>1e-6&&length(b)>1e-6){
      t=normalize(t);b-=t*dot(t,b);
-     if(length(b)>1e-6){vec3 m=texture(barkNormal,uv).rgb*2.-1.;m.xy*=barkNormalStrength;nn=normalize(t*m.x+normalize(b)*m.y+nn*max(.01,m.z));}
+     if(length(b)>1e-6){vec3 m=textureGrad(barkNormal,uv,dx,dy).rgb*2.-1.;m.xy*=barkNormalStrength;nn=normalize(t*m.x+normalize(b)*m.y+nn*max(.01,m.z));}
     }
    }
   }
