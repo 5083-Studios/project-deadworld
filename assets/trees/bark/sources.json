@@ -80,11 +80,11 @@
     "notes": "Fibrous willow proxy, not cypress-specific"
   },
   "white-papery": {
-    "provider": "manual",
-    "asset": "https://cc0materials.com/materials/birch-bark",
+    "provider": "cc0materials",
+    "asset": "birch-bark",
     "source": "https://cc0materials.com/materials/birch-bark",
     "license": "CC0-1.0",
-    "licenseUrl": "https://cc0materials.com/materials/birch-bark",
+    "licenseUrl": "https://cc0materials.com/faq",
     "notes": "Birch; download diffuse and Normal GL"
   },
   "reddish-papery": {
@@ -104,11 +104,11 @@
     "notes": "Plane tree"
   },
   "thick-corky": {
-    "provider": "manual",
-    "asset": "https://cc0materials.com/materials/cork-bark",
+    "provider": "cc0materials",
+    "asset": "cork-bark",
     "source": "https://cc0materials.com/materials/cork-bark",
     "license": "CC0-1.0",
-    "licenseUrl": "https://cc0materials.com/materials/cork-bark",
+    "licenseUrl": "https://cc0materials.com/faq",
     "notes": "Cork oak; download diffuse and Normal GL"
   },
   "dark-irregular-cracked": {
@@ -137,10 +137,11 @@
   },
   "green-succulent-epidermis": {
     "provider": "manual",
-    "asset": "https://cdn.rawcatalog.com/asset/2116/",
-    "source": "https://cdn.rawcatalog.com/asset/2116/",
+    "asset": "Plants 0006",
+    "source": "https://www.texturecan.com/details/257/",
     "license": "CC0-1.0",
-    "licenseUrl": "https://cdn.rawcatalog.com/asset/2116/",
-    "notes": "CC0 cactus body-only texture candidate; source page and OpenGL normal orientation must be rechecked before import"
+    "licenseUrl": "https://www.texturecan.com/terms/",
+    "archive": "https://www.texturecan.com/downloads/plants_0006/plants_0006_1k_8XvjS2.zip",
+    "notes": "Use body-only albedo and matching normal (without the isolated spines); artist-authored pre-baked PBR texture; confirm normal orientation before importing."
   }
 }
