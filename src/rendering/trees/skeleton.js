@@ -250,22 +250,31 @@ export function buildTreeSkeletonLod(skeleton,lod) {
   if(!Object.hasOwn(settings,lod))throw new RangeError("Unknown tree LOD");
   const [sides,maxOrder]=settings[lod];
   if(lod==="impostor")return {lod,kind:"impostor",bounds:skeleton.bounds,viewCount:8,geometry:null};
-  const positions=[],normals=[],uvs=[],indices=[];
+  const positions=[],normals=[],uvs=[],barkUVs=[],indices=[];
   const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
   const unit=a=>{const n=Math.hypot(...a);return a.map(v=>v/n);};
   for(const a of skeleton.paths){
     if(a.order>maxOrder && a.kind!=="pad")continue;
     const start=positions.length/3,n=a.points.length;
+    // Stable circumferential seam; V follows actual arc length in metres.
+    // A nominal half-metre tile sets horizontal repeat density. Integer repeats
+    // keep opposite sides of the UV seam continuous even when scale changes.
+    const repeat=Math.max(1,2*Math.PI*a.radii[0]*Math.sqrt((1+a.aspect*a.aspect)/2)/.5);
+    let distance=0,previousU=null;
     for(let j=0;j<n;j++){
+      if(j)distance+=Math.hypot(...a.points[j].map((x,i)=>x-a.points[j-1][i]));
       const p=a.points[j],before=a.points[Math.max(0,j-1)],after=a.points[Math.min(n-1,j+1)];
       const t=unit(after.map((v,k)=>v-before[k]));
       const ref=a.kind==="pad"?[-Math.sin(a.azimuth),0,Math.cos(a.azimuth)]:Math.abs(t[1])>.92?[1,0,0]:[0,1,0];
-      const u=unit(cross(t,ref)),v=cross(t,u);
+      // Transport the frame along woody curved axes instead of flipping at the ref threshold.
+      const projected=previousU?.map((x,i)=>x-t[i]*previousU.reduce((sum,y,k)=>sum+y*t[k],0));
+      const u=a.kind!=="pad"&&projected&&Math.hypot(...projected)>1e-8?unit(projected):unit(cross(t,ref)),v=cross(t,u);
+      previousU=u;
       for(let k=0;k<=sides;k++){
         const theta=k*2*Math.PI/sides,c=Math.cos(theta),s=Math.sin(theta);
         const normal=unit(u.map((x,i)=>x*c+v[i]*s/a.aspect));
         positions.push(...p.map((x,i)=>x+a.radii[j]*(u[i]*c+v[i]*s*a.aspect)));
-        normals.push(...normal);uvs.push(k/sides,j/(n-1));
+        normals.push(...normal);uvs.push(k/sides,j/(n-1));barkUVs.push(k/sides,distance,repeat);
       }
     }
     for(let j=0;j<n-1;j++)for(let k=0;k<sides;k++){
@@ -274,10 +283,10 @@ export function buildTreeSkeletonLod(skeleton,lod) {
     }
     for(const end of [0,n-1]){
       const center=positions.length/3,p=a.points[end],q=a.points[end===0?1:n-2];
-      positions.push(...p);normals.push(...unit(p.map((x,i)=>x-q[i])));uvs.push(.5,.5);
+      positions.push(...p);normals.push(...unit(p.map((x,i)=>x-q[i])));uvs.push(.5,.5);barkUVs.push(.5,end===0?0:distance,repeat);
       const ring=start+end*(sides+1);
       for(let k=0;k<sides;k++)if(end===0)indices.push(center,ring+k+1,ring+k);else indices.push(center,ring+k,ring+k+1);
     }
   }
-  return {lod,kind:"mesh",bounds:skeleton.bounds,positions:new Float32Array(positions),normals:new Float32Array(normals),uvs:new Float32Array(uvs),indices:new Uint32Array(indices)};
+  return {lod,kind:"mesh",bounds:skeleton.bounds,positions:new Float32Array(positions),normals:new Float32Array(normals),uvs:new Float32Array(uvs),barkUVs:new Float32Array(barkUVs),indices:new Uint32Array(indices)};
 }
