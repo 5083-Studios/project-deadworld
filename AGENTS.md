@@ -7,7 +7,7 @@ These instructions apply throughout the repository.
 - Start at `src/main.js` and trace the affected feature before editing. Use native ES modules with explicit relative imports and file extensions.
 - Keep simulation rules in `src/simulation/`, drawing and GPU resources in `src/rendering/`, interface behavior in `src/ui/`, and presentation in `styles/`. Keep assets grouped by type under `assets/` with their licenses.
 - Give a new gameplay system a descriptive module. Give it a directory when it needs several related modules. Keep its rules, state, and public operations together.
-- Use `src/world.js` to coordinate systems, input, and frame updates. Extract feature-specific logic as it grows. Update the README when entry points, directory responsibilities, or run instructions change.
+- Use `src/world.js` for composition, lifecycle coordination and frame scheduling, not domain logic. When modifying a responsibility implemented there, prefer extracting the affected logic into its owning module rather than extending the mixed implementation. Coordinate cross-domain changes with Runtime, keep behavior outside the authorized task unchanged, and do not refactor unrelated code. Update the README when entry points, directory responsibilities, or run instructions change.
 
 ## Make systems work together
 
