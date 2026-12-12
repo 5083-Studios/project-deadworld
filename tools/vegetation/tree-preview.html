@@ -38,6 +38,8 @@
 <div id="materialControls"></div>
 <label for="senescence">Manual senescence <output id="senescenceValue"></output></label><input id="senescence" type="range" min="0" max="1" step=".01" value="0">
 <label><input id="legacy" type="checkbox"> Show original foliage geometry (comparison)</label>
+<hr><label for="bark">Bark material</label><select id="bark"></select>
+<div id="barkControls"></div><p id="barkStatus" aria-live="polite"></p>
 <hr><label for="viewMode">Scale mode</label><select id="viewMode"><option value="fixed">Fixed metric scale</option><option value="fit">Auto-fit specimen</option></select>
 <label for="viewSpan">Fixed view height (m) <output id="viewSpanValue"></output></label><input id="viewSpan" type="range" min="2" max="120" step="1" value="24">
 <label><input id="reference" type="checkbox" checked> Ground grid and 1.75 m human reference</label>
@@ -53,6 +55,8 @@ import {foliageFamilies,foliageDefaults,compatibleFoliage,generateTreeFoliage} f
 import {previewPhenologyProfiles,sampleFoliagePhenology} from "../../src/rendering/trees/phenology.js";
 import {foliageMaterials,sampleFoliageMaterial} from "../../src/rendering/trees/foliage-material.js";
 import {buildOptimizedTreeFoliageLod,bakeFoliageCluster} from "../../src/rendering/trees/foliage-clusters.js";
+import {barkMaterials,suggestedBarkMaterial,sampleBarkMaterial} from "../../src/rendering/trees/bark-material.js";
+import {createBarkTextureSlot} from "../../src/rendering/trees/bark-textures.js";
 const $=id=>document.getElementById(id);
 const canvas=$("view"), gl=canvas.getContext("webgl2",{antialias:true});
 const status=$("status");
@@ -64,6 +68,7 @@ layout(location=1) in vec3 n;
 layout(location=2) in mat4 instanceMatrix;
 layout(location=6) in vec2 texCoord;
 layout(location=7) in float instanceVariation;
+layout(location=8) in vec3 barkCoord;
 uniform bool instanced;
 uniform vec3 center;
 uniform vec2 angle;
@@ -72,6 +77,8 @@ uniform float depthScale;
 uniform bool pointMode;
 out vec3 normal;
 out vec2 leafUV;
+out vec3 barkUV;
+out vec3 viewPosition;
 flat out float leafVariation;
 vec3 rotate(vec3 a){
  float c=cos(angle.x),s=sin(angle.x),b=cos(angle.y),d=sin(angle.y);
@@ -82,12 +89,14 @@ void main(){
  vec3 world=instanced?(instanceMatrix*vec4(p,1.0)).xyz:p;
  vec3 q=rotate(world-center);
  gl_Position=vec4(q.xy*scale,-q.z*depthScale,1.0);
- normal=rotate(instanced?mat3(instanceMatrix)*n:n);leafUV=texCoord;leafVariation=instanceVariation;gl_PointSize=8.0;
+ normal=rotate(instanced?mat3(instanceMatrix)*n:n);barkUV=barkCoord;viewPosition=q;leafUV=texCoord;leafVariation=instanceVariation;gl_PointSize=8.0;
 }`;
 const fs=`#version 300 es
 precision highp float;
 in vec3 normal;
 in vec2 leafUV;
+in vec3 barkUV;
+in vec3 viewPosition;
 flat in float leafVariation;
 uniform vec3 baseColor;
 uniform bool foliageMode;
@@ -95,6 +104,11 @@ uniform bool textured;
 uniform sampler2D clusterAtlas;
 uniform vec3 optics;
 uniform bool pointMode;
+uniform bool barkMode,barkReady,barkNormalEnabled;
+uniform sampler2D barkAlbedo,barkNormal;
+uniform vec2 barkScale,barkOffset;
+uniform vec3 barkTint;
+uniform float barkRoughness,barkNormalStrength;
 out vec4 color;
 void main(){
  if(pointMode){if(length(gl_PointCoord-vec2(.5))>.5)discard;color=vec4(1.,.76,.25,1.);return;}
@@ -114,6 +128,25 @@ void main(){
   spec*=spec;spec*=spec;spec*=spec;
   color=vec4(tint*(light+optics.y*.30*back)+vec3(optics.x*.15*spec),1.);return;
  }
+ if(barkMode){
+  vec2 uv=vec2(barkUV.x*max(1.,floor(barkUV.z*barkScale.x+.5)),barkUV.y*2.*barkScale.y)+barkOffset;
+  if(barkReady&&barkNormalEnabled){
+   vec3 dpdx=dFdx(viewPosition),dpdy=dFdy(viewPosition);vec2 dx=dFdx(uv),dy=dFdy(uv);
+   float det=dx.x*dy.y-dx.y*dy.x;
+   if(abs(det)>1e-8){
+    vec3 t=(dpdx*dy.y-dpdy*dx.y)/det;vec3 b=(-dpdx*dy.x+dpdy*dx.x)/det;
+    t-=nn*dot(nn,t);b-=nn*dot(nn,b);
+    if(length(t)>1e-6&&length(b)>1e-6){
+     t=normalize(t);b-=t*dot(t,b);
+     if(length(b)>1e-6){vec3 m=texture(barkNormal,uv).rgb*2.-1.;m.xy*=barkNormalStrength;nn=normalize(t*m.x+normalize(b)*m.y+nn*max(.01,m.z));}
+    }
+   }
+  }
+  float diffuse=.35+.65*max(0.,dot(nn,normalize(vec3(-.4,.7,1.))));
+  float spec=pow(max(0.,dot(nn,normalize(vec3(-.2,.35,1.)))),mix(64.,4.,barkRoughness))*(1.-barkRoughness)*.18;
+  vec3 a=barkReady?texture(barkAlbedo,uv).rgb:pow(baseColor,vec3(2.2));
+  color=vec4(pow(max(vec3(0.),a*pow(barkTint,vec3(2.2))*diffuse+vec3(spec)),vec3(1./2.2)),1.);return;
+ }
  color=vec4(baseColor*light,1.);
 }`;
 function shader(type,code){
@@ -128,8 +161,8 @@ for(const [type,code] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
 gl.linkProgram(program);
 if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
 gl.useProgram(program);
-const u=Object.fromEntries(["center","angle","scale","depthScale","baseColor","pointMode","instanced","foliageMode","textured","clusterAtlas","optics"].map(k=>[k,gl.getUniformLocation(program,k)]));
-const vao=gl.createVertexArray(),pb=gl.createBuffer(),nb=gl.createBuffer(),ib=gl.createBuffer(),sb=gl.createBuffer(),gridBuffer=gl.createBuffer(),personBuffer=gl.createBuffer();
+const u=Object.fromEntries(["center","angle","scale","depthScale","baseColor","pointMode","instanced","foliageMode","textured","clusterAtlas","optics","barkMode","barkReady","barkNormalEnabled","barkAlbedo","barkNormal","barkScale","barkOffset","barkTint","barkRoughness","barkNormalStrength"].map(k=>[k,gl.getUniformLocation(program,k)]));
+const vao=gl.createVertexArray(),pb=gl.createBuffer(),nb=gl.createBuffer(),barkBuffer=gl.createBuffer(),ib=gl.createBuffer(),sb=gl.createBuffer(),gridBuffer=gl.createBuffer(),personBuffer=gl.createBuffer();
 gl.bindVertexArray(vao);
 function attribute(buffer,loc,data){
  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);if(data)gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
@@ -254,6 +287,39 @@ function materialDefaultsUI(){
  const preset=foliageMaterials[materialId()];
  for(const [key,,type] of materialFields)$("m-"+key).value=type==="color"?rgbHex(preset[key]):preset[key];
 }
+const barkFields=[
+ ["baseTint","Base color tint","color"],
+ ["variation","Specimen color variability","range",0,.4,.01],
+ ["horizontalScale","Horizontal texture scale","range",.25,8,.25],
+ ["verticalScale","Vertical texture scale","range",.25,8,.25],
+ ["roughness","Surface roughness","range",0,1,.01],
+ ["normalIntensity","Normal map intensity","range",0,2,.05],
+ ["maturity","Bark maturity (appearance approximation)","range",0,1,.01],
+ ["deterministicOffset","Deterministic texture offset","checkbox"]
+];
+let barkSample=null;
+const barkSlot=createBarkTextureSlot(gl,()=>{updateBarkStats();if(mesh){if(impostor)bake();draw();}});
+function barkId(){return $("bark").value==="auto"?suggestedBarkMaterial($("family").value):$("bark").value;}
+for(const id of ["auto",...Object.keys(barkMaterials)]){
+ const o=document.createElement("option");o.value=id;o.textContent=id==="auto"?"Auto (suggested by skeleton)":id;$("bark").append(o);
+}
+for(const [key,name,type,min,max,step] of barkFields){
+ const label=document.createElement("label");label.htmlFor="b-"+key;label.textContent=name+" ";
+ const out=document.createElement("output");out.id="bv-"+key;label.append(out);
+ const input=document.createElement("input");input.id="b-"+key;input.type=type;
+ if(type==="range"){input.min=min;input.max=max;input.step=step;}
+ $("barkControls").append(label,input);input.addEventListener("input",regenerate);
+}
+function barkDefaultsUI(){
+ const preset=barkMaterials[barkId()];
+ for(const [key,,type] of barkFields){
+  const input=$("b-"+key);
+  if(type==="checkbox")input.checked=preset[key];else input.value=type==="color"?rgbHex(preset[key]):preset[key];
+ }
+}
+function updateBarkStats(){
+ $("barkStatus").textContent=barkSlot.status+" | "+barkSlot.bytes.toLocaleString()+" bytes GPU texture storage (estimated incl. mips). "+(barkSlot.ready?"Local CC0 asset pair.":"Flat diagnostic color until a validated local pair is installed.");
+}
 function foliageDefaultsUI(){
  const family=$("foliage").value,none=family==="none";
  const defaults=none?{}:foliageDefaults(family);
@@ -284,7 +350,7 @@ function familyDefaults(){
  for(const [id,key,factor] of structuralFields)$(id).value=defaults[key]*factor;
  $("crown").disabled=f.pattern==="crown"||f.pattern==="basal";
  for(const id of ["branchCurve","branchAngle","branchTaper","asymmetry","spread"])$(id).disabled=f.pattern==="crown";
- foliageChoices();
+ foliageChoices();if($("bark").value==="auto")barkDefaultsUI();
 }
 function regenerate(){
  try{
@@ -327,13 +393,16 @@ function regenerate(){
    materialOptions[key]=type==="color"?hexRgb(input.value):Number(input.value);
   }
   materialSample=sampleFoliageMaterial(materialId(),{growth:season?season.growth:(options.growth??1),senescence},materialOptions);
+  const barkOptions={};
+  for(const [key,,type] of barkFields){const input=$("b-"+key);const value=type==="checkbox"?input.checked:type==="color"?hexRgb(input.value):Number(input.value);barkOptions[key]=value;$("bv-"+key).value=type==="checkbox"?(value?"on":"off"):input.value;}
+  barkSample=sampleBarkMaterial(barkId(),seed,barkOptions);barkSlot.select(barkId());updateBarkStats();
   skeleton=nextSkeleton;mesh=nextMesh;foliage=nextFoliage;fmesh=nextFmesh;impostor=nextImpostor;
   if(impostor)prepareImpostorStorage();else releaseImpostorStorage();
   uploadCluster(fmesh);
   fmesh.batches.forEach((batch,i)=>uploadFoliageBatch(batch,gpuBatches[i]));
   for(const id of geometryInputs)$(id+"Value").value=$(id).value;
   gl.bindVertexArray(vao);
-  attribute(pb,0,mesh.positions);attribute(nb,1,mesh.normals);
+  attribute(pb,0,mesh.positions);attribute(nb,1,mesh.normals);attribute(barkBuffer,8,mesh.barkUVs);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.indices,gl.STATIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,sb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(skeleton.sockets.flatMap(s=>s.position)),gl.STATIC_DRAW);
   $("stats").textContent=skeleton.family+" | seed "+seed+" | "+$("lod").value+" | "+(mesh.indices.length/3).toLocaleString()+" triangles | "+skeleton.paths.length+" canonical axes | "+skeleton.sockets.length+" sockets\nVertical trunk-axis height: "+skeleton.heightMeters.toFixed(2)+" m | nominal generated trunk diameter: "+skeleton.diameterMeters.toFixed(2)+" m";
@@ -344,6 +413,7 @@ function regenerate(){
   $("stats").textContent+="\nFoliage triangles: "+baseline.toLocaleString()+" original → "+actual.toLocaleString()+" current ("+reduction.toFixed(1)+"% reduction)";
   $("stats").textContent+="\nTotal tree triangles: "+(impostor?2:mesh.indices.length/3+actual).toLocaleString()+(impostor?" displayed; source bake: "+(mesh.indices.length/3+actual).toLocaleString()+" triangles, eight 256² views":"");
   $("stats").textContent+="\nCluster atlas: "+(clusterBytes?clusterBytes.toLocaleString()+" bytes RG8 incl. mip levels"+(fmesh.clusterSource?"":" (cached, not drawn)"):"not allocated")+" | instance attributes: "+(count*68).toLocaleString()+" bytes | impostor color allocation: "+(impostor?"2 MiB (+128 KiB depth)":"0");
+  $("stats").textContent+="\nBark: "+barkId()+" | 1 skeleton draw call | 0 extra triangles | normal sampling: "+($("lod").value==="detailed"?"detailed only":"off")+" | ASTC support: "+(gl.getExtension("WEBGL_compressed_texture_astc")?"yes":"no")+" (uncompressed preview)";
   if(season)$("stats").textContent+="\nPhenology: coverage "+season.coverage.toFixed(2)+" | growth "+season.growth.toFixed(2)+" | senescence "+season.senescence.toFixed(2);
   if(impostor){pitch=.12;bake();}
   status.textContent="";draw();
@@ -366,11 +436,14 @@ function drawMeshes(){
  gl.useProgram(program);gl.bindVertexArray(vao);gl.uniform1i(u.instanced,0);gl.uniform1i(u.foliageMode,0);
  // Avoid sampling a tree-impostor texture while it is attached to the bake FBO.
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,clusterTexture);gl.uniform1i(u.clusterAtlas,0);
- const succulent=["candelabra","segmented-succulent"].includes(skeleton.family);
- gl.uniform3fv(u.baseColor,succulent?[.38,.65,.40]:[.65,.45,.29]);gl.uniform1i(u.pointMode,0);
+ gl.uniform1i(u.barkMode,1);gl.uniform1i(u.barkReady,barkSlot.ready?1:0);gl.uniform1i(u.barkNormalEnabled,$("lod").value==="detailed"?1:0);
+ barkSlot.bind();gl.uniform1i(u.barkAlbedo,1);gl.uniform1i(u.barkNormal,2);
+ gl.uniform2f(u.barkScale,barkSample.horizontalScale,barkSample.verticalScale);gl.uniform2fv(u.barkOffset,barkSample.offset);gl.uniform3fv(u.barkTint,barkSample.tint);
+ gl.uniform1f(u.barkRoughness,barkSample.roughness);gl.uniform1f(u.barkNormalStrength,barkSample.normalIntensity);
+ gl.uniform3fv(u.baseColor,barkSample.fallback);gl.uniform1i(u.pointMode,0);
  attribute(pb,0);attribute(nb,1);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
  gl.drawElements(gl.TRIANGLES,mesh.indices.length,gl.UNSIGNED_INT,0);
- gl.uniform1i(u.foliageMode,1);gl.uniform1i(u.instanced,1);
+ gl.uniform1i(u.barkMode,0);gl.uniform1i(u.foliageMode,1);gl.uniform1i(u.instanced,1);
  gl.uniform3fv(u.baseColor,materialSample.color);
  gl.uniform3f(u.optics,materialSample.gloss,materialSample.transmission,materialSample.variation);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,clusterTexture);gl.uniform1i(u.clusterAtlas,0);
@@ -421,7 +494,7 @@ function draw(){
  gl.uniform3fv(u.center,center);gl.uniform2f(u.angle,yaw,pitch);
  gl.uniform2f(u.scale,fit/Math.max(1,aspect),fit*Math.min(1,aspect));
  const depthScale=.9/Math.max(radius,span*2);
- gl.uniform1f(u.depthScale,depthScale);gl.uniform1i(u.instanced,0);gl.uniform1i(u.foliageMode,0);
+ gl.uniform1f(u.depthScale,depthScale);gl.uniform1i(u.instanced,0);gl.uniform1i(u.foliageMode,0);gl.uniform1i(u.barkMode,0);
  if($("reference").checked){
   const [grid,person]=lineData(fixed?span:Math.min(120,radius*2));
   gl.uniform1i(u.pointMode,0);gl.disableVertexAttribArray(1);gl.vertexAttrib3f(1,0,1,0);
@@ -438,13 +511,14 @@ function draw(){
 $("family").addEventListener("change",()=>{familyDefaults();regenerate();});
 $("foliage").addEventListener("change",()=>{foliageDefaultsUI();if($("material").value==="auto")materialDefaultsUI();regenerate();});
 $("material").addEventListener("change",()=>{materialDefaultsUI();regenerate();});
+$("bark").addEventListener("change",()=>{barkDefaultsUI();regenerate();});
 for(const id of ["senescence","legacy"])$(id).addEventListener("input",regenerate);
 $("showFoliage").addEventListener("input",regenerate);
 for(const id of ["phenology","phase","phaseOffset"])$(id).addEventListener("input",regenerate);
 for(const id of ["lod","seed",...geometryInputs])$(id).addEventListener("input",regenerate);
 for(const id of ["sockets","reference","viewMode","viewSpan"])$(id).addEventListener("input",draw);
 $("next").addEventListener("click",()=>{$("seed").value=(Number($("seed").value)+1)>>>0;regenerate();});
-$("reset").addEventListener("click",()=>{$("seed").value=42;$("material").value="auto";$("senescence").value=0;$("legacy").checked=false;$("phenology").value="manual";$("phase").value=.5;$("phaseOffset").value=0;$("height").value=10;$("diameter").max=3;$("spread").value=1;$("viewMode").value="fixed";$("viewSpan").value=24;yaw=.55;pitch=.12;zoom=1;familyDefaults();regenerate();});
+$("reset").addEventListener("click",()=>{$("seed").value=42;$("bark").value="auto";$("material").value="auto";$("senescence").value=0;$("legacy").checked=false;$("phenology").value="manual";$("phase").value=.5;$("phaseOffset").value=0;$("height").value=10;$("diameter").max=3;$("spread").value=1;$("viewMode").value="fixed";$("viewSpan").value=24;yaw=.55;pitch=.12;zoom=1;familyDefaults();regenerate();});
 canvas.addEventListener("pointerdown",e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener("pointermove",e=>{if(drag?.id!==e.pointerId)return;yaw+=(e.clientX-drag.x)*.012;pitch=impostor?.12:Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag.y)*.012));drag.x=e.clientX;drag.y=e.clientY;draw();});
 for(const event of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(event,()=>{drag=null;});
@@ -454,12 +528,12 @@ canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();status.textCon
 window.addEventListener("pagehide",e=>{
  if(e.persisted)return;
  releaseImpostorStorage();gl.deleteFramebuffer(bakeFbo);
- gl.deleteTexture(clusterTexture);
+ gl.deleteTexture(clusterTexture);barkSlot.dispose();
  for(const gpu of gpuBatches){for(const k of ["p","n","i","uv","m","v"])gl.deleteBuffer(gpu[k]);gl.deleteVertexArray(gpu.vao);}
- for(const b of [pb,nb,ib,sb,gridBuffer,personBuffer])gl.deleteBuffer(b);
+ for(const b of [pb,nb,barkBuffer,ib,sb,gridBuffer,personBuffer])gl.deleteBuffer(b);
  for(const v of [vao,bvao])gl.deleteVertexArray(v);
  gl.deleteProgram(program);gl.deleteProgram(billboard);
 });
-familyDefaults();materialDefaultsUI();regenerate();
+familyDefaults();materialDefaultsUI();barkDefaultsUI();regenerate();
 </script>
 </body></html>
