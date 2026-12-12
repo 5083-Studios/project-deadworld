@@ -5,9 +5,9 @@ const specs={
   "lobed-broadleaf": ["lobed",.24,.20,.75,10,7,.12],
   "narrow-lanceolate": ["blade",.27,.045,.9,14,10,.25],
   "leathery-broadleaf": ["blade",.30,.17,.8,8,7,.08],
-  "pinnate-compound": ["pinnate",.45,.23,.9,8,6,.18],
-  "bipinnate-compound": ["bipinnate",.45,.30,.85,5,4,.12],
-  "palmate-compound": ["palmate",.32,.35,.8,7,6,.16],
+  "pinnate-compound": ["pinnate",.45,.23,.9,4,5,.18],
+  "bipinnate-compound": ["bipinnate",.45,.30,.85,4,4,.12],
+  "palmate-compound": ["palmate",.32,.35,.8,5,6,.16],
   "needle-clusters": ["bundle",.15,.008,.75,10,5,.12],
   "needle-sprays": ["needle",.07,.006,.70,8,16,.06],
   "scale-sprays": ["scale",.045,.019,.65,8,16,.05],
@@ -138,7 +138,7 @@ function geometry(family,p,lod){
     blade([0,0,0],[0,.5,1],L,W,p.curvature,"needle");
   }else{
     rachis([0,0,0],[0,0,1],C,Math.min(W*.12,.018));
-    const n=reduced(shape==="bundle"?6:shape==="needle"||shape==="scale"?p.leafletCount:shape==="bipinnate"?4:8);
+    const n=reduced(shape==="bundle"?6:shape==="needle"||shape==="scale"?p.leafletCount:["pinnate","bipinnate","palmate"].includes(shape)?4:8);
     for(let i=0;i<n;i++){
       const t=(i+.5)/n,o=[0,0,C*t],a=i*2.399963;
       if(shape==="bundle"){
@@ -198,10 +198,12 @@ export function buildTreeFoliageLod(foliage,lod){
   if(lod==="impostor")return {lod,kind:"impostor",bounds:foliage.bounds,viewCount:8,geometry:null};
   if(foliage.family==="none")return {lod,kind:"mesh",bounds:foliage.bounds,geometry:null,instanceIds:[],matrices:new Float32Array(0),instanceCount:0};
   const geometryData=geometry(foliage.family,foliage.parameters,lod);
+  const p=foliage.parameters;
+  const geometryKey=JSON.stringify([1,foliage.family,lod,p.lengthMeters,p.widthMeters,p.clusterMeters,p.leafletCount,p.curvature]);
   const step=lod==="detailed"?1:lod==="medium"?2:4;
   const items=foliage.instances.filter(x=>x.slot%step===0);
   if(geometryData.indices.length/3*items.length>MAX_FOLIAGE_TRIANGLES_PER_SPECIMEN)throw RangeError("Foliage triangle safety limit exceeded; reduce density or leaflet count");
   const matrices=new Float32Array(items.length*16);
   items.forEach((x,i)=>matrices.set(x.matrix,i*16));
-  return {lod,kind:"mesh",bounds:foliage.bounds,geometry:geometryData,instanceIds:items.map(x=>x.id),matrices,instanceCount:items.length};
+  return {lod,kind:"mesh",bounds:foliage.bounds,geometry:geometryData,geometryKey,instanceIds:items.map(x=>x.id),matrices,instanceCount:items.length};
 }
