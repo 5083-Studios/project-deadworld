@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deadworld — tree skeleton preview</title>
+<title>Deadworld — tree and foliage preview</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#171b1e;color:#e7e9e7;font:15px system-ui,sans-serif}header{padding:16px 24px;border-bottom:1px solid #424849}h1{font-size:22px;margin:0 0 6px}p{margin:6px 0;color:#b9c2c4}main{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:75vh}aside{padding:20px;border-right:1px solid #424849;max-height:calc(100vh - 90px);overflow-y:auto}label{display:block;margin:14px 0 4px}select,input[type=number],button{width:100%;padding:8px;color:inherit;background:#282e32;border:1px solid #596269;border-radius:4px;font:inherit}input[type=range]{width:100%;accent-color:#d1ab72}input[type=checkbox]{accent-color:#d1ab72}output{float:right;font-variant-numeric:tabular-nums}button{margin-top:10px;cursor:pointer}canvas{width:100%;height:75vh;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#stats,#status{padding:10px 18px;white-space:pre-wrap}#status{color:#efbc83}#legend{padding:0 18px 14px;font-size:13px;color:#b9c2c4}@media(max-width:680px){main{grid-template-columns:1fr}aside{border-right:none;border-bottom:1px solid #424849;max-height:none}canvas{height:55vh}}
 </style>
 </head>
 <body>
-<header><h1>Deadworld / Tree skeleton pilot</h1><p>Actual generated geometry, without foliage or final materials. Drag to orbit; scroll to zoom.</p></header>
+<header><h1>Deadworld / Tree and foliage pilot</h1><p>Actual skeleton and instanced foliage geometry; diagnostic colors only. Drag to orbit; scroll to zoom.</p></header>
 <main><aside>
 <label for="family">Skeleton family</label><select id="family"></select>
-<label for="lod">Mesh LOD</label><select id="lod"><option>detailed</option><option>medium</option><option>low</option></select>
+<label for="lod">Mesh LOD</label><select id="lod"><option>detailed</option><option>medium</option><option>low</option><option>impostor</option></select>
 <label for="seed">Specimen seed (uint32)</label><input id="seed" type="number" min="0" max="4294967295" step="1" value="42">
 <button id="next">Next specimen</button>
 <label for="height">Nominal height (m) <output id="heightValue"></output></label><input id="height" type="range" min=".5" max="40" step=".25" value="10">
@@ -27,17 +27,22 @@
 <label for="branchTaper">Branch taper (%) <output id="branchTaperValue"></output></label><input id="branchTaper" type="range" min="0" max="100" step="1" value="85">
 <label for="asymmetry">Branch asymmetry (%) <output id="asymmetryValue"></output></label><input id="asymmetry" type="range" min="0" max="100" step="1" value="20">
 <label for="branches">Primary branches <output id="branchesValue"></output></label><input id="branches" type="range" min="0" max="32" step="1" value="18">
-<label for="viewMode">Scale mode</label><select id="viewMode"><option value="fixed">Fixed metric scale</option><option value="fit">Auto-fit specimen</option></select>
+<hr><label for="foliage">Compatible foliage family</label><select id="foliage"></select>
+<div id="foliageControls"></div>
+<label><input id="showFoliage" type="checkbox" checked> Show foliage</label>
+<p>Coverage and growth are inputs from future species phenology, not a calendar simulation.</p>
+<hr><label for="viewMode">Scale mode</label><select id="viewMode"><option value="fixed">Fixed metric scale</option><option value="fit">Auto-fit specimen</option></select>
 <label for="viewSpan">Fixed view height (m) <output id="viewSpanValue"></output></label><input id="viewSpan" type="range" min="2" max="120" step="1" value="24">
 <label><input id="reference" type="checkbox" checked> Ground grid and 1.75 m human reference</label>
 <label><input id="sockets" type="checkbox" checked> Show foliage sockets</label>
 <button id="reset">Reset parameters and view</button>
-<p>Impostor baking is not implemented; only the three geometric tiers are inspectable.</p>
+<p>Impostor: eight baked azimuths at fixed viewing elevation. Orbit horizontally to inspect; socket markers are diagnostic overlays.</p>
 </aside><section>
 <canvas id="view" aria-label="Interactive 3D tree mesh"></canvas><div id="stats" aria-live="polite"></div><div id="status" role="alert"></div><div id="legend">Gold points: canonical foliage attachment positions (including those on branches omitted at low LOD). Fixed mode keeps metres the same size when dimensions change; auto-fit reframes the tree. The grid uses one-metre spacing and the cyan person is 1.75 m tall.</div>
 </section></main>
 <script type="module">
 import {treeSkeletonFamilies,treeSkeletonDefaults,generateTreeSkeleton,buildTreeSkeletonLod} from "../../src/rendering/trees/skeleton.js";
+import {foliageFamilies,foliageDefaults,compatibleFoliage,generateTreeFoliage,buildTreeFoliageLod} from "../../src/rendering/trees/foliage.js";
 const $=id=>document.getElementById(id);
 const canvas=$("view"), gl=canvas.getContext("webgl2",{antialias:true});
 const status=$("status");
@@ -46,6 +51,8 @@ const vs=`#version 300 es
 precision highp float;
 layout(location=0) in vec3 p;
 layout(location=1) in vec3 n;
+layout(location=2) in mat4 instanceMatrix;
+uniform bool instanced;
 uniform vec3 center;
 uniform vec2 angle;
 uniform vec2 scale;
@@ -58,9 +65,10 @@ vec3 rotate(vec3 a){
  return vec3(r.x,b*r.y-d*r.z,d*r.y+b*r.z);
 }
 void main(){
- vec3 q=rotate(p-center);
+ vec3 world=instanced?(instanceMatrix*vec4(p,1.0)).xyz:p;
+ vec3 q=rotate(world-center);
  gl_Position=vec4(q.xy*scale,-q.z*depthScale,1.0);
- normal=rotate(n);gl_PointSize=8.0;
+ normal=rotate(instanced?mat3(instanceMatrix)*n:n);gl_PointSize=8.0;
 }`;
 const fs=`#version 300 es
 precision highp float;
@@ -85,19 +93,77 @@ for(const [type,code] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
 gl.linkProgram(program);
 if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
 gl.useProgram(program);
-const u=Object.fromEntries(["center","angle","scale","depthScale","baseColor","pointMode"].map(k=>[k,gl.getUniformLocation(program,k)]));
+const u=Object.fromEntries(["center","angle","scale","depthScale","baseColor","pointMode","instanced"].map(k=>[k,gl.getUniformLocation(program,k)]));
 const vao=gl.createVertexArray(),pb=gl.createBuffer(),nb=gl.createBuffer(),ib=gl.createBuffer(),sb=gl.createBuffer(),gridBuffer=gl.createBuffer(),personBuffer=gl.createBuffer();
 gl.bindVertexArray(vao);
 function attribute(buffer,loc,data){
  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);if(data)gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
  gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
 }
+const fvao=gl.createVertexArray(),fp=gl.createBuffer(),fn=gl.createBuffer(),fi=gl.createBuffer(),fm=gl.createBuffer();
+const bakeSize=256,bakeCount=8,bakeTextures=Array.from({length:bakeCount},()=>gl.createTexture());
+const bakeFbo=gl.createFramebuffer(),bakeDepth=gl.createRenderbuffer();
+gl.bindRenderbuffer(gl.RENDERBUFFER,bakeDepth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,bakeSize,bakeSize);
+gl.bindFramebuffer(gl.FRAMEBUFFER,bakeFbo);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,bakeDepth);
+for(const t of bakeTextures){
+ gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,bakeSize,bakeSize,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+}
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+const billboard=gl.createProgram();
+for(const [type,code] of [[gl.VERTEX_SHADER,`#version 300 es
+uniform vec2 offset;uniform vec2 extent;uniform float depth;out vec2 uv;
+void main(){vec2 corners[4]=vec2[4](vec2(-1,-1),vec2(1,-1),vec2(-1,1),vec2(1,1));vec2 q=corners[gl_VertexID];uv=q*.5+.5;gl_Position=vec4(offset+q*extent,depth,1.);}`],[gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;in vec2 uv;uniform sampler2D image;out vec4 color;
+void main(){color=texture(image,uv);if(color.a<.5)discard;}`]]){
+ const s=shader(type,code);gl.attachShader(billboard,s);gl.deleteShader(s);
+}
+gl.linkProgram(billboard);if(!gl.getProgramParameter(billboard,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(billboard));
+const bu=Object.fromEntries(["offset","extent","depth","image"].map(k=>[k,gl.getUniformLocation(billboard,k)]));
+const bvao=gl.createVertexArray();
+let foliage,fmesh,bakeCenter,bakeRadius,impostor=false;
 let skeleton,mesh,yaw=.55,pitch=.12,zoom=1,drag=null;
 for(const family of Object.keys(treeSkeletonFamilies)){
  const option=document.createElement("option");option.value=option.textContent=family;$("family").append(option);
 }
 const structuralFields=[["crown","crownStart",100],["lean","trunkInclinationDegrees",1],["trunkCurve","trunkCurvature",100],["branchCurve","branchCurvature",100],["branchAngle","branchInclinationDegrees",1],["trunkTaper","trunkTaper",100],["branchTaper","branchTaper",100],["asymmetry","branchAsymmetry",100]];
 const geometryInputs=["height","diameter","spread","branches",...structuralFields.map(f=>f[0])];
+const foliageFields=[
+ ["lengthMeters","Leaf / frond length (m)",.01,8,.01],["widthMeters","Leaf / frond width (m)",.002,5,.002],
+ ["clusterMeters","Shoot length (m)",.02,5,.02],["density","Shoots / fronds per socket",0,32,1],
+ ["leafletCount","Leaflets / needles",1,32,1],["curvature","Blade curvature",0,1,.01],
+ ["coverage","Socket coverage",0,1,.01],["growth","Growth factor",0,1,.01],
+ ["droop","Droop (°)",0,90,1],["orientation","Inclination (°)",-90,90,1],
+ ["distribution","Radial distribution",0,1,.01],["sizeVariation","Size variation",0,.75,.01],["angularVariation","Angular variation",0,1,.01]
+];
+for(const [key,name,min,max,step] of foliageFields){
+ const label=document.createElement("label");label.htmlFor="f-"+key;label.textContent=name+" ";
+ const value=document.createElement("output");value.id="v-"+key;label.append(value);
+ const input=document.createElement("input");input.id="f-"+key;input.type="range";input.min=min;input.max=max;input.step=step;
+ $("foliageControls").append(label,input);input.addEventListener("input",regenerate);
+}
+function foliageDefaultsUI(){
+ const family=$("foliage").value,none=family==="none";
+ const defaults=none?{}:foliageDefaults(family);
+ const shape=foliageFamilies[family]?.shape;
+ for(const [key] of foliageFields){
+  const input=$("f-"+key);if(!none)input.value=defaults[key];
+  const terminal=["frond","fan","fern","rosette"].includes(shape);
+  input.disabled=none||(terminal&&["clusterMeters","distribution"].includes(key))||
+   (key==="leafletCount"&&["blade","lobed","rosette"].includes(shape));
+  $("v-"+key).value=none?"—":input.value;
+ }
+}
+function foliageChoices(){
+ const family=$("family").value,kind=treeSkeletonFamilies[family].socket,previous=$("foliage").value;
+ const names=Object.keys(foliageFamilies).filter(f=>compatibleFoliage(family,kind,f));
+ $("foliage").replaceChildren();
+ for(const name of ["none",...names]){const o=document.createElement("option");o.value=o.textContent=name;$("foliage").append(o);}
+ const preferred=kind==="frond"?"pinnate-fronds":kind==="needle-or-leaf"?"needle-sprays":family==="columnar"?"scale-sprays":"simple-broadleaf";
+ $("foliage").value=names.includes(previous)?previous:names.includes(preferred)?preferred:"none";
+ foliageDefaultsUI();
+}
 function familyDefaults(){
  const f=treeSkeletonFamilies[$("family").value];
  $("branches").value=f.count;$("branches").disabled=f.pattern==="crown";
@@ -107,6 +173,7 @@ function familyDefaults(){
  for(const [id,key,factor] of structuralFields)$(id).value=defaults[key]*factor;
  $("crown").disabled=f.pattern==="crown"||f.pattern==="basal";
  for(const id of ["branchCurve","branchAngle","branchTaper","asymmetry","spread"])$(id).disabled=f.pattern==="crown";
+ foliageChoices();
 }
 function regenerate(){
  try{
@@ -118,13 +185,31 @@ function regenerate(){
   const seed=Number($("seed").value);
   if(!$("seed").value||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("Enter an integer seed from 0 to 4294967295.");
   skeleton=generateTreeSkeleton($("family").value,seed,opt);
-  mesh=buildTreeSkeletonLod(skeleton,$("lod").value);
+  impostor=$("lod").value==="impostor";
+  const geometryLod=impostor?"medium":$("lod").value;
+  mesh=buildTreeSkeletonLod(skeleton,geometryLod);
+  const family=$("foliage").value,options={};
+  for(const [key] of foliageFields){
+   const input=$("f-"+key);$("v-"+key).value=family==="none"?"—":input.value;
+   if(family!=="none")options[key]=Number(input.value);
+  }
+  foliage=generateTreeFoliage(skeleton,($("showFoliage").checked&&skeleton.sockets.length)?family:"none",($("showFoliage").checked&&skeleton.sockets.length&&family!=="none")?options:{});
+  fmesh=buildTreeFoliageLod(foliage,geometryLod);
+  if(fmesh.geometry){
+   gl.bindVertexArray(fvao);attribute(fp,0,fmesh.geometry.positions);attribute(fn,1,fmesh.geometry.normals);
+   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,fi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,fmesh.geometry.indices,gl.STATIC_DRAW);
+   gl.bindBuffer(gl.ARRAY_BUFFER,fm);gl.bufferData(gl.ARRAY_BUFFER,fmesh.matrices,gl.STATIC_DRAW);
+   for(let i=0;i<4;i++){gl.enableVertexAttribArray(2+i);gl.vertexAttribPointer(2+i,4,gl.FLOAT,false,64,i*16);gl.vertexAttribDivisor(2+i,1);}
+  }
   for(const id of geometryInputs)$(id+"Value").value=$(id).value;
   gl.bindVertexArray(vao);
   attribute(pb,0,mesh.positions);attribute(nb,1,mesh.normals);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.indices,gl.STATIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,sb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(skeleton.sockets.flatMap(s=>s.position)),gl.STATIC_DRAW);
   $("stats").textContent=skeleton.family+" | seed "+seed+" | "+mesh.lod+" | "+(mesh.indices.length/3).toLocaleString()+" triangles | "+skeleton.paths.length+" canonical axes | "+skeleton.sockets.length+" sockets\nVertical trunk-axis height: "+skeleton.heightMeters.toFixed(2)+" m | nominal generated trunk diameter: "+skeleton.diameterMeters.toFixed(2)+" m";
+  const foliageTriangles=(fmesh.geometry?.indices.length??0)/3*fmesh.instanceCount;
+  $("stats").textContent+="\nFoliage: "+foliage.family+" | "+fmesh.instanceCount+" instanced shoots | "+foliageTriangles.toLocaleString()+" foliage triangles"+(impostor?" (bake source only; display: 2 triangles, 8 × 256² RGBA views)":"");
+  if(impostor){pitch=.12;bake();}
   status.textContent="";draw();
  }catch(e){status.textContent=e.message;}
 }
@@ -141,6 +226,41 @@ function lineData(span){
  for(let j=0;j<20;j++){const a=j*Math.PI/10,b=(j+1)*Math.PI/10;line([.11*Math.cos(a),1.64+.11*Math.sin(a),0],[.11*Math.cos(b),1.64+.11*Math.sin(b),0]);}
  return [new Float32Array(grid),new Float32Array(person)];
 }
+function drawMeshes(){
+ gl.useProgram(program);gl.bindVertexArray(vao);gl.uniform1i(u.instanced,0);
+ const succulent=["candelabra","segmented-succulent"].includes(skeleton.family);
+ gl.uniform3fv(u.baseColor,succulent?[.38,.65,.40]:[.65,.45,.29]);gl.uniform1i(u.pointMode,0);
+ attribute(pb,0);attribute(nb,1);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+ gl.drawElements(gl.TRIANGLES,mesh.indices.length,gl.UNSIGNED_INT,0);
+ if(fmesh.geometry&&fmesh.instanceCount){
+  gl.bindVertexArray(fvao);gl.uniform1i(u.instanced,1);gl.uniform3fv(u.baseColor,[.36,.65,.23]);
+  gl.drawElementsInstanced(gl.TRIANGLES,fmesh.geometry.indices.length,gl.UNSIGNED_INT,0,fmesh.instanceCount);
+ }
+ gl.uniform1i(u.instanced,0);gl.bindVertexArray(vao);
+}
+function bake(){
+ const {min,max}=foliage.bounds;
+ bakeCenter=min.map((x,i)=>(x+max[i])*.5);
+ bakeRadius=Math.max(.1,Math.hypot(...max.map((x,i)=>x-bakeCenter[i])))/.94;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,bakeFbo);gl.viewport(0,0,bakeSize,bakeSize);
+ gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(program);
+ gl.uniform3fv(u.center,bakeCenter);gl.uniform2f(u.scale,1/bakeRadius,1/bakeRadius);gl.uniform1f(u.depthScale,.9/bakeRadius);
+ for(let i=0;i<bakeCount;i++){
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,bakeTextures[i],0);
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){gl.bindFramebuffer(gl.FRAMEBUFFER,null);throw Error("Impostor framebuffer incomplete");}
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(u.angle,i*2*Math.PI/bakeCount,.12);drawMeshes();
+ }
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+}
+function drawBillboard(center,sx,sy,depthScale){
+ const a=bakeCenter.map((v,i)=>v-center[i]),c=Math.cos(yaw),s=Math.sin(yaw),b=Math.cos(pitch),d=Math.sin(pitch);
+ const x=c*a[0]+s*a[2],z=-s*a[0]+c*a[2],y=b*a[1]-d*z,q=d*a[1]+b*z;
+ const index=((Math.round(yaw*bakeCount/(2*Math.PI))%bakeCount)+bakeCount)%bakeCount;
+ gl.useProgram(billboard);gl.bindVertexArray(bvao);gl.uniform2f(bu.offset,x*sx,y*sy);
+ gl.uniform2f(bu.extent,bakeRadius*sx,bakeRadius*sy);gl.uniform1f(bu.depth,-q*depthScale);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,bakeTextures[index]);gl.uniform1i(bu.image,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ gl.useProgram(program);gl.bindVertexArray(vao);
+}
 function draw(){
  if(!mesh)return;
  const ratio=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));
@@ -148,7 +268,7 @@ function draw(){
  gl.viewport(0,0,w,h);gl.clearColor(.11,.14,.16,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
  gl.useProgram(program);gl.bindVertexArray(vao);
- const {min,max}=skeleton.bounds;
+ const {min,max}=foliage.bounds;
  const fixed=$("viewMode").value==="fixed",span=Number($("viewSpan").value);
  $("viewSpanValue").value=span;
  $("viewSpan").disabled=!fixed;
@@ -157,17 +277,15 @@ function draw(){
  const fit=(fixed?2/span:.92/radius)*zoom,aspect=w/h;
  gl.uniform3fv(u.center,center);gl.uniform2f(u.angle,yaw,pitch);
  gl.uniform2f(u.scale,fit/Math.max(1,aspect),fit*Math.min(1,aspect));
- gl.uniform1f(u.depthScale,.9/Math.max(radius,span*2));
+ const depthScale=.9/Math.max(radius,span*2);
+ gl.uniform1f(u.depthScale,depthScale);gl.uniform1i(u.instanced,0);
  if($("reference").checked){
   const [grid,person]=lineData(fixed?span:Math.min(120,radius*2));
   gl.uniform1i(u.pointMode,0);gl.disableVertexAttribArray(1);gl.vertexAttrib3f(1,0,1,0);
   gl.uniform3fv(u.baseColor,[.35,.41,.42]);attribute(gridBuffer,0,grid);gl.drawArrays(gl.LINES,0,grid.length/3);
   gl.uniform3fv(u.baseColor,[.35,.9,1]);attribute(personBuffer,0,person);gl.drawArrays(gl.LINES,0,person.length/3);
  }
- const succulent=["candelabra","segmented-succulent"].includes(skeleton.family);
- gl.uniform3fv(u.baseColor,succulent?[.38,.65,.40]:[.65,.45,.29]);gl.uniform1i(u.pointMode,0);
- attribute(pb,0);attribute(nb,1);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
- gl.drawElements(gl.TRIANGLES,mesh.indices.length,gl.UNSIGNED_INT,0);
+ if(impostor)drawBillboard(center,fit/Math.max(1,aspect),fit*Math.min(1,aspect),depthScale);else drawMeshes();
  if($("sockets").checked&&skeleton.sockets.length){
   gl.disable(gl.DEPTH_TEST);gl.uniform1i(u.pointMode,1);
   attribute(sb,0);gl.disableVertexAttribArray(1);gl.vertexAttrib3f(1,0,1,0);
@@ -175,16 +293,26 @@ function draw(){
  }
 }
 $("family").addEventListener("change",()=>{familyDefaults();regenerate();});
+$("foliage").addEventListener("change",()=>{foliageDefaultsUI();regenerate();});
+$("showFoliage").addEventListener("input",regenerate);
 for(const id of ["lod","seed",...geometryInputs])$(id).addEventListener("input",regenerate);
 for(const id of ["sockets","reference","viewMode","viewSpan"])$(id).addEventListener("input",draw);
 $("next").addEventListener("click",()=>{$("seed").value=(Number($("seed").value)+1)>>>0;regenerate();});
 $("reset").addEventListener("click",()=>{$("seed").value=42;$("height").value=10;$("diameter").max=3;$("spread").value=1;$("viewMode").value="fixed";$("viewSpan").value=24;yaw=.55;pitch=.12;zoom=1;familyDefaults();regenerate();});
 canvas.addEventListener("pointerdown",e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener("pointermove",e=>{if(drag?.id!==e.pointerId)return;yaw+=(e.clientX-drag.x)*.012;pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag.y)*.012));drag.x=e.clientX;drag.y=e.clientY;draw();});
+canvas.addEventListener("pointermove",e=>{if(drag?.id!==e.pointerId)return;yaw+=(e.clientX-drag.x)*.012;pitch=impostor?.12:Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag.y)*.012));drag.x=e.clientX;drag.y=e.clientY;draw();});
 for(const event of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(event,()=>{drag=null;});
 canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.3,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));draw();},{passive:false});
 new ResizeObserver(draw).observe(canvas);
 canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();status.textContent="Graphics context lost. Reload the preview to restore it.";});
+window.addEventListener("pagehide",e=>{
+ if(e.persisted)return;
+ for(const t of bakeTextures)gl.deleteTexture(t);
+ gl.deleteFramebuffer(bakeFbo);gl.deleteRenderbuffer(bakeDepth);
+ for(const b of [pb,nb,ib,sb,gridBuffer,personBuffer,fp,fn,fi,fm])gl.deleteBuffer(b);
+ for(const v of [vao,fvao,bvao])gl.deleteVertexArray(v);
+ gl.deleteProgram(program);gl.deleteProgram(billboard);
+});
 familyDefaults();regenerate();
 </script>
 </body></html>
