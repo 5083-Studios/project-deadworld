@@ -1,6 +1,6 @@
 // Surface-only CPU foliage LOD and reusable, material-neutral cluster atlas.
 // No GL or calendar dependencies. All geometry uses the original local metres.
-import {buildTreeFoliageLod} from "./foliage.js";
+import {buildTreeFoliageLod,MAX_FOLIAGE_TRIANGLES_PER_SPECIMEN} from "./foliage.js";
 export const CLUSTER_TILE_SIZE=128;
 const T=CLUSTER_TILE_SIZE,W=T*2,H=T,PAD=4;
 const base=(foliage,lod)=>buildTreeFoliageLod({...foliage,instances:[]},lod);
@@ -93,5 +93,6 @@ export function buildOptimizedTreeFoliageLod(foliage,lod,{legacy=false}={}){
  const clusterKey=textured.length?"cluster-v1:"+detail.geometryKey:null;
  if(textured.length)batches.push(batch(cards(detail.geometry),textured,true,clusterKey,foliage.seed));
  const triangles=batches.reduce((sum,b)=>sum+b.triangles,0);
+ if(triangles>MAX_FOLIAGE_TRIANGLES_PER_SPECIMEN)throw RangeError("Foliage triangle safety limit exceeded; reduce density or leaflet count");
  return {lod,bounds:foliage.bounds,batches,triangles,legacyTriangles,clusterSource:textured.length?detail.geometry:null,clusterKey};
 }
