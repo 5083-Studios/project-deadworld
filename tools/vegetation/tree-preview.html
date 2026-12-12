@@ -9,7 +9,7 @@
 </style>
 </head>
 <body>
-<header><h1>Deadworld / Tree and foliage pilot</h1><p>Actual skeleton, phenology-driven foliage materials and optimized instanced clusters. Drag to orbit; scroll to zoom.</p></header>
+<header><h1>Deadworld / Tree and foliage pilot</h1><p>Actual skeleton, bark materials, phenology-driven foliage and optimized instanced clusters. Drag to orbit; scroll to zoom.</p></header>
 <main><aside>
 <label for="family">Skeleton family</label><select id="family"></select>
 <label for="lod">Mesh LOD</label><select id="lod"><option>detailed</option><option>medium</option><option>low</option><option>impostor</option></select>
@@ -318,7 +318,7 @@ function barkDefaultsUI(){
  }
 }
 function updateBarkStats(){
- $("barkStatus").textContent=barkSlot.status+" | "+barkSlot.bytes.toLocaleString()+" bytes GPU texture storage (estimated incl. mips). "+(barkSlot.ready?"Local CC0 asset pair.":"Flat diagnostic color until a validated local pair is installed.");
+ $("barkStatus").textContent=barkSlot.status+" | "+barkSlot.bytes.toLocaleString()+" bytes GPU texture storage (estimated incl. mips). "+(barkSlot.ready?"Local texture pair; provenance checked by offline verifier.":"Flat diagnostic color until a validated local pair is installed.");
 }
 function foliageDefaultsUI(){
  const family=$("foliage").value,none=family==="none";
@@ -413,7 +413,7 @@ function regenerate(){
   $("stats").textContent+="\nFoliage triangles: "+baseline.toLocaleString()+" original → "+actual.toLocaleString()+" current ("+reduction.toFixed(1)+"% reduction)";
   $("stats").textContent+="\nTotal tree triangles: "+(impostor?2:mesh.indices.length/3+actual).toLocaleString()+(impostor?" displayed; source bake: "+(mesh.indices.length/3+actual).toLocaleString()+" triangles, eight 256² views":"");
   $("stats").textContent+="\nCluster atlas: "+(clusterBytes?clusterBytes.toLocaleString()+" bytes RG8 incl. mip levels"+(fmesh.clusterSource?"":" (cached, not drawn)"):"not allocated")+" | instance attributes: "+(count*68).toLocaleString()+" bytes | impostor color allocation: "+(impostor?"2 MiB (+128 KiB depth)":"0");
-  $("stats").textContent+="\nBark: "+barkId()+" | 1 skeleton draw call | 0 extra triangles | normal sampling: "+($("lod").value==="detailed"?"detailed only":"off")+" | ASTC support: "+(gl.getExtension("WEBGL_compressed_texture_astc")?"yes":"no")+" (uncompressed preview)";
+  $("stats").textContent+="\nBark: "+barkId()+" | 1 skeleton draw call | 0 extra triangles | normal sampling: "+($("lod").value==="detailed"?"on":impostor?"baked":"off")+" | ASTC support: "+(gl.getExtension("WEBGL_compressed_texture_astc")?"yes":"no")+" | ETC2/EAC extension: "+(gl.getExtension("WEBGL_compressed_texture_etc")?"yes":"no")+" (uncompressed preview)";
   if(season)$("stats").textContent+="\nPhenology: coverage "+season.coverage.toFixed(2)+" | growth "+season.growth.toFixed(2)+" | senescence "+season.senescence.toFixed(2);
   if(impostor){pitch=.12;bake();}
   status.textContent="";draw();
@@ -436,7 +436,7 @@ function drawMeshes(){
  gl.useProgram(program);gl.bindVertexArray(vao);gl.uniform1i(u.instanced,0);gl.uniform1i(u.foliageMode,0);
  // Avoid sampling a tree-impostor texture while it is attached to the bake FBO.
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,clusterTexture);gl.uniform1i(u.clusterAtlas,0);
- gl.uniform1i(u.barkMode,1);gl.uniform1i(u.barkReady,barkSlot.ready?1:0);gl.uniform1i(u.barkNormalEnabled,$("lod").value==="detailed"?1:0);
+ gl.uniform1i(u.barkMode,1);gl.uniform1i(u.barkReady,barkSlot.ready?1:0);gl.uniform1i(u.barkNormalEnabled,($("lod").value==="detailed"||impostor)&&barkSample.normalIntensity>0?1:0);
  barkSlot.bind();gl.uniform1i(u.barkAlbedo,1);gl.uniform1i(u.barkNormal,2);
  gl.uniform2f(u.barkScale,barkSample.horizontalScale,barkSample.verticalScale);gl.uniform2fv(u.barkOffset,barkSample.offset);gl.uniform3fv(u.barkTint,barkSample.tint);
  gl.uniform1f(u.barkRoughness,barkSample.roughness);gl.uniform1f(u.barkNormalStrength,barkSample.normalIntensity);
