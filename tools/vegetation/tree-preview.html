@@ -177,16 +177,30 @@ function uploadFoliageBatch(batch,gpu){
  gl.bindBuffer(gl.ARRAY_BUFFER,gpu.v);gl.bufferData(gl.ARRAY_BUFFER,batch.variations,gl.STATIC_DRAW);
  gl.enableVertexAttribArray(7);gl.vertexAttribPointer(7,1,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(7,1);
 }
-const bakeSize=256,bakeCount=8,bakeTextures=Array.from({length:bakeCount},()=>gl.createTexture());
-const bakeFbo=gl.createFramebuffer(),bakeDepth=gl.createRenderbuffer();
-gl.bindRenderbuffer(gl.RENDERBUFFER,bakeDepth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,bakeSize,bakeSize);
-gl.bindFramebuffer(gl.FRAMEBUFFER,bakeFbo);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,bakeDepth);
-for(const t of bakeTextures){
- gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,bakeSize,bakeSize,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
- gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
- gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+const bakeSize=256,bakeCount=8,bakeFbo=gl.createFramebuffer();
+let bakeTextures=[],bakeDepth=null;
+function prepareImpostorStorage(){
+ if(bakeTextures.length)return;
+ bakeDepth=gl.createRenderbuffer();
+ gl.bindRenderbuffer(gl.RENDERBUFFER,bakeDepth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,bakeSize,bakeSize);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,bakeFbo);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,bakeDepth);
+ bakeTextures=Array.from({length:bakeCount},()=>gl.createTexture());
+ for(const t of bakeTextures){
+  gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,bakeSize,bakeSize,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ }
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
 }
-gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+function releaseImpostorStorage(){
+ if(!bakeTextures.length)return;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,bakeFbo);
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,null,0);
+ gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,null);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ for(const t of bakeTextures)gl.deleteTexture(t);
+ gl.deleteRenderbuffer(bakeDepth);bakeDepth=null;bakeTextures=[];
+}
 const billboard=gl.createProgram();
 for(const [type,code] of [[gl.VERTEX_SHADER,`#version 300 es
 uniform vec2 offset;uniform vec2 extent;uniform float depth;out vec2 uv;
@@ -314,6 +328,7 @@ function regenerate(){
   }
   materialSample=sampleFoliageMaterial(materialId(),{growth:season?season.growth:(options.growth??1),senescence},materialOptions);
   skeleton=nextSkeleton;mesh=nextMesh;foliage=nextFoliage;fmesh=nextFmesh;impostor=nextImpostor;
+  if(impostor)prepareImpostorStorage();else releaseImpostorStorage();
   uploadCluster(fmesh);
   fmesh.batches.forEach((batch,i)=>uploadFoliageBatch(batch,gpuBatches[i]));
   for(const id of geometryInputs)$(id+"Value").value=$(id).value;
@@ -328,7 +343,7 @@ function regenerate(){
   $("stats").textContent+="\nFoliage: "+foliage.family+" | material: "+materialId()+" | "+count+" shoots ("+cards+" textured) | "+fmesh.batches.length+" foliage draw calls";
   $("stats").textContent+="\nFoliage triangles: "+baseline.toLocaleString()+" original → "+actual.toLocaleString()+" current ("+reduction.toFixed(1)+"% reduction)";
   $("stats").textContent+="\nTotal tree triangles: "+(impostor?2:mesh.indices.length/3+actual).toLocaleString()+(impostor?" displayed; source bake: "+(mesh.indices.length/3+actual).toLocaleString()+" triangles, eight 256² views":"");
-  $("stats").textContent+="\nCluster atlas: "+(fmesh.clusterSource?clusterBytes.toLocaleString()+" bytes RG8 incl. mip levels":"not used")+" | instance attributes: "+(count*68).toLocaleString()+" bytes | impostor color allocation: 2 MiB";
+  $("stats").textContent+="\nCluster atlas: "+(clusterBytes?clusterBytes.toLocaleString()+" bytes RG8 incl. mip levels"+(fmesh.clusterSource?"":" (cached, not drawn)"):"not allocated")+" | instance attributes: "+(count*68).toLocaleString()+" bytes | impostor color allocation: "+(impostor?"2 MiB (+128 KiB depth)":"0");
   if(season)$("stats").textContent+="\nPhenology: coverage "+season.coverage.toFixed(2)+" | growth "+season.growth.toFixed(2)+" | senescence "+season.senescence.toFixed(2);
   if(impostor){pitch=.12;bake();}
   status.textContent="";draw();
@@ -438,8 +453,7 @@ new ResizeObserver(draw).observe(canvas);
 canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();status.textContent="Graphics context lost. Reload the preview to restore it.";});
 window.addEventListener("pagehide",e=>{
  if(e.persisted)return;
- for(const t of bakeTextures)gl.deleteTexture(t);
- gl.deleteFramebuffer(bakeFbo);gl.deleteRenderbuffer(bakeDepth);
+ releaseImpostorStorage();gl.deleteFramebuffer(bakeFbo);
  gl.deleteTexture(clusterTexture);
  for(const gpu of gpuBatches){for(const k of ["p","n","i","uv","m","v"])gl.deleteBuffer(gpu[k]);gl.deleteVertexArray(gpu.vao);}
  for(const b of [pb,nb,ib,sb,gridBuffer,personBuffer])gl.deleteBuffer(b);
