@@ -49,7 +49,7 @@
 </section></main>
 <script type="module">
 import {treeSkeletonFamilies,treeSkeletonDefaults,generateTreeSkeleton,buildTreeSkeletonLod} from "../../src/rendering/trees/skeleton.js";
-import {foliageFamilies,foliageDefaults,compatibleFoliage,generateTreeFoliage,buildTreeFoliageLod} from "../../src/rendering/trees/foliage.js";
+import {foliageFamilies,foliageDefaults,compatibleFoliage,generateTreeFoliage} from "../../src/rendering/trees/foliage.js";
 import {previewPhenologyProfiles,sampleFoliagePhenology} from "../../src/rendering/trees/phenology.js";
 import {foliageMaterials,sampleFoliageMaterial} from "../../src/rendering/trees/foliage-material.js";
 import {buildOptimizedTreeFoliageLod,bakeFoliageCluster} from "../../src/rendering/trees/foliage-clusters.js";
@@ -106,7 +106,8 @@ void main(){
    vec4 texel=texture(clusterAtlas,leafUV);
    if(texel.a<.35)discard;
    // The neutral projection already contains local leaf shading.
-   color=vec4(tint*texel.r*(.83+.17*light),1.);return;
+   float sheen=optics.x*.10*max(0.,texel.r-.65);
+   color=vec4(tint*texel.r*(.83+.17*light+optics.y*.10)+vec3(sheen),1.);return;
   }
   float back=max(0.,dot(-nn,normalize(vec3(-.4,.7,1.))));
   float spec=max(0.,dot(nn,normalize(vec3(-.2,.35,1.))));
@@ -139,6 +140,11 @@ function foliageGpuBatch(){
 }
 const gpuBatches=[foliageGpuBatch(),foliageGpuBatch()];
 const clusterTexture=gl.createTexture();
+// Always bind a complete texture, including bare-tree and legacy draws.
+gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,clusterTexture);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
 let uploadedClusterKey=null,clusterBytes=0,materialSample=null;
 function uploadCluster(result){
  if(!result.clusterSource||uploadedClusterKey===result.clusterKey)return;
@@ -340,6 +346,8 @@ function lineData(span){
 }
 function drawMeshes(){
  gl.useProgram(program);gl.bindVertexArray(vao);gl.uniform1i(u.instanced,0);gl.uniform1i(u.foliageMode,0);
+ // Avoid sampling a tree-impostor texture while it is attached to the bake FBO.
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,clusterTexture);gl.uniform1i(u.clusterAtlas,0);
  const succulent=["candelabra","segmented-succulent"].includes(skeleton.family);
  gl.uniform3fv(u.baseColor,succulent?[.38,.65,.40]:[.65,.45,.29]);gl.uniform1i(u.pointMode,0);
  attribute(pb,0);attribute(nb,1);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
@@ -384,6 +392,7 @@ function draw(){
  gl.viewport(0,0,w,h);gl.clearColor(.11,.14,.16,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
  gl.useProgram(program);gl.bindVertexArray(vao);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,clusterTexture);gl.uniform1i(u.clusterAtlas,0);
  const {min,max}=foliage.bounds;
  const fixed=$("viewMode").value==="fixed",span=Number($("viewSpan").value);
  $("viewSpanValue").value=span;
@@ -401,7 +410,7 @@ function draw(){
   gl.uniform3fv(u.baseColor,[.35,.41,.42]);attribute(gridBuffer,0,grid);gl.drawArrays(gl.LINES,0,grid.length/3);
   gl.uniform3fv(u.baseColor,[.35,.9,1]);attribute(personBuffer,0,person);gl.drawArrays(gl.LINES,0,person.length/3);
  }
- if(impostor)drawBillboard(center,fit/Math.max(1,aspect),fit*Math.min(1,aspect),depthScale);else drawMeshes();
+ if(impostor){drawBillboard(center,fit/Math.max(1,aspect),fit*Math.min(1,aspect),depthScale);gl.bindTexture(gl.TEXTURE_2D,clusterTexture);}else drawMeshes();
  if($("sockets").checked&&skeleton.sockets.length){
   gl.disable(gl.DEPTH_TEST);gl.uniform1i(u.pointMode,1);
   attribute(sb,0);gl.disableVertexAttribArray(1);gl.vertexAttrib3f(1,0,1,0);
