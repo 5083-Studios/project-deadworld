@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadworld — tree skeleton preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171b1e;color:#e7e9e7;font:15px system-ui,sans-serif}header{padding:16px 24px;border-bottom:1px solid #424849}h1{font-size:22px;margin:0 0 6px}p{margin:6px 0;color:#b9c2c4}main{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:75vh}aside{padding:20px;border-right:1px solid #424849}label{display:block;margin:14px 0 4px}select,input[type=number],button{width:100%;padding:8px;color:inherit;background:#282e32;border:1px solid #596269;border-radius:4px;font:inherit}input[type=range]{width:100%;accent-color:#d1ab72}input[type=checkbox]{accent-color:#d1ab72}output{float:right;font-variant-numeric:tabular-nums}button{margin-top:10px;cursor:pointer}canvas{width:100%;height:75vh;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#stats,#status{padding:10px 18px;white-space:pre-wrap}#status{color:#efbc83}#legend{padding:0 18px 14px;font-size:13px;color:#b9c2c4}@media(max-width:680px){main{grid-template-columns:1fr}aside{border-right:none;border-bottom:1px solid #424849}canvas{height:55vh}}
+</style>
+</head>
+<body>
+<header><h1>Deadworld / Tree skeleton pilot</h1><p>Actual generated geometry, without foliage or final materials. Drag to orbit; scroll to zoom.</p></header>
+<main><aside>
+<label for="family">Skeleton family</label><select id="family"></select>
+<label for="lod">Mesh LOD</label><select id="lod"><option>detailed</option><option>medium</option><option>low</option></select>
+<label for="seed">Specimen seed (uint32)</label><input id="seed" type="number" min="0" max="4294967295" step="1" value="42">
+<button id="next">Next specimen</button>
+<label for="height">Nominal height (m) <output id="heightValue"></output></label><input id="height" type="range" min=".5" max="40" step=".25" value="10">
+<label for="diameter">Nominal diameter (m) <output id="diameterValue"></output></label><input id="diameter" type="range" min=".05" max="3" step=".05" value=".45">
+<label for="spread">Branch spread <output id="spreadValue"></output></label><input id="spread" type="range" min=".1" max="2" step=".05" value="1">
+<label for="curve">Curvature <output id="curveValue"></output></label><input id="curve" type="range" min="0" max="2" step=".05" value="1">
+<label for="branches">Primary branches <output id="branchesValue"></output></label><input id="branches" type="range" min="0" max="32" step="1" value="18">
+<label><input id="sockets" type="checkbox" checked> Show foliage sockets</label>
+<button id="reset">Reset parameters and view</button>
+<p>Impostor baking is not implemented; only the three geometric tiers are inspectable.</p>
+</aside><section>
+<canvas id="view" aria-label="Interactive 3D tree mesh"></canvas><div id="stats" aria-live="polite"></div><div id="status" role="alert"></div><div id="legend">Gold points: canonical foliage attachment positions (including those on branches omitted at low LOD). Every model is auto-framed; metric dimensions are shown above.</div>
+</section></main>
+<script type="module">
+import {treeSkeletonFamilies,generateTreeSkeleton,buildTreeSkeletonLod} from "../../src/rendering/trees/skeleton.js";
+const $=id=>document.getElementById(id);
+const canvas=$("view"), gl=canvas.getContext("webgl2",{antialias:true});
+const status=$("status");
+if(!gl){status.textContent="WebGL 2 is required for this preview.";throw Error(status.textContent);}
+const vs=`#version 300 es
+precision highp float;
+layout(location=0) in vec3 p;
+layout(location=1) in vec3 n;
+uniform vec3 center;
+uniform vec2 angle;
+uniform vec2 scale;
+uniform float depthScale;
+uniform bool pointMode;
+out vec3 normal;
+vec3 rotate(vec3 a){
+ float c=cos(angle.x),s=sin(angle.x),b=cos(angle.y),d=sin(angle.y);
+ vec3 r=vec3(c*a.x+s*a.z,a.y,-s*a.x+c*a.z);
+ return vec3(r.x,b*r.y-d*r.z,d*r.y+b*r.z);
+}
+void main(){
+ vec3 q=rotate(p-center);
+ gl_Position=vec4(q.xy*scale,-q.z*depthScale,1.0);
+ normal=rotate(n);gl_PointSize=8.0;
+}`;
+const fs=`#version 300 es
+precision highp float;
+in vec3 normal;
+uniform vec3 baseColor;
+uniform bool pointMode;
+out vec4 color;
+void main(){
+ if(pointMode){if(length(gl_PointCoord-vec2(.5))>.5)discard;color=vec4(1.,.76,.25,1.);return;}
+ float light=.35+.65*max(0.,dot(normalize(normal),normalize(vec3(-.4,.7,1.))));
+ color=vec4(baseColor*light,1.);
+}`;
+function shader(type,code){
+ const s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+ return s;
+}
+const program=gl.createProgram();
+for(const [type,code] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+ const s=shader(type,code);gl.attachShader(program,s);gl.deleteShader(s);
+}
+gl.linkProgram(program);
+if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+gl.useProgram(program);
+const u=Object.fromEntries(["center","angle","scale","depthScale","baseColor","pointMode"].map(k=>[k,gl.getUniformLocation(program,k)]));
+const vao=gl.createVertexArray(),pb=gl.createBuffer(),nb=gl.createBuffer(),ib=gl.createBuffer(),sb=gl.createBuffer();
+gl.bindVertexArray(vao);
+function attribute(buffer,loc,data){
+ gl.bindBuffer(gl.ARRAY_BUFFER,buffer);if(data)gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+ gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
+}
+let skeleton,mesh,yaw=.55,pitch=.12,zoom=1,drag=null;
+for(const family of Object.keys(treeSkeletonFamilies)){
+ const option=document.createElement("option");option.value=option.textContent=family;$("family").append(option);
+}
+function familyDefaults(){
+ const f=treeSkeletonFamilies[$("family").value];
+ $("branches").value=f.count;$("branches").disabled=f.pattern==="crown";
+ $("diameter").value=f.pattern==="arms"?.9:f.pattern==="pads"?.7:f.pattern==="crown"?.4:.45;
+}
+function regenerate(){
+ try{
+  const height=Number($("height").value);
+  $("diameter").max=Math.min(3,height);
+  if(Number($("diameter").value)>height)$("diameter").value=height;
+  const opt={heightMeters:height,diameterMeters:Number($("diameter").value),spreadFactor:Number($("spread").value),curvatureFactor:Number($("curve").value),branchCount:Number($("branches").value)};
+  const seed=Number($("seed").value);
+  if(!$("seed").value||!Number.isInteger(seed)||seed<0||seed>4294967295)throw Error("Enter an integer seed from 0 to 4294967295.");
+  skeleton=generateTreeSkeleton($("family").value,seed,opt);
+  mesh=buildTreeSkeletonLod(skeleton,$("lod").value);
+  for(const id of ["height","diameter","spread","curve","branches"])$(id+"Value").value=$(id).value;
+  gl.bindVertexArray(vao);
+  attribute(pb,0,mesh.positions);attribute(nb,1,mesh.normals);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.indices,gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,sb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(skeleton.sockets.flatMap(s=>s.position)),gl.STATIC_DRAW);
+  $("stats").textContent=skeleton.family+" | seed "+seed+" | "+mesh.lod+" | "+(mesh.indices.length/3).toLocaleString()+" triangles | "+skeleton.paths.length+" canonical axes | "+skeleton.sockets.length+" sockets\nHeight: "+skeleton.heightMeters.toFixed(2)+" m | trunk diameter: "+skeleton.diameterMeters.toFixed(2)+" m";
+  status.textContent="";draw();
+ }catch(e){status.textContent=e.message;}
+}
+function draw(){
+ if(!mesh)return;
+ const ratio=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+ gl.viewport(0,0,w,h);gl.clearColor(.11,.14,.16,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+ gl.useProgram(program);gl.bindVertexArray(vao);
+ const {min,max}=skeleton.bounds;
+ const center=min.map((x,i)=>(x+max[i])*.5),radius=Math.max(.1,Math.hypot(...max.map((x,i)=>x-center[i])));
+ const fit=.92*zoom/radius,aspect=w/h;
+ gl.uniform3fv(u.center,center);gl.uniform2f(u.angle,yaw,pitch);
+ gl.uniform2f(u.scale,fit/Math.max(1,aspect),fit*Math.min(1,aspect));
+ gl.uniform1f(u.depthScale,.9/radius);
+ const succulent=["candelabra","segmented-succulent"].includes(skeleton.family);
+ gl.uniform3fv(u.baseColor,succulent?[.38,.65,.40]:[.65,.45,.29]);gl.uniform1i(u.pointMode,0);
+ attribute(pb,0);attribute(nb,1);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+ gl.drawElements(gl.TRIANGLES,mesh.indices.length,gl.UNSIGNED_INT,0);
+ if($("sockets").checked&&skeleton.sockets.length){
+  gl.disable(gl.DEPTH_TEST);gl.uniform1i(u.pointMode,1);
+  attribute(sb,0);gl.disableVertexAttribArray(1);gl.vertexAttrib3f(1,0,1,0);
+  gl.drawArrays(gl.POINTS,0,skeleton.sockets.length);
+ }
+}
+$("family").addEventListener("change",()=>{familyDefaults();regenerate();});
+for(const id of ["lod","seed","height","diameter","spread","curve","branches"])$(id).addEventListener("input",regenerate);
+$("sockets").addEventListener("change",draw);
+$("next").addEventListener("click",()=>{$("seed").value=(Number($("seed").value)+1)>>>0;regenerate();});
+$("reset").addEventListener("click",()=>{$("seed").value=42;$("height").value=10;$("diameter").max=3;$("spread").value=1;$("curve").value=1;yaw=.55;pitch=.12;zoom=1;familyDefaults();regenerate();});
+canvas.addEventListener("pointerdown",e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{if(drag?.id!==e.pointerId)return;yaw+=(e.clientX-drag.x)*.012;pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag.y)*.012));drag.x=e.clientX;drag.y=e.clientY;draw();});
+for(const event of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(event,()=>{drag=null;});
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.3,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));draw();},{passive:false});
+new ResizeObserver(draw).observe(canvas);
+canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();status.textContent="Graphics context lost. Reload the preview to restore it.";});
+familyDefaults();regenerate();
+</script>
+</body></html>
