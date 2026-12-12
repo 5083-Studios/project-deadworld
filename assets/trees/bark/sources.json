@@ -1,0 +1,146 @@
+{
+  "smooth-grey": {
+    "provider": "ambientcg",
+    "asset": "Bark004",
+    "source": "https://ambientcg.com/view?id=Bark004",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://docs.ambientcg.com/license/",
+    "notes": "Light smooth bark; beech-like proxy"
+  },
+  "smooth-tropical": {
+    "provider": "polyhaven",
+    "asset": "fever_tree_bark",
+    "source": "https://polyhaven.com/a/fever_tree_bark",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "notes": "Smooth tropical/subtropical proxy"
+  },
+  "smooth-lenticellate": {
+    "provider": "polyhaven",
+    "asset": "sakura_bark",
+    "source": "https://polyhaven.com/a/sakura_bark",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "notes": "Cherry-like bark"
+  },
+  "fine-vertical-fissures": {
+    "provider": "polyhaven",
+    "asset": "bark_willow_02",
+    "source": "https://polyhaven.com/a/bark_willow_02",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "notes": "Fissured willow-like proxy"
+  },
+  "deep-vertical-fissures": {
+    "provider": "polyhaven",
+    "asset": "tree_bark_03",
+    "source": "https://polyhaven.com/a/tree_bark_03",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "notes": "Deep furrows"
+  },
+  "interlocking-ridges": {
+    "provider": "polyhaven",
+    "asset": "bark_brown_02",
+    "source": "https://polyhaven.com/a/bark_brown_02",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "notes": "Rugged ridged proxy"
+  },
+  "fine-scaly": {
+    "provider": "ambientcg",
+    "asset": "Bark014",
+    "source": "https://ambientcg.com/view?id=Bark014",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://docs.ambientcg.com/license/",
+    "notes": "Fir bark"
+  },
+  "large-scaly-plates": {
+    "provider": "polyhaven",
+    "asset": "pine_bark",
+    "source": "https://polyhaven.com/a/pine_bark",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "notes": "Pine plates"
+  },
+  "reddish-fibrous": {
+    "provider": "polyhaven",
+    "asset": "metasequoia_bark",
+    "source": "https://polyhaven.com/a/metasequoia_bark",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "notes": "Fibrous conifer proxy"
+  },
+  "grey-fibrous": {
+    "provider": "polyhaven",
+    "asset": "bark_willow",
+    "source": "https://polyhaven.com/a/bark_willow",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "notes": "Fibrous willow proxy, not cypress-specific"
+  },
+  "white-papery": {
+    "provider": "manual",
+    "asset": "https://cc0materials.com/materials/birch-bark",
+    "source": "https://cc0materials.com/materials/birch-bark",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://cc0materials.com/materials/birch-bark",
+    "notes": "Birch; download diffuse and Normal GL"
+  },
+  "reddish-papery": {
+    "provider": "polyhaven",
+    "asset": "eucalyptus_bark",
+    "source": "https://polyhaven.com/a/eucalyptus_bark",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "notes": "Peeling strips; reddish paperbark proxy, needs visual review"
+  },
+  "mottled-exfoliating": {
+    "provider": "polyhaven",
+    "asset": "bark_platanus",
+    "source": "https://polyhaven.com/a/bark_platanus",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "notes": "Plane tree"
+  },
+  "thick-corky": {
+    "provider": "manual",
+    "asset": "https://cc0materials.com/materials/cork-bark",
+    "source": "https://cc0materials.com/materials/cork-bark",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://cc0materials.com/materials/cork-bark",
+    "notes": "Cork oak; download diffuse and Normal GL"
+  },
+  "dark-irregular-cracked": {
+    "provider": "ambientcg",
+    "asset": "Bark006",
+    "source": "https://ambientcg.com/view?id=Bark006",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://docs.ambientcg.com/license/",
+    "notes": "Dark rugged proxy; not species-specific"
+  },
+  "ringed-palm": {
+    "provider": "polyhaven",
+    "asset": "palm_tree_bark",
+    "source": "https://polyhaven.com/a/palm_tree_bark",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "notes": "Horizontal banding"
+  },
+  "rough-fibrous-palm": {
+    "provider": "polyhaven",
+    "asset": "palm_bark",
+    "source": "https://polyhaven.com/a/palm_bark",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license",
+    "notes": "Rough palm"
+  },
+  "green-succulent-epidermis": {
+    "provider": "manual",
+    "asset": "https://cdn.rawcatalog.com/asset/2116/",
+    "source": "https://cdn.rawcatalog.com/asset/2116/",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://cdn.rawcatalog.com/asset/2116/",
+    "notes": "CC0 cactus body-only texture candidate; source page and OpenGL normal orientation must be rechecked before import"
+  }
+}
