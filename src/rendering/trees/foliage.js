@@ -6,11 +6,11 @@ const specs={
   "narrow-lanceolate": ["blade",.27,.045,.9,14,10,.25],
   "leathery-broadleaf": ["blade",.30,.17,.8,8,7,.08],
   "pinnate-compound": ["pinnate",.45,.23,.9,8,6,.18],
-  "bipinnate-compound": ["bipinnate",.45,.30,.85,8,6,.12],
+  "bipinnate-compound": ["bipinnate",.45,.30,.85,5,4,.12],
   "palmate-compound": ["palmate",.32,.35,.8,7,6,.16],
-  "needle-clusters": ["bundle",.15,.008,.75,16,10,.12],
-  "needle-sprays": ["needle",.07,.006,.70,12,20,.06],
-  "scale-sprays": ["scale",.045,.019,.65,12,20,.05],
+  "needle-clusters": ["bundle",.15,.008,.75,10,5,.12],
+  "needle-sprays": ["needle",.07,.006,.70,8,16,.06],
+  "scale-sprays": ["scale",.045,.019,.65,8,16,.05],
   "pinnate-fronds": ["frond",2.8,.75,1,12,20,.4],
   "fan-fronds": ["fan",1.8,1.5,1,10,12,.25],
   "fern-fronds": ["fern",1.9,.65,1,12,14,.45],
@@ -63,11 +63,11 @@ function geometry(family,p,lod){
   const positions=[],normals=[],uvs=[],indices=[];
   // A folded, tapered blade with a raised centre vein, rooted at origin.
   function blade(origin,d,L,W,curve=p.curvature,profile="blade"){
-    const [x,y,z]=basis(d),steps=detail?(profile==="lobed"?8:5):medium?3:2;
+    const [x,y,z]=basis(d),steps=detail?(profile==="lobed"?8:profile==="needle"||profile==="scale"||L<.06?3:4):medium?2:2;
     const base=positions.length/3;
     for(let j=0;j<=steps;j++){
       const t=j/steps;
-      let w=Math.sin(Math.PI*t)**(profile==="scale"?.45:profile==="needle"?.18:.8);
+      let w=Math.sin(Math.PI*t)**(profile==="scale"?.45:profile==="needle"?.18:profile==="leathery"?.48:.8);
       if(profile==="lobed")w*=j%2===0?.52:1;
       for(const side of [-1,0,1]){
         const h=-curve*L*t*t+(side===0?W*.12*w:0);
@@ -76,7 +76,7 @@ function geometry(family,p,lod){
       }
     }
     for(let j=0;j<steps;j++)for(let k=0;k<2;k++){
-      const a=base+j*3+k,b=a+3;indices.push(a,b,a+1,a+1,b,b+1);
+      const a=base+j*3+k,b=a+3;if(j>0)indices.push(a,b,a+1);if(j<steps-1)indices.push(a+1,b,b+1);
     }
   }
   const L=p.lengthMeters,W=p.widthMeters,C=p.clusterMeters;
@@ -101,7 +101,7 @@ function geometry(family,p,lod){
         const a=unit(add(mul(x,s),mul(z,.6)));
         if(mode==="bipinnate"||mode==="fern"){
           rachis(root,a,len,w*.014);
-          const m=reduced(Math.max(2,Math.min(8,Math.ceil(p.leafletCount/3))));
+          const m=reduced(Math.max(2,Math.min(4,Math.ceil(p.leafletCount/3))));
           for(let j=0;j<m;j++)for(const side of [-1,1]){
             const v=add(root,mul(a,len*(j+.5)/m));
             const lateral=unit(cross(y,a));
@@ -138,7 +138,7 @@ function geometry(family,p,lod){
     blade([0,0,0],[0,.5,1],L,W,p.curvature,"needle");
   }else{
     rachis([0,0,0],[0,0,1],C,Math.min(W*.12,.018));
-    const n=reduced(shape==="bundle"?8:shape==="needle"||shape==="scale"?p.leafletCount:8);
+    const n=reduced(shape==="bundle"?6:shape==="needle"||shape==="scale"?p.leafletCount:shape==="bipinnate"?4:8);
     for(let i=0;i<n;i++){
       const t=(i+.5)/n,o=[0,0,C*t],a=i*2.399963;
       if(shape==="bundle"){
@@ -148,7 +148,7 @@ function geometry(family,p,lod){
         for(const s of [-1,1])blade(o,[s,shape==="scale"?0:.25,shape==="scale"?1:.25],L,W,p.curvature,shape);
       }else if(["pinnate","bipinnate","palmate"].includes(shape)){
         compound(o,direction(a,.3),L,W,shape);
-      }else blade(o,direction(a,.3),L,W,p.curvature,shape);
+      }else blade(o,direction(a,.3),L,W,p.curvature,family==="leathery-broadleaf"?"leathery":shape);
     }
   }
   return {positions:new Float32Array(positions),normals:new Float32Array(normals),uvs:new Float32Array(uvs),indices:new Uint32Array(indices)};
@@ -192,6 +192,7 @@ export function generateTreeFoliage(skeleton,family,options={}){
   }
   return freeze({family,seed:skeleton.seed,parameters:freeze(p),instances:freeze(instances),bounds:freeze({min:freeze(min),max:freeze(max)})});
 }
+export const MAX_FOLIAGE_TRIANGLES_PER_SPECIMEN=1000000;
 export function buildTreeFoliageLod(foliage,lod){
   if(!["detailed","medium","low","impostor"].includes(lod))throw RangeError("Unknown foliage LOD");
   if(lod==="impostor")return {lod,kind:"impostor",bounds:foliage.bounds,viewCount:8,geometry:null};
@@ -199,6 +200,7 @@ export function buildTreeFoliageLod(foliage,lod){
   const geometryData=geometry(foliage.family,foliage.parameters,lod);
   const step=lod==="detailed"?1:lod==="medium"?2:4;
   const items=foliage.instances.filter(x=>x.slot%step===0);
+  if(geometryData.indices.length/3*items.length>MAX_FOLIAGE_TRIANGLES_PER_SPECIMEN)throw RangeError("Foliage triangle safety limit exceeded; reduce density or leaflet count");
   const matrices=new Float32Array(items.length*16);
   items.forEach((x,i)=>matrices.set(x.matrix,i*16));
   return {lod,kind:"mesh",bounds:foliage.bounds,geometry:geometryData,instanceIds:items.map(x=>x.id),matrices,instanceCount:items.length};
