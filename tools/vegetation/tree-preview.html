@@ -127,7 +127,7 @@ void main(){color=texture(image,uv);if(color.a<.5)discard;}`]]){
 gl.linkProgram(billboard);if(!gl.getProgramParameter(billboard,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(billboard));
 const bu=Object.fromEntries(["offset","extent","depth","image"].map(k=>[k,gl.getUniformLocation(billboard,k)]));
 const bvao=gl.createVertexArray();
-let foliage,fmesh,bakeCenter,bakeRadius,impostor=false;
+let foliage,fmesh,bakeCenter,bakeRadius,impostor=false,uploadedFoliageKey=null;
 let skeleton,mesh,yaw=.55,pitch=.12,zoom=1,drag=null;
 for(const family of Object.keys(treeSkeletonFamilies)){
  const option=document.createElement("option");option.value=option.textContent=family;$("family").append(option);
@@ -135,8 +135,8 @@ for(const family of Object.keys(treeSkeletonFamilies)){
 const structuralFields=[["crown","crownStart",100],["lean","trunkInclinationDegrees",1],["trunkCurve","trunkCurvature",100],["branchCurve","branchCurvature",100],["branchAngle","branchInclinationDegrees",1],["trunkTaper","trunkTaper",100],["branchTaper","branchTaper",100],["asymmetry","branchAsymmetry",100]];
 const geometryInputs=["height","diameter","spread","branches",...structuralFields.map(f=>f[0])];
 const foliageFields=[
- ["lengthMeters","Leaf / frond length (m)",.01,8,.01],["widthMeters","Leaf / frond width (m)",.002,5,.002],
- ["clusterMeters","Shoot length (m)",.02,5,.02],["density","Shoots / fronds per socket",0,32,1],
+ ["lengthMeters","Leaf / frond length (m)",.01,8,.01],["widthMeters","Leaf / frond width (m)",.002,5,.001],
+ ["clusterMeters","Shoot length (m)",.02,5,.01],["density","Shoots / fronds per socket",0,32,1],
  ["leafletCount","Leaflets / needles",1,32,1],["curvature","Blade curvature",0,1,.01],
  ["coverage","Socket coverage",0,1,.01],["growth","Growth factor",0,1,.01],
  ["droop","Droop (°)",0,90,1],["orientation","Inclination (°)",-90,90,1],
@@ -214,8 +214,12 @@ function regenerate(){
   const nextFmesh=buildTreeFoliageLod(nextFoliage,geometryLod);
   skeleton=nextSkeleton;mesh=nextMesh;foliage=nextFoliage;fmesh=nextFmesh;impostor=nextImpostor;
   if(fmesh.geometry){
-   gl.bindVertexArray(fvao);attribute(fp,0,fmesh.geometry.positions);attribute(fn,1,fmesh.geometry.normals);
-   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,fi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,fmesh.geometry.indices,gl.STATIC_DRAW);
+   gl.bindVertexArray(fvao);
+   if(uploadedFoliageKey!==fmesh.geometryKey){
+    attribute(fp,0,fmesh.geometry.positions);attribute(fn,1,fmesh.geometry.normals);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,fi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,fmesh.geometry.indices,gl.STATIC_DRAW);
+    uploadedFoliageKey=fmesh.geometryKey;
+   }
    gl.bindBuffer(gl.ARRAY_BUFFER,fm);gl.bufferData(gl.ARRAY_BUFFER,fmesh.matrices,gl.STATIC_DRAW);
    for(let i=0;i<4;i++){gl.enableVertexAttribArray(2+i);gl.vertexAttribPointer(2+i,4,gl.FLOAT,false,64,i*16);gl.vertexAttribDivisor(2+i,1);}
   }
@@ -224,7 +228,7 @@ function regenerate(){
   attribute(pb,0,mesh.positions);attribute(nb,1,mesh.normals);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.indices,gl.STATIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER,sb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(skeleton.sockets.flatMap(s=>s.position)),gl.STATIC_DRAW);
-  $("stats").textContent=skeleton.family+" | seed "+seed+" | "+mesh.lod+" | "+(mesh.indices.length/3).toLocaleString()+" triangles | "+skeleton.paths.length+" canonical axes | "+skeleton.sockets.length+" sockets\nVertical trunk-axis height: "+skeleton.heightMeters.toFixed(2)+" m | nominal generated trunk diameter: "+skeleton.diameterMeters.toFixed(2)+" m";
+  $("stats").textContent=skeleton.family+" | seed "+seed+" | "+$("lod").value+" | "+(mesh.indices.length/3).toLocaleString()+" triangles | "+skeleton.paths.length+" canonical axes | "+skeleton.sockets.length+" sockets\nVertical trunk-axis height: "+skeleton.heightMeters.toFixed(2)+" m | nominal generated trunk diameter: "+skeleton.diameterMeters.toFixed(2)+" m";
   const foliageTriangles=(fmesh.geometry?.indices.length??0)/3*fmesh.instanceCount;
   $("stats").textContent+="\nFoliage: "+foliage.family+" | "+fmesh.instanceCount+" instanced shoots | "+foliageTriangles.toLocaleString()+" foliage triangles"+(impostor?" (bake source only; display: 2 triangles, 8 × 256² RGBA views)":"");
   if(season)$("stats").textContent+="\nPhenology: coverage "+season.coverage.toFixed(2)+" | growth "+season.growth.toFixed(2)+" | senescence "+season.senescence.toFixed(2)+" (future material input)";
