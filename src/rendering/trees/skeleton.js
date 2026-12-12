@@ -134,15 +134,25 @@ function seedRandom(seed) {
   let s=seed>>>0;
   return ()=>{s=(s+0x6d2b79f5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};
 }
+export function treeSkeletonDefaults(family) {
+  if(!Object.hasOwn(families,family))throw new RangeError("Unknown family");
+  const f=families[family];
+  return freeze({crownStart:f.start,trunkInclinationDegrees:0,trunkCurvature:f.curve*.35,
+    branchCurvature:f.pattern==="fork"?f.curve:.08,
+    branchInclinationDegrees:f.pattern==="weeping"?-30:Math.atan2(f.rise,f.spread)*180/Math.PI,
+    trunkTaper:f.taper,branchTaper:f.pattern==="arms"?.32:.85,branchAsymmetry:.2});
+}
 export function generateTreeSkeleton(family, seed, options={}) {
   const f=Object.hasOwn(families,family)?families[family]:null;
   if(!f||!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw new RangeError("Unknown family or invalid uint32 seed");
-  const limits={heightMeters:[.25,120,10],diameterMeters:[.015,12,.45],spreadFactor:[.05,3,1],curvatureFactor:[0,2,1],branchCount:[0,32,f.count],sizeVariation:[0,.45,.20],baseFlare:[0,2,f.pattern==="emergent"?1.5:0]};
+  const defaults=treeSkeletonDefaults(family);
+  const limits={crownStart:[0,f.pattern==="crown"?1:.95,defaults.crownStart],trunkInclinationDegrees:[0,60,0],trunkCurvature:[0,1,defaults.trunkCurvature],branchCurvature:[0,1,defaults.branchCurvature],branchInclinationDegrees:[-90,90,defaults.branchInclinationDegrees],trunkTaper:[0,1,defaults.trunkTaper],branchTaper:[0,1,defaults.branchTaper],branchAsymmetry:[0,1,defaults.branchAsymmetry],heightMeters:[.25,120,10],diameterMeters:[.015,12,.45],spreadFactor:[.05,3,1],branchCount:[0,32,f.count],sizeVariation:[0,.45,.20],baseFlare:[0,2,f.pattern==="emergent"?1.5:0]};
   for(const k of Object.keys(options))if(!Object.hasOwn(limits,k))throw new RangeError("Unknown skeleton option "+k);
   const p={}; for(const [k,[min,max,def]] of Object.entries(limits)){
     const v=options[k]??def;if(!Number.isFinite(v)||v<min||v>max)throw new RangeError(k);p[k]=v;
   }
   if(!Number.isInteger(p.branchCount)||(f.pattern==="crown"&&p.branchCount!==0))throw new RangeError("branchCount");
+  if((f.pattern==="crown"&&p.crownStart!==1)||(f.pattern==="basal"&&p.crownStart!==0))throw new RangeError("Family crownStart is fixed");
   if(p.diameterMeters>p.heightMeters)throw new RangeError("diameter exceeds height");
   const r=seedRandom(seed), phase=r()*Math.PI*2, size=1+(r()*2-1)*p.sizeVariation;
   const h=p.heightMeters*size, radius=p.diameterMeters*.5*Math.pow(size,.85);
@@ -156,71 +166,84 @@ export function generateTreeSkeleton(family, seed, options={}) {
     const d=b.map((v,i)=>v-a[i]),l=Math.hypot(...d);
     sockets.push({id:sockets.length,axisId:id,kind,position:b.slice(),direction:d.map(v=>v/l)});
   }
-  const trunk=[];const tr=[];
-  for(let i=0;i<=8;i++){
-    const t=i/8, bend=h*f.curve*p.curvatureFactor;
-    const swing=f.pattern==="fork"?Math.sin(t*7+phase)*t:t*t;
-    trunk.push([bend*swing*Math.cos(phase)*.35,h*t,bend*swing*Math.sin(phase)*.35]);
-    tr.push(radius*Math.max(.035,1-f.taper*t)*(i===0?1+p.baseFlare:1));
+  const rad=Math.PI/180,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const attachment=Array.from({length:p.branchCount},(_,i)=>{
+    if(f.pattern==="basal")return 0;
+    let q=i/Math.max(1,p.branchCount-1);
+    if(f.pattern==="tier"||f.pattern==="cone")q=Math.floor(i/4)/Math.max(1,Math.floor((p.branchCount-1)/4));
+    if(f.pattern==="umbrella")q=(i%2)*.32;
+    return p.crownStart+(1-p.crownStart)*q*.85;
+  });
+  const ts=[...new Set([...Array.from({length:9},(_,i)=>i/8),...attachment])].sort((a,b)=>a-b);
+  const knots=ts.filter((t,i)=>i===0||t-ts[i-1]>1e-9);
+  const nearest=t=>knots.reduce((best,v,i)=>Math.abs(v-t)<Math.abs(knots[best]-t)?i:best,0);
+  const trunk=[],tr=[];
+  for(const t of knots){
+    const bend=h*p.trunkCurvature*.5*Math.sin((f.pattern==="fork"?2:1)*Math.PI*t);
+    const lean=h*Math.tan(p.trunkInclinationDegrees*rad)*t;
+    trunk.push([lean*Math.cos(phase)-bend*Math.sin(phase),h*t,lean*Math.sin(phase)+bend*Math.cos(phase)]);
+    tr.push(radius*Math.max(.035,1-p.trunkTaper*t)*(t===0?1+p.baseFlare:1));
   }
-  const root=axis(null,0,"trunk",trunk,tr);
-  if(f.pattern==="crown")socket(root,8);
+  const root=axis(null,0,"trunk",trunk,tr),top=trunk.length-1;
+  const tipRatio=Math.max(.035,1-p.branchTaper);
+  const displacement=(a,len,angle,azimuth)=>{
+    const width=len*Math.max(.001,Math.cos(angle*rad));
+    return [width*Math.cos(azimuth),clamp(len*Math.sin(angle*rad),-a[1]+Math.min(a[1],h*.01),h-a[1]),width*Math.sin(azimuth)];
+  };
+  const add=(a,d,t=1)=>a.map((v,i)=>v+d[i]*t);
+  function curved(a,d,t,ang){
+    const b=add(a,d,t),bend=Math.hypot(...d)*p.branchCurvature*.55*Math.sin(Math.PI*t);
+    b[0]-=Math.sin(ang)*bend;b[2]+=Math.cos(ang)*bend;return b;
+  }
+  if(f.pattern==="crown")socket(root,top);
   else if(f.pattern==="pads"){
     // Flattened photosynthetic stems, not leaves. Successive pads overlap at nodes.
     for(let i=0;i<p.branchCount;i++){
       const parent=i<3?root:Math.min(paths.length-1,1+Math.floor((i-3)/2)),pa=paths[parent];
-      const j=parent===root?Math.min(5,1+i):pa.points.length-1;
-      const a=pa.points[j],ang=phase+i*2.399963, len=h*(.16+.07*r());
-      const dx=Math.cos(ang)*len*.65,dz=Math.sin(ang)*len*.65,dy=Math.min(h-a[1],len*.7);
-      if(dy<=0)continue;
-      const w=Math.min(pa.radii[j]*1.6,len*.38);
-      axis(parent,parent===root?1:pa.order+1,"pad",[a,[a[0]+dx*.25,a[1]+dy*.25,a[2]+dz*.25],[a[0]+dx*.65,a[1]+dy*.65,a[2]+dz*.65],[a[0]+dx,a[1]+dy,a[2]+dz]],[w*.22,w,w*.86,w*.10],.24,ang);
+      const j=parent===root?nearest(attachment[i]):pa.points.length-1;
+      const a=pa.points[j],ang=phase+i*2.399963+(r()-.5)*p.branchAsymmetry*2,len=h*(.19+(r()-.5)*.14*p.branchAsymmetry)*p.spreadFactor;
+      const d=displacement(a,len,p.branchInclinationDegrees,ang);
+      const w=Math.max(radius*.12,Math.min(pa.radii[j]*1.6,len*.38));
+      axis(parent,parent===root?1:pa.order+1,"pad",[a,curved(a,d,.25,ang),curved(a,d,.65,ang),add(a,d)],[w*.22,w,w*.86,w*Math.max(.10,tipRatio*.30)],.24,ang);
     }
   }else{
     for(let i=0;i<p.branchCount;i++){
-      const fraction=(i+.5)/Math.max(1,p.branchCount);
-      let k=Math.min(7,Math.max(1,Math.round(8*(f.start+(1-f.start)*fraction*.86))));
-      if(f.pattern==="tier"||f.pattern==="cone")k=Math.min(7,2+Math.floor(i/4));
-      if(f.pattern==="basal")k=0;
-      if(f.pattern==="umbrella")k=4+i%2;
-      const a=trunk[k], t=k/8, ang=phase+i*2.399963+(r()-.5)*.25;
-      const x=Math.cos(ang),z=Math.sin(ang);
+      const k=nearest(attachment[i]),a=trunk[k],t=knots[k];
+      const ang=phase+i*2.399963+(r()-.5)*p.branchAsymmetry*2;
       const envelope=f.pattern==="cone"?Math.max(.12,1-t):f.pattern==="column"?.8:1;
-      const width=h*f.spread*p.spreadFactor*envelope*(.8+.4*r());
-      const rise=Math.min(h-a[1],h*f.rise*(.8+.4*r()));
+      const length=h*Math.hypot(f.spread,f.rise)*p.spreadFactor*envelope*(1+(r()-.5)*1.4*p.branchAsymmetry);
+      const d=displacement(a,length,p.branchInclinationDegrees,ang);
       const br=Math.min(tr[k]*.65,radius*(f.pattern==="arms"?.64:f.pattern==="basal"?.65:.42)*(1-.4*t));
-      let mid=[a[0]+x*width*.48,a[1]+rise*.52,a[2]+z*width*.48];
-      let end=[a[0]+x*width,a[1]+rise,a[2]+z*width];
-      if(f.pattern==="arms"){mid=[end[0],a[1]+rise*.15,end[2]];}
-      if(f.pattern==="umbrella"){mid=[a[0]+x*width*.35,a[1]+rise*.88,a[2]+z*width*.35];}
-      if(f.pattern==="weeping"){end[1]=Math.max(.05*h,a[1]-h*.20);mid[1]=a[1]+rise*.7;}
-      if(f.pattern==="fork"){mid[0]+=z*width*f.curve*p.curvatureFactor*.5;mid[2]-=x*width*f.curve*p.curvatureFactor*.5;}
+      const mid=curved(a,d,.5,ang),end=add(a,d);
+      if(f.pattern==="arms"){mid[0]+=d[0]*.3;mid[2]+=d[2]*.3;mid[1]=a[1]+d[1]*.15;}
+      if(f.pattern==="umbrella"){mid[0]-=d[0]*.15;mid[2]-=d[2]*.15;mid[1]=a[1]+d[1]*.88;}
+      if(f.pattern==="weeping")mid[1]=clamp(a[1]+Math.min(length*.22,h*.15),0,h);
       const succulent=f.pattern==="arms";
-      const id=axis(root,1,succulent?"succulent":"branch",[a,mid,end],[br,br*(succulent?.95:.65),br*(succulent?.68:.15)]);
+      const id=axis(root,1,succulent?"succulent":"branch",[a,mid,end],[br,br*Math.sqrt(tipRatio),br*tipRatio]);
       socket(id,2);
       if(succulent)continue;
       // Secondary forks share their exact origin with the primary path.
       for(let j=0;j<2;j++){
-        const b=mid,angle=ang+(j===0?-.75:.75),len=width*(.34+.18*r());
-        const dy=f.pattern==="weeping"?-Math.min(b[1]*.72,h*.19):Math.min(h-b[1],h*(f.pattern==="umbrella"?.04:.12));
-        const e=[b[0]+Math.cos(angle)*len,b[1]+dy,b[2]+Math.sin(angle)*len];
-        const twig=axis(id,2,"branch",[b,e],[br*.34,br*.055]);socket(twig,1);
+        const b=mid,angle=ang+(j===0?-.75:.75),len=length*(.43+(r()-.5)*.18*p.branchAsymmetry);
+        const twigAngle=f.pattern==="weeping"?Math.min(-30,p.branchInclinationDegrees):f.pattern==="umbrella"?p.branchInclinationDegrees*.25:clamp(p.branchInclinationDegrees+15,-90,90);
+        const td=displacement(b,len,twigAngle,angle);
+        const twig=axis(id,2,"branch",[b,curved(b,td,.5,angle),add(b,td)],[br*.34,br*.34*Math.sqrt(tipRatio),br*.34*tipRatio]);socket(twig,2);
       }
     }
     if(f.pattern==="emergent"&&p.baseFlare>0){
       for(let i=0;i<5;i++){
         const a=phase+i*Math.PI*2/5,w=radius*(2+p.baseFlare);
-        axis(root,1,"root",[trunk[1],[w*Math.cos(a)*.65,h*.035,w*Math.sin(a)*.65],[w*Math.cos(a),0,w*Math.sin(a)]],[radius*.42,radius*.25,radius*.04],.45,a);
+        axis(root,1,"root",[trunk[nearest(.125)],[w*Math.cos(a)*.65,h*.035,w*Math.sin(a)*.65],[w*Math.cos(a),0,w*Math.sin(a)]],[radius*.42,radius*.25,radius*.04],.45,a);
       }
     }
-    if(f.socket!=="none"&&f.pattern!=="basal")socket(root,8);
+    if(f.socket!=="none"&&f.pattern!=="basal")socket(root,top);
   }
   // Conservative bounds enclose cross-sections, not future foliage.
   const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
   for(const a of paths)for(let i=0;i<a.points.length;i++)for(let j=0;j<3;j++){
     min[j]=Math.min(min[j],a.points[i][j]-a.radii[i]);max[j]=Math.max(max[j],a.points[i][j]+a.radii[i]);
   }
-  return freeze({version:1,family,seed,heightMeters:h,diameterMeters:radius*2,paths,sockets,bounds:{min,max}});
+  return freeze({version:2,family,seed,heightMeters:h,diameterMeters:radius*2,parameters:p,paths,sockets,bounds:{min,max}});
 }
 export function buildTreeSkeletonLod(skeleton,lod) {
   const settings={detailed:[10,Infinity],medium:[6,2],low:[4,1],impostor:[0,0]};
